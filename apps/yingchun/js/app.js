@@ -1988,8 +1988,8 @@ function shareResult() {
 // ---- Init ----
 export async function init() {
   try {
-    // Apply saved theme
-    const savedTheme = localStorage.getItem('yc_theme') || 'dark';
+    // Apply saved theme (default warm beige 'light', optional 'dark')
+    const savedTheme = localStorage.getItem('yc_theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
 
     // Header nav
@@ -2004,17 +2004,18 @@ export async function init() {
         <button data-nav="wrong">错题</button>
         <button data-nav="settings">设置</button>
         <button data-nav="help">帮助</button>
-        <button id="themeToggle" title="切换主题">${savedTheme === 'dark' ? '☀' : '🌙'}</button>
+        <button id="themeToggle" title="切换配色">${savedTheme === 'dark' ? '☀️ 米色调' : '🌙 黑色调'}</button>
+        <a href="../gaosi/" style="text-decoration:none;color:var(--text-secondary);padding:6px 10px;border:1px solid var(--glass-border);border-radius:8px;font-size:0.85rem;">切换高思</a>
       `;
     }
 
     // Theme toggle
     document.getElementById('themeToggle')?.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('yc_theme', next);
-      document.getElementById('themeToggle').textContent = next === 'dark' ? '☀' : '🌙';
+      document.getElementById('themeToggle').textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
     });
     navigate('home');
   } catch (e) {

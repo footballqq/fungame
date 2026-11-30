@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>高思导引题目练习</title>
+  <link rel="stylesheet" href="css/style.css?v=2026113002">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <style>
+    .gs-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gs-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; background: rgba(99,102,241,0.18); color: var(--accent-hover); margin-right: 6px; }
+    .gs-stars { color: var(--warning); letter-spacing: 1px; font-size: 0.9rem; }
+    .gs-md { line-height: 1.8; word-break: break-word; }
+    .gs-md table { border-collapse: collapse; margin: 10px 0; max-width: 100%; overflow-x: auto; display: block; }
+    .gs-md th, .gs-md td { border: 1px solid var(--glass-border); padding: 6px 10px; text-align: center; }
+    .gs-inline-img { max-width: 100%; max-height: 360px; border-radius: 8px; margin: 8px 0; cursor: zoom-in; display: block; background: #fff; padding: 4px; }
+    .gs-chip { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--bg-input); color: var(--text-secondary); cursor: pointer; font-size: 0.9rem; }
+    .gs-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .gs-solution-box { margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--glass-border); }
+    .gs-overview { font-size: 0.92rem; color: var(--text-secondary); padding: 8px 12px; border-left: 3px solid var(--accent); margin: 8px 0; background: rgba(99,102,241,0.06); border-radius: 0 8px 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <div>
+        <h1 style="font-size:1.4rem;">高思导引题目练习</h1>
+      </div>
+      <nav class="gs-nav" id="topNav">
+        <button class="btn btn-secondary btn-sm" data-nav="home">首页</button>
+        <button class="btn btn-secondary btn-sm" data-nav="practice-setup">筛选练习</button>
+        <button class="btn btn-secondary btn-sm" data-nav="browse">专题浏览</button>
+        <button class="btn btn-secondary btn-sm" data-nav="wrong">错题本</button>
+        <button class="btn btn-secondary btn-sm" id="toggleScratch">草稿纸</button>
+        <button class="btn btn-secondary btn-sm" id="gsThemeToggle" title="切换配色">🌙 黑色调</button>
+        <a class="btn btn-secondary btn-sm" href="../yingchun/?db=y2" style="text-decoration:none;">切换迎春杯</a>
+      </nav>
+    </header>
+    <div id="app">
+      <div class="card"><p>加载中...</p></div>
+    </div>
+  </div>
+
+  <!-- Image viewer modal -->
+  <div class="img-viewer-overlay" id="imgViewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;justify-content:center;align-items:center;">
+    <img id="imgViewerImg" src="" alt="题目配图" style="max-width:92vw;max-height:90vh;background:#fff;border-radius:8px;">
+  </div>
+
+  <!-- Canvas scratchpad -->
+  <div class="scratchpad" id="scratchpad" style="display:none;">
+    <div class="scratchpad-bar">
+      <span>🖊️ 草稿纸</span>
+      <div>
+        <button id="clearScratch" class="btn btn-secondary btn-sm">清除</button>
+        <button id="closeScratch" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+
+  <script type="module" src="js/gaosi_app.js?v=2026113005"></script>
+</body>
+</html>

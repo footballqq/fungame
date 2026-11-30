@@ -1,0 +1,900 @@
+{
+  "schema_version": 1,
+  "description": "高思导引竞赛数学导引（3-6年级）Web 题库",
+  "total_problems": 3001,
+  "categories": {
+    "计算问题": 447,
+    "应用题": 895,
+    "计数问题": 352,
+    "数字谜问题": 351,
+    "几何问题": 352,
+    "组合问题": 352,
+    "数论问题": 252
+  },
+  "grades": {
+    "3": {
+      "problem_count": 734,
+      "lectures": [
+        {
+          "lecture_no": 1,
+          "title": "四则运算一",
+          "category": "计算问题",
+          "category_label": "计算问题第1讲",
+          "overview": "学习加减法运算中的各种计算技巧,例如凑整、带着符号搬家、加减相消、数的分拆与合并等等;掌握加减法运算中添、去括号的法则,并借此简化运算.",
+          "problem_count": 32,
+          "answer_book_page": 161
+        },
+        {
+          "lecture_no": 2,
+          "title": "基本应用题",
+          "category": "应用题",
+          "category_label": "应用题第1讲",
+          "overview": "培养应用题的审题能力与分析能力.涉及的类型包括只需逐次应用已知条件求解的问题,简单和差与倍数关系的问题,归一问题等.初步掌握等量代换的思想,以及简单的设数法.",
+          "problem_count": 32,
+          "answer_book_page": 164
+        },
+        {
+          "lecture_no": 3,
+          "title": "枚举法一",
+          "category": "计数问题",
+          "category_label": "计数问题第1讲",
+          "overview": "掌握枚举的一般方法.学会按照一定顺序,有规律地进行枚举,做到\"不重不漏\";应用字典排列法解决整数分拆的问题.学会分辨\"计次序\"与\"不计次序\"的情形.",
+          "problem_count": 32,
+          "answer_book_page": 167
+        },
+        {
+          "lecture_no": 4,
+          "title": "找规律",
+          "category": "计算问题",
+          "category_label": "计算问题第2讲",
+          "overview": "通过观察已知项,找出所给数列、数表或图形的变化规律,并根据规律对其进行补填.解题中注意多重规律的叠加.",
+          "problem_count": 32,
+          "answer_book_page": 173
+        },
+        {
+          "lecture_no": 5,
+          "title": "和差倍问题一",
+          "category": "应用题",
+          "category_label": "应用题第2讲",
+          "overview": "掌握基本和倍、差倍、和差问题的解法,进而学会处理简单的多个量之间的和差倍问题。重点学习如何利用线段图表示数量关系。",
+          "problem_count": 32,
+          "answer_book_page": 177
+        },
+        {
+          "lecture_no": 6,
+          "title": "简单加减法竖式",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第1讲",
+          "overview": "补全加法和减法竖式中缺少的数字，基本方法为依据运算规则推理与枚举试算，重点掌握首末位分析和进位借位分析的方法。",
+          "problem_count": 32,
+          "answer_book_page": 181
+        },
+        {
+          "lecture_no": 7,
+          "title": "周期问题",
+          "category": "应用题",
+          "category_label": "应用题第3讲",
+          "overview": "内容概述各种涉及事物循环变化的周期问题。学会通过观察、试算发现周期规律,并由此进行计算,有时需灵活选择周期起点。学会处理多重周期的问题,以及与星期有关的日期问题。",
+          "problem_count": 31,
+          "answer_book_page": 188
+        },
+        {
+          "lecture_no": 8,
+          "title": "鸡兔同笼问题一",
+          "category": "应用题",
+          "category_label": "应用题第4讲",
+          "overview": "学会求解已知\"头数和与腿数和\"的典型鸡兔同笼问题,以及与其结构相同的问题.熟练掌握假设法,并理解逐步调整的思想.初步了解其他类型的鸡兔同笼问题,例如已知\"头数差与腿数和\",或者已知\"头数的倍数关系与腿数和\"的问题,并学会分组的方法.",
+          "problem_count": 32,
+          "answer_book_page": 193
+        },
+        {
+          "lecture_no": 9,
+          "title": "等差数列",
+          "category": "计算问题",
+          "category_label": "计算问题第3讲",
+          "overview": "掌握等差数列中的首项、末项、项数、公差等基本概念及其相互关系;理解等差数列中的各种计算公式,并能熟练运用公式解决与等差数列相关的各种问题.",
+          "problem_count": 32,
+          "answer_book_page": 199
+        },
+        {
+          "lecture_no": 10,
+          "title": "几何图形的认知",
+          "category": "几何问题",
+          "category_label": "几何问题第1讲",
+          "overview": "认识各种基本平面图形和立体图形;了解简单的几何图形剪拼和立体图形展开;看懂立体图形的示意图,锻炼一定的空间想象能力.",
+          "problem_count": 32,
+          "answer_book_page": 205
+        },
+        {
+          "lecture_no": 11,
+          "title": "盈亏问题一",
+          "category": "应用题",
+          "category_label": "应用题第5讲",
+          "overview": "了解盈亏问题的两种基本类型,一种是由人数差别而产生的盈亏,另一种是由每个人分得的物品数量差别而产生的盈亏。通过比较法,解决较为简单的盈亏问题,主要涉及\"盈盈比较\"和\"盈亏比较\"。",
+          "problem_count": 32,
+          "answer_book_page": 211
+        },
+        {
+          "lecture_no": 12,
+          "title": "智巧趣题一",
+          "category": "组合问题",
+          "category_label": "组合问题第1讲",
+          "overview": "内容概述使用火柴棒构造图形的问题;一笔画问题;不涉及专门的数学知识,只需要一些巧妙思路和简单计算即可解决的问题.",
+          "problem_count": 32,
+          "answer_book_page": 215
+        },
+        {
+          "lecture_no": 13,
+          "title": "四则运算二",
+          "category": "计算问题",
+          "category_label": "计算问题第4讲",
+          "overview": "学习乘除法运算中的各种计算技巧,例如凑整、带着符号搬家、乘除相消、数的分解等等;掌握一些特殊数的计算规律,并利用这些规律简化计算;掌握乘除法运算中添、去括号的法则;学会正确使用分配律。",
+          "problem_count": 32,
+          "answer_book_page": 220
+        },
+        {
+          "lecture_no": 14,
+          "title": "枚举法二",
+          "category": "计数问题",
+          "category_label": "计数问题第2讲",
+          "overview": "巩固字典排列的方法;使用树形图的方法解决更复杂的计数问题;熟练掌握分类枚举的方法.",
+          "problem_count": 32,
+          "answer_book_page": 223
+        },
+        {
+          "lecture_no": 15,
+          "title": "和差倍问题二",
+          "category": "应用题",
+          "category_label": "应用题第6讲",
+          "overview": "学会分析较为隐藏的和差倍关系, 进一步掌握画线段图的方法, 学会利用不变量进行分析的方法. 处理多个对象的和差倍问题时, 注意选取合适的\"1\"倍量.",
+          "problem_count": 32,
+          "answer_book_page": 230
+        },
+        {
+          "lecture_no": 16,
+          "title": "简单乘除法竖式",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第2讲",
+          "overview": "补全乘法和除法竖式中缺少的数字，基本方法为依据运算规则推理与枚举试算，重点掌握末位分析和大小估计的方法。",
+          "problem_count": 31,
+          "answer_book_page": 236
+        },
+        {
+          "lecture_no": 17,
+          "title": "鸡兔同笼问题二",
+          "category": "应用题",
+          "category_label": "应用题第7讲",
+          "overview": "进一步运用假设法和分组法，解决较复杂的鸡兔同笼问题。注意观察和分析隐藏的条件；有时需要将多个对象进行恰当组合而转化为两个对象再求解。",
+          "problem_count": 32,
+          "answer_book_page": 243
+        },
+        {
+          "lecture_no": 18,
+          "title": "四则运算三",
+          "category": "计算问题",
+          "category_label": "计算问题第5讲",
+          "overview": "使用已学过的各种运算技巧来解决较复杂的四则混合运算问题;掌握基准数法;学会利用分配律简化计算.",
+          "problem_count": 32,
+          "answer_book_page": 249
+        },
+        {
+          "lecture_no": 19,
+          "title": "间隔与阵列",
+          "category": "应用题",
+          "category_label": "应用题第8讲",
+          "overview": "直线或环线上的排列问题, 理解间隔数与端点数之间的数量关系. 将若干物体排成阵列形式的问题, 学会从\"层\"的角度考察阵列的数量规律, 并结合等差数列的相关知识进行计算.",
+          "problem_count": 32,
+          "answer_book_page": 253
+        },
+        {
+          "lecture_no": 20,
+          "title": "算符与数字",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第3讲",
+          "overview": "在已知数之间添加运算符号与括号, 以求出特定结果或取得最大、最小值, 通常可以采用枚举试算、顺推、逆推等方法。以数字或数值为具体内容的数字谜问题, 包括数字组成多位数, 数字在运算中的变化, 以及数的分解、分组与排列等。",
+          "problem_count": 32,
+          "answer_book_page": 259
+        },
+        {
+          "lecture_no": 21,
+          "title": "盈亏问题二",
+          "category": "应用题",
+          "category_label": "应用题第9讲",
+          "overview": "进一步学习如何处理较复杂的盈亏问题，例如“亏亏比较”的问题，被分配的物品总数与人数都发生变化的问题等。注意题目中的各种隐藏条件，学会将条件复杂的问题转化为基本盈亏问题。",
+          "problem_count": 32,
+          "answer_book_page": 264
+        },
+        {
+          "lecture_no": 22,
+          "title": "长度与角度的计算",
+          "category": "几何问题",
+          "category_label": "几何问题第2讲",
+          "overview": "掌握长度与角度的概念和基本计算方法.学会运用平移、标方向等方法处理某些长度计算问题;掌握多边形的内角和公式,并进行相关的计算.",
+          "problem_count": 32,
+          "answer_book_page": 266
+        },
+        {
+          "lecture_no": 23,
+          "title": "智巧趣题二",
+          "category": "组合问题",
+          "category_label": "组合问题第2讲",
+          "overview": "使用火柴棒构造算式的问题;多笔画的问题;较复杂的需要巧妙方法进行分析和构造的问题.",
+          "problem_count": 32,
+          "answer_book_page": 272
+        },
+        {
+          "lecture_no": 24,
+          "title": "数学万花筒",
+          "category": "其他",
+          "category_label": "",
+          "overview": "",
+          "problem_count": 0,
+          "answer_book_page": null
+        }
+      ]
+    },
+    "4": {
+      "problem_count": 768,
+      "lectures": [
+        {
+          "lecture_no": 1,
+          "title": "整数计算综合",
+          "category": "计算问题",
+          "category_label": "计算问题第6讲",
+          "overview": "熟练运用已学的各种方法解决复杂的整数四则运算问题;学会利用加减抵消、分组计算等方法处理各种数列的计算问题。学会处理\"定义新运算\"的问题,初步体会用字母表示数。",
+          "problem_count": 32,
+          "answer_book_page": 151
+        },
+        {
+          "lecture_no": 2,
+          "title": "数阵图初步",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第4讲",
+          "overview": "内容概述各种较为基本的数阵图问题, 了解重数的概念, 并以此进行分析; 学会分析特殊位置上的数值; 某些情况下还需要考虑对称性.",
+          "problem_count": 32,
+          "answer_book_page": 155
+        },
+        {
+          "lecture_no": 3,
+          "title": "竖式问题",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第5讲",
+          "overview": "以字母或汉字表示数字的竖式问题,学会选择适当的突破口,并逐步解决问题;能够将文字叙述的题目转化为数字谜形式,便于直观地解决问题。",
+          "problem_count": 32,
+          "answer_book_page": 164
+        },
+        {
+          "lecture_no": 4,
+          "title": "几何图形剪拼",
+          "category": "几何问题",
+          "category_label": "几何问题第3讲",
+          "overview": "与图形的剪切、拼接有关的问题。学会利用对称性和面积计算对剪拼问题进行分析;了解某些特殊的剪拼办法。",
+          "problem_count": 32,
+          "answer_book_page": 176
+        },
+        {
+          "lecture_no": 5,
+          "title": "行程问题一",
+          "category": "应用题",
+          "category_label": "应用题第10讲",
+          "overview": "掌握速度、路程、时间的概念,以及它们之间的数量关系。掌握基本相遇问题和基本追及问题的解法;学会用比较的方法分析同一段路程上不同的运动过程。重点掌握画线段图的分析方法。",
+          "problem_count": 32,
+          "answer_book_page": 186
+        },
+        {
+          "lecture_no": 6,
+          "title": "抽屉原理一",
+          "category": "组合问题",
+          "category_label": "组合问题第3讲",
+          "overview": "理解抽屉原理的基本含义,并能利用抽屉原理对一些简单问题进行说明。在考虑某些问题时,需要利用最不利原则进行分析。",
+          "problem_count": 32,
+          "answer_book_page": 192
+        },
+        {
+          "lecture_no": 7,
+          "title": "直线形计算一",
+          "category": "几何问题",
+          "category_label": "几何问题第4讲",
+          "overview": "掌握正方形、长方形、平行四边形、三角形以及梯形的面积计算公式,并能够熟练应用;计算平行四边形和三角形的面积时,学会选择适当的底和高。",
+          "problem_count": 32,
+          "answer_book_page": 197
+        },
+        {
+          "lecture_no": 8,
+          "title": "和差倍问题三",
+          "category": "应用题",
+          "category_label": "应用题第11讲",
+          "overview": "数量关系复杂,需要深入分析和差倍问题;由于数量大小改变,而产生倍数关系变化的问题;需要利用比较或分组的方法进行分析的问题。",
+          "problem_count": 32,
+          "answer_book_page": 202
+        },
+        {
+          "lecture_no": 9,
+          "title": "还原问题与年龄问题",
+          "category": "应用题",
+          "category_label": "应用题第12讲",
+          "overview": "学会用逆推法求解还原问题,处理多个对象时可采用列表的形式。在年龄问题中,通常采用和差倍问题的分析方法,有时需注意任意两人的年龄差保持不变。",
+          "problem_count": 32,
+          "answer_book_page": 208
+        },
+        {
+          "lecture_no": 10,
+          "title": "数列与数表",
+          "category": "计算问题",
+          "category_label": "计算问题第7讲",
+          "overview": "通过观察数列或数表中的已知数据, 发现规律并进行填补与计算的问题. 注意数表形式的多样性, 计算时常常考虑周期性, 或进行合理估算.",
+          "problem_count": 32,
+          "answer_book_page": 215
+        },
+        {
+          "lecture_no": 11,
+          "title": "加法原理与乘法原理",
+          "category": "计数问题",
+          "category_label": "计数问题第3讲",
+          "overview": "理解加法原理和乘法原理,体会分类计数与分步计数的区别;能够根据题目条件,对问题进行合理的分类与分步;学习用标数法解决各类路径问题.\n## 典题问题",
+          "problem_count": 32,
+          "answer_book_page": 224
+        },
+        {
+          "lecture_no": 12,
+          "title": "统筹与对策",
+          "category": "组合问题",
+          "category_label": "组合问题第4讲",
+          "overview": "生活中的统筹规划问题,包括合理安排顺序、选择最短或最长路线、人员分配、货物调度等,一般采用枚举、比较和逐步调整的方法。各种游戏对策问题,在必胜方案中通常要占据关键位置或选取特殊数值,分析时一般从简单情形出发进行逆推。",
+          "problem_count": 32,
+          "answer_book_page": 231
+        },
+        {
+          "lecture_no": 13,
+          "title": "多位数与小数",
+          "category": "计算问题",
+          "category_label": "计算问题第8讲",
+          "overview": "求解含有小数的四则运算问题,除了运用已学的各种整数计算方法外,还可以移动小数点来简化计算。求解带有省略号的多位数的四则运算问题,一般采用从简单情况出发找规律、通过算式的变形进行凑整、直接列竖式等方法。",
+          "problem_count": 32,
+          "answer_book_page": 238
+        },
+        {
+          "lecture_no": 14,
+          "title": "平均数问题",
+          "category": "应用题",
+          "category_label": "应用题第13讲",
+          "overview": "掌握平均数的基本概念。学会利用基准数法计算平均数,通过总量的变化计算平均数的变化,分析多组数的平均数与总平均数之间的关系。",
+          "problem_count": 32,
+          "answer_book_page": 243
+        },
+        {
+          "lecture_no": 15,
+          "title": "复杂竖式",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第6讲",
+          "overview": "需要较强推理能力的竖式问题。学会运用奇偶分析、整体分析、分类讨论等技巧性较高的方法。",
+          "problem_count": 32,
+          "answer_book_page": 249
+        },
+        {
+          "lecture_no": 16,
+          "title": "横式问题",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第7讲",
+          "overview": "横式中的填空格和字母破译问题,熟练应用尾数分析、首位估算、分情况试算等方法;对于较复杂的题目,一般从约束条件较多、可能性较少的算式入手;某些横式问题,可以转化为竖式问题求解。",
+          "problem_count": 32,
+          "answer_book_page": 265
+        },
+        {
+          "lecture_no": 17,
+          "title": "格点与割补",
+          "category": "几何问题",
+          "category_label": "几何问题第5讲",
+          "overview": "明确格点多边形的概念,学会通过分割和添补的方法计算其面积;学会利用割补法计算不规则图形的面积;掌握格点多边形的面积计算公式。",
+          "problem_count": 32,
+          "answer_book_page": 273
+        },
+        {
+          "lecture_no": 18,
+          "title": "行程问题二",
+          "category": "应用题",
+          "category_label": "应用题第14讲",
+          "overview": "参与运动的某些对象自身具有长度的行程问题.涉及多个对象的行程问题,一般需要从其中两个对象入手进行分析,并把所得的结论与其他对象联系起来.",
+          "problem_count": 32,
+          "answer_book_page": 282
+        },
+        {
+          "lecture_no": 19,
+          "title": "行程问题三",
+          "category": "应用题",
+          "category_label": "应用题第15讲",
+          "overview": "运动过程较为复杂的行程问题,一般通过分段、比较等办法进行考虑。在往返问题中考虑多次相遇和多次追及的过程,需要注意从整体考虑两个对象的路程和或路程差,并从中找到规律。",
+          "problem_count": 32,
+          "answer_book_page": 290
+        },
+        {
+          "lecture_no": 20,
+          "title": "幻方与数阵图扩展",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第8讲",
+          "overview": "掌握幻方的概念, 了解三、四阶幻方的构造方法; 解决具有与幻方类似性质的数阵图问题; 进一步学习重数分析的方法; 通过计算重数来处理数阵图中的最大最小问题.",
+          "problem_count": 32,
+          "answer_book_page": 303
+        },
+        {
+          "lecture_no": 21,
+          "title": "排列组合",
+          "category": "计数问题",
+          "category_label": "计数问题第4讲",
+          "overview": "了解排列、组合公式的由来及含义,掌握具体的计算方法;辨析排列、组合之间的区别与联系,并能够合理应用。",
+          "problem_count": 32,
+          "answer_book_page": 313
+        },
+        {
+          "lecture_no": 22,
+          "title": "计数综合一",
+          "category": "计数问题",
+          "category_label": "计数问题第5讲",
+          "overview": "巩固以前学过的各种方法,综合运用分类与分步思想、排列与组合公式及枚举法来解决较复杂的计数问题;学会使用排除法、捆绑法、插空法解决排队问题.",
+          "problem_count": 32,
+          "answer_book_page": 317
+        },
+        {
+          "lecture_no": 23,
+          "title": "最值问题一",
+          "category": "组合问题",
+          "category_label": "组合问题第5讲",
+          "overview": "求最大值与最小值的问题, 解题时宜首先考虑起主要作用的量, 有时还需要局部调整或者枚举各种可能情形。和为定值的两数的乘积随着两数之差的增大而减小。",
+          "problem_count": 32,
+          "answer_book_page": 325
+        },
+        {
+          "lecture_no": 24,
+          "title": "逻辑推理一",
+          "category": "组合问题",
+          "category_label": "组合问题第6讲",
+          "overview": "简单的逻辑推理问题,学会假设法和列表法。",
+          "problem_count": 32,
+          "answer_book_page": 330
+        }
+      ]
+    },
+    "5": {
+      "problem_count": 764,
+      "lectures": [
+        {
+          "lecture_no": 1,
+          "title": "分数计算与比较大小",
+          "category": "计算问题",
+          "category_label": "计算问题第9讲",
+          "overview": "理解分数的概念,熟练掌握分数四则运算中的通分、约分等技巧,了解分数运算中的一些速算方法;学会比较分数大小的各种方法,包括通分母、通分子、交叉相乘、倒数比较法、间接比较法等等。",
+          "problem_count": 32,
+          "answer_book_page": 158
+        },
+        {
+          "lecture_no": 2,
+          "title": "整除",
+          "category": "数论问题",
+          "category_label": "数论问题第1讲",
+          "overview": "掌握整除的概念和基本性质,掌握能被某些特殊数整除的数的特征。通过分析整除特征解决数的补填问题,以及多位数的构成问题等。",
+          "problem_count": 28,
+          "answer_book_page": 162
+        },
+        {
+          "lecture_no": 3,
+          "title": "质数与合数",
+          "category": "数论问题",
+          "category_label": "数论问题第2讲",
+          "overview": "掌握质数与合数的概念;熟悉常用的质数,并掌握质数的判定方法;能够利用分解质因数的方法解决相关的整数问题;学会计算乘积末尾零的个数.",
+          "problem_count": 32,
+          "answer_book_page": 166
+        },
+        {
+          "lecture_no": 4,
+          "title": "包含与排除",
+          "category": "计数问题",
+          "category_label": "计数问题第6讲",
+          "overview": "有重叠部分的若干对象的计数问题,能利用文氏图进行辅助分析,弄清文氏图中每部分的含义;结合文氏图理解两个对象和三个对象的容斥原理;灵活处理具有一些不确定性的计数问题,以及其他形式的重复计数问题.",
+          "problem_count": 32,
+          "answer_book_page": 171
+        },
+        {
+          "lecture_no": 5,
+          "title": "行程问题四",
+          "category": "应用题",
+          "category_label": "应用题第16讲",
+          "overview": "内容概述流水行船问题与环形问题。流水行船问题中,注意水速对实际速度的影响,初步了解速度的相对性;环形问题中,注意相遇和追及的周期性。",
+          "problem_count": 32,
+          "answer_book_page": 176
+        },
+        {
+          "lecture_no": 6,
+          "title": "几何计数",
+          "category": "计数问题",
+          "category_label": "计数问题第7讲",
+          "overview": "合理使用各种已学的计数方法来解决几何计数问题;学会利用图形的位置和形状进行恰当的分类;掌握方格表中长方形个数的计算方法;注意利用图形的对称性来简化计算.",
+          "problem_count": 32,
+          "answer_book_page": 182
+        },
+        {
+          "lecture_no": 7,
+          "title": "约数与倍数",
+          "category": "数论问题",
+          "category_label": "数论问题第3讲",
+          "overview": "掌握约数与倍数的概念.学会约数个数与约数和的计算方法;掌握最大公约数、最小公倍数的常用计算方法;能够利用最大公约数和最小公倍数的性质解决相关的整数问题.",
+          "problem_count": 32,
+          "answer_book_page": 190
+        },
+        {
+          "lecture_no": 8,
+          "title": "分数与循环小数",
+          "category": "计算问题",
+          "category_label": "计算问题第10讲",
+          "overview": "掌握分数与小数互相转化的方法,并在分数与循环小数混合运算中进行合理应用;学会通过分数的形式判断相应的小数类型;注意利用周期性分析循环小数的小数部分.",
+          "problem_count": 32,
+          "answer_book_page": 194
+        },
+        {
+          "lecture_no": 9,
+          "title": "比较与估算",
+          "category": "计算问题",
+          "category_label": "计算问题第11讲",
+          "overview": "与小数和分数相关的比较问题,涉及多个数之间的比较,以及算式之间的比较。需要进行估算的计算问题,例如求近似值或求整数部分等,估算的关键是进行恰当的放缩。",
+          "problem_count": 32,
+          "answer_book_page": 199
+        },
+        {
+          "lecture_no": 10,
+          "title": "数字谜综合一",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第9讲",
+          "overview": "涉及小数、分数、循环小数的数字谜问题;需要利用数论知识解决的数字谜问题.",
+          "problem_count": 32,
+          "answer_book_page": 202
+        },
+        {
+          "lecture_no": 11,
+          "title": "和差倍分问题",
+          "category": "应用题",
+          "category_label": "应用题第17讲",
+          "overview": "在和差倍问题中引入\"分数倍\"的概念,并理解其含义.解题中应合理选取单位\"1\";题目中隐藏的不变量或公共量往往是关键.",
+          "problem_count": 32,
+          "answer_book_page": 208
+        },
+        {
+          "lecture_no": 12,
+          "title": "应用题拓展",
+          "category": "应用题",
+          "category_label": "应用题第18讲",
+          "overview": "掌握比的概念,从份数的角度理解量与量的比;学会计算简单的按比分配的问题;了解连比的含义.简单的不确定性问题,通常利用大小估计和整数性质进行分析,有时需要分类讨论.",
+          "problem_count": 32,
+          "answer_book_page": 213
+        },
+        {
+          "lecture_no": 13,
+          "title": "计算综合一",
+          "category": "计算问题",
+          "category_label": "计算问题第12讲",
+          "overview": "了解等比数列的基本概念,学会利用错位相减的方法进行求和;灵活使用各种方法简化较复杂的分数算式;能解决具有一定综合性的\"定义新运算\"问题;会解较复杂的数列与数表问题.",
+          "problem_count": 32,
+          "answer_book_page": 218
+        },
+        {
+          "lecture_no": 14,
+          "title": "直线形计算二",
+          "category": "几何问题",
+          "category_label": "几何问题第6讲",
+          "overview": "进一步学习直线形面积公式的运用;学会将线段倍数关系与面积倍数关系进行相互转化;初步学习添加辅助线的分析方法.",
+          "problem_count": 32,
+          "answer_book_page": 222
+        },
+        {
+          "lecture_no": 15,
+          "title": "圆与扇形",
+          "category": "几何问题",
+          "category_label": "几何问题第7讲",
+          "overview": "掌握圆与扇形的基本概念和性质,以及它们的周长和面积计算公式,并能熟练运用公式处理相关的几何问题;学习如何利用割补法和包含排除的思想计算图形中特定部分的面积;学会分析几何图形的运动过程,并由此得出点的轨迹和图形扫过的区域.",
+          "problem_count": 32,
+          "answer_book_page": 227
+        },
+        {
+          "lecture_no": 16,
+          "title": "余数",
+          "category": "数论问题",
+          "category_label": "数论问题第4讲",
+          "overview": "掌握余数的概念与基本性质,掌握除以某些特殊数的余数的计算方法。学会利用余数的可加性、可减性和可乘性计算余数;学会运用周期性处理各类余数计算问题;学会求解\"物不知数\"问题。",
+          "problem_count": 32,
+          "answer_book_page": 235
+        },
+        {
+          "lecture_no": 17,
+          "title": "工程问题",
+          "category": "应用题",
+          "category_label": "应用题第19讲",
+          "overview": "掌握工作总量、工作效率、工作时间的基本概念和关系;理解\"单位1\"的概念并灵活应用;熟悉多人、多工程、效率变化、总量变化等各种形式的问题;学会处理\"水池注水\"形式的问题.",
+          "problem_count": 32,
+          "answer_book_page": 239
+        },
+        {
+          "lecture_no": 18,
+          "title": "牛吃草问题与钟表问题",
+          "category": "应用题",
+          "category_label": "应用题第20讲",
+          "overview": "内容概述牛吃草问题是一类特殊的工程问题, 钟表问题是一类特殊的行程问题. 牛吃草问题的难点在于草的总量有变化, 因此要注意单位\"1\"的选取. 掌握钟表问题的相关知识, 学会将指针成角度问题转化为指针间的环形追及问题或相遇问题, 学会用比例分析两个速度不同的钟表之间的时间对比关系.\n## 典题问题",
+          "problem_count": 32,
+          "answer_book_page": 244
+        },
+        {
+          "lecture_no": 19,
+          "title": "直线形计算三",
+          "category": "几何问题",
+          "category_label": "几何问题第8讲",
+          "overview": "学习直线形中的各类比例关系,重点是与三角形相关的、与平行线相关的比例关系;学习勾股定理并能简单运用.",
+          "problem_count": 32,
+          "answer_book_page": 249
+        },
+        {
+          "lecture_no": 20,
+          "title": "行程问题五",
+          "category": "应用题",
+          "category_label": "应用题第21讲",
+          "overview": "运动过程中,速度的大小或方向有变化的行程问题。掌握分段计算和估算的方法,注意两个不同运动过程之间的对比与计算。",
+          "problem_count": 32,
+          "answer_book_page": 252
+        },
+        {
+          "lecture_no": 21,
+          "title": "数字问题",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第10讲",
+          "overview": "各种与数字有关的数字谜问题.学会位值原理的分析方法;综合应用已学的数字谜技巧和数论知识.",
+          "problem_count": 32,
+          "answer_book_page": 257
+        },
+        {
+          "lecture_no": 22,
+          "title": "计数综合二",
+          "category": "计数问题",
+          "category_label": "计数问题第8讲",
+          "overview": "涉及整数知识, 包括数字或数阵图形式的计数问题. 解题中需要灵活应用已学的各种计数方法, 并注意结合题目的具体形式.",
+          "problem_count": 32,
+          "answer_book_page": 264
+        },
+        {
+          "lecture_no": 23,
+          "title": "构造论证一",
+          "category": "组合问题",
+          "category_label": "组合问题第7讲",
+          "overview": "内容概述各种形式的构造问题, 解题时要不断地调整设计方案以满足全部要求, 有时应从简单情形入手寻找规律。本讲的论证问题, 一般采用奇偶性或整除性的分析方法。",
+          "problem_count": 32,
+          "answer_book_page": 271
+        },
+        {
+          "lecture_no": 24,
+          "title": "抽屉原理二",
+          "category": "组合问题",
+          "category_label": "组合问题第8讲",
+          "overview": "抽屉原理在数字、表格、图形等具体问题中有较复杂的应用。能够根据已知条件合理地选取和设计\"抽屉\"与\"苹果\",有时还应构造出达到最佳状态的例子。",
+          "problem_count": 32,
+          "answer_book_page": 277
+        }
+      ]
+    },
+    "6": {
+      "problem_count": 735,
+      "lectures": [
+        {
+          "lecture_no": 1,
+          "title": "分数数列计算",
+          "category": "计算问题",
+          "category_label": "计算问题第13讲",
+          "overview": "建立抵消的思想, 特别是灵活运用裂项的方法求解一些分数数列的计算问题.",
+          "problem_count": 32,
+          "answer_book_page": 161
+        },
+        {
+          "lecture_no": 2,
+          "title": "计算综合二",
+          "category": "计算问题",
+          "category_label": "计算问题第14讲",
+          "overview": "综合性较强的计算问题.",
+          "problem_count": 31,
+          "answer_book_page": 165
+        },
+        {
+          "lecture_no": 3,
+          "title": "比例解应用题",
+          "category": "应用题",
+          "category_label": "应用题第22讲",
+          "overview": "涉及两个或多个量之间比例的应用题.熟练掌握比的转化和运算;对条件较多的应用题,学会通过列表的方法逐步分析求解;了解正比例与反比例的概念,掌握行程问题和工程问题中的正反比例关系.",
+          "problem_count": 32,
+          "answer_book_page": 170
+        },
+        {
+          "lecture_no": 4,
+          "title": "方程解应用题",
+          "category": "应用题",
+          "category_label": "应用题第23讲",
+          "overview": "掌握一元一次方程的解法, 多元一次方程组的解法, 以及具有对称性的多元一次方程的特殊解法, 能从已知条件中寻找出等量关系, 列出方程或方程组并求解.",
+          "problem_count": 32,
+          "answer_book_page": 175
+        },
+        {
+          "lecture_no": 5,
+          "title": "浓度问题与经济问题",
+          "category": "应用题",
+          "category_label": "应用题第24讲",
+          "overview": "实际生活中与浓度或经济有关的百分数应用题。掌握浓度问题中溶液、溶质、浓度的概念,熟练处理两种溶液混合的问题。掌握经济问题中成本、利润、利润率等概念,熟悉相关问题的计算。体会浓度问题与经济问题的联系和区别。",
+          "problem_count": 32,
+          "answer_book_page": 182
+        },
+        {
+          "lecture_no": 6,
+          "title": "逻辑推理二",
+          "category": "组合问题",
+          "category_label": "组合问题第9讲",
+          "overview": "多为体育比赛形式的逻辑推理问题.学会将比赛双方以及胜平负关系的情况用点线图表示,借助表格来统计得分数与得失球数,有时还可利用总得分数来进行分析.需要从整体考虑或从极端情况分析具有一定综合性的逻辑推理问题.",
+          "problem_count": 32,
+          "answer_book_page": 187
+        },
+        {
+          "lecture_no": 7,
+          "title": "最值问题二",
+          "category": "组合问题",
+          "category_label": "组合问题第10讲",
+          "overview": "各种类型的复杂最值问题, 处理时应先考虑引起变化的关键量, 通常采用枚举、局部调整和极端分析等方法找出最大最小值; 利用一笔画、对称等思想分析几何问题中的最值问题. 有些情况下, 既要构造出取得最值的具体实例, 又要对此方案的最优性进行论证.",
+          "problem_count": 32,
+          "answer_book_page": 195
+        },
+        {
+          "lecture_no": 8,
+          "title": "不定方程",
+          "category": "应用题",
+          "category_label": "应用题第25讲",
+          "overview": "学会求二元一次不定方程与多元一次不定方程组的整数解,通常利用整除性、大小估计等方法进行分析;注意对多个未知数进行恰当的消元,化简方程.",
+          "problem_count": 32,
+          "answer_book_page": 200
+        },
+        {
+          "lecture_no": 9,
+          "title": "立体几何",
+          "category": "几何问题",
+          "category_label": "几何问题第9讲",
+          "overview": "掌握长方体、立方体、圆柱、圆锥的体积和表面积计算公式;学会计算由基本立体图形通过切割、拼接而构成的复杂立体图形的体积和表面积;掌握平面图形通过折叠、旋转所得立体图形的相关计算.",
+          "problem_count": 32,
+          "answer_book_page": 205
+        },
+        {
+          "lecture_no": 10,
+          "title": "几何综合一",
+          "category": "几何问题",
+          "category_label": "几何问题第10讲",
+          "overview": "复杂的长度、角度计算;复杂的直线形比例关系,其中包括平行线分线段成比例以及相似三角形的相关知识,具有一定综合性的直线形计算问题.",
+          "problem_count": 32,
+          "answer_book_page": 213
+        },
+        {
+          "lecture_no": 11,
+          "title": "几何综合二",
+          "category": "几何问题",
+          "category_label": "几何问题第11讲",
+          "overview": "综合运用各种方法处理具有相当难度的几何问题.掌握几何变换的初步技巧,例如平移、翻转、旋转以及等积变形等,必要时可利用辅助线进行分析.",
+          "problem_count": 32,
+          "answer_book_page": 221
+        },
+        {
+          "lecture_no": 12,
+          "title": "计数综合三",
+          "category": "计数问题",
+          "category_label": "计数问题第9讲",
+          "overview": "建立递推的思想,将问题的复杂情形与简单情形联系起来;学会观察和发现递推关系;利用树形图、列表等方法处理某些递推关系。另外,综合运用各种方法处理与数字相关的复杂计数问题。",
+          "problem_count": 32,
+          "answer_book_page": 226
+        },
+        {
+          "lecture_no": 13,
+          "title": "计数综合四",
+          "category": "计数问题",
+          "category_label": "计数问题第10讲",
+          "overview": "了解对应的思想,能够建立起一类对象与另一类对象之间的对应关系,并通过对后者的计数得到前者的答案;需要考虑对称性的各种复杂计数问题,解题时要注意旋转和翻转对结果的影响.",
+          "problem_count": 32,
+          "answer_book_page": 233
+        },
+        {
+          "lecture_no": 14,
+          "title": "行程问题六",
+          "category": "应用题",
+          "category_label": "应用题第26讲",
+          "overview": "灵活应用比例分析的行程问题, 需考虑路程、时间、速度三个量之间的各种正反比关系; 解决综合性强, 运动路线或路况复杂的行程问题; 学会处理需要进行优化设计的行程问题.",
+          "problem_count": 32,
+          "answer_book_page": 239
+        },
+        {
+          "lecture_no": 15,
+          "title": "数论综合一",
+          "category": "数论问题",
+          "category_label": "数论问题第5讲",
+          "overview": "运用已学过的数论知识,解决综合性较强的各类数论问题;学会利用简单代数式处理数论问题.",
+          "problem_count": 32,
+          "answer_book_page": 246
+        },
+        {
+          "lecture_no": 16,
+          "title": "数字谜综合二",
+          "category": "数字谜问题",
+          "category_label": "数字谜问题第11讲",
+          "overview": "各类综合性较强的复杂数字谜问题",
+          "problem_count": 32,
+          "answer_book_page": 251
+        },
+        {
+          "lecture_no": 17,
+          "title": "应用题综合一",
+          "category": "应用题",
+          "category_label": "应用题第27讲",
+          "overview": "与生活相关的形式多样的应用题,需要结合实际情况具体分析;条件比较隐蔽,数量关系较为复杂的应用题;具有不确定性,需要进行简单判断的应用题。",
+          "problem_count": 32,
+          "answer_book_page": 262
+        },
+        {
+          "lecture_no": 18,
+          "title": "应用题综合二",
+          "category": "应用题",
+          "category_label": "应用题第28讲",
+          "overview": "内容概述各种具有较强综合性的复杂应用题,包含多种可能情况,需要进行分类讨论的问题;需要进行合理安排对策,以达到最佳效果的问题。",
+          "problem_count": 32,
+          "answer_book_page": 267
+        },
+        {
+          "lecture_no": 19,
+          "title": "进位制与取整符号",
+          "category": "数论问题",
+          "category_label": "数论问题第6讲",
+          "overview": "掌握进位制的概念及相关计算,掌握自然数在不同进位制之间的转化方法,并学会恰当利用进位制解决一些数论问题。掌握取整符号[]与取小数部分符号()的定义与基本性质,学会求解包含这两种符号的算式与方程。",
+          "problem_count": 32,
+          "answer_book_page": 276
+        },
+        {
+          "lecture_no": 20,
+          "title": "数论综合二",
+          "category": "数论问题",
+          "category_label": "数论问题第7讲",
+          "overview": "综合运用各种知识解决的较复杂数论问题;与二次不定方程、分式不定方程有关的数论问题;数论中的最大最小值问题;复杂的整数分析问题.",
+          "problem_count": 32,
+          "answer_book_page": 280
+        },
+        {
+          "lecture_no": 21,
+          "title": "数论综合三",
+          "category": "数论问题",
+          "category_label": "数论问题第8讲",
+          "overview": "需要运用代数式来处理的复杂数论问题;数论证明题.",
+          "problem_count": 32,
+          "answer_book_page": 284
+        },
+        {
+          "lecture_no": 22,
+          "title": "构造论证二",
+          "category": "组合问题",
+          "category_label": "组合问题第11讲",
+          "overview": "内容概述各种需要构造具体实例或给出严格论证的组合问题.论证中的常用手段包括抽屉原理、整除性分析、染色分析和不等式估计等.",
+          "problem_count": 32,
+          "answer_book_page": 289
+        },
+        {
+          "lecture_no": 23,
+          "title": "概率初步",
+          "category": "计数问题",
+          "category_label": "计数问题第11讲",
+          "overview": "理解概率的含义;利用各种计数方法计算概率问题.",
+          "problem_count": 32,
+          "answer_book_page": 295
+        },
+        {
+          "lecture_no": 24,
+          "title": "数学家的故事",
+          "category": "其他",
+          "category_label": "",
+          "overview": "",
+          "problem_count": 0,
+          "answer_book_page": null
+        }
+      ]
+    }
+  }
+}
