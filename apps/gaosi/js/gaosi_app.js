@@ -10,7 +10,7 @@ let setupFilters = {
   grades: [3, 4],
   categories: [],
   lectures: [], // ["3-8", "4-1", ...]
-  showAllLectures: false,
+  showAllLectures: true,
   tiers: [],
   stars: [1, 2, 3, 4, 5],
   mode: 'ladder',
