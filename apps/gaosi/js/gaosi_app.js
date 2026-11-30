@@ -9,6 +9,8 @@ let practiceState = null; // { problems, index, results, showSolution }
 let setupFilters = {
   grades: [3, 4],
   categories: [],
+  lectures: [], // ["3-8", "4-1", ...]
+  showAllLectures: false,
   tiers: [],
   stars: [1, 2, 3, 4, 5],
   mode: 'ladder',
@@ -103,6 +105,20 @@ async function renderHome() {
 async function renderPracticeSetup() {
   const idx = await loadIndex();
   const cats = Object.keys(idx.categories || {});
+  const activeGrades = setupFilters.grades.length ? setupFilters.grades : [3, 4, 5, 6];
+  const allLectures = [];
+  for (const g of activeGrades) {
+    const gInfo = idx.grades[String(g)] || { lectures: [] };
+    for (const l of gInfo.lectures) {
+      if (l.problem_count > 0) {
+        allLectures.push({ ...l, grade: g, key: `${g}-${l.lecture_no}` });
+      }
+    }
+  }
+  const visibleLectures = setupFilters.categories.length
+    ? allLectures.filter(l => setupFilters.categories.includes(l.category))
+    : allLectures;
+
   return `
     <div class="card">
       <h2>筛选练习设置</h2>
@@ -113,10 +129,35 @@ async function renderPracticeSetup() {
         </div>
       </div>
       <div style="margin:12px 0;">
-        <div style="margin-bottom:6px;font-weight:600;">知识模块（不选则全部）</div>
+        <div style="margin-bottom:6px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span>知识模块（导引7大总类，不选则全部）</span>
+          <button class="btn btn-secondary btn-sm" id="selectAllCatsBtn">全选模块</button>
+          <button class="btn btn-secondary btn-sm" id="clearCatsBtn">清空</button>
+        </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           ${cats.map(c => `<button class="gs-chip ${setupFilters.categories.includes(c) ? 'active' : ''}" data-fg="categories" data-val="${c}">${c}</button>`).join('')}
         </div>
+      </div>
+      <div style="margin:12px 0;">
+        <div style="margin-bottom:6px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span>导引分类标题（具体专题，已选 ${setupFilters.lectures.length} 讲，不选则按上方模块）</span>
+          <button class="btn btn-secondary btn-sm" id="toggleAllLecturesBtn">
+            ${setupFilters.showAllLectures ? '收起专题列表' : `列出全部导引标题 (${visibleLectures.length}讲)`}
+          </button>
+          ${setupFilters.showAllLectures ? `
+            <button class="btn btn-secondary btn-sm" id="selectAllLecturesBtn">全选当前专题</button>
+            <button class="btn btn-secondary btn-sm" id="clearLecturesBtn">清空专题</button>
+          ` : ''}
+        </div>
+        ${setupFilters.showAllLectures ? `
+          <div style="display:flex;gap:6px;flex-wrap:wrap;max-height:260px;overflow-y:auto;padding:8px;border:1px solid var(--glass-border);border-radius:8px;background:var(--bg-input);">
+            ${visibleLectures.map(l => `
+              <button class="gs-chip ${setupFilters.lectures.includes(l.key) ? 'active' : ''}" data-fg="lectures" data-val="${l.key}" style="font-size:0.82rem;padding:4px 8px;">
+                ${l.grade}年·第${l.lecture_no}讲 ${l.title} (${l.problem_count})
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
       </div>
       <div style="margin:12px 0;">
         <div style="margin-bottom:6px;font-weight:600;">篇目（不选则全部）</div>
@@ -316,26 +357,47 @@ render();
   document.querySelectorAll('[data-count]').forEach(el => {
     el.onclick = () => {
       setupFilters.count = Number(el.dataset.count);
-      // Theme init (default warm beige 'light', optional 'dark')
-(function initTheme() {
-  const saved = localStorage.getItem('gs_theme') || 'light';
-  document.documentElement.setAttribute('data-theme', saved);
-  const btn = document.getElementById('gsThemeToggle');
-  if (btn) {
-    btn.textContent = saved === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
-    btn.onclick = () => {
-      const cur = document.documentElement.getAttribute('data-theme') || 'light';
-      const next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('gs_theme', next);
-      btn.textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
-    };
-  }
-})();
-
-render();
+      render();
     };
   });
+
+  const selectAllCatsBtn = document.getElementById('selectAllCatsBtn');
+  if (selectAllCatsBtn) {
+    selectAllCatsBtn.onclick = async () => {
+      const idx = await loadIndex();
+      setupFilters.categories = Object.keys(idx.categories || {});
+      render();
+    };
+  }
+  const clearCatsBtn = document.getElementById('clearCatsBtn');
+  if (clearCatsBtn) {
+    clearCatsBtn.onclick = () => {
+      setupFilters.categories = [];
+      render();
+    };
+  }
+  const toggleAllLecturesBtn = document.getElementById('toggleAllLecturesBtn');
+  if (toggleAllLecturesBtn) {
+    toggleAllLecturesBtn.onclick = () => {
+      setupFilters.showAllLectures = !setupFilters.showAllLectures;
+      render();
+    };
+  }
+  const selectAllLecturesBtn = document.getElementById('selectAllLecturesBtn');
+  if (selectAllLecturesBtn) {
+    selectAllLecturesBtn.onclick = () => {
+      const keys = Array.from(document.querySelectorAll('[data-fg="lectures"]')).map(el => el.dataset.val);
+      setupFilters.lectures = Array.from(new Set([...setupFilters.lectures, ...keys]));
+      render();
+    };
+  }
+  const clearLecturesBtn = document.getElementById('clearLecturesBtn');
+  if (clearLecturesBtn) {
+    clearLecturesBtn.onclick = () => {
+      setupFilters.lectures = [];
+      render();
+    };
+  }
 
   document.querySelectorAll('input[name="gsMode"]').forEach(el => {
     el.onchange = () => { setupFilters.mode = el.value; };
@@ -349,7 +411,10 @@ render();
     startBtn.onclick = async () => {
       const grades = setupFilters.grades.length ? setupFilters.grades : [3, 4, 5, 6];
       let pool = await loadProblemsByGrades(grades);
-      if (setupFilters.categories.length) {
+      if (setupFilters.lectures.length) {
+        const lecSet = new Set(setupFilters.lectures);
+        pool = pool.filter(p => lecSet.has(`${p.grade}-${p.lecture_no}`));
+      } else if (setupFilters.categories.length) {
         pool = pool.filter(p => setupFilters.categories.includes(p.category));
       }
       if (setupFilters.tiers.length) {
