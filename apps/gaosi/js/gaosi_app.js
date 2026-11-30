@@ -150,12 +150,20 @@ async function renderPracticeSetup() {
           ` : ''}
         </div>
         ${setupFilters.showAllLectures ? `
-          <div style="display:flex;gap:6px;flex-wrap:wrap;max-height:260px;overflow-y:auto;padding:8px;border:1px solid var(--glass-border);border-radius:8px;background:var(--bg-input);">
-            ${visibleLectures.map(l => `
-              <button class="gs-chip ${setupFilters.lectures.includes(l.key) ? 'active' : ''}" data-fg="lectures" data-val="${l.key}" style="font-size:0.82rem;padding:4px 8px;">
-                ${l.grade}年·第${l.lecture_no}讲 ${l.title} (${l.problem_count})
-              </button>
-            `).join('')}
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:8px;">
+            ${visibleLectures.map(l => {
+              const active = setupFilters.lectures.includes(l.key);
+              return `
+                <div class="card" data-fg="lectures" data-val="${l.key}"
+                  style="margin:0;cursor:pointer;padding:10px 12px;border:2px solid ${active ? 'var(--accent)' : 'var(--glass-border)'};background:${active ? 'rgba(99,102,241,0.14)' : 'var(--bg-card)'};">
+                  <div style="font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <span>${l.grade}年 第${l.lecture_no}讲 · ${l.title}</span>
+                    ${active ? '<span style="color:var(--accent);font-weight:700;">✓</span>' : ''}
+                  </div>
+                  <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">${l.category} · ${l.problem_count} 题</div>
+                </div>
+              `;
+            }).join('')}
           </div>
         ` : ''}
       </div>
