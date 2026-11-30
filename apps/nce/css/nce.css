@@ -1,0 +1,479 @@
+/* 新概念英语学习系统专属响应式样式（支持手机 / Pad / 电脑，大字体可调节，米色/黑色双主题） */
+
+:root {
+  --nce-font-scale: 1.08;
+}
+
+body.nce-body {
+  font-size: calc(16px * var(--nce-font-scale));
+  padding-bottom: 72px; /* space for mobile bottom nav */
+}
+
+@media (min-width: 769px) {
+  body.nce-body {
+    padding-bottom: 16px;
+  }
+}
+
+.nce-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nce-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nce-brand h1 {
+  font-size: calc(1.35rem * var(--nce-font-scale));
+  margin: 0;
+}
+
+.nce-points-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.14);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.88em;
+  border: 1px solid rgba(99, 102, 241, 0.28);
+}
+
+.nce-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nce-nav .btn-sm {
+  font-size: 0.88em;
+  padding: 6px 12px;
+}
+
+.nce-nav .btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.nce-toolbar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Mobile Bottom Tab Bar */
+.nce-mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: var(--bg-card-solid);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  padding: 6px 4px env(safe-area-inset-bottom, 6px);
+}
+
+.nce-mobile-nav button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.nce-mobile-nav button.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.nce-mobile-nav .ico {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 768px) {
+  .nce-nav-desktop-only {
+    display: none !important;
+  }
+  .nce-mobile-nav {
+    display: flex;
+  }
+}
+
+/* Book Cards Grid */
+.nce-book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 1024px) {
+  .nce-book-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .nce-book-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nce-book-card {
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+
+.nce-book-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.nce-progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+
+.nce-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Lesson List Grid */
+.nce-lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.nce-lesson-tile {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nce-lesson-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.nce-lesson-tile.done {
+  border-left: 4px solid var(--success);
+}
+
+/* Chips & Tabs */
+.nce-chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nce-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: var(--transition);
+  min-height: 38px;
+}
+
+.nce-chip.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.nce-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+/* Audio Reserved Slot */
+.nce-audio-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px dashed var(--glass-border);
+  margin-bottom: 16px;
+}
+
+.nce-audio-slot audio {
+  width: 100%;
+  max-width: 420px;
+  height: 38px;
+}
+
+/* Bilingual Sentence Rows */
+.nce-sentence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nce-sentence-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border-left: 3px solid transparent;
+  transition: var(--transition);
+}
+
+.nce-sentence-item:hover {
+  border-left-color: var(--accent);
+}
+
+.nce-en {
+  font-size: 1.08em;
+  line-height: 1.7;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.nce-zh {
+  font-size: 0.95em;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Lesson Images */
+.nce-img-strip {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.nce-lesson-img {
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: #fff;
+  padding: 4px;
+  cursor: zoom-in;
+}
+
+/* Vocabulary Cards */
+.nce-vocab-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .nce-vocab-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nce-vocab-card {
+  background: var(--bg-input);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nce-word-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nce-word-title {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nce-ipa {
+  font-family: "Lucida Sans Unicode", "DejaVu Sans", sans-serif;
+  color: var(--text-muted);
+  font-size: 0.92em;
+}
+
+.nce-pos {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(99, 102, 241, 0.14);
+  color: var(--accent);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+/* Grammar & Rich Explanation */
+.nce-kp-card {
+  background: var(--bg-input);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.nce-kp-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.78em;
+  font-weight: 600;
+  background: rgba(99, 102, 241, 0.16);
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+.nce-rich-body {
+  line-height: 1.75;
+  margin-top: 8px;
+  word-break: break-word;
+}
+
+.nce-rich-body table {
+  border-collapse: collapse;
+  margin: 10px 0;
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+}
+
+.nce-rich-body th,
+.nce-rich-body td {
+  border: 1px solid var(--glass-border);
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 0.9em;
+}
+
+/* Quiz Options */
+.nce-quiz-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  font-size: 1em;
+  cursor: pointer;
+  min-height: 48px;
+  transition: var(--transition);
+}
+
+.nce-quiz-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.nce-quiz-opt.correct {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: var(--success);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.nce-quiz-opt.wrong {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.nce-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  font-size: 1em;
+  min-height: 46px;
+}
+
+.nce-select {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  font-size: 0.95em;
+  min-height: 40px;
+}
+
+.nce-flashcard {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.nce-muted {
+  color: var(--text-muted);
+  font-size: 0.9em;
+}

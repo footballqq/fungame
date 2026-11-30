@@ -1,0 +1,3382 @@
+{
+  "schema_version": 1,
+  "title": "新概念英语学习系统 (New Concept English)",
+  "total_books": 4,
+  "total_lessons": 348,
+  "total_vocab": 3531,
+  "total_grammar_points": 484,
+  "books": [
+    {
+      "book": 1,
+      "book_name": "新概念英语第一册",
+      "subtitle": "First Things First · 英语初阶 (72 单元 / 144 课)",
+      "structure": "units",
+      "data_file": "book1.json",
+      "count": 72,
+      "lesson_count": 144,
+      "total_vocab": 886,
+      "items": [
+        {
+          "id": "NCE1-U01",
+          "unit_no": 1,
+          "lesson_pair": "001-002",
+          "lesson_nos": [
+            1,
+            2
+          ],
+          "title_en": "Excuse me!",
+          "title_zh": "对不起!",
+          "vocab_count": 21,
+          "kp_count": 10,
+          "quiz_count": 40,
+          "audio_duration": 41.07
+        },
+        {
+          "id": "NCE1-U02",
+          "unit_no": 2,
+          "lesson_pair": "003-004",
+          "lesson_nos": [
+            3,
+            4
+          ],
+          "title_en": "Sorry, sir.",
+          "title_zh": "对不起, 先生。",
+          "vocab_count": 15,
+          "kp_count": 9,
+          "quiz_count": 37,
+          "audio_duration": 69.1
+        },
+        {
+          "id": "NCE1-U03",
+          "unit_no": 3,
+          "lesson_pair": "005-006",
+          "lesson_nos": [
+            5,
+            6
+          ],
+          "title_en": "Nice to meet you.",
+          "title_zh": "很高兴见到你。",
+          "vocab_count": 27,
+          "kp_count": 7,
+          "quiz_count": 50,
+          "audio_duration": 93.24
+        },
+        {
+          "id": "NCE1-U04",
+          "unit_no": 4,
+          "lesson_pair": "007-008",
+          "lesson_nos": [
+            7,
+            8
+          ],
+          "title_en": "Are you a teacher?",
+          "title_zh": "你是教师吗?",
+          "vocab_count": 20,
+          "kp_count": 11,
+          "quiz_count": 42,
+          "audio_duration": 76.6
+        },
+        {
+          "id": "NCE1-U05",
+          "unit_no": 5,
+          "lesson_pair": "009-010",
+          "lesson_nos": [
+            9,
+            10
+          ],
+          "title_en": "How are you today?",
+          "title_zh": "你今天好吗?",
+          "vocab_count": 22,
+          "kp_count": 9,
+          "quiz_count": 45,
+          "audio_duration": 61.89
+        },
+        {
+          "id": "NCE1-U06",
+          "unit_no": 6,
+          "lesson_pair": "011-012",
+          "lesson_nos": [
+            11,
+            12
+          ],
+          "title_en": "Is this your shirt?",
+          "title_zh": "这是你的衬衫吗?",
+          "vocab_count": 11,
+          "kp_count": 8,
+          "quiz_count": 32,
+          "audio_duration": 74.38
+        },
+        {
+          "id": "NCE1-U07",
+          "unit_no": 7,
+          "lesson_pair": "013-014",
+          "lesson_nos": [
+            13,
+            14
+          ],
+          "title_en": "A new dress",
+          "title_zh": "一件新连衣裙",
+          "vocab_count": 11,
+          "kp_count": 6,
+          "quiz_count": 34,
+          "audio_duration": 68.32
+        },
+        {
+          "id": "NCE1-U08",
+          "unit_no": 8,
+          "lesson_pair": "015-016",
+          "lesson_nos": [
+            15,
+            16
+          ],
+          "title_en": "Your passports, please.",
+          "title_zh": "请出示你们的护照。",
+          "vocab_count": 20,
+          "kp_count": 9,
+          "quiz_count": 42,
+          "audio_duration": 87.2
+        },
+        {
+          "id": "NCE1-U09",
+          "unit_no": 9,
+          "lesson_pair": "017-018",
+          "lesson_nos": [
+            17,
+            18
+          ],
+          "title_en": "How do you do?",
+          "title_zh": "你好!",
+          "vocab_count": 6,
+          "kp_count": 7,
+          "quiz_count": 20,
+          "audio_duration": 88.33
+        },
+        {
+          "id": "NCE1-U10",
+          "unit_no": 10,
+          "lesson_pair": "019-020",
+          "lesson_nos": [
+            19,
+            20
+          ],
+          "title_en": "Tired and thirsty",
+          "title_zh": "又累又渴",
+          "vocab_count": 19,
+          "kp_count": 6,
+          "quiz_count": 42,
+          "audio_duration": 74.14
+        },
+        {
+          "id": "NCE1-U11",
+          "unit_no": 11,
+          "lesson_pair": "021-022",
+          "lesson_nos": [
+            21,
+            22
+          ],
+          "title_en": "Which book?",
+          "title_zh": "哪一本书?",
+          "vocab_count": 18,
+          "kp_count": 9,
+          "quiz_count": 40,
+          "audio_duration": 45.88
+        },
+        {
+          "id": "NCE1-U12",
+          "unit_no": 12,
+          "lesson_pair": "023-024",
+          "lesson_nos": [
+            23,
+            24
+          ],
+          "title_en": "Which glasses?",
+          "title_zh": "哪几只杯子?",
+          "vocab_count": 14,
+          "kp_count": 7,
+          "quiz_count": 33,
+          "audio_duration": 48.39
+        },
+        {
+          "id": "NCE1-U13",
+          "unit_no": 13,
+          "lesson_pair": "025-026",
+          "lesson_nos": [
+            25,
+            26
+          ],
+          "title_en": "Mrs. Smith's kitchen",
+          "title_zh": "史密斯太太的厨房",
+          "vocab_count": 13,
+          "kp_count": 8,
+          "quiz_count": 35,
+          "audio_duration": 84.78
+        },
+        {
+          "id": "NCE1-U14",
+          "unit_no": 14,
+          "lesson_pair": "027-028",
+          "lesson_nos": [
+            27,
+            28
+          ],
+          "title_en": "Mrs. Smith's living room",
+          "title_zh": "史密斯太太的客厅",
+          "vocab_count": 8,
+          "kp_count": 7,
+          "quiz_count": 19,
+          "audio_duration": 91.46
+        },
+        {
+          "id": "NCE1-U15",
+          "unit_no": 15,
+          "lesson_pair": "029-030",
+          "lesson_nos": [
+            29,
+            30
+          ],
+          "title_en": "Come in, Amy.",
+          "title_zh": "进来, 艾米。",
+          "vocab_count": 18,
+          "kp_count": 8,
+          "quiz_count": 41,
+          "audio_duration": 66.02
+        },
+        {
+          "id": "NCE1-U16",
+          "unit_no": 16,
+          "lesson_pair": "031-032",
+          "lesson_nos": [
+            31,
+            32
+          ],
+          "title_en": "Where's Sally?",
+          "title_zh": "萨莉在哪里?",
+          "vocab_count": 23,
+          "kp_count": 8,
+          "quiz_count": 46,
+          "audio_duration": 73.07
+        },
+        {
+          "id": "NCE1-U17",
+          "unit_no": 17,
+          "lesson_pair": "033-034",
+          "lesson_nos": [
+            33,
+            34
+          ],
+          "title_en": "A fine day",
+          "title_zh": "晴天",
+          "vocab_count": 21,
+          "kp_count": 11,
+          "quiz_count": 35,
+          "audio_duration": 82.74
+        },
+        {
+          "id": "NCE1-U18",
+          "unit_no": 18,
+          "lesson_pair": "035-036",
+          "lesson_nos": [
+            35,
+            36
+          ],
+          "title_en": "Our village",
+          "title_zh": "我们的村庄",
+          "vocab_count": 16,
+          "kp_count": 13,
+          "quiz_count": 34,
+          "audio_duration": 103.37
+        },
+        {
+          "id": "NCE1-U19",
+          "unit_no": 19,
+          "lesson_pair": "037-038",
+          "lesson_nos": [
+            37,
+            38
+          ],
+          "title_en": "Making a bookcase",
+          "title_zh": "做书架",
+          "vocab_count": 11,
+          "kp_count": 12,
+          "quiz_count": 34,
+          "audio_duration": 88.28
+        },
+        {
+          "id": "NCE1-U20",
+          "unit_no": 20,
+          "lesson_pair": "039-040",
+          "lesson_nos": [
+            39,
+            40
+          ],
+          "title_en": "Don't drop it!",
+          "title_zh": "别摔了!",
+          "vocab_count": 7,
+          "kp_count": 13,
+          "quiz_count": 26,
+          "audio_duration": 67.53
+        },
+        {
+          "id": "NCE1-U21",
+          "unit_no": 21,
+          "lesson_pair": "041-042",
+          "lesson_nos": [
+            41,
+            42
+          ],
+          "title_en": "Penny's bag",
+          "title_zh": "彭妮的提包",
+          "vocab_count": 11,
+          "kp_count": 5,
+          "quiz_count": 30,
+          "audio_duration": 63.22
+        },
+        {
+          "id": "NCE1-U22",
+          "unit_no": 22,
+          "lesson_pair": "043-044",
+          "lesson_nos": [
+            43,
+            44
+          ],
+          "title_en": "Hurry up!",
+          "title_zh": "快点!",
+          "vocab_count": 7,
+          "kp_count": 10,
+          "quiz_count": 27,
+          "audio_duration": 80.44
+        },
+        {
+          "id": "NCE1-U23",
+          "unit_no": 23,
+          "lesson_pair": "045-046",
+          "lesson_nos": [
+            45,
+            46
+          ],
+          "title_en": "The boss's letter",
+          "title_zh": "老板的信",
+          "vocab_count": 9,
+          "kp_count": 7,
+          "quiz_count": 31,
+          "audio_duration": 72.97
+        },
+        {
+          "id": "NCE1-U24",
+          "unit_no": 24,
+          "lesson_pair": "047-048",
+          "lesson_nos": [
+            47,
+            48
+          ],
+          "title_en": "A cup of coffee",
+          "title_zh": "一杯咖啡",
+          "vocab_count": 17,
+          "kp_count": 9,
+          "quiz_count": 40,
+          "audio_duration": 62.02
+        },
+        {
+          "id": "NCE1-U25",
+          "unit_no": 25,
+          "lesson_pair": "049-050",
+          "lesson_nos": [
+            49,
+            50
+          ],
+          "title_en": "At the butcher's",
+          "title_zh": "在肉店",
+          "vocab_count": 15,
+          "kp_count": 10,
+          "quiz_count": 38,
+          "audio_duration": 77.67
+        },
+        {
+          "id": "NCE1-U26",
+          "unit_no": 26,
+          "lesson_pair": "051-052",
+          "lesson_nos": [
+            51,
+            52
+          ],
+          "title_en": "A pleasant climate",
+          "title_zh": "宜人的气候",
+          "vocab_count": 36,
+          "kp_count": 12,
+          "quiz_count": 57,
+          "audio_duration": 98.25
+        },
+        {
+          "id": "NCE1-U27",
+          "unit_no": 27,
+          "lesson_pair": "053-054",
+          "lesson_nos": [
+            53,
+            54
+          ],
+          "title_en": "An interesting climate",
+          "title_zh": "有趣的气候",
+          "vocab_count": 38,
+          "kp_count": 10,
+          "quiz_count": 60,
+          "audio_duration": 95.33
+        },
+        {
+          "id": "NCE1-U28",
+          "unit_no": 28,
+          "lesson_pair": "055-056",
+          "lesson_nos": [
+            55,
+            56
+          ],
+          "title_en": "The Sawyer family",
+          "title_zh": "索耶一家人",
+          "vocab_count": 11,
+          "kp_count": 12,
+          "quiz_count": 34,
+          "audio_duration": 93.06
+        },
+        {
+          "id": "NCE1-U29",
+          "unit_no": 29,
+          "lesson_pair": "057-058",
+          "lesson_nos": [
+            57,
+            58
+          ],
+          "title_en": "An unusual day",
+          "title_zh": "很不平常的一天",
+          "vocab_count": 3,
+          "kp_count": 6,
+          "quiz_count": 14,
+          "audio_duration": 100.97
+        },
+        {
+          "id": "NCE1-U30",
+          "unit_no": 30,
+          "lesson_pair": "059-060",
+          "lesson_nos": [
+            59,
+            60
+          ],
+          "title_en": "Is that all?",
+          "title_zh": "就这些吗?",
+          "vocab_count": 8,
+          "kp_count": 10,
+          "quiz_count": 29,
+          "audio_duration": 73.31
+        },
+        {
+          "id": "NCE1-U31",
+          "unit_no": 31,
+          "lesson_pair": "061-062",
+          "lesson_nos": [
+            61,
+            62
+          ],
+          "title_en": "A bad cold",
+          "title_zh": "重感冒",
+          "vocab_count": 23,
+          "kp_count": 17,
+          "quiz_count": 46,
+          "audio_duration": 78.66
+        },
+        {
+          "id": "NCE1-U32",
+          "unit_no": 32,
+          "lesson_pair": "063-064",
+          "lesson_nos": [
+            63,
+            64
+          ],
+          "title_en": "Thank you, doctor.",
+          "title_zh": "谢谢你, 医生。",
+          "vocab_count": 15,
+          "kp_count": 17,
+          "quiz_count": 38,
+          "audio_duration": 89.4
+        },
+        {
+          "id": "NCE1-U33",
+          "unit_no": 33,
+          "lesson_pair": "065-066",
+          "lesson_nos": [
+            65,
+            66
+          ],
+          "title_en": "Not a baby",
+          "title_zh": "不是一个孩子",
+          "vocab_count": 12,
+          "kp_count": 9,
+          "quiz_count": 35,
+          "audio_duration": 88.01
+        },
+        {
+          "id": "NCE1-U34",
+          "unit_no": 34,
+          "lesson_pair": "067-068",
+          "lesson_nos": [
+            67,
+            68
+          ],
+          "title_en": "The weekend",
+          "title_zh": "周末",
+          "vocab_count": 18,
+          "kp_count": 13,
+          "quiz_count": 37,
+          "audio_duration": 74.2
+        },
+        {
+          "id": "NCE1-U35",
+          "unit_no": 35,
+          "lesson_pair": "069-070",
+          "lesson_nos": [
+            69,
+            70
+          ],
+          "title_en": "The car race",
+          "title_zh": "汽车比赛",
+          "vocab_count": 13,
+          "kp_count": 8,
+          "quiz_count": 35,
+          "audio_duration": 93.76
+        },
+        {
+          "id": "NCE1-U36",
+          "unit_no": 36,
+          "lesson_pair": "071-072",
+          "lesson_nos": [
+            71,
+            72
+          ],
+          "title_en": "He's awful!",
+          "title_zh": "他讨厌透了!",
+          "vocab_count": 8,
+          "kp_count": 6,
+          "quiz_count": 26,
+          "audio_duration": 105.8
+        },
+        {
+          "id": "NCE1-U37",
+          "unit_no": 37,
+          "lesson_pair": "073-074",
+          "lesson_nos": [
+            73,
+            74
+          ],
+          "title_en": "The way to King Street",
+          "title_zh": "到国王街的走法",
+          "vocab_count": 15,
+          "kp_count": 10,
+          "quiz_count": 38,
+          "audio_duration": 91.15
+        },
+        {
+          "id": "NCE1-U38",
+          "unit_no": 38,
+          "lesson_pair": "075-076",
+          "lesson_nos": [
+            75,
+            76
+          ],
+          "title_en": "Uncomfortable shoes",
+          "title_zh": "不舒适的鞋子",
+          "vocab_count": 6,
+          "kp_count": 12,
+          "quiz_count": 25,
+          "audio_duration": 83.08
+        },
+        {
+          "id": "NCE1-U39",
+          "unit_no": 39,
+          "lesson_pair": "077-078",
+          "lesson_nos": [
+            77,
+            78
+          ],
+          "title_en": "Terrible toothache",
+          "title_zh": "要命的牙痛",
+          "vocab_count": 2,
+          "kp_count": 5,
+          "quiz_count": 15,
+          "audio_duration": 91.18
+        },
+        {
+          "id": "NCE1-U40",
+          "unit_no": 40,
+          "lesson_pair": "079-080",
+          "lesson_nos": [
+            79,
+            80
+          ],
+          "title_en": "Carol's shopping list",
+          "title_zh": "卡罗尔的购物单",
+          "vocab_count": 12,
+          "kp_count": 10,
+          "quiz_count": 34,
+          "audio_duration": 84.41
+        },
+        {
+          "id": "NCE1-U41",
+          "unit_no": 41,
+          "lesson_pair": "081-082",
+          "lesson_nos": [
+            81,
+            82
+          ],
+          "title_en": "Roast beef and potatoes",
+          "title_zh": "烤牛肉和土豆",
+          "vocab_count": 10,
+          "kp_count": 7,
+          "quiz_count": 33,
+          "audio_duration": 80.39
+        },
+        {
+          "id": "NCE1-U42",
+          "unit_no": 42,
+          "lesson_pair": "083-084",
+          "lesson_nos": [
+            83,
+            84
+          ],
+          "title_en": "'Going on holiday",
+          "title_zh": "度假",
+          "vocab_count": 5,
+          "kp_count": 10,
+          "quiz_count": 20,
+          "audio_duration": 83.89
+        },
+        {
+          "id": "NCE1-U43",
+          "unit_no": 43,
+          "lesson_pair": "085-086",
+          "lesson_nos": [
+            85,
+            86
+          ],
+          "title_en": "Paris in the spring",
+          "title_zh": "巴黎之春",
+          "vocab_count": 7,
+          "kp_count": 9,
+          "quiz_count": 27,
+          "audio_duration": 82.03
+        },
+        {
+          "id": "NCE1-U44",
+          "unit_no": 44,
+          "lesson_pair": "087-088",
+          "lesson_nos": [
+            87,
+            88
+          ],
+          "title_en": "A car crash",
+          "title_zh": "车祸",
+          "vocab_count": 7,
+          "kp_count": 7,
+          "quiz_count": 27,
+          "audio_duration": 91.54
+        },
+        {
+          "id": "NCE1-U45",
+          "unit_no": 45,
+          "lesson_pair": "089-090",
+          "lesson_nos": [
+            89,
+            90
+          ],
+          "title_en": "For sale",
+          "title_zh": "待售",
+          "vocab_count": 11,
+          "kp_count": 13,
+          "quiz_count": 34,
+          "audio_duration": 98.39
+        },
+        {
+          "id": "NCE1-U46",
+          "unit_no": 46,
+          "lesson_pair": "091-092",
+          "lesson_nos": [
+            91,
+            92
+          ],
+          "title_en": "Poor Ian!",
+          "title_zh": "可怜的伊恩!",
+          "vocab_count": 7,
+          "kp_count": 11,
+          "quiz_count": 27,
+          "audio_duration": 100.76
+        },
+        {
+          "id": "NCE1-U47",
+          "unit_no": 47,
+          "lesson_pair": "093-094",
+          "lesson_nos": [
+            93,
+            94
+          ],
+          "title_en": "Our new neighbour",
+          "title_zh": "我们的新邻居",
+          "vocab_count": 15,
+          "kp_count": 5,
+          "quiz_count": 38,
+          "audio_duration": 66.41
+        },
+        {
+          "id": "NCE1-U48",
+          "unit_no": 48,
+          "lesson_pair": "095-096",
+          "lesson_nos": [
+            95,
+            96
+          ],
+          "title_en": "Tickets, please.",
+          "title_zh": "请把车票拿出来。",
+          "vocab_count": 9,
+          "kp_count": 10,
+          "quiz_count": 30,
+          "audio_duration": 91.67
+        },
+        {
+          "id": "NCE1-U49",
+          "unit_no": 49,
+          "lesson_pair": "097-098",
+          "lesson_nos": [
+            97,
+            98
+          ],
+          "title_en": "A small blue case",
+          "title_zh": "一只蓝色的小箱子",
+          "vocab_count": 8,
+          "kp_count": 9,
+          "quiz_count": 28,
+          "audio_duration": 92.74
+        },
+        {
+          "id": "NCE1-U50",
+          "unit_no": 50,
+          "lesson_pair": "099-100",
+          "lesson_nos": [
+            99,
+            100
+          ],
+          "title_en": "Owl",
+          "title_zh": "啊哟!",
+          "vocab_count": 12,
+          "kp_count": 11,
+          "quiz_count": 33,
+          "audio_duration": 65.42
+        },
+        {
+          "id": "NCE1-U51",
+          "unit_no": 51,
+          "lesson_pair": "101-102",
+          "lesson_nos": [
+            101,
+            102
+          ],
+          "title_en": "A card from Jimmy",
+          "title_zh": "吉米的明信片",
+          "vocab_count": 8,
+          "kp_count": 11,
+          "quiz_count": 29,
+          "audio_duration": 102.98
+        },
+        {
+          "id": "NCE1-U52",
+          "unit_no": 52,
+          "lesson_pair": "103-104",
+          "lesson_nos": [
+            103,
+            104
+          ],
+          "title_en": "The French test",
+          "title_zh": "法语考试",
+          "vocab_count": 30,
+          "kp_count": 17,
+          "quiz_count": 52,
+          "audio_duration": 80.86
+        },
+        {
+          "id": "NCE1-U53",
+          "unit_no": 53,
+          "lesson_pair": "105-106",
+          "lesson_nos": [
+            105,
+            106
+          ],
+          "title_en": "Full of mistakes",
+          "title_zh": "错误百出",
+          "vocab_count": 8,
+          "kp_count": 9,
+          "quiz_count": 27,
+          "audio_duration": 82.11
+        },
+        {
+          "id": "NCE1-U54",
+          "unit_no": 54,
+          "lesson_pair": "107-108",
+          "lesson_nos": [
+            107,
+            108
+          ],
+          "title_en": "It's too small.",
+          "title_zh": "太小了。",
+          "vocab_count": 2,
+          "kp_count": 10,
+          "quiz_count": 14,
+          "audio_duration": 84.85
+        },
+        {
+          "id": "NCE1-U55",
+          "unit_no": 55,
+          "lesson_pair": "109-110",
+          "lesson_nos": [
+            109,
+            110
+          ],
+          "title_en": "A good idea",
+          "title_zh": "好主意",
+          "vocab_count": 12,
+          "kp_count": 10,
+          "quiz_count": 34,
+          "audio_duration": 77.36
+        },
+        {
+          "id": "NCE1-U56",
+          "unit_no": 56,
+          "lesson_pair": "111-112",
+          "lesson_nos": [
+            111,
+            112
+          ],
+          "title_en": "The most expensive model",
+          "title_zh": "最昂贵的型号",
+          "vocab_count": 6,
+          "kp_count": 9,
+          "quiz_count": 26,
+          "audio_duration": 98.49
+        },
+        {
+          "id": "NCE1-U57",
+          "unit_no": 57,
+          "lesson_pair": "113-114",
+          "lesson_nos": [
+            113,
+            114
+          ],
+          "title_en": "Small change",
+          "title_zh": "零钱",
+          "vocab_count": 9,
+          "kp_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 79.47
+        },
+        {
+          "id": "NCE1-U58",
+          "unit_no": 58,
+          "lesson_pair": "115-116",
+          "lesson_nos": [
+            115,
+            116
+          ],
+          "title_en": "Knock, knock!",
+          "title_zh": "敲敲门!",
+          "vocab_count": 12,
+          "kp_count": 8,
+          "quiz_count": 37,
+          "audio_duration": 79.63
+        },
+        {
+          "id": "NCE1-U59",
+          "unit_no": 59,
+          "lesson_pair": "117-118",
+          "lesson_nos": [
+            117,
+            118
+          ],
+          "title_en": "Tommy's breakfast",
+          "title_zh": "汤米的早餐",
+          "vocab_count": 7,
+          "kp_count": 11,
+          "quiz_count": 25,
+          "audio_duration": 82.14
+        },
+        {
+          "id": "NCE1-U60",
+          "unit_no": 60,
+          "lesson_pair": "119-120",
+          "lesson_nos": [
+            119,
+            120
+          ],
+          "title_en": "A true story",
+          "title_zh": "一个真实的故事",
+          "vocab_count": 10,
+          "kp_count": 11,
+          "quiz_count": 33,
+          "audio_duration": 90.42
+        },
+        {
+          "id": "NCE1-U61",
+          "unit_no": 61,
+          "lesson_pair": "121-122",
+          "lesson_nos": [
+            121,
+            122
+          ],
+          "title_en": "The man in a hat",
+          "title_zh": "戴帽子的男士",
+          "vocab_count": 7,
+          "kp_count": 8,
+          "quiz_count": 28,
+          "audio_duration": 83.83
+        },
+        {
+          "id": "NCE1-U62",
+          "unit_no": 62,
+          "lesson_pair": "123-124",
+          "lesson_nos": [
+            123,
+            124
+          ],
+          "title_en": "A trip to Australia",
+          "title_zh": "澳大利亚之行",
+          "vocab_count": 10,
+          "kp_count": 7,
+          "quiz_count": 33,
+          "audio_duration": 81.95
+        },
+        {
+          "id": "NCE1-U63",
+          "unit_no": 63,
+          "lesson_pair": "125-126",
+          "lesson_nos": [
+            125,
+            126
+          ],
+          "title_en": "Tea for two",
+          "title_zh": "两个人一起喝茶",
+          "vocab_count": 7,
+          "kp_count": 8,
+          "quiz_count": 28,
+          "audio_duration": 71.77
+        },
+        {
+          "id": "NCE1-U64",
+          "unit_no": 64,
+          "lesson_pair": "127-128",
+          "lesson_nos": [
+            127,
+            128
+          ],
+          "title_en": "A famous actress",
+          "title_zh": "著名的女演员",
+          "vocab_count": 4,
+          "kp_count": 8,
+          "quiz_count": 18,
+          "audio_duration": 96.32
+        },
+        {
+          "id": "NCE1-U65",
+          "unit_no": 65,
+          "lesson_pair": "129-130",
+          "lesson_nos": [
+            129,
+            130
+          ],
+          "title_en": "Seventy miles an hour",
+          "title_zh": "时速 70 英里",
+          "vocab_count": 8,
+          "kp_count": 10,
+          "quiz_count": 27,
+          "audio_duration": 94.75
+        },
+        {
+          "id": "NCE1-U66",
+          "unit_no": 66,
+          "lesson_pair": "131-132",
+          "lesson_nos": [
+            131,
+            132
+          ],
+          "title_en": "Don't be so sure!",
+          "title_zh": "别那么肯定!",
+          "vocab_count": 3,
+          "kp_count": 10,
+          "quiz_count": 16,
+          "audio_duration": 86.42
+        },
+        {
+          "id": "NCE1-U67",
+          "unit_no": 67,
+          "lesson_pair": "133-134",
+          "lesson_nos": [
+            133,
+            134
+          ],
+          "title_en": "Sensational news!",
+          "title_zh": "爆炸性新闻!",
+          "vocab_count": 3,
+          "kp_count": 7,
+          "quiz_count": 18,
+          "audio_duration": 81.3
+        },
+        {
+          "id": "NCE1-U68",
+          "unit_no": 68,
+          "lesson_pair": "135-136",
+          "lesson_nos": [
+            135,
+            136
+          ],
+          "title_en": "The latest report",
+          "title_zh": "最新消息",
+          "vocab_count": 4,
+          "kp_count": 7,
+          "quiz_count": 21,
+          "audio_duration": 95.9
+        },
+        {
+          "id": "NCE1-U69",
+          "unit_no": 69,
+          "lesson_pair": "137-138",
+          "lesson_nos": [
+            137,
+            138
+          ],
+          "title_en": "A pleasant dream",
+          "title_zh": "美好的梦",
+          "vocab_count": 6,
+          "kp_count": 9,
+          "quiz_count": 26,
+          "audio_duration": 93.37
+        },
+        {
+          "id": "NCE1-U70",
+          "unit_no": 70,
+          "lesson_pair": "139-140",
+          "lesson_nos": [
+            139,
+            140
+          ],
+          "title_en": "Is that you, John?",
+          "title_zh": "是你吗, 约翰?",
+          "vocab_count": 5,
+          "kp_count": 8,
+          "quiz_count": 21,
+          "audio_duration": 92.77
+        },
+        {
+          "id": "NCE1-U71",
+          "unit_no": 71,
+          "lesson_pair": "141-142",
+          "lesson_nos": [
+            141,
+            142
+          ],
+          "title_en": "Sally's first train ride",
+          "title_zh": "萨莉第一次乘火车旅行",
+          "vocab_count": 14,
+          "kp_count": 11,
+          "quiz_count": 28,
+          "audio_duration": 112.54
+        },
+        {
+          "id": "NCE1-U72",
+          "unit_no": 72,
+          "lesson_pair": "143-144",
+          "lesson_nos": [
+            143,
+            144
+          ],
+          "title_en": "A walk through the woods",
+          "title_zh": "林中散步",
+          "vocab_count": 20,
+          "kp_count": 7,
+          "quiz_count": 34,
+          "audio_duration": 97.73
+        }
+      ]
+    },
+    {
+      "book": 2,
+      "book_name": "新概念英语第二册",
+      "subtitle": "Practice and Progress · 实践与进步 (96 课)",
+      "structure": "lessons",
+      "data_file": "book2.json",
+      "count": 96,
+      "lesson_count": 96,
+      "total_vocab": 855,
+      "items": [
+        {
+          "id": "NCE2-L01",
+          "lesson_no": 1,
+          "title_en": "A private conversation",
+          "title_zh": "私人谈话",
+          "vocab_count": 13,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 82.42
+        },
+        {
+          "id": "NCE2-L02",
+          "lesson_no": 2,
+          "title_en": "Breakfast or lunch?",
+          "title_zh": "早餐还是午餐?",
+          "vocab_count": 6,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 92.64
+        },
+        {
+          "id": "NCE2-L03",
+          "lesson_no": 3,
+          "title_en": "Please send me a card",
+          "title_zh": "请给我寄一张明信片",
+          "vocab_count": 12,
+          "kp_count": 4,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 81.93
+        },
+        {
+          "id": "NCE2-L04",
+          "lesson_no": 4,
+          "title_en": "An exciting trip",
+          "title_zh": "激动人心的旅行",
+          "vocab_count": 6,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 32,
+          "audio_duration": 77.23
+        },
+        {
+          "id": "NCE2-L05",
+          "lesson_no": 5,
+          "title_en": "No wrong numbers",
+          "title_zh": "无错号之虞",
+          "vocab_count": 6,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 32,
+          "audio_duration": 82.84
+        },
+        {
+          "id": "NCE2-L06",
+          "lesson_no": 6,
+          "title_en": "Percy Buttons",
+          "title_zh": "珀西·巴顿斯",
+          "vocab_count": 4,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 30,
+          "audio_duration": 77.07
+        },
+        {
+          "id": "NCE2-L07",
+          "lesson_no": 7,
+          "title_en": "Too late",
+          "title_zh": "为时太晚",
+          "vocab_count": 14,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 83.55
+        },
+        {
+          "id": "NCE2-L08",
+          "lesson_no": 8,
+          "title_en": "The best and the worst",
+          "title_zh": "最好的和最差的",
+          "vocab_count": 5,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 30,
+          "audio_duration": 82.89
+        },
+        {
+          "id": "NCE2-L09",
+          "lesson_no": 9,
+          "title_en": "A cold welcome",
+          "title_zh": "冷遇",
+          "vocab_count": 7,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 34,
+          "audio_duration": 90.6
+        },
+        {
+          "id": "NCE2-L10",
+          "lesson_no": 10,
+          "title_en": "Not for jazz",
+          "title_zh": "不适于演奏爵士乐",
+          "vocab_count": 11,
+          "kp_count": 4,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 79.94
+        },
+        {
+          "id": "NCE2-L11",
+          "lesson_no": 11,
+          "title_en": "One good turn deserves another",
+          "title_zh": "礼尚往来",
+          "vocab_count": 6,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 79.6
+        },
+        {
+          "id": "NCE2-L12",
+          "lesson_no": 12,
+          "title_en": "Goodbye and good luck",
+          "title_zh": "再见,一路顺风.",
+          "vocab_count": 6,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 76.6
+        },
+        {
+          "id": "NCE2-L13",
+          "lesson_no": 13,
+          "title_en": "The Greenwood Boys",
+          "title_zh": "绿林少年",
+          "vocab_count": 5,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 30,
+          "audio_duration": 75.97
+        },
+        {
+          "id": "NCE2-L14",
+          "lesson_no": 14,
+          "title_en": "Do you speak English?",
+          "title_zh": "你会讲英语吗?",
+          "vocab_count": 7,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 36,
+          "audio_duration": 87.49
+        },
+        {
+          "id": "NCE2-L15",
+          "lesson_no": 15,
+          "title_en": "Good news",
+          "title_zh": "佳音",
+          "vocab_count": 0,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 18,
+          "audio_duration": 83.1
+        },
+        {
+          "id": "NCE2-L16",
+          "lesson_no": 16,
+          "title_en": "A polite request",
+          "title_zh": "彬彬有礼的要求",
+          "vocab_count": 9,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 41,
+          "audio_duration": 88.35
+        },
+        {
+          "id": "NCE2-L17",
+          "lesson_no": 17,
+          "title_en": "Always young",
+          "title_zh": "青春常驻",
+          "vocab_count": 5,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 31,
+          "audio_duration": 83.6
+        },
+        {
+          "id": "NCE2-L18",
+          "lesson_no": 18,
+          "title_en": "He often does this!",
+          "title_zh": "他经常干这种事!",
+          "vocab_count": 3,
+          "kp_count": 4,
+          "mcq_count": 12,
+          "quiz_count": 28,
+          "audio_duration": 82.32
+        },
+        {
+          "id": "NCE2-L19",
+          "lesson_no": 19,
+          "title_en": "Sold out",
+          "title_zh": "票已售完",
+          "vocab_count": 5,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 30,
+          "audio_duration": 96.37
+        },
+        {
+          "id": "NCE2-L20",
+          "lesson_no": 20,
+          "title_en": "One man in a boat",
+          "title_zh": "独坐孤舟",
+          "vocab_count": 5,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 30,
+          "audio_duration": 91.12
+        },
+        {
+          "id": "NCE2-L21",
+          "lesson_no": 21,
+          "title_en": "Mad or not?",
+          "title_zh": "是不是疯了?",
+          "vocab_count": 4,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 29,
+          "audio_duration": 87.73
+        },
+        {
+          "id": "NCE2-L22",
+          "lesson_no": 22,
+          "title_en": "A glass envelope",
+          "title_zh": "玻璃信封",
+          "vocab_count": 5,
+          "kp_count": 4,
+          "mcq_count": 12,
+          "quiz_count": 30,
+          "audio_duration": 78.01
+        },
+        {
+          "id": "NCE2-L23",
+          "lesson_no": 23,
+          "title_en": "A new house",
+          "title_zh": "新居",
+          "vocab_count": 4,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 26,
+          "audio_duration": 81.95
+        },
+        {
+          "id": "NCE2-L24",
+          "lesson_no": 24,
+          "title_en": "It could be worse",
+          "title_zh": "不幸中之万幸",
+          "vocab_count": 7,
+          "kp_count": 4,
+          "mcq_count": 12,
+          "quiz_count": 37,
+          "audio_duration": 94.7
+        },
+        {
+          "id": "NCE2-L25",
+          "lesson_no": 25,
+          "title_en": "Do the English speak English?",
+          "title_zh": "英国人讲的是英语吗?",
+          "vocab_count": 5,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 120.64
+        },
+        {
+          "id": "NCE2-L26",
+          "lesson_no": 26,
+          "title_en": "The best art critics",
+          "title_zh": "最佳艺术评论家",
+          "vocab_count": 13,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 112.73
+        },
+        {
+          "id": "NCE2-L27",
+          "lesson_no": 27,
+          "title_en": "A wet night",
+          "title_zh": "雨夜",
+          "vocab_count": 16,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 102.43
+        },
+        {
+          "id": "NCE2-L28",
+          "lesson_no": 28,
+          "title_en": "No parking",
+          "title_zh": "禁止停车",
+          "vocab_count": 7,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 36,
+          "audio_duration": 101.44
+        },
+        {
+          "id": "NCE2-L29",
+          "lesson_no": 29,
+          "title_en": "Taxi!",
+          "title_zh": "出租汽车!",
+          "vocab_count": 9,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 41,
+          "audio_duration": 111.68
+        },
+        {
+          "id": "NCE2-L30",
+          "lesson_no": 30,
+          "title_en": "Football or polo?",
+          "title_zh": "足球还是水球?",
+          "vocab_count": 8,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 39,
+          "audio_duration": 93.76
+        },
+        {
+          "id": "NCE2-L31",
+          "lesson_no": 31,
+          "title_en": "Success story",
+          "title_zh": "成功者的故事",
+          "vocab_count": 8,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 38,
+          "audio_duration": 104.24
+        },
+        {
+          "id": "NCE2-L32",
+          "lesson_no": 32,
+          "title_en": "Shopping made easy",
+          "title_zh": "购物变得很方便",
+          "vocab_count": 6,
+          "kp_count": 10,
+          "mcq_count": 12,
+          "quiz_count": 34,
+          "audio_duration": 97.84
+        },
+        {
+          "id": "NCE2-L33",
+          "lesson_no": 33,
+          "title_en": "Out of the darkness",
+          "title_zh": "冲出黑暗",
+          "vocab_count": 12,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 95.46
+        },
+        {
+          "id": "NCE2-L34",
+          "lesson_no": 34,
+          "title_en": "Quick work",
+          "title_zh": "破案“神速”",
+          "vocab_count": 2,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 25,
+          "audio_duration": 94.21
+        },
+        {
+          "id": "NCE2-L35",
+          "lesson_no": 35,
+          "title_en": "Stop thief!",
+          "title_zh": "捉贼!",
+          "vocab_count": 10,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 43,
+          "audio_duration": 117.3
+        },
+        {
+          "id": "NCE2-L36",
+          "lesson_no": 36,
+          "title_en": "Across the Channel",
+          "title_zh": "横渡海峡",
+          "vocab_count": 8,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 38,
+          "audio_duration": 100.66
+        },
+        {
+          "id": "NCE2-L37",
+          "lesson_no": 37,
+          "title_en": "The Olympic Games",
+          "title_zh": "奥林匹克运动会",
+          "vocab_count": 9,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 41,
+          "audio_duration": 103.32
+        },
+        {
+          "id": "NCE2-L38",
+          "lesson_no": 38,
+          "title_en": "Everything except the weather",
+          "title_zh": "唯独没有考虑到天气",
+          "vocab_count": 6,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 100.79
+        },
+        {
+          "id": "NCE2-L39",
+          "lesson_no": 39,
+          "title_en": "Am I all right?",
+          "title_zh": "我是否痊愈?",
+          "vocab_count": 10,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 43,
+          "audio_duration": 104.42
+        },
+        {
+          "id": "NCE2-L40",
+          "lesson_no": 40,
+          "title_en": "Food and talk",
+          "title_zh": "进餐与交谈",
+          "vocab_count": 6,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 107.45
+        },
+        {
+          "id": "NCE2-L41",
+          "lesson_no": 41,
+          "title_en": "Do you call that a hat?",
+          "title_zh": "你把那个叫帽子吗?",
+          "vocab_count": 6,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 34,
+          "audio_duration": 104.18
+        },
+        {
+          "id": "NCE2-L42",
+          "lesson_no": 42,
+          "title_en": "Not very musical",
+          "title_zh": "并非很懂音乐",
+          "vocab_count": 13,
+          "kp_count": 4,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 100.42
+        },
+        {
+          "id": "NCE2-L43",
+          "lesson_no": 43,
+          "title_en": "Over the South Pole",
+          "title_zh": "飞越南极",
+          "vocab_count": 14,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 101.18
+        },
+        {
+          "id": "NCE2-L44",
+          "lesson_no": 44,
+          "title_en": "Through the forest",
+          "title_zh": "穿过森林",
+          "vocab_count": 9,
+          "kp_count": 10,
+          "mcq_count": 12,
+          "quiz_count": 41,
+          "audio_duration": 93.47
+        },
+        {
+          "id": "NCE2-L45",
+          "lesson_no": 45,
+          "title_en": "A clear conscience",
+          "title_zh": "问心无愧",
+          "vocab_count": 6,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 101.68
+        },
+        {
+          "id": "NCE2-L46",
+          "lesson_no": 46,
+          "title_en": "Expensive and uncomfortable",
+          "title_zh": "既昂贵又受罪",
+          "vocab_count": 12,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 103.79
+        },
+        {
+          "id": "NCE2-L47",
+          "lesson_no": 47,
+          "title_en": "A thirsty ghost",
+          "title_zh": "嗜酒的鬼魂",
+          "vocab_count": 10,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 40,
+          "audio_duration": 92.66
+        },
+        {
+          "id": "NCE2-L48",
+          "lesson_no": 48,
+          "title_en": "Did you want to tell me something?",
+          "title_zh": "你想对我说什么吗?",
+          "vocab_count": 6,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 32,
+          "audio_duration": 91.7
+        },
+        {
+          "id": "NCE2-L49",
+          "lesson_no": 49,
+          "title_en": "The end of a dream",
+          "title_zh": "美梦告终",
+          "vocab_count": 13,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 106.35
+        },
+        {
+          "id": "NCE2-L50",
+          "lesson_no": 50,
+          "title_en": "Taken for a ride",
+          "title_zh": "乘车兜风",
+          "vocab_count": 4,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 31,
+          "audio_duration": 113.56
+        },
+        {
+          "id": "NCE2-L51",
+          "lesson_no": 51,
+          "title_en": "Reward for virtue",
+          "title_zh": "对美德的奖赏",
+          "vocab_count": 11,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 109.77
+        },
+        {
+          "id": "NCE2-L52",
+          "lesson_no": 52,
+          "title_en": "A pretty carpet",
+          "title_zh": "漂亮的地毯",
+          "vocab_count": 3,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 25,
+          "audio_duration": 98.7
+        },
+        {
+          "id": "NCE2-L53",
+          "lesson_no": 53,
+          "title_en": "Hot snake",
+          "title_zh": "触电的蛇",
+          "vocab_count": 13,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 106.74
+        },
+        {
+          "id": "NCE2-L54",
+          "lesson_no": 54,
+          "title_en": "Sticky fingers",
+          "title_zh": "粘糊的手指",
+          "vocab_count": 14,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 109.8
+        },
+        {
+          "id": "NCE2-L55",
+          "lesson_no": 55,
+          "title_en": "Not a gold mine",
+          "title_zh": "并非金矿",
+          "vocab_count": 19,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 51,
+          "audio_duration": 106.69
+        },
+        {
+          "id": "NCE2-L56",
+          "lesson_no": 56,
+          "title_en": "Faster than sound!",
+          "title_zh": "比声音还快!",
+          "vocab_count": 9,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 41,
+          "audio_duration": 106.56
+        },
+        {
+          "id": "NCE2-L57",
+          "lesson_no": 57,
+          "title_en": "Can I help you, madam?",
+          "title_zh": "您要买什么,夫人?",
+          "vocab_count": 8,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 39,
+          "audio_duration": 107.27
+        },
+        {
+          "id": "NCE2-L58",
+          "lesson_no": 58,
+          "title_en": "A blessing in disguise?",
+          "title_zh": "是因祸得福吗?",
+          "vocab_count": 16,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 96.3
+        },
+        {
+          "id": "NCE2-L59",
+          "lesson_no": 59,
+          "title_en": "In or out?",
+          "title_zh": "进来还是出去?",
+          "vocab_count": 8,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 39,
+          "audio_duration": 97.11
+        },
+        {
+          "id": "NCE2-L60",
+          "lesson_no": 60,
+          "title_en": "The future",
+          "title_zh": "卜算未来",
+          "vocab_count": 6,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 34,
+          "audio_duration": 99.56
+        },
+        {
+          "id": "NCE2-L61",
+          "lesson_no": 61,
+          "title_en": "Trouble with the Hubble",
+          "title_zh": "哈勃望远镜的困境",
+          "vocab_count": 17,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 110.48
+        },
+        {
+          "id": "NCE2-L62",
+          "lesson_no": 62,
+          "title_en": "After the fire",
+          "title_zh": "大火之后",
+          "vocab_count": 13,
+          "kp_count": 10,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 109.25
+        },
+        {
+          "id": "NCE2-L63",
+          "lesson_no": 63,
+          "title_en": "She was not amused",
+          "title_zh": "她并不觉得好笑",
+          "vocab_count": 6,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 34,
+          "audio_duration": 104.79
+        },
+        {
+          "id": "NCE2-L64",
+          "lesson_no": 64,
+          "title_en": "The Channel Tunnel",
+          "title_zh": "海峡隧道",
+          "vocab_count": 13,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 110.48
+        },
+        {
+          "id": "NCE2-L65",
+          "lesson_no": 65,
+          "title_en": "Jumbo versus the police",
+          "title_zh": "小象对警察",
+          "vocab_count": 9,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 40,
+          "audio_duration": 108.0
+        },
+        {
+          "id": "NCE2-L66",
+          "lesson_no": 66,
+          "title_en": "Sweet as honey!",
+          "title_zh": "像蜜一样甜!",
+          "vocab_count": 19,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 52,
+          "audio_duration": 120.56
+        },
+        {
+          "id": "NCE2-L67",
+          "lesson_no": 67,
+          "title_en": "Volcanoes",
+          "title_zh": "火山",
+          "vocab_count": 12,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 124.3
+        },
+        {
+          "id": "NCE2-L68",
+          "lesson_no": 68,
+          "title_en": "Persistent",
+          "title_zh": "纠缠不休",
+          "vocab_count": 3,
+          "kp_count": 10,
+          "mcq_count": 12,
+          "quiz_count": 25,
+          "audio_duration": 113.46
+        },
+        {
+          "id": "NCE2-L69",
+          "lesson_no": 69,
+          "title_en": "But not murder!",
+          "title_zh": "并非谋杀!",
+          "vocab_count": 11,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 122.89
+        },
+        {
+          "id": "NCE2-L70",
+          "lesson_no": 70,
+          "title_en": "Red for danger",
+          "title_zh": "危险的红色",
+          "vocab_count": 16,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 108.99
+        },
+        {
+          "id": "NCE2-L71",
+          "lesson_no": 71,
+          "title_en": "A famous clock",
+          "title_zh": "一个著名的大钟",
+          "vocab_count": 9,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 39,
+          "audio_duration": 104.63
+        },
+        {
+          "id": "NCE2-L72",
+          "lesson_no": 72,
+          "title_en": "A car called Bluebird \"",
+          "title_zh": "蓝鸟\"汽车",
+          "vocab_count": 7,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 37,
+          "audio_duration": 122.52
+        },
+        {
+          "id": "NCE2-L73",
+          "lesson_no": 73,
+          "title_en": "The record-holder",
+          "title_zh": "纪录保持者",
+          "vocab_count": 9,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 41,
+          "audio_duration": 114.22
+        },
+        {
+          "id": "NCE2-L74",
+          "lesson_no": 74,
+          "title_en": "Out of the limelight",
+          "title_zh": "舞台之外",
+          "vocab_count": 7,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 37,
+          "audio_duration": 136.08
+        },
+        {
+          "id": "NCE2-L75",
+          "lesson_no": 75,
+          "title_en": "SOS",
+          "title_zh": "呼救信号",
+          "vocab_count": 6,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 32,
+          "audio_duration": 118.08
+        },
+        {
+          "id": "NCE2-L76",
+          "lesson_no": 76,
+          "title_en": "April Fools' Day",
+          "title_zh": "愚人节",
+          "vocab_count": 15,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 48,
+          "audio_duration": 130.1
+        },
+        {
+          "id": "NCE2-L77",
+          "lesson_no": 77,
+          "title_en": "A successful operation",
+          "title_zh": "一例成功的手术",
+          "vocab_count": 14,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 111.32
+        },
+        {
+          "id": "NCE2-L78",
+          "lesson_no": 78,
+          "title_en": "The last one?",
+          "title_zh": "最后一枝吗?",
+          "vocab_count": 12,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 120.3
+        },
+        {
+          "id": "NCE2-L79",
+          "lesson_no": 79,
+          "title_en": "By air",
+          "title_zh": "乘飞机",
+          "vocab_count": 6,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 103.69
+        },
+        {
+          "id": "NCE2-L80",
+          "lesson_no": 80,
+          "title_en": "The Crystal Palace",
+          "title_zh": "水晶宫",
+          "vocab_count": 10,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 43,
+          "audio_duration": 119.83
+        },
+        {
+          "id": "NCE2-L81",
+          "lesson_no": 81,
+          "title_en": "Escape",
+          "title_zh": "脱逃",
+          "vocab_count": 14,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 117.35
+        },
+        {
+          "id": "NCE2-L82",
+          "lesson_no": 82,
+          "title_en": "Monster or fish?",
+          "title_zh": "是妖还是鱼?",
+          "vocab_count": 7,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 34,
+          "audio_duration": 116.88
+        },
+        {
+          "id": "NCE2-L83",
+          "lesson_no": 83,
+          "title_en": "After the elections",
+          "title_zh": "大选之后",
+          "vocab_count": 8,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 39,
+          "audio_duration": 121.5
+        },
+        {
+          "id": "NCE2-L84",
+          "lesson_no": 84,
+          "title_en": "On strike.",
+          "title_zh": "罢工",
+          "vocab_count": 10,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 43,
+          "audio_duration": 101.81
+        },
+        {
+          "id": "NCE2-L85",
+          "lesson_no": 85,
+          "title_en": "Never too old to learn",
+          "title_zh": "活到老学到老",
+          "vocab_count": 14,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 105.12
+        },
+        {
+          "id": "NCE2-L86",
+          "lesson_no": 86,
+          "title_en": "Out of control",
+          "title_zh": "失控",
+          "vocab_count": 11,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 111.19
+        },
+        {
+          "id": "NCE2-L87",
+          "lesson_no": 87,
+          "title_en": "A perfect alibi",
+          "title_zh": "极好的不在犯罪现场的证据",
+          "vocab_count": 7,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 36,
+          "audio_duration": 121.74
+        },
+        {
+          "id": "NCE2-L88",
+          "lesson_no": 88,
+          "title_en": "Trapped in a mine",
+          "title_zh": "困在矿井里",
+          "vocab_count": 12,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 112.1
+        },
+        {
+          "id": "NCE2-L89",
+          "lesson_no": 89,
+          "title_en": "A slip of the tongue",
+          "title_zh": "口误",
+          "vocab_count": 7,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 35,
+          "audio_duration": 110.11
+        },
+        {
+          "id": "NCE2-L90",
+          "lesson_no": 90,
+          "title_en": "What's for supper?",
+          "title_zh": "晚餐吃什么?",
+          "vocab_count": 15,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 112.75
+        },
+        {
+          "id": "NCE2-L91",
+          "lesson_no": 91,
+          "title_en": "Three men in a basket",
+          "title_zh": "三人同篮",
+          "vocab_count": 5,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 33,
+          "audio_duration": 114.4
+        },
+        {
+          "id": "NCE2-L92",
+          "lesson_no": 92,
+          "title_en": "Asking for trouble",
+          "title_zh": "自找麻烦",
+          "vocab_count": 5,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 31,
+          "audio_duration": 124.98
+        },
+        {
+          "id": "NCE2-L93",
+          "lesson_no": 93,
+          "title_en": "A noble gift",
+          "title_zh": "崇高的礼物",
+          "vocab_count": 13,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 122.03
+        },
+        {
+          "id": "NCE2-L94",
+          "lesson_no": 94,
+          "title_en": "Future champions",
+          "title_zh": "未来的冠军",
+          "vocab_count": 8,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 37,
+          "audio_duration": 109.12
+        },
+        {
+          "id": "NCE2-L95",
+          "lesson_no": 95,
+          "title_en": "A fantasy",
+          "title_zh": "纯属虚构",
+          "vocab_count": 12,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 122.99
+        },
+        {
+          "id": "NCE2-L96",
+          "lesson_no": 96,
+          "title_en": "The dead return",
+          "title_zh": "亡灵返乡",
+          "vocab_count": 3,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 28,
+          "audio_duration": 115.5
+        }
+      ]
+    },
+    {
+      "book": 3,
+      "book_name": "新概念英语第三册",
+      "subtitle": "Developing Skills · 培养技能 (60 课)",
+      "structure": "lessons",
+      "data_file": "book3.json",
+      "count": 60,
+      "lesson_count": 60,
+      "total_vocab": 1031,
+      "items": [
+        {
+          "id": "NCE3-L01",
+          "lesson_no": 1,
+          "title_en": "A puma at large",
+          "title_zh": "逃遁的美洲狮",
+          "vocab_count": 16,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 146.14
+        },
+        {
+          "id": "NCE3-L02",
+          "lesson_no": 2,
+          "title_en": "Thirteen equals one",
+          "title_zh": "十三等于一",
+          "vocab_count": 4,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 31,
+          "audio_duration": 133.0
+        },
+        {
+          "id": "NCE3-L03",
+          "lesson_no": 3,
+          "title_en": "An unknown goddess",
+          "title_zh": "无名女神",
+          "vocab_count": 20,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 53,
+          "audio_duration": 145.51
+        },
+        {
+          "id": "NCE3-L04",
+          "lesson_no": 4,
+          "title_en": "The double life of Alfred Bloggs",
+          "title_zh": "阿尔弗雷德·布洛格斯的双重生活",
+          "vocab_count": 10,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 43,
+          "audio_duration": 131.8
+        },
+        {
+          "id": "NCE3-L05",
+          "lesson_no": 5,
+          "title_en": "The facts",
+          "title_zh": "确切数字",
+          "vocab_count": 11,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 43,
+          "audio_duration": 137.93
+        },
+        {
+          "id": "NCE3-L06",
+          "lesson_no": 6,
+          "title_en": "Smash-and-grab",
+          "title_zh": "砸橱窗抢劫",
+          "vocab_count": 15,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 48,
+          "audio_duration": 131.04
+        },
+        {
+          "id": "NCE3-L07",
+          "lesson_no": 7,
+          "title_en": "Multilated ladies\\*",
+          "title_zh": "残钞鉴别组",
+          "vocab_count": 8,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 38,
+          "audio_duration": 135.27
+        },
+        {
+          "id": "NCE3-L08",
+          "lesson_no": 8,
+          "title_en": "A famous monastery",
+          "title_zh": "著名的修道院",
+          "vocab_count": 10,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 43,
+          "audio_duration": 138.43
+        },
+        {
+          "id": "NCE3-L09",
+          "lesson_no": 9,
+          "title_en": "Flying cats",
+          "title_zh": "飞猫",
+          "vocab_count": 12,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 142.09
+        },
+        {
+          "id": "NCE3-L10",
+          "lesson_no": 10,
+          "title_en": "The loss of the Titanic \"",
+          "title_zh": "泰坦尼克\"号的沉没",
+          "vocab_count": 21,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 54,
+          "audio_duration": 149.92
+        },
+        {
+          "id": "NCE3-L11",
+          "lesson_no": 11,
+          "title_en": "Not guilty",
+          "title_zh": "无罪",
+          "vocab_count": 20,
+          "kp_count": 10,
+          "mcq_count": 12,
+          "quiz_count": 52,
+          "audio_duration": 139.11
+        },
+        {
+          "id": "NCE3-L12",
+          "lesson_no": 12,
+          "title_en": "Life on a desert island",
+          "title_zh": "荒岛生活",
+          "vocab_count": 16,
+          "kp_count": 4,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 127.67
+        },
+        {
+          "id": "NCE3-L13",
+          "lesson_no": 13,
+          "title_en": "'It's only me' \"",
+          "title_zh": "是我,别害怕\"",
+          "vocab_count": 6,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 32,
+          "audio_duration": 125.27
+        },
+        {
+          "id": "NCE3-L14",
+          "lesson_no": 14,
+          "title_en": "A noble gangster",
+          "title_zh": "贵族列徒",
+          "vocab_count": 16,
+          "kp_count": 10,
+          "mcq_count": 12,
+          "quiz_count": 48,
+          "audio_duration": 130.15
+        },
+        {
+          "id": "NCE3-L15",
+          "lesson_no": 15,
+          "title_en": "Fifty pence worth of trouble",
+          "title_zh": "五十便士的麻烦",
+          "vocab_count": 10,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 43,
+          "audio_duration": 138.01
+        },
+        {
+          "id": "NCE3-L16",
+          "lesson_no": 16,
+          "title_en": "Mary had a little lamb",
+          "title_zh": "玛丽有一头小羔羊",
+          "vocab_count": 8,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 37,
+          "audio_duration": 138.33
+        },
+        {
+          "id": "NCE3-L17",
+          "lesson_no": 17,
+          "title_en": "The longest suspension bridge in the world",
+          "title_zh": "世界上最长的吊桥",
+          "vocab_count": 17,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 50,
+          "audio_duration": 145.69
+        },
+        {
+          "id": "NCE3-L18",
+          "lesson_no": 18,
+          "title_en": "Electric currents in modern art",
+          "title_zh": "现代艺术中的电流",
+          "vocab_count": 18,
+          "kp_count": 10,
+          "mcq_count": 12,
+          "quiz_count": 51,
+          "audio_duration": 143.03
+        },
+        {
+          "id": "NCE3-L19",
+          "lesson_no": 19,
+          "title_en": "A very dear cat",
+          "title_zh": "一只贵重的宝贝猫",
+          "vocab_count": 13,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 143.34
+        },
+        {
+          "id": "NCE3-L20",
+          "lesson_no": 20,
+          "title_en": "Pioneer pilots",
+          "title_zh": "飞行员的先驱",
+          "vocab_count": 4,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 30,
+          "audio_duration": 136.16
+        },
+        {
+          "id": "NCE3-L21",
+          "lesson_no": 21,
+          "title_en": "Daniel Mendoza",
+          "title_zh": "丹尼尔·门多萨",
+          "vocab_count": 18,
+          "kp_count": 12,
+          "mcq_count": 12,
+          "quiz_count": 51,
+          "audio_duration": 180.46
+        },
+        {
+          "id": "NCE3-L22",
+          "lesson_no": 22,
+          "title_en": "By heart",
+          "title_zh": "熟记台词",
+          "vocab_count": 19,
+          "kp_count": 11,
+          "mcq_count": 12,
+          "quiz_count": 52,
+          "audio_duration": 165.26
+        },
+        {
+          "id": "NCE3-L23",
+          "lesson_no": 23,
+          "title_en": "One man's meat is another man's poison",
+          "title_zh": "各有所爱",
+          "vocab_count": 20,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 53,
+          "audio_duration": 167.98
+        },
+        {
+          "id": "NCE3-L24",
+          "lesson_no": 24,
+          "title_en": "A skeleton in the cupboard \"",
+          "title_zh": "家丑\"",
+          "vocab_count": 21,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 53,
+          "audio_duration": 170.59
+        },
+        {
+          "id": "NCE3-L25",
+          "lesson_no": 25,
+          "title_en": "The Cutty Sark \"",
+          "title_zh": "卡蒂萨克\"号帆船",
+          "vocab_count": 13,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 170.48
+        },
+        {
+          "id": "NCE3-L26",
+          "lesson_no": 26,
+          "title_en": "Wanted: a large biscuit tin",
+          "title_zh": "征购大饼干筒",
+          "vocab_count": 17,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 50,
+          "audio_duration": 202.07
+        },
+        {
+          "id": "NCE3-L27",
+          "lesson_no": 27,
+          "title_en": "Nothing to sell and nothing to buy",
+          "title_zh": "不卖也不买",
+          "vocab_count": 14,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 170.54
+        },
+        {
+          "id": "NCE3-L28",
+          "lesson_no": 28,
+          "title_en": "Five pounds too dear",
+          "title_zh": "五镑也太贵",
+          "vocab_count": 14,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 171.76
+        },
+        {
+          "id": "NCE3-L29",
+          "lesson_no": 29,
+          "title_en": "Funny or not?",
+          "title_zh": "是否可笑?",
+          "vocab_count": 13,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 161.89
+        },
+        {
+          "id": "NCE3-L30",
+          "lesson_no": 30,
+          "title_en": "The death of a ghost",
+          "title_zh": "幽灵之死",
+          "vocab_count": 11,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 164.5
+        },
+        {
+          "id": "NCE3-L31",
+          "lesson_no": 31,
+          "title_en": "A lovable eccentric",
+          "title_zh": "可爱的怪人",
+          "vocab_count": 18,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 51,
+          "audio_duration": 171.14
+        },
+        {
+          "id": "NCE3-L32",
+          "lesson_no": 32,
+          "title_en": "A lost ship",
+          "title_zh": "一艘沉船",
+          "vocab_count": 19,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 52,
+          "audio_duration": 170.43
+        },
+        {
+          "id": "NCE3-L33",
+          "lesson_no": 33,
+          "title_en": "A day to remember",
+          "title_zh": "难忘的一天",
+          "vocab_count": 15,
+          "kp_count": 11,
+          "mcq_count": 12,
+          "quiz_count": 48,
+          "audio_duration": 175.32
+        },
+        {
+          "id": "NCE3-L34",
+          "lesson_no": 34,
+          "title_en": "A happy discovery",
+          "title_zh": "幸运的发现",
+          "vocab_count": 23,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 55,
+          "audio_duration": 174.92
+        },
+        {
+          "id": "NCE3-L35",
+          "lesson_no": 35,
+          "title_en": "Justice was done",
+          "title_zh": "伸张正义",
+          "vocab_count": 19,
+          "kp_count": 8,
+          "mcq_count": 11,
+          "quiz_count": 51,
+          "audio_duration": 176.86
+        },
+        {
+          "id": "NCE3-L36",
+          "lesson_no": 36,
+          "title_en": "A chance in a million",
+          "title_zh": "百万分之一的机遇",
+          "vocab_count": 17,
+          "kp_count": 11,
+          "mcq_count": 12,
+          "quiz_count": 50,
+          "audio_duration": 184.56
+        },
+        {
+          "id": "NCE3-L37",
+          "lesson_no": 37,
+          "title_en": "The Westhaven Express",
+          "title_zh": "开往威斯特海温的快车",
+          "vocab_count": 22,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 55,
+          "audio_duration": 176.28
+        },
+        {
+          "id": "NCE3-L38",
+          "lesson_no": 38,
+          "title_en": "The first calender",
+          "title_zh": "最早的日历",
+          "vocab_count": 27,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 60,
+          "audio_duration": 175.92
+        },
+        {
+          "id": "NCE3-L39",
+          "lesson_no": 39,
+          "title_en": "Nothing to worry about",
+          "title_zh": "不必担心",
+          "vocab_count": 24,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 57,
+          "audio_duration": 169.57
+        },
+        {
+          "id": "NCE3-L40",
+          "lesson_no": 40,
+          "title_en": "Who's who",
+          "title_zh": "真假难辨",
+          "vocab_count": 13,
+          "kp_count": 10,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 167.56
+        },
+        {
+          "id": "NCE3-L41",
+          "lesson_no": 41,
+          "title_en": "Illusions of pastoral peace",
+          "title_zh": "宁静田园生活的遐想",
+          "vocab_count": 24,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 57,
+          "audio_duration": 225.73
+        },
+        {
+          "id": "NCE3-L42",
+          "lesson_no": 42,
+          "title_en": "Modern cavemen",
+          "title_zh": "现代洞穴人",
+          "vocab_count": 27,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 60,
+          "audio_duration": 246.6
+        },
+        {
+          "id": "NCE3-L43",
+          "lesson_no": 43,
+          "title_en": "Fully insured",
+          "title_zh": "全保险",
+          "vocab_count": 22,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 55,
+          "audio_duration": 228.53
+        },
+        {
+          "id": "NCE3-L44",
+          "lesson_no": 44,
+          "title_en": "Speed and comfort",
+          "title_zh": "又快捷又舒适",
+          "vocab_count": 34,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 67,
+          "audio_duration": 238.9
+        },
+        {
+          "id": "NCE3-L45",
+          "lesson_no": 45,
+          "title_en": "The power of the press",
+          "title_zh": "新闻报道的威力",
+          "vocab_count": 14,
+          "kp_count": 12,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 215.88
+        },
+        {
+          "id": "NCE3-L46",
+          "lesson_no": 46,
+          "title_en": "Do it yourself",
+          "title_zh": "自己动手",
+          "vocab_count": 16,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 260.89
+        },
+        {
+          "id": "NCE3-L47",
+          "lesson_no": 47,
+          "title_en": "Too high a price?",
+          "title_zh": "代价太高?",
+          "vocab_count": 31,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 64,
+          "audio_duration": 247.39
+        },
+        {
+          "id": "NCE3-L48",
+          "lesson_no": 48,
+          "title_en": "The silent village",
+          "title_zh": "沉默的村庄",
+          "vocab_count": 18,
+          "kp_count": 11,
+          "mcq_count": 12,
+          "quiz_count": 51,
+          "audio_duration": 246.55
+        },
+        {
+          "id": "NCE3-L49",
+          "lesson_no": 49,
+          "title_en": "The ideal servant",
+          "title_zh": "理想的仆人",
+          "vocab_count": 17,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 50,
+          "audio_duration": 243.94
+        },
+        {
+          "id": "NCE3-L50",
+          "lesson_no": 50,
+          "title_en": "New Year resolutions",
+          "title_zh": "新年的决心",
+          "vocab_count": 28,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 61,
+          "audio_duration": 240.13
+        },
+        {
+          "id": "NCE3-L51",
+          "lesson_no": 51,
+          "title_en": "Predicting the future",
+          "title_zh": "预测未来",
+          "vocab_count": 18,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 51,
+          "audio_duration": 238.98
+        },
+        {
+          "id": "NCE3-L52",
+          "lesson_no": 52,
+          "title_en": "Mud is mud",
+          "title_zh": "实事求是",
+          "vocab_count": 26,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 59,
+          "audio_duration": 243.86
+        },
+        {
+          "id": "NCE3-L53",
+          "lesson_no": 53,
+          "title_en": "In the public interest",
+          "title_zh": "为了公众的利益",
+          "vocab_count": 16,
+          "kp_count": 11,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 229.15
+        },
+        {
+          "id": "NCE3-L54",
+          "lesson_no": 54,
+          "title_en": "Instinct or cleverness?",
+          "title_zh": "是本能还是机智?",
+          "vocab_count": 24,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 57,
+          "audio_duration": 236.36
+        },
+        {
+          "id": "NCE3-L55",
+          "lesson_no": 55,
+          "title_en": "From the earth: Greetings",
+          "title_zh": "来自地球的问候",
+          "vocab_count": 17,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 50,
+          "audio_duration": 238.19
+        },
+        {
+          "id": "NCE3-L56",
+          "lesson_no": 56,
+          "title_en": "Our neighbour, the river",
+          "title_zh": "河流,我们的邻居",
+          "vocab_count": 24,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 57,
+          "audio_duration": 217.53
+        },
+        {
+          "id": "NCE3-L57",
+          "lesson_no": 57,
+          "title_en": "Back in the old country",
+          "title_zh": "重返故里",
+          "vocab_count": 14,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 234.35
+        },
+        {
+          "id": "NCE3-L58",
+          "lesson_no": 58,
+          "title_en": "A spot of bother",
+          "title_zh": "一点儿小麻烦",
+          "vocab_count": 19,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 52,
+          "audio_duration": 223.77
+        },
+        {
+          "id": "NCE3-L59",
+          "lesson_no": 59,
+          "title_en": "Collecting",
+          "title_zh": "收藏",
+          "vocab_count": 16,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 252.66
+        },
+        {
+          "id": "NCE3-L60",
+          "lesson_no": 60,
+          "title_en": "Too early and too late",
+          "title_zh": "太早和太晚",
+          "vocab_count": 14,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 266.35
+        }
+      ]
+    },
+    {
+      "book": 4,
+      "book_name": "新概念英语第四册",
+      "subtitle": "Fluency in English · 流利英语 (48 课)",
+      "structure": "lessons",
+      "data_file": "book4.json",
+      "count": 48,
+      "lesson_count": 48,
+      "total_vocab": 759,
+      "items": [
+        {
+          "id": "NCE4-L01",
+          "lesson_no": 1,
+          "title_en": "Finding fossil man",
+          "title_zh": "发现化石人",
+          "vocab_count": 12,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 136.99
+        },
+        {
+          "id": "NCE4-L02",
+          "lesson_no": 2,
+          "title_en": "Spare that spider",
+          "title_zh": "不要伤害蜘蛛",
+          "vocab_count": 4,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 28,
+          "audio_duration": 149.11
+        },
+        {
+          "id": "NCE4-L03",
+          "lesson_no": 3,
+          "title_en": "Matterhorn man",
+          "title_zh": "马特霍恩山区人",
+          "vocab_count": 16,
+          "kp_count": 10,
+          "mcq_count": 13,
+          "quiz_count": 39,
+          "audio_duration": 149.01
+        },
+        {
+          "id": "NCE4-L04",
+          "lesson_no": 4,
+          "title_en": "Seeing hands",
+          "title_zh": "能看见东西的手",
+          "vocab_count": 8,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 39,
+          "audio_duration": 147.6
+        },
+        {
+          "id": "NCE4-L05",
+          "lesson_no": 5,
+          "title_en": "Youth",
+          "title_zh": "青年",
+          "vocab_count": 16,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 147.34
+        },
+        {
+          "id": "NCE4-L06",
+          "lesson_no": 6,
+          "title_en": "The sporting spirit",
+          "title_zh": "体育的精神",
+          "vocab_count": 14,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 136.29
+        },
+        {
+          "id": "NCE4-L07",
+          "lesson_no": 7,
+          "title_en": "Bats",
+          "title_zh": "蝙蝠",
+          "vocab_count": 14,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 144.54
+        },
+        {
+          "id": "NCE4-L08",
+          "lesson_no": 8,
+          "title_en": "Trading standards",
+          "title_zh": "贸易标准",
+          "vocab_count": 12,
+          "kp_count": 5,
+          "mcq_count": 18,
+          "quiz_count": 51,
+          "audio_duration": 144.18
+        },
+        {
+          "id": "NCE4-L09",
+          "lesson_no": 9,
+          "title_en": "Royal espionage",
+          "title_zh": "王室谍报活动",
+          "vocab_count": 25,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 58,
+          "audio_duration": 151.28
+        },
+        {
+          "id": "NCE4-L10",
+          "lesson_no": 10,
+          "title_en": "Silicon valley",
+          "title_zh": "硅谷",
+          "vocab_count": 20,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 53,
+          "audio_duration": 165.15
+        },
+        {
+          "id": "NCE4-L11",
+          "lesson_no": 11,
+          "title_en": "How to grow old",
+          "title_zh": "如何安度晚年",
+          "vocab_count": 14,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 151.28
+        },
+        {
+          "id": "NCE4-L12",
+          "lesson_no": 12,
+          "title_en": "Banks and their customers",
+          "title_zh": "银行和顾客",
+          "vocab_count": 14,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 137.59
+        },
+        {
+          "id": "NCE4-L13",
+          "lesson_no": 13,
+          "title_en": "The search for oil",
+          "title_zh": "探寻石油",
+          "vocab_count": 12,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 132.61
+        },
+        {
+          "id": "NCE4-L14",
+          "lesson_no": 14,
+          "title_en": "The Butterfly Effect",
+          "title_zh": "蝴蝶效应",
+          "vocab_count": 18,
+          "kp_count": 4,
+          "mcq_count": 12,
+          "quiz_count": 51,
+          "audio_duration": 159.22
+        },
+        {
+          "id": "NCE4-L15",
+          "lesson_no": 15,
+          "title_en": "Secrecy in industry",
+          "title_zh": "工业中的秘密",
+          "vocab_count": 7,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 36,
+          "audio_duration": 137.75
+        },
+        {
+          "id": "NCE4-L16",
+          "lesson_no": 16,
+          "title_en": "The modern city",
+          "title_zh": "现代城市",
+          "vocab_count": 18,
+          "kp_count": 3,
+          "mcq_count": 17,
+          "quiz_count": 56,
+          "audio_duration": 132.53
+        },
+        {
+          "id": "NCE4-L17",
+          "lesson_no": 17,
+          "title_en": "A man-made disease",
+          "title_zh": "人为的疾病",
+          "vocab_count": 22,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 55,
+          "audio_duration": 170.27
+        },
+        {
+          "id": "NCE4-L18",
+          "lesson_no": 18,
+          "title_en": "Porpoises",
+          "title_zh": "海豚",
+          "vocab_count": 22,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 55,
+          "audio_duration": 180.15
+        },
+        {
+          "id": "NCE4-L19",
+          "lesson_no": 19,
+          "title_en": "The stuff of dreams",
+          "title_zh": "话说梦的本质",
+          "vocab_count": 14,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 186.6
+        },
+        {
+          "id": "NCE4-L20",
+          "lesson_no": 20,
+          "title_en": "Snake poison",
+          "title_zh": "蛇毒",
+          "vocab_count": 24,
+          "kp_count": 12,
+          "mcq_count": 12,
+          "quiz_count": 57,
+          "audio_duration": 197.02
+        },
+        {
+          "id": "NCE4-L21",
+          "lesson_no": 21,
+          "title_en": "William S. Hart and the early 'Western' film",
+          "title_zh": "威廉·S·哈特和早期的“西部”影片",
+          "vocab_count": 21,
+          "kp_count": 2,
+          "mcq_count": 12,
+          "quiz_count": 54,
+          "audio_duration": 179.03
+        },
+        {
+          "id": "NCE4-L22",
+          "lesson_no": 22,
+          "title_en": "Knowledge and progress",
+          "title_zh": "知识和进步",
+          "vocab_count": 15,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 48,
+          "audio_duration": 161.94
+        },
+        {
+          "id": "NCE4-L23",
+          "lesson_no": 23,
+          "title_en": "Bird flight",
+          "title_zh": "鸟的飞行方法",
+          "vocab_count": 12,
+          "kp_count": 7,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 160.19
+        },
+        {
+          "id": "NCE4-L24",
+          "lesson_no": 24,
+          "title_en": "Beauty",
+          "title_zh": "美",
+          "vocab_count": 11,
+          "kp_count": 6,
+          "mcq_count": 16,
+          "quiz_count": 48,
+          "audio_duration": 161.55
+        },
+        {
+          "id": "NCE4-L25",
+          "lesson_no": 25,
+          "title_en": "Non-auditory effects of noise",
+          "title_zh": "噪音的非听觉效应",
+          "vocab_count": 16,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 49,
+          "audio_duration": 206.38
+        },
+        {
+          "id": "NCE4-L26",
+          "lesson_no": 26,
+          "title_en": "The past life of the earth",
+          "title_zh": "地球上的昔日生命",
+          "vocab_count": 12,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 203.32
+        },
+        {
+          "id": "NCE4-L27",
+          "lesson_no": 27,
+          "title_en": "The 'Vasa' \"",
+          "title_zh": "瓦萨\"号",
+          "vocab_count": 38,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 70,
+          "audio_duration": 220.98
+        },
+        {
+          "id": "NCE4-L28",
+          "lesson_no": 28,
+          "title_en": "Patients and doctors",
+          "title_zh": "病人与医生",
+          "vocab_count": 12,
+          "kp_count": 8,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 190.28
+        },
+        {
+          "id": "NCE4-L29",
+          "lesson_no": 29,
+          "title_en": "The hovercraft",
+          "title_zh": "气垫船",
+          "vocab_count": 9,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 41,
+          "audio_duration": 188.64
+        },
+        {
+          "id": "NCE4-L30",
+          "lesson_no": 30,
+          "title_en": "Exploring the sea-floor",
+          "title_zh": "海底勘探",
+          "vocab_count": 15,
+          "kp_count": 12,
+          "mcq_count": 12,
+          "quiz_count": 48,
+          "audio_duration": 216.04
+        },
+        {
+          "id": "NCE4-L31",
+          "lesson_no": 31,
+          "title_en": "The sculptor speaks",
+          "title_zh": "雕塑家的语言",
+          "vocab_count": 12,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 197.81
+        },
+        {
+          "id": "NCE4-L32",
+          "lesson_no": 32,
+          "title_en": "Galileo reborn",
+          "title_zh": "伽利略的复生",
+          "vocab_count": 22,
+          "kp_count": 7,
+          "mcq_count": 17,
+          "quiz_count": 60,
+          "audio_duration": 209.61
+        },
+        {
+          "id": "NCE4-L33",
+          "lesson_no": 33,
+          "title_en": "Education",
+          "title_zh": "教育",
+          "vocab_count": 15,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 48,
+          "audio_duration": 211.89
+        },
+        {
+          "id": "NCE4-L34",
+          "lesson_no": 34,
+          "title_en": "Adolescence",
+          "title_zh": "青春期",
+          "vocab_count": 15,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 48,
+          "audio_duration": 193.89
+        },
+        {
+          "id": "NCE4-L35",
+          "lesson_no": 35,
+          "title_en": "Space odyssey",
+          "title_zh": "太空探索",
+          "vocab_count": 11,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 186.71
+        },
+        {
+          "id": "NCE4-L36",
+          "lesson_no": 36,
+          "title_en": "The cost of government",
+          "title_zh": "政府的开支",
+          "vocab_count": 13,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 46,
+          "audio_duration": 212.83
+        },
+        {
+          "id": "NCE4-L37",
+          "lesson_no": 37,
+          "title_en": "The process of ageing",
+          "title_zh": "衰老过程",
+          "vocab_count": 14,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 245.74
+        },
+        {
+          "id": "NCE4-L38",
+          "lesson_no": 38,
+          "title_en": "Water and the traveller",
+          "title_zh": "水和旅行者",
+          "vocab_count": 14,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 189.37
+        },
+        {
+          "id": "NCE4-L39",
+          "lesson_no": 39,
+          "title_en": "What every writer wants",
+          "title_zh": "作家之所需",
+          "vocab_count": 15,
+          "kp_count": 9,
+          "mcq_count": 12,
+          "quiz_count": 48,
+          "audio_duration": 216.09
+        },
+        {
+          "id": "NCE4-L40",
+          "lesson_no": 40,
+          "title_en": "Waves",
+          "title_zh": "海浪",
+          "vocab_count": 19,
+          "kp_count": 3,
+          "mcq_count": 14,
+          "quiz_count": 53,
+          "audio_duration": 174.82
+        },
+        {
+          "id": "NCE4-L41",
+          "lesson_no": 41,
+          "title_en": "Training elephants",
+          "title_zh": "训练大象",
+          "vocab_count": 25,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 58,
+          "audio_duration": 270.01
+        },
+        {
+          "id": "NCE4-L42",
+          "lesson_no": 42,
+          "title_en": "Recording an earthquake",
+          "title_zh": "记录地震",
+          "vocab_count": 14,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 47,
+          "audio_duration": 304.57
+        },
+        {
+          "id": "NCE4-L43",
+          "lesson_no": 43,
+          "title_en": "Are there strangers in space?",
+          "title_zh": "宇宙中有外星人吗?",
+          "vocab_count": 11,
+          "kp_count": 3,
+          "mcq_count": 12,
+          "quiz_count": 44,
+          "audio_duration": 304.6
+        },
+        {
+          "id": "NCE4-L44",
+          "lesson_no": 44,
+          "title_en": "Patterns of culture",
+          "title_zh": "文化的模式",
+          "vocab_count": 25,
+          "kp_count": 13,
+          "mcq_count": 12,
+          "quiz_count": 58,
+          "audio_duration": 303.94
+        },
+        {
+          "id": "NCE4-L45",
+          "lesson_no": 45,
+          "title_en": "Of men and galaxies",
+          "title_zh": "人和星系",
+          "vocab_count": 12,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 45,
+          "audio_duration": 270.17
+        },
+        {
+          "id": "NCE4-L46",
+          "lesson_no": 46,
+          "title_en": "Hobbies",
+          "title_zh": "业余爱好",
+          "vocab_count": 26,
+          "kp_count": 5,
+          "mcq_count": 12,
+          "quiz_count": 59,
+          "audio_duration": 289.21
+        },
+        {
+          "id": "NCE4-L47",
+          "lesson_no": 47,
+          "title_en": "The great escape",
+          "title_zh": "大逃亡",
+          "vocab_count": 29,
+          "kp_count": 13,
+          "mcq_count": 12,
+          "quiz_count": 62,
+          "audio_duration": 317.84
+        },
+        {
+          "id": "NCE4-L48",
+          "lesson_no": 48,
+          "title_en": "Planning a share portfolio",
+          "title_zh": "规划股份投资",
+          "vocab_count": 0,
+          "kp_count": 6,
+          "mcq_count": 12,
+          "quiz_count": 18,
+          "audio_duration": 203.97
+        }
+      ]
+    }
+  ]
+}

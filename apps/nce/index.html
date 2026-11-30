@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新概念英语学习系统</title>
+  <link rel="stylesheet" href="css/style.css?v=20261130">
+  <link rel="stylesheet" href="css/nce.css?v=20261130">
+</head>
+<body class="nce-body">
+  <div class="app">
+    <header class="nce-header">
+      <div class="nce-brand">
+        <h1>📘 新概念英语学习系统</h1>
+        <span class="nce-points-pill" id="ncePointsPill">⭐ 0 积分</span>
+      </div>
+
+      <nav class="nce-nav" id="nceTopNav">
+        <button class="btn btn-secondary btn-sm nce-nav-desktop-only" data-nav="home">首页</button>
+        <button class="btn btn-secondary btn-sm nce-nav-desktop-only" data-nav="courses">课程学习</button>
+        <button class="btn btn-secondary btn-sm nce-nav-desktop-only" data-nav="vocab">单词特训</button>
+        <button class="btn btn-secondary btn-sm nce-nav-desktop-only" data-nav="grammar">语法专项</button>
+        <button class="btn btn-secondary btn-sm nce-nav-desktop-only" data-nav="records">学习记录</button>
+
+        <div class="nce-toolbar">
+          <button class="btn btn-secondary btn-sm" id="nceFontDec" title="缩小字体">A-</button>
+          <button class="btn btn-secondary btn-sm" id="nceFontInc" title="放大字体">A+</button>
+          <button class="btn btn-secondary btn-sm" id="nceThemeToggle" title="切换米色/黑色">🌙 黑色</button>
+          <a class="btn btn-secondary btn-sm" href="../yingchun/?db=y2" style="text-decoration:none;">迎春杯</a>
+          <a class="btn btn-secondary btn-sm" href="../gaosi/" style="text-decoration:none;">高思</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="app">
+      <div class="card"><p>正在加载新概念英语课程数据...</p></div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="nce-mobile-nav" id="nceMobileNav">
+    <button data-nav="home"><span class="ico">🏠</span><span>首页</span></button>
+    <button data-nav="courses"><span class="ico">📖</span><span>课程</span></button>
+    <button data-nav="vocab"><span class="ico">🔤</span><span>单词</span></button>
+    <button data-nav="grammar"><span class="ico">🧩</span><span>语法</span></button>
+    <button data-nav="records"><span class="ico">📊</span><span>记录</span></button>
+  </nav>
+
+  <!-- Image viewer modal -->
+  <div class="img-viewer-overlay" id="imgViewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;justify-content:center;align-items:center;">
+    <img id="imgViewerImg" src="" alt="课文插图" style="max-width:92vw;max-height:90vh;background:#fff;border-radius:8px;">
+  </div>
+
+  <script type="module" src="js/nce_app.js?v=20261130"></script>
+</body>
+</html>
