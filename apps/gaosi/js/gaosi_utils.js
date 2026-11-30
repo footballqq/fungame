@@ -11,7 +11,7 @@ export function getImgRoot() {
   }
   try {
     if (typeof location !== 'undefined' && location.hostname.endsWith('.pages.dev')) {
-      return 'https://r2-secure-gateway.qdigest.workers.dev';
+      return 'https://pub-bdfae4d0af3a482494691abe07411e09.r2.dev';
     }
   } catch {}
   return '';
