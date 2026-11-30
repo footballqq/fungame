@@ -270,3 +270,46 @@ def test_calculus_integrated_in_concepts():
     assert os.path.isfile(target_html), f"微积分入口文件必须实际存在: {target_html}"
 
 
+def test_gaosi_integrated_next_to_yingchun():
+    """验证高思导引题库练习成功接入数学概念专区并紧邻迎春杯题库卡片"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+
+    yingchun_link = soup.find("a", href="apps/yingchun/index.html?db=y2")
+    gaosi_link = soup.find("a", href="https://circlecal.pages.dev/apps/gaosi/")
+    assert yingchun_link is not None, "必须包含迎春杯题库入口"
+    assert gaosi_link is not None, "必须包含高思导引题库入口 https://circlecal.pages.dev/apps/gaosi/"
+
+    yingchun_card = yingchun_link.find_parent("div", class_="game-card")
+    gaosi_card = gaosi_link.find_parent("div", class_="game-card")
+    assert yingchun_card is not None and gaosi_card is not None
+    assert gaosi_card.get("data-category") == "concepts", "高思导引题库类别必须为 concepts"
+
+    parent_sec = gaosi_card.find_parent("section", class_="category-section")
+    assert parent_sec is not None
+    assert parent_sec.get("data-section-category") == "concepts"
+
+    sec_cards = parent_sec.find_all("div", class_="game-card")
+    assert sec_cards.index(gaosi_card) == sec_cards.index(yingchun_card) + 1, "高思导引题库卡片应紧邻迎春杯卡片之后"
+
+
+def test_multiturn_integrated_in_olympiad():
+    """验证多次往返行程小大师成功接入奥数谜题专区且实体文件存在"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    mt_link = soup.find("a", href="math/multiturn/index.html")
+    assert mt_link is not None, "必须包含多次往返行程小大师入口 math/multiturn/index.html"
+    mt_card = mt_link.find_parent("div", class_="game-card")
+    assert mt_card is not None
+    assert mt_card.get("data-category") == "olympiad"
+    parent_sec = mt_card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "olympiad"
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "math", "multiturn", "index.html"))
+
+
+
+
