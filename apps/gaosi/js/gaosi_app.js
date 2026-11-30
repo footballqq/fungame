@@ -292,14 +292,48 @@ function bindEvents() {
       const i = arr.indexOf(val);
       if (i >= 0) arr.splice(i, 1);
       else arr.push(val);
-      render();
+      // Theme init (default warm beige 'light', optional 'dark')
+(function initTheme() {
+  const saved = localStorage.getItem('gs_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('gsThemeToggle');
+  if (btn) {
+    btn.textContent = saved === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    btn.onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('gs_theme', next);
+      btn.textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    };
+  }
+})();
+
+render();
     };
   });
 
   document.querySelectorAll('[data-count]').forEach(el => {
     el.onclick = () => {
       setupFilters.count = Number(el.dataset.count);
-      render();
+      // Theme init (default warm beige 'light', optional 'dark')
+(function initTheme() {
+  const saved = localStorage.getItem('gs_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('gsThemeToggle');
+  if (btn) {
+    btn.textContent = saved === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    btn.onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('gs_theme', next);
+      btn.textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    };
+  }
+})();
+
+render();
     };
   });
 
@@ -356,7 +390,24 @@ function bindEvents() {
       practiceState.results[p.id] = { ...graded, userAns };
       practiceState.showSolution = true;
       recordGaosiAnswer(p, userAns, graded.correct);
-      render();
+      // Theme init (default warm beige 'light', optional 'dark')
+(function initTheme() {
+  const saved = localStorage.getItem('gs_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('gsThemeToggle');
+  if (btn) {
+    btn.textContent = saved === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    btn.onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('gs_theme', next);
+      btn.textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    };
+  }
+})();
+
+render();
     };
   }
 
@@ -364,15 +415,66 @@ function bindEvents() {
   if (solBtn) {
     solBtn.onclick = () => {
       practiceState.showSolution = !practiceState.showSolution;
-      render();
+      // Theme init (default warm beige 'light', optional 'dark')
+(function initTheme() {
+  const saved = localStorage.getItem('gs_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('gsThemeToggle');
+  if (btn) {
+    btn.textContent = saved === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    btn.onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('gs_theme', next);
+      btn.textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    };
+  }
+})();
+
+render();
     };
   }
 
   const prevBtn = document.getElementById('prevProbBtn');
-  if (prevBtn) prevBtn.onclick = () => { practiceState.index--; practiceState.showSolution = false; render(); };
+  if (prevBtn) prevBtn.onclick = () => { practiceState.index--; practiceState.showSolution = false; // Theme init (default warm beige 'light', optional 'dark')
+(function initTheme() {
+  const saved = localStorage.getItem('gs_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('gsThemeToggle');
+  if (btn) {
+    btn.textContent = saved === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    btn.onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('gs_theme', next);
+      btn.textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    };
+  }
+})();
+
+render(); };
 
   const nextBtn = document.getElementById('nextProbBtn');
-  if (nextBtn) nextBtn.onclick = () => { practiceState.index++; practiceState.showSolution = false; render(); };
+  if (nextBtn) nextBtn.onclick = () => { practiceState.index++; practiceState.showSolution = false; // Theme init (default warm beige 'light', optional 'dark')
+(function initTheme() {
+  const saved = localStorage.getItem('gs_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('gsThemeToggle');
+  if (btn) {
+    btn.textContent = saved === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    btn.onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('gs_theme', next);
+      btn.textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    };
+  }
+})();
+
+render(); };
 
   document.querySelectorAll('[data-browse-grade]').forEach(el => {
     el.onclick = () => navigate('browse', {
@@ -394,7 +496,24 @@ function bindEvents() {
   document.querySelectorAll('[data-master-id]').forEach(el => {
     el.onclick = () => {
       markWrongMastered(el.dataset.masterId);
-      render();
+      // Theme init (default warm beige 'light', optional 'dark')
+(function initTheme() {
+  const saved = localStorage.getItem('gs_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('gsThemeToggle');
+  if (btn) {
+    btn.textContent = saved === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    btn.onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('gs_theme', next);
+      btn.textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    };
+  }
+})();
+
+render();
     };
   });
 
@@ -449,6 +568,23 @@ function bindEvents() {
   canvas.onpointerdown = e => { drawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); };
   canvas.onpointermove = e => { if (!drawing) return; ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); };
   canvas.onpointerup = () => { drawing = false; };
+})();
+
+// Theme init (default warm beige 'light', optional 'dark')
+(function initTheme() {
+  const saved = localStorage.getItem('gs_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('gsThemeToggle');
+  if (btn) {
+    btn.textContent = saved === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    btn.onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('gs_theme', next);
+      btn.textContent = next === 'dark' ? '☀️ 米色调' : '🌙 黑色调';
+    };
+  }
 })();
 
 render();
