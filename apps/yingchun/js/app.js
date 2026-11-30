@@ -33,7 +33,7 @@ if (!IMG_ROOT) {
     const params = new URLSearchParams(location.search);
     const db = params.get('db');
     const isPages = (location.hostname || '').endsWith('.pages.dev');
-    if (db === 'y2' && isPages) IMG_ROOT = 'https://r2-secure-gateway.qdigest.workers.dev';
+    if (db === 'y2' && isPages) IMG_ROOT = 'https://pub-bdfae4d0af3a482494691abe07411e09.r2.dev';
   } catch {}
 }
 if (IMG_ROOT.endsWith('/')) IMG_ROOT = IMG_ROOT.slice(0, -1);
