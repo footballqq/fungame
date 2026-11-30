@@ -239,7 +239,7 @@ function renderPractice() {
         <div class="gs-solution-box">
           <div style="font-weight:600;margin-bottom:8px;">参考答案与详细解析</div>
           ${hasAnyAns ? `
-            ${hasAutoAns ? `<p style="margin-bottom:8px;"><strong>标准答案：</strong>${p.answer_short}</p>` : ''}
+            ${hasAutoAns ? `<div style="margin-bottom:8px;"><strong>标准答案：</strong><div class="gs-md">${renderRichMarkdown(p.answer_short)}</div></div>` : ''}
             ${p.solution_markdown ? `<div class="gs-md">${renderRichMarkdown(p.solution_markdown)}</div>` : ''}
           ` : `
             <p style="color:var(--text-muted);">本题暂无自动匹配解析，请参考原书第${p.grade}年级第${p.lecture_no}讲答案页（约第 ${(p.answer_book_pages || []).join(', ') || '讲次对应'} 页）。</p>
@@ -282,7 +282,10 @@ async function renderBrowse(params = {}) {
           <h3 style="margin-top:12px;">第${currentLectureObj.lecture_no}讲《${currentLectureObj.title}》</h3>
           ${currentLectureObj.overview ? `<div class="gs-overview">${currentLectureObj.overview}</div>` : ''}
         </div>
-        ${lectureProblems.map(p => `
+        ${lectureProblems.map(p => {
+          const hasAns = Boolean((p.answer_short || '').trim());
+          const hasSol = Boolean((p.solution_markdown || '').trim());
+          return `
           <div style="padding:12px 0;border-bottom:1px solid var(--glass-border);">
             <div style="margin-bottom:6px;">
               <span class="gs-badge">${p.tier} #${p.problem_no}</span>
@@ -290,9 +293,20 @@ async function renderBrowse(params = {}) {
               <span style="color:var(--text-muted);font-size:0.85rem;">${p.id}</span>
             </div>
             <div class="gs-md">${renderRichMarkdown(p.problem_markdown)}</div>
-            ${p.answer_short ? `<div style="margin-top:6px;color:var(--success);font-size:0.9rem;">答案：${p.answer_short}</div>` : ''}
+            <details class="gs-solution-box" style="margin-top:8px;padding:10px 12px;">
+              <summary style="cursor:pointer;font-weight:600;color:var(--accent-hover);">查看答案与解题思路</summary>
+              <div style="margin-top:8px;">
+                ${(hasAns || hasSol) ? `
+                  ${hasAns ? `<div style="margin-bottom:8px;"><strong>标准答案：</strong><div class="gs-md">${renderRichMarkdown(p.answer_short)}</div></div>` : ''}
+                  ${hasSol ? `<div><strong>解题思路：</strong><div class="gs-md">${renderRichMarkdown(p.solution_markdown)}</div></div>` : ''}
+                ` : `
+                  <p style="color:var(--text-muted);">本题暂无自动匹配解析，请参考原书第${p.grade}年级第${p.lecture_no}讲答案页（约第 ${(p.answer_book_pages || []).join(', ') || '讲次对应'} 页）。</p>
+                `}
+              </div>
+            </details>
           </div>
-        `).join('')}
+          `;
+        }).join('')}
       ` : `
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;">
           ${gInfo.lectures.map(l => `
