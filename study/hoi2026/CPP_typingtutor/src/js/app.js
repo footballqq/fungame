@@ -70,6 +70,44 @@
     return html;
   }
 
+  function isFullscreenActive() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  function updateFullscreenButton() {
+    if (!dom.btnFullscreen) return;
+    const active = isFullscreenActive();
+    dom.btnFullscreen.textContent = active ? '↙ 退出全屏' : '⛶ 全屏';
+    dom.btnFullscreen.classList.toggle('btn-primary', active);
+  }
+
+  function toggleFullscreen() {
+    const docEl = document.documentElement;
+    if (!isFullscreenActive()) {
+      const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+      if (typeof req === 'function') {
+        try {
+          const p = req.call(docEl);
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => showToast('当前浏览器限制了全屏，请尝试按 F11 或使用浏览器全屏菜单'));
+          }
+        } catch (_e) {
+          showToast('当前浏览器不支持网页全屏，请尝试按 F11');
+        }
+      } else {
+        showToast('当前浏览器不支持网页全屏，请尝试按 F11');
+      }
+    } else {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (typeof exit === 'function') {
+        try {
+          const p = exit.call(document);
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (_e) {}
+      }
+    }
+  }
+
   function showToast(msg) {
     if (!dom.toast) return;
     dom.toast.textContent = msg;
@@ -102,6 +140,7 @@
     state.track = track === 'nce' && NceData ? 'nce' : 'cpp';
     state.data = Storage.updateSettings({ activeTrack: state.track });
     updateTrackHeaderUI();
+    updateFullscreenButton();
     if (navigateHome !== false) {
       switchView('home');
     }
@@ -140,6 +179,7 @@
   function renderHome() {
     state.data = Storage.loadData();
     updateTrackHeaderUI();
+    updateFullscreenButton();
     const todayKey = Storage.getTodayKey();
     const todaySec = state.data.dailyPracticeSec[todayKey] || 0;
     const levelInfo = Storage.computeLevel(state.data);
@@ -846,6 +886,12 @@
       });
     }
 
+    if (dom.btnFullscreen) {
+      dom.btnFullscreen.addEventListener('click', toggleFullscreen);
+    }
+    document.addEventListener('fullscreenchange', updateFullscreenButton);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+
     dom.btnSoundToggle.addEventListener('click', () => {
       const next = !AudioFX.isEnabled();
       AudioFX.setEnabled(next);
@@ -993,7 +1039,7 @@
     const ids = [
       'brandHome', 'brandLogo', 'brandTitle', 'brandSub',
       'btnTrackCpp', 'btnTrackNce',
-      'btnNavHome', 'btnNavProgress', 'btnNavGuide', 'btnSoundToggle',
+      'btnNavHome', 'btnNavProgress', 'btnNavGuide', 'btnFullscreen', 'btnSoundToggle',
       'viewHome', 'viewLessons', 'viewTrainer', 'viewProgress', 'viewGuide',
       'btnGuideStartBasics', 'btnGuideStartSymbols', 'btnGuideStartBubble',
       'homeLevelName', 'homeLevelTip', 'homeTodayTime', 'homeLastAcc', 'homeCompletedCount', 'homeStarsHint',
@@ -1047,6 +1093,7 @@
       state.track = state.data.settings.activeTrack === 'nce' ? 'nce' : 'cpp';
     }
     updateTrackHeaderUI();
+    updateFullscreenButton();
 
     const initialView = params.get('view');
     if (initialView === 'guide' || initialView === 'progress') {

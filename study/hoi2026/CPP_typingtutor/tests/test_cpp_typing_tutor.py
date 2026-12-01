@@ -42,6 +42,7 @@ def test_html_assets_exist_and_no_disallowed_patterns():
     assert 'id="btnNavGuide"' in html
     assert 'id="btnTrackCpp"' in html
     assert 'id="btnTrackNce"' in html
+    assert 'id="btnFullscreen"' in html
     assert "为什么这么设计" in html
     assert "这个项目适合谁" in html
     assert "如何使用" in html
