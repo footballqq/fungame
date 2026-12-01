@@ -6058,7 +6058,7 @@
       "answer_book_pages": [
         183
       ],
-      "answer_short": "48 个\n\n![](ocr_debug/高思导引竞赛数学导引 5年级/pages/page_197/images/0.jpg)",
+      "answer_short": "48 个\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_197/images/0.jpg)",
       "solution_markdown": "大立方体的每条棱上有 2 个黑色小立方体, 12 条棱共有 \\(2 \\times 12 = 24\\) 个.\n\n除棱上小立方体外, 大立方体每个面上有 4 个黑色小立方体, 6 个面共有 \\(4 \\times 6 = 24\\) 个.\n\n因此, 露在表面的黑色小立方体共有 48 个.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_197/images/0.jpg"
@@ -11604,7 +11604,7 @@
         207,
         208
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 5年级/pages/page_221/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_221/images/0.jpg)",
       "solution_markdown": "先考虑 \\(\\square 7 \\times \\square = \\square \\square \\square \\square\\) ,先将框中填入字母表示数: \\(A7B \\times C = DEFG\\) .\n\n考察个位数字, \\(B \\times C\\) 的个位数字是 \\(G\\) ,它们都只能取2,3,5,7,一一验证可知,只有 \\(5 \\times 3\\) , \\(5 \\times 5\\) 或 \\(5 \\times 7\\) 满足要求,即 \\(G\\) 一定是5, \\(B\\) , \\(C\\) 都是奇数,且至少有一个是5. 分两种情况讨论.\n\n如果 \\(B\\) 不是5,则 \\(C\\) 一定是5. 算式变成 \\(A7B \\times 5 = DEF5\\) ,对 \\(A7B\\) 进行尝试. 如果 \\(B = 3\\) , \\(73 \\times 5 = 365\\) ,则 \\(F = 6\\) ,不满足要求;如果 \\(B = 7\\) , \\(77 \\times 5 = 385\\) ,则 \\(F = 8\\) ,不满足要求. 因此这种情况不成立,即 \\(B\\) 一定是5.\n\n已知 \\(B = 5\\) , \\(A\\) 可能为2,3,5或7, \\(C\\) 可能为3,5或7,一共有 \\(4 \\times 3 = 12\\) 种不同情况,一一尝试,可知只有 \\(775 \\times 3 = 2325\\) 满足要求. 至此,已经能解这道题目了:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_222/images/0.jpg)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_221/images/0.jpg",
@@ -26148,7 +26148,7 @@
       "answer_book_pages": [
         272
       ],
-      "answer_short": "移动的方法如图所示(答案不唯一)\n\n![](ocr_debug/高思导引竞赛数学导引 5年级/pages/page_286/images/1.jpg)",
+      "answer_short": "移动的方法如图所示(答案不唯一)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_286/images/1.jpg)",
       "solution_markdown": "略.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_286/images/1.jpg"
@@ -26446,7 +26446,7 @@
       "answer_book_pages": [
         273
       ],
-      "answer_short": "移动的方法如图所示:\n\n![](ocr_debug/高思导引竞赛数学导引 5年级/pages/page_287/images/0.jpg)",
+      "answer_short": "移动的方法如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_287/images/0.jpg)",
       "solution_markdown": "略.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_287/images/0.jpg"
@@ -27564,7 +27564,7 @@
       "answer_book_pages": [
         278
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 5年级/pages/page_292/images/0.jpg)\n同一个小等边三角形中,其距离不大于1",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_292/images/0.jpg)\n同一个小等边三角形中,其距离不大于1",
       "solution_markdown": "如图所示,我们把三角形分成大小形状都相同的4个部分,每一部分都是边长为1厘米的等边三角形.在每个等边三角形中,任何两点的距离都不大于1厘米.一共要从大三角形中选出5个点,\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_292/images/1.jpg)\n\n分属于4个小三角形.由抽屉原理可知,必有两个点在同一个小三角形中,那么这两个点之间的距离一定不大于1厘米.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 5年级/pages/page_292/images/0.jpg",

@@ -2397,7 +2397,7 @@
         167,
         168
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_182/images/0.jpg)\n## 5 6 种; 4 种",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_182/images/0.jpg)\n## 5 6 种; 4 种",
       "solution_markdown": "(1) ① 如果小王去青岛, 那么他还要从三亚、桂林、杭州中选择一个去旅游, 有 3 种情况, 即: 青岛与三亚, 青岛与桂林, 青岛与杭州;\n\n② 如果小王不去青岛而去第二个城市三亚, 那么他还要从桂林、杭州中选择一个去旅游, 有 2 种情况, 即: 三亚与桂林, 三亚与杭州;\n\n③ 如果小王青岛、三亚都不去, 那么他只能去桂林、杭州, 有 1 种情况.\n\n如下图所示：\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_183/images/0.jpg)\n\n综上所述，小王的选择有 \\(3 + 2 + 1 = 6\\) （种）.\n\n（2）从反面考虑问题，4个城市中选择3个，相当于选出一个城市不去.因此，每个城市都有可能被小王排除而选择其他3个城市游览，因此就有4种不去游览的方案：不去青岛，不去三亚，不去桂林，不去杭州.对应的游览方案自然也有4种了.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_182/images/0.jpg",
@@ -2807,7 +2807,7 @@
       "answer_book_pages": [
         169
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_184/images/4.jpg)\n## 5 5元、6元、7元、8元、9元或10元",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_184/images/4.jpg)\n## 5 5元、6元、7元、8元、9元或10元",
       "solution_markdown": "小李可能卖的钱数有5元，6元，7元，8元，9元以及10元，如下表所示：\n\n<table><tr><td>卖出的小木偶数/(个)</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr><tr><td>卖出的大木偶数/(个)</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>卖的钱数/(元)</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr></table>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_184/images/4.jpg"
@@ -3737,7 +3737,7 @@
       "answer_book_pages": [
         174
       ],
-      "answer_short": "所以这一组的\"?\"处应填的数为 \\(21 + 34 = 55\\)\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/2.jpg)",
+      "answer_short": "所以这一组的\"?\"处应填的数为 \\(21 + 34 = 55\\)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/2.jpg)",
       "solution_markdown": "(1)从一幅图到下一幅图,图中4个图案的位置按顺时针方向旋转一格.所以第4幅图即为第3幅图的图案按顺时针方向旋转一格;\n\n(2)先把手指数换成数字,如下图:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/3.jpg)\n\n从图中发现,每个表格中的三个格子中手指的个数满足下面的关系:右下 \\(+\\) 右上 \\(=\\) 左上;或右下一右上 \\(=\\) 左上,所以在第4幅图中,右下角的手指数应该有 \\(1 + 2 = 3\\) (个).",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/2.jpg",
@@ -3778,7 +3778,7 @@
       "answer_book_pages": [
         174
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/4.jpg)",
       "solution_markdown": "观察图形可知,从第2幅图起,每幅图的直线都是前一幅图的直线顺时针旋转45度得到的.并且,是第几幅图就有几个箭头,每个箭头带2个圆圈.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/4.jpg"
@@ -3819,7 +3819,7 @@
       "answer_book_pages": [
         174
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/5.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/5.jpg)",
       "solution_markdown": "每一行的小人的头都是同样3种形状,身子也都是同样3种形状,腿也都是同样3种形状.所以可以根据缺什么补什么的方法,推断出结果.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/5.jpg"
@@ -4088,7 +4088,7 @@
       "answer_book_pages": [
         175
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/3.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/3.jpg)",
       "solution_markdown": "每个数表左上角的数都比前一个表同一位置上的数大1,所以第4个数表左上角的数是4.\n\n同样地,每个数表右上角的数都比前一个表同一位置上的数大2,所以第4个表右上角的数是11.\n\n并且,每个数表右下角的数是第一行两个数之和,左下角的数是第二列的两个数之积.\n\n所以,第四个数表右下角的数是 \\(4 + 11 = 15\\) ,左下角的数是 \\(15\\times 11 = 165\\)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/3.jpg"
@@ -4128,7 +4128,7 @@
       "answer_book_pages": [
         175
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/4.jpg)",
       "solution_markdown": "每个图形都是上一个相邻的图形沿逆时针方向旋转一格得到的,并且每个方格里的图形也都是按逆时针旋转 \\(90^{\\circ}\\) 得到的.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/4.jpg"
@@ -4168,7 +4168,7 @@
       "answer_book_pages": [
         175
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/5.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/5.jpg)",
       "solution_markdown": "第一组图形中,原来的图形是一个等腰梯形内包含着一个黑球.梯形在变化后剩下右边的一半并且倒过来了,黑球变成了白球,位置并没有发生变化.所以第二组图形中,三角形也变成了一半并且要倒过来,而黑色的图形(具体说应该是个正方形)应该变为白的,位置不变.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/5.jpg"
@@ -4211,7 +4211,7 @@
         175,
         176
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/6.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/6.jpg)",
       "solution_markdown": "观察第1行图形,其形状出现的规律是:三角形,正方形,三角形,正方形,三角形……其花色出现的规律是:全黑,条纹,全白,全黑,条纹……\n\n再观察其余几行,不难猜测出:每行图形都只有2种形状,并且相同形状的图形总是隔一个才会再出现\n\n一次.花色只有3种,并且相同的花色总是会隔两个图形才会再出现一次.如下图:",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/6.jpg"
@@ -4250,7 +4250,7 @@
       "answer_book_pages": [
         176
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/0.jpg)\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/0.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/1.jpg)",
       "solution_markdown": "比较第一个图和第三个图,可以发现 \\(A\\) 就是它们的公共部分,是一条竖线.所以第一个图中剩下的大圆就是 \\(B\\) ,第三个图中剩下的横线就是 \\(D\\) ,进而第二个图中的小圆就代表 \\(C\\) .所以 \\(B*C\\) 是一组同心圆.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/0.jpg",
@@ -4437,7 +4437,7 @@
       "answer_book_pages": [
         176
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/2.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/2.jpg)",
       "solution_markdown": "通过观察,发现这些图形都有一个正方形,且被分成了8块,其中有两个圆圈(第1幅图中两个圆圈重合了)在这8块区域中运动.这两个圆圈都按顺时针方向前进,有一个每次前进一个格子,而另一个每次前进两个格子.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/2.jpg"
@@ -4477,7 +4477,7 @@
       "answer_book_pages": [
         176
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/3.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/3.jpg)",
       "solution_markdown": "每一行的大图形总是同样3种:正方形,正立三角形,倒立三角形.每一行的小图形总是同样2种:一个小圆和一个方块(左右各一个或者都在中间).\n\n此外,第1行中的小图形总在每个大图形的上面部分,第2行中的小图形都在每个大图形的中间部分,第3行的小图形也总在每个大图形的下面部分.由此就能推出最后一个图形.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/3.jpg"
@@ -4593,7 +4593,7 @@
       "answer_book_pages": [
         177
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_192/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_192/images/0.jpg)",
       "solution_markdown": "每个小人都由头发、脑袋、眼睛、嘴巴和脸上的阴影组成. 可以分别来观察它们:\n\n\\(①\\) 脑袋形状以正方形、圆形交替出现,则\"?\"处是圆的.\n\n\\(②\\) 第一个小人有1根头发,第二个小人有2根头发,第三个小人有3根头发……依此类推,第六个小人有6根头发.\n\n\\(③\\) 眼睛是黑方形、白椭圆交替出现,则\"?\"处是白椭圆.\n\n\\(④\\) 嘴巴则是按照\"笑\"、\"一般\"、\"生气\"的形式,3种形状循环出现,则\"?\"处是\"生气\".\n\n\\(⑤\\) 脸上的阴影从左上角开始,顺时针转动,每4次转回原来的位置,则\"?\"处是在右上角.\n\n综上所述,即可得出答案.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_192/images/0.jpg"
@@ -5918,7 +5918,7 @@
         181,
         182
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_196/images/6.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_196/images/6.jpg)",
       "solution_markdown": "方法一:先看个位, \\(\\uparrow +9\\) 的个位数字是2,说\n\n明 \\(\\square = 3\\) , \\(\\square + 9 = 12\\) , 向十位进了 1.\n\n再看十位, \\(\\square + 3 + 1\\) 的个位数字是 5, 说明 \\(\\square = 1\\) , \\(\\square + 3 + 1 = 5\\) , 没有向百位进位.\n\n最后看百位, 由 \\(\\square + 4 = 5\\) 可知, 百位上的 \\(\\square = 1\\) .\n\n方法二: 3 个空格组成的三位数为 \\(552 - 439 = 113\\) .\n\n于是百位上的空格填 1, 十位上的填 1, 个位上的填 3.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_196/images/6.jpg"
@@ -5957,7 +5957,7 @@
       "answer_book_pages": [
         182
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/0.jpg)",
       "solution_markdown": "方法一: 先看个位, 因为 \\(\\square - 9 = 2\\) , 所以空格中填 1, 向十位借了 1.\n\n然后看十位, 个位向十位借了 1, \\(\\square - 1 - 3 = 5\\) , 所以空格中填 9, 没有借位.\n\n最后看百位, \\(\\square - 4 = 5\\) , 所以空格中填 9.\n\n方法二: 3 个空格组成的三位数为 \\(552 + 439 = 991\\) .\n\n于是百位上的空格填 9, 十位上的填 9, 个位上的填 1.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/0.jpg"
@@ -5998,7 +5998,7 @@
       "answer_book_pages": [
         182
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/1.jpg)",
       "solution_markdown": "方法一: 先看个位, \\(\\square + 4\\) 的个位数字是 2, 说明 \\(\\square = 8\\) , \\(\\square + 4 = 12\\) , 向十位进了 1.\n\n再看十位, \\(3 + \\square +1\\) 的个位数字是 4, 说明 \\(\\square = 0\\) , \\(3 + \\square +1 = 4\\) , 没有向百位进位.\n\n最后看百位. 由 \\(\\square + 2 = 6\\) 可知, 百位上的 \\(\\square = 4\\) .\n\n方法二: 把两个加数的十位互相交换, 得到的新竖式仍然成立.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/2.jpg)\n\n此时, 3 个空格组成的三位数为 \\(642 - 234 = 408\\) .\n\n于是百位上的空格填 4, 十位上的填 0, 个位上的填 8.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/3.jpg)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/4.jpg)\n\n方法一: 先看个位, \\(\\square + 8\\) 的个位数字是 2, 则高思学校竞赛数学导引·三年级\n\n个位的 \\(\\square = 4\\) , \\(\\square + 8 = 12\\) , 向十位进了 1.\n\n再看十位, \\(8 + \\square +1\\) 的个位数字是 2, 则十位的 \\(\\square = 3\\) , \\(8 + \\square +1 = 12\\) , 向百位进了 1.\n\n最后看百位, 百位数字加 1 要进位, 只能是 \\(9 + 1 = 10\\) , 所以加数的百位数字为 9.\n\n方法二: 发现百位往千位有进位, 不然不会加出来得一个四位数.\n\n再根据\"两数相加, 至多进 1\", 就可以判断和的千位是 1.\n\n同理, 十位往百位也有进位, 否则加数的百位即使是 9, 也不可能往千位进 1.\n\n由此可知, 百位就是 9 加上进位 1 得 \"10\". 从而得出十位填 3, 个位填 4.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/1.jpg",
@@ -6039,7 +6039,7 @@
       "answer_book_pages": [
         182
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/5.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/5.jpg)",
       "solution_markdown": "(1) 由于两个三位数相加最大为 \\(999 + 999 = 1998\\) , 所以千位上的空格中一定是 1.\n\n再看百位, 两个数字的和最大为 \\(9 + 9 = 18\\) , 而和的前两位是 19, 所以两个加数的百位一定都是 9, 且十位还向百位进了 1.\n\n然后看十位, \\(8 + 5 = 13\\) , 而和的十位是 4, 所以个位向十位进了 1.\n\n第一个加数的个位是 1, 要有\"进位\", 则第二个加数的个位只能是 9.\n\n(2) 两个加数的百位一定不是 0, 和的百位为 2, 所以其百位一定都是 1, 十位没有往百位进 1. 十位没有往百位进 1, 则个位也没有往十位进 1, 否则十位上 \\(6 + 3 + 1 = 10\\) , 就会向百位进 1. 个位上没有往十位进 1, 所以第二个加数的个位一定是 0, 和的个位为 9.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/5.jpg"
@@ -6082,7 +6082,7 @@
         182,
         183
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/6.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/6.jpg)",
       "solution_markdown": "方法一: 先看个位, 因为 \\(9 - \\square = 1\\) , 所以空格中填 8, 没有借位.\n\n再看十位, \\(\\square +10 - 9 = 1\\) , 所以空格中填 0, 向百位借了 1.\n\n然后看百位, 十位向百位借了 1, \\(9 - 1 - \\square = 1\\) , 所以空格中填 7.\n\n最后看千位, \\(\\square - 1 = 1\\) , 所以空格中填 2.\n\n方法二: 把减法转化为加法, 即,\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/0.jpg)\n\n然后从个位开始一位位地往前分析,可以很轻松地得到答案.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_197/images/6.jpg",
@@ -6124,7 +6124,7 @@
       "answer_book_pages": [
         183
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/1.jpg)\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/2.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/1.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/2.jpg)",
       "solution_markdown": "先看个位, \\(7 - 6 = \\square\\) ,所以空格中填1. 再看十位, \\(13 - \\square = 8\\) ,所以空格中填5,向百位借1.\n\n然后看百位, \\(12 - 1 - 6 = \\square\\) ,所以空格中填5,向千位借1.\n\n因为借位最多借1,所以被减数的万位一定是1.\n\n考虑到被减数的百位向千位借了1,所以被减数的前两位一定是10,减数的千位是9.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/1.jpg",
@@ -6165,7 +6165,7 @@
       "answer_book_pages": [
         183
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/3.jpg)\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/3.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/4.jpg)",
       "solution_markdown": "这个竖式包括加法和减法两个部分.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/5.jpg)\n\n首先可以确定前面两个数位的空格:和的千位是1,百位向千位进了1,一个加数的百位是9,和的百位是0,十位向百位进了1,所以十位上的空格中不是0. 那么就只能是9了,且个位向十位进1. 个位要向十位进1,同1相加的只能是9,从而个位上最下面的空格中为0.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/6.jpg)\n\n先来看个位上的空格.由于 \\(10 - \\square = 5\\) ,所以空格中填5. 向十位借1. 观察千位和百位,可以确定百位上的空格中填9,且十位向前借1. 然后观察十位上的空格,可知两个空格中数的和是18,所以这两个空格中的数都只能是9.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/3.jpg",
@@ -6320,7 +6320,7 @@
       "answer_book_pages": [
         183
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/7.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/7.jpg)",
       "solution_markdown": "先看个位, \\(\\square + 3\\) 个位数字是2,说明 \\(\\square = 9\\) , \\(\\square + 3 = 12\\) ,向十位上进了1.\n\n再看十位, \\(3 + \\square + 1\\) 的个位数字是3,说明 \\(\\square = 9\\) , \\(3 + \\square + 1 = 13\\) ,也向百位上进了1.\n\n最后看百位, \\(\\square + 3 + 1 = 5\\) ,所以 \\(\\square = 1\\) .",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/7.jpg"
@@ -6401,7 +6401,7 @@
       "answer_book_pages": [
         184
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/9.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/9.jpg)",
       "solution_markdown": "\\(①\\) 可以看出,在这个竖式中,和的千位一定是1.\n\n根据竖式的十位,我们知道十位一定往百位进1,而且个位也会往十位进1.\n\n因此百位上的两个数字之和等于18,只能是 \\(9 + 9 = 18\\)\n\n最后再看个位,个位要进位,第二个加数只能填9.\n\n(2)发现,百位向千位上进了2. 容易看出,十位往百位最多进2,因此百位上的两个空格中只能都填9,并且十位往百位上一定进2.\n\n再看十位.十位向百位进了2,和刚才类似,个位往十位最多进2,因此第二个加数的十位只能是9,并且个位往十位一定进2.\n\n最后看个位.个位向十位上进了2,那么第二个加数的个位只能是9.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_198/images/9.jpg"
@@ -6441,7 +6441,7 @@
       "answer_book_pages": [
         184
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/0.jpg)\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/0.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/1.jpg)",
       "solution_markdown": "先看个位,个位向十位借位,差的个位应该填4.\n\n然后看十位,个位向十位的0借位,它只能向百位再借位. \\(10\\div 1 - \\square = 9\\) ,即减数的十位是0.\n\n再往后,容易看出差的百位是9,被减数的千位是3.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/0.jpg",
@@ -6483,7 +6483,7 @@
       "answer_book_pages": [
         184
       ],
-      "answer_short": "(1)\n\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/2.jpg)",
+      "answer_short": "(1)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/2.jpg)",
       "solution_markdown": "(1)先看个位,它一定向十位借位. \\(14 - 5 = 9\\) 可知减数的个位应该是5,且易看出百位是1.\n\n再看十位,个位向十位借位,十位向百位也借位,易看出被减数和减数的十位只能是0和9.\n\n(2)易得出被减数的个位是5,而且向十位有借位.\n\n把被减数从左数起的前三位看作一个三位数,减数从左数起的前两位看作一个两位数.\n\n此时,这个三位数减去一个两位数,再减1,结果为0.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/2.jpg"
@@ -6523,7 +6523,7 @@
       "answer_book_pages": [
         184
       ],
-      "answer_short": "满足这个条件的三位数只能为100,两位数只能\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/3.jpg)",
+      "answer_short": "满足这个条件的三位数只能为100,两位数只能\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/3.jpg)",
       "solution_markdown": "方法一:个位的空格显然应该填0. 差的百位是8,只能是 \\(9 - 1 = 8\\) ,而且十位向百位没有借位.\n\n最后看十位,被减数与减数的十位数字之差等于9. 只能是 \\(9 - 0 = 9\\)\n\n方法二:把这个减法竖式变成加法竖式,即\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/4.jpg)\n\n百位上8加上一个数后不进位,因此第二个加数的百位只能是1,剩下的分析进位,很容易得到结果.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/3.jpg",
@@ -6566,7 +6566,7 @@
         184,
         185
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/5.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/5.jpg)",
       "solution_markdown": "这个混合竖式可分为一个减法竖式和一个加法竖式.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/6.jpg)\n\n首先看加法竖式.百位要向千位进位,因此十位要向百位进2,于是和的百位数字是0. 然后看十位,因为十位向百位进2,只能是两个口中的都填9,而且个位向十位进2. 最后看个位,个位要向十位进2,只能是在第三个加数中填9.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/7.jpg)\n\n再看减法竖式.先看个位,个位向十位借1,被减数的个位应该填8.\n\n然后看十位,十位向百位借1, \\(10 + 9 - 1 - \\square = 9\\) ,即减数的十位是9.\n\n再往后,容易看出减数的百位是9,被减数的千位是1,百位是0.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_199/images/5.jpg",
@@ -6687,7 +6687,7 @@
       "answer_book_pages": [
         185
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_200/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_200/images/1.jpg)",
       "solution_markdown": "注意到和的百位数○是十位相加进上来的,所以○一定表示1.\n\n发现十位上只有一个口,而只有当口取9,且个位往十位上进1时,才能满足算式.\n\n所以口表示9,个位向十位进1. 那么△表示的就一定是8了.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_200/images/1.jpg"
@@ -6809,7 +6809,7 @@
         185,
         186
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_200/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_200/images/4.jpg)",
       "solution_markdown": "先看被减数万位,由于空格中最大只能填5,且下面差的万位也是5,因此,被减数万位的空格中应填5.\n\n个位上的减法没有借位,再看十位,两个数的差是2,那么这两个数只能是4和2或者3和1.\n\n这两种情形十位都没有向百位借1.\n\n然后看百位.由于十位没有向百位借1,所以7下面的空格中应填4.\n\n由于每个数字只能填一次,且4已经填过了,所以十位上的两个空格中不可能填4和2,只能填3和1. 剩下最后一个空格中填2.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_200/images/4.jpg"
@@ -7012,7 +7012,7 @@
       "answer_book_pages": [
         187
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/0.jpg)",
       "solution_markdown": "先可以确定千位上的空格中一定填1. 个位上是6,这两个空格有3种填法,如下图:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/1.jpg)\n\n如果是第一种填法,剩下的4个空格中要填的数是0、3、5、9.\n\n那么十位上的空格中只能如下面左图填写,这时剩下2个空格就没法填了.\n\n类似地,第二种填法也不行,于是个位上的两个空格只能是5和9.\n\n剩下的4个空格中要填0、2、3、8. 考虑到个位向十位借1,十位上应该如何右图填写.\n\n于是剩下的空格也不难填出,为8和3.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/2.jpg)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/0.jpg",
@@ -7092,7 +7092,7 @@
       "answer_book_pages": [
         187
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/3.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/3.jpg)",
       "solution_markdown": "先看个位:和的个位是7,而空格中只能填4到9中的数字,所以加数的个位上只能是9和8,同时还要向十位进1. 因为两个加数互换位置,和不变,因此可以假设第一个加数的个位数字为9.\n\n再看百位.由于两个空格中的数的和一定大于4,可知百位一定向千位进1. 从而千位上加数中的空格中只能都填4.\n\n由于两个加数的四个数字都相同,所以第二个加数的百位数字和十位数字必然有一个等于9. 如果第二个加数的百位数字为9,那么第一个加数的百位数字只能是5. 第一个加数和第二个加数仅仅是数字的排列顺序不同,所以第一个数字中也要有8. 这样它就是4589,第二个加数就是4958. 但现在两者相加得9547,和的百位不为4,不合要求. 因此第二个加数的十位数字为9,这样两个加数的百位数字之和就只能是13.\n\n如果第一个加数的十位数字为8,那么两个加数的百位数字必然相同,和不可能是13;如果第一个加数的百位数字为8,那么第二个加数的百位数字为5,这样两个加数为4859和4598,和为9457.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/3.jpg"
@@ -7134,7 +7134,7 @@
         187,
         188
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/4.jpg)",
       "solution_markdown": "因千位 \\(7 > 3\\) ,则两个加数的千位相加要向万位进1. 十位 \\(8 > 2\\) ,则两个加数的十位相加要向百位进1. 又忘 \\(=\\) 下十心,则忘 \\(>\\) 心,那么两个加数的百位相加要向千位进1,所以志 \\(= 5\\) ,即上 \\(+\\) 心 \\(= 5\\) ,又上 \\(>\\) 心,当上 \\(= 5\\) ,心 \\(= 0\\) ,不符,舍去;\n\n或上 \\(= 4\\) ,心 \\(= 1\\) ,此时忘 \\(= 6\\) ,下 \\(= 5\\) ,不符,舍去;\n\n或上 \\(= 3\\) ,心 \\(= 2\\) ,此时忘 \\(= 8\\) ,下 \\(= 6\\) ,那么不 \\(= 4\\) ,安 \\(= 1\\) ,意 \\(= 7\\)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_202/images/4.jpg"
@@ -7856,7 +7856,7 @@
         190,
         191
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_205/images/4.jpg)\n9甲、乙、丙、丁分别有5,6,8,7颗宝石",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_205/images/4.jpg)\n9甲、乙、丙、丁分别有5,6,8,7颗宝石",
       "solution_markdown": "甲在第二天需拿出3颗宝石分别给其他三人每人1颗,则这天结束后四个人的宝石数分别为7,8,6,5;在第三天就轮到乙拿出宝石了,这天结束后,大家的宝石数是:8,5,7,6;以此类推:\n\n<table><tr><td></td><td>甲</td><td>乙</td><td>丙</td><td>丁</td></tr><tr><td>第1天</td><td>10</td><td>7</td><td>5</td><td>4</td></tr><tr><td>第2天</td><td>7</td><td>8</td><td>6</td><td>5</td></tr><tr><td>第3天</td><td>8</td><td>5</td><td>7</td><td>6</td></tr><tr><td>第4天</td><td>5</td><td>6</td><td>8</td><td>7</td></tr><tr><td>第5天</td><td>6</td><td>7</td><td>5</td><td>8</td></tr><tr><td>第6天</td><td>7</td><td>8</td><td>6</td><td>5</td></tr></table>\n\n从第2天开始,每4天组成一个周期,即周期长度是4. 前100天中,除去第1天,还剩99天.\n\n\\(99\\div 4 = 24\\dots 3\\) ,说明经过了24个周期,还有3天多出来.\n\n在一个周期的第3天,四个人各有宝石数为:5、6、8、7,这就是第100天分配完宝石后每个人的宝石数.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_205/images/4.jpg"
@@ -10799,7 +10799,7 @@
       "answer_book_pages": [
         205
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_220/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_220/images/0.jpg)",
       "solution_markdown": "观察发现,第一个图形中有3条边,第二个图形中有4条边,第三个图形中有5条边,第五个图形中有7条边.由此可以断定,第四个未画出的图形有6条边.又每个图形中各个角都相等,已经画出的是正三角形、正四边形、正五边形和正七边形,那么未画出\n\n的就是正六边形.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_220/images/0.jpg"
@@ -11034,7 +11034,7 @@
       "answer_book_pages": [
         206
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_221/images/5.jpg)\n\\(⑨\\) \"金字塔\"有8条棱,5个面;正八面体有12条棱,8个面",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_221/images/5.jpg)\n\\(⑨\\) \"金字塔\"有8条棱,5个面;正八面体有12条棱,8个面",
       "solution_markdown": "把\"金字塔\"与正八面体的棱和面都用数字标号:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_221/images/6.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_221/images/7.jpg)\n\n<center>图2</center>\n\n从图1中看出,\"金字塔\"有8条棱,其中编号为4、7、8的棱不能直接看到;\n\n从图2中看出,\"金字塔\"有5个面,其中编号为3、4、5的面不能直接看到.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_221/images/8.jpg)\n\n<center>图3</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_221/images/9.jpg)\n\n<center>图4</center>\n\n从图3中看出,正八面体有12条棱,其中编号为4、7、8、12的棱不能直接看到;\n\n从图4中看出,正八面体有8个面,其中编号为3、4、7、8的面不能直接看到.\n\n\\(10B\\) 与 \\(D\\) 相对, \\(E\\) 与 \\(A\\) 相对, \\(C\\) 与 \\(F\\) 相对",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_221/images/5.jpg",
@@ -11277,7 +11277,7 @@
         207,
         208
       ],
-      "answer_short": "4可以拼成等腰直角三角形、等腰梯形、平行四边形和长方形\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_222/images/9.jpg)",
+      "answer_short": "4可以拼成等腰直角三角形、等腰梯形、平行四边形和长方形\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_222/images/9.jpg)",
       "solution_markdown": "长方形的长为2,宽为1,那么剪下来的三角形就是直角边长为1的等腰直角三角形.余下的部分就是上底为2,下底为1,高也为1的直角梯形.\n\n把剪下来的三角形的直角边拼接在直角梯形长为1的底边上,得到一个等腰直角三角形,它的直角边长是2,如图1.\n\n把剪下来的三角形的直角边拼接在直角梯形与底边垂直的腰上,得到上底为1,下底为3,高为1的等腰梯形,如图2;底为2高为1的平行四边形,如图3.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_222/images/10.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_222/images/11.jpg)\n\n<center>图2</center>\n\n<center>图3</center>\n\n把剪下来的三角形的斜边拼接在直角梯形的斜腰上,得到原图中长为2宽为1的长方形,如图4.\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_223/images/0.jpg)\n\n<center>图4</center>\n\n因此,一共可以拼出上面的4种图形",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_222/images/9.jpg",
@@ -11761,7 +11761,7 @@
         210,
         211
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_225/images/4.jpg)\n318",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_225/images/4.jpg)\n318",
       "solution_markdown": "在骰子中有6个面,每个面周围都有4个面与它相邻,另一个面与它相对.\n\n易看出,点数为5的面与点数为1、2、3、6的面都相邻.因此与它相对的面上一定是点数4.\n\n发现点数为2的面与点数为1、3的面都相邻,而它又不能和点数为4或5的面相对,因此与点数为2的面相对的只能是点数为6的面,那么剩下的点数为1和3的两个面自然就是另一组对面了.\n\n综上所述,得点数为4的面与点数为5的面相对,点数为2的面与点数为6的面相对,点数为1的面与点数为3的面相对.\n\n因此原图中五颗骰子的底面的点数分别是:4、6、3、1、4,它们的和就是 \\(4 + 6 + 3 + 1 + 4 = 18\\)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_225/images/4.jpg"
@@ -11802,7 +11802,7 @@
       "answer_book_pages": [
         211
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_226/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_226/images/0.jpg)",
       "solution_markdown": "仔细观察正方体中各面上数字的位置,可以发现展开图中数字6的左边区域一定标有数字4,而且是向左横写的;6的下面区域标有数字2,而且是倒写的;数字2的右侧区域标有数字1,与2同方向,也是倒写的;则可以按此方法填出余下两个区域中的数.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_226/images/0.jpg"
@@ -11917,7 +11917,7 @@
       "answer_book_pages": [
         211
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_226/images/1.jpg)\n8(1)长方形,18个;(2)正三角形,18个",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_226/images/1.jpg)\n8(1)长方形,18个;(2)正三角形,18个",
       "solution_markdown": "(1)MEFN是长方形,即这时切开的面是长方形.\n\n发现破坏了顶层的中间一排,中间层和底层的前面一排小正方体,共计 \\(3\\times 3 = 9\\) (个).\n\n所以,此时还剩下 \\(27 - 9 = 18\\) (个)完整的小正方体.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_226/images/2.jpg)\n\n(2) \\(AC = AF = FC\\) ,则 \\(\\triangle AFC\\) 是一个正三角形,即这时切开的面是正三角形.\n\n发现破坏了顶层5个,中间层3个,底层1个,共计9个正方体.\n\n所以,此时还剩下 \\(27 - 9 = 18\\) (个完整的小正方体.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_226/images/1.jpg",
@@ -13428,7 +13428,7 @@
       "answer_book_pages": [
         216
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_230/images/13.jpg)\n## 7一样多",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_230/images/13.jpg)\n## 7一样多",
       "solution_markdown": "因为卡莉娅第一次加了半杯水,第二次也加了半杯水,因她最后全部喝完,则她一共喝了一杯水,同时也喝了一杯牛奶,所以她喝的牛奶和水一样多.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_230/images/13.jpg"
@@ -13504,7 +13504,7 @@
       "answer_book_pages": [
         216
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/0.jpg)\n9动1个杯子,即把第2个杯子中的水倒入第5个杯子中",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/0.jpg)\n9动1个杯子,即把第2个杯子中的水倒入第5个杯子中",
       "solution_markdown": "拿起第2个杯子,把它里面的水倒入第5个杯子中,再把它放回原处.这样一来,第2个杯子就是空杯子,而第5个杯子就是盛水的杯子了.因此,我们只需动1个杯子就能达到目的,如图所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/1.jpg)\n\n10同时点燃绳子的两端,1小时后这根绳子刚好烧完",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/0.jpg",
@@ -13578,7 +13578,7 @@
       "answer_book_pages": [
         216
       ],
-      "answer_short": "(1)\n\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/2.jpg)",
+      "answer_short": "(1)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/2.jpg)",
       "solution_markdown": "不难发现,只移动1根火柴棒是不能达到目的的,因此本题的答案就是最少移动2根火柴棒,如下图:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/3.jpg)\n\n3(1)得到的2个正方形一定是大小各一个,拿掉2根火柴棒的方法如下图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/4.jpg)\n\n(2)得到的3个正方形一定是3个小的,移动3根火柴棒的方法如下图所示:",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/2.jpg",
@@ -13622,7 +13622,7 @@
         216,
         217
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/5.jpg)\n## 4不能",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/5.jpg)\n## 4不能",
       "solution_markdown": "把博物馆的每个展厅都标上字母,如图1所示.如果把每个展厅看作顶点,把门看作连结两个顶点的边,就可以得到图2.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/6.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/7.jpg)\n\n<center>图2</center>\n\n图2中有人口、B、C、F四个奇点,是不能一笔画出的.因此游客不能一次不重复地走遍所有的门.\n\n5图形 \\(②③⑤⑥\\) 可以一笔画出;图形 \\(①\\) 最少要画3笔;图形 \\(④\\) 最少要画9笔",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_231/images/5.jpg",
@@ -14065,7 +14065,7 @@
       "answer_book_pages": [
         218
       ],
-      "answer_short": "答案不唯一,如:\n\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_233/images/0.jpg)",
+      "answer_short": "答案不唯一,如:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_233/images/0.jpg)",
       "solution_markdown": "每家都走近路是不可能达到目的的,那么必须有某家绕远,避开另外的路.\n\n如果A户人家走近路,那么修路的方法就如下图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_233/images/1.jpg)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_233/images/0.jpg",
@@ -14148,7 +14148,7 @@
         218,
         219
       ],
-      "answer_short": "移动火柴棒的方法如下图所示:\n\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_233/images/3.jpg)",
+      "answer_short": "移动火柴棒的方法如下图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_233/images/3.jpg)",
       "solution_markdown": "只移动4根火柴棒,显然不能摆成两个边长为4根火柴棒的正方形,也不容易摆成边长为2根或1根火柴棒的正方形,就只有从边长为3根火柴棒的正方形入手考虑。",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_233/images/3.jpg"
@@ -14189,7 +14189,7 @@
       "answer_book_pages": [
         219
       ],
-      "answer_short": "4条线段的画法如下图所示,图中有两个奇点,可以一笔画成。\n\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/0.jpg)",
+      "answer_short": "4条线段的画法如下图所示,图中有两个奇点,可以一笔画成。\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/0.jpg)",
       "solution_markdown": "这4条线段中,如果有3条横线段,那么显然不能一笔画成。类似地,如果有3条竖线段,也不能一笔画成。因此这4条线段中横线段最多2条,竖线段也最多2条。\n\n如果4条线段能把这9个点串联起来,且其中恰有2条横线段,那么这9个点中一定有3个点不在这2条横线段上,它们又不能同时出现在另外2条线段上,这就出现了矛盾。\n\n类似地,如果恰有2条竖线段,也会出现矛盾。\n\n因此这4条线段中最多只有1条横线段和1条竖线段,而余下的2条线段一定是斜线段。",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/0.jpg"
@@ -14229,7 +14229,7 @@
       "answer_book_pages": [
         219
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/1.jpg)",
       "solution_markdown": "由于皇后可以沿横线、竖线、斜线吃子,那么每条横线、竖线、斜线上最多只能放1个皇后。\n\n要在 \\(4 \\times 4\\) 的棋盘中放入4个皇后,就必须在每行、每列都放1个皇后。\n\n\\(①\\) 如果第一行中的皇后在左上角,如图1所示。那么无论第二行的皇后放在什么位置,都不能同时摆下4个皇后,使它们不能相互吃子,如图2和图3所示。\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/2.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/3.jpg)\n\n<center>图2</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/4.jpg)\n\n<center>图3</center>\n\n\\(②\\) 如果第一行的皇后位于第二列,如图4所示。那么第二行的皇后就只能摆在第四列,如图5所示。此时第三行与第四行的皇后也只有1种摆法,如图6所示。\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/5.jpg)\n\n<center>图4</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/6.jpg)\n\n<center>图5</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/7.jpg)\n\n<center>图6</center>\n\n由于对称性,因此还有一个答案,如图7:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/8.jpg)\n\n<center>图7</center>\n\n\\(⑤\\) 实际上,客人花费的27元中包含了服务员藏的2元,这2元可以看作是给服务员的小费。\n\n也就是说,客人的消费有两部分,一部分25元的真实消费,另一部分则是由服务员私自藏起来的\"小费\"2元,而 \\(2 + 25 = 27\\) (元)——这就是3个人的总消费。把这27元加上最后找给他们的3元钱,正好是30元。",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_234/images/1.jpg",
@@ -16452,7 +16452,7 @@
         227,
         228
       ],
-      "answer_short": "14(1)有8种可能的位置,如图;(2)20种\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_242/images/2.jpg)",
+      "answer_short": "14(1)有8种可能的位置,如图;(2)20种\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_242/images/2.jpg)",
       "solution_markdown": "(1)蚂蚁爬了2厘米,也就是2小段,那么自然地,距离黑点2段的点都是可能的位置,而且要达到距离黑点2格的地方,那就需要不走重复的线路.如果走的2段有重复的线路,那么也就是说这两段是一来一回,肯定就回到了出发点.所以不包括出发点,一共有8种可能的位置.\n\n(2)小蚂蚁的第一步可以往上、下、左、右4个方向走.\n\n可以看到黑点、黑线都在整个图形的中间,那么往上或往下最后可能的情况是一样的,左右也是,所以需要考虑的只是第一步往上和往左的情况就可以了.\n\n\\(①\\) 若第一步往上,列出相应的树形图:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_242/images/3.jpg)\n\n\\(②\\) 若第一步往左,列出相应的树形图:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_243/images/0.jpg)\n\n开始时第一步往上或往左走的情况一共有10种,那么往下和往右的情况也一共有10种.\n\n所以总共就有 \\(10\\times 2 = 20\\) (种)走法.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_242/images/2.jpg",
@@ -18029,7 +18029,7 @@
       "answer_book_pages": [
         236
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_251/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_251/images/0.jpg)",
       "solution_markdown": "首先考虑乘积结果的个位数字为1,乘数为9,则可以推出被乘数的个位数字应该为9.\n\n根据乘积十位数字0,考虑进位,则被乘数十位数字与乘数9的乘积个位数字为2,则可以判断被乘数十位数字应该为8.\n\n依此类推,可以得到算式各个空格相应数字.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_251/images/0.jpg"
@@ -18067,7 +18067,7 @@
       "answer_book_pages": [
         236
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_251/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_251/images/1.jpg)",
       "solution_markdown": "首先考虑乘积结果的个位数字为6,乘数为7,则可以推出被乘数的个位数字为8.\n\n然后考虑进位,根据被乘数十位数字为6,可以推出乘积结果的十位数字为7.\n\n同理,进一步考虑进位,可以推出被乘数的百位数字为5.\n\n在考虑被乘数的万位数字与乘数相乘的结果时,注意到千位向万位的进位为5,又考虑到乘积结果十万位的数字为3,则被乘数万位数字只能是4.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_251/images/1.jpg"
@@ -18189,7 +18189,7 @@
         236,
         237
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_251/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_251/images/4.jpg)",
       "solution_markdown": "由乘数的个位数字6与被乘数相乘所得积的个位数字为0,得被乘数的个位数字只能为0或5.\n\n又由乘数的十位数字与被乘数相乘所得积的个位数字为5,则被乘数的个位数字只能是5,乘数十位数字应该为奇数.\n\n考虑到计算的进位,可以判断被乘数百位数字只能是2.\n\n考虑到两条横线之间的加法计算所得到的结果首位为8且没有进位,又由于乘数的十位数字只能是\n\n奇数,故可判断乘数的十位数字应该为3.\n\n这样,便可以计算出剩余空格的数字.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_251/images/4.jpg"
@@ -18269,7 +18269,7 @@
       "answer_book_pages": [
         237
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/1.jpg)",
       "solution_markdown": "已知除数为9,商为87,可得被除数为 \\(87\\times 9 =\\) 783.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/1.jpg"
@@ -18307,7 +18307,7 @@
       "answer_book_pages": [
         237
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/2.jpg)\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/3.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/2.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/3.jpg)",
       "solution_markdown": "由商的十位数字为8,且除数为一位数,则其乘积就应是被除数下面一行以5开头的两位数.所以,除数只能为7.\n\n又因为除数与商的个位数字的乘积为以3开头的两位数,则商的个位数字只能为5.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/2.jpg",
@@ -18349,7 +18349,7 @@
       "answer_book_pages": [
         237
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/4.jpg)\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/5.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/4.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/5.jpg)",
       "solution_markdown": "因除数为27,商的十位数字与除数的乘积的个位数字为5,则商的十位数字只能是5.\n\n又商的个位数字与除数的乘积的个位数字为1,则商的个位数字只能是3.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/4.jpg",
@@ -18388,7 +18388,7 @@
       "answer_book_pages": [
         237
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/6.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/6.jpg)",
       "solution_markdown": "因一位数的除数与商的个位数字乘积为十位数字是5的两位数,而这样的乘积只有 \\(7\\times 8 = 56\\) 和 \\(6\\times 9 = 54\\) 这2种.\n\n根据除数与商的百位数字和十位数字的乘积均为一位数,则商的百位数字和十位数字均为1.\n\n如果除数为6、7或8,无论怎么填都不满足题意.所以,除数只能是9,商的个位数字是6.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/6.jpg"
@@ -18429,7 +18429,7 @@
       "answer_book_pages": [
         237
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/7.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/7.jpg)",
       "solution_markdown": "首先,乘数与被乘数的个位数字7的乘积的个位数字为1,可以判断乘数应该为3.\n\n根据乘积结果从个位向前推断,被乘数的十位数字应该为5.\n\n再根据被乘数的百位数字8及进位1,可以推得乘积的百位数字为5.\n\n依此类推,可以得到算式各个空格中相应数字.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/7.jpg"
@@ -18467,7 +18467,7 @@
       "answer_book_pages": [
         237
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/8.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/8.jpg)",
       "solution_markdown": "从被乘数和乘积的首位数字可以看出,被乘数的首位数字9与乘数的乘积(考虑到进位的情况),应该在 \\(50\\sim 70\\) 之间,所以乘数有可能是6或7.\n\n如果乘数为6,在考虑最大进位的情况下,也并不能使乘数与被乘数首位的乘积结果达到60,故不满足题意.所以乘数只能为7,依次可推断出各个空格的数字.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/8.jpg"
@@ -18510,7 +18510,7 @@
         237,
         238
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/9.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/9.jpg)",
       "solution_markdown": "由乘积的个位数字为8,可推断出乘数的个位\n\n数字与被乘数乘积的个位数字也是8.\n\n再由被乘数的个位数字为7,可以判断乘数的个位数字应该为4.\n\n根据乘数的个位数字4与被乘数的乘积为两位数得,被乘数的十位数字应该为1.\n\n乘数的十位数字与被乘数17的乘积为三位数,故只能是6、7、8或9.\n\n根据乘积最后结果中的百位数字是0,可以看出只有6满足条件.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_252/images/9.jpg"
@@ -18549,7 +18549,7 @@
       "answer_book_pages": [
         238
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_253/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_253/images/0.jpg)",
       "solution_markdown": "根据乘数的个位数字与乘积的个位数字,可以判断出被乘数的个位数字只能是0或5.\n\n但根据乘数的百位数字与被乘数的乘积结果来看,被乘数的个位数字只能是5.\n\n由乘数的个位数字2与百位数字3乘以被乘数所得乘积的位数不同,可以推断出被乘数的百位数字只能是4,由此便可以确定两条横线之间第一行和第三行的各空格中的数字.\n\n乘数的十位数字与被乘数的乘积为四位数,首位是3,则乘数的十位数字只能是8或9.\n\n根据算式最后乘积的十位数字加和,可以看出9不符合题意,所以乘数的十位数字为8.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_253/images/0.jpg"
@@ -18706,7 +18706,7 @@
       "answer_book_pages": [
         239
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/0.jpg)",
       "solution_markdown": "因除数的十位数字为6,且除数与商的第一位数字的乘积为两位数,则商的第一位数字只能为1.\n\n又被除数的后两位数字一起落在下一步进行运算,说明被除数的第三位数字与第一步运算的余数组成的数比除数小,不能运算,所以商的第二位数字应该为0.\n\n再由被除数的最后一位数字为7,且算式最后的余数为1,则商的最后一位数字9与除数相乘的个位数字应该为6,所以除数的个位数字就只能是4.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/0.jpg"
@@ -18744,7 +18744,7 @@
       "answer_book_pages": [
         239
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/1.jpg)",
       "solution_markdown": "观察算式,可以看出商的十位数字2与除数相乘所得乘积为三位数,而商的个位数字与除数相乘所得乘积为两位数,则可以判断商的个位数字一定为1.\n\n由商的个位数字与除数的乘积可以看出除数的十位数字为7.\n\n商的十位数字与除数的乘积的个位数字为6,则\n\n除数的个位数字只能是3或8,两种情况均满足题意.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/1.jpg"
@@ -18784,7 +18784,7 @@
       "answer_book_pages": [
         239
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/2.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/2.jpg)",
       "solution_markdown": "因商的最后一位数字2与一位数的除数的乘积是两位数,而商的前两位数字与除数的乘积都只是一位数,所以可以判断商的前两位数字都为1,那么除数应该为9,否则运算均不正确.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/2.jpg"
@@ -18822,7 +18822,7 @@
       "answer_book_pages": [
         239
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/3.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/3.jpg)",
       "solution_markdown": "因除数与商的第一位数字的乘积为三位数,而与第二位数字8的乘积是两位数,则可以推断商的第一位数字为9,且除数只能是12.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/3.jpg"
@@ -18901,7 +18901,7 @@
       "answer_book_pages": [
         240
       ],
-      "answer_short": "算式可表示如下:\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/4.jpg)",
+      "answer_short": "算式可表示如下:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/4.jpg)",
       "solution_markdown": "算式中除数与商第一个数字的乘积, 可以看到\"喝\" \\(\\times\\) \"喝\"的个位数字应该为\"喝\", 这样的数字只能是 1、5 或 6, 由于乘积为两位数, 所以将 1 排除.\n\n如果数字\"喝\"为 5, 则\"请喝\"便为 25, 则\"上好\"就只能为 26、27、28 或 29, 因为这一步的运算的余数为\"上\", 即只能为 2, 所以\"上好\"就应该是 27, \"好\"为数字 7, 这样, 最后算式的余数就为 7, 而除数为 5, 不符合题意.\n\n故除数\"喝\"只能是 6, \"请\"为 3, \"上\"与\"请\"不同, 只能为 4, 由余数也为 4 可以判断出\"好\"为 0. 由最后算式的余数为 0, 可以判断出\"茶\"为 8.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_254/images/4.jpg"
@@ -18944,7 +18944,7 @@
         240,
         241
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/0.jpg)",
       "solution_markdown": "因乘数与被乘数最后一位数字相乘的个位数字为 2, 由于竖式中只包含 1、2、3、4、5、6、8 这 7 个数字, 则这样的组合只有 \\(3 \\times 4\\) 和 \\(4 \\times 8\\) 两种. 用 \\(A\\) 代表乘数, \\(B\\) 代表被乘数的个位数字.\n\n\\(①\\) 如果 \\(A\\) 为 3, \\(B\\) 为 4. 因为乘数 \\(A\\) 与 5、6 或 8 的乘积都会造成进位, 最后结果将不会是三位数, 所以被乘数的百位数字只能是 1, 如下图所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/1.jpg)\n\n还剩下数字 5、6 和 8 对应算式中的三个空格, 可以看到, 无论如何排列, 算式均不成立, 所以 \\(A\\) 为 3, \\(B\\) 为 4 的情况不满足题意.\n\n\\(②\\) 如果 \\(A\\) 为 4, \\(B\\) 为 3. 同理, 被乘数的百位上数字依然只能是 1, 如下图所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/2.jpg)\n\n剩下的数字 5、6 和 8 无论如何排列, 也均不能使算式成立, 此种情况不符合题意.\n\n\\(③\\) 如果 \\(A\\) 为 8, \\(B\\) 为 4. 同理, 被乘数的百位数字只能为 1, 如下图所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/3.jpg)\n\n剩下的数字 3、5 和 6 无论如何排列, 也均不能使算式成立, 此种情况不符合题意.\n\n# 高思学校竞赛数学导引·三年级\n\n\\(④\\) 如果 \\(A\\) 为 4, \\(B\\) 为 8. 同理, 被乘数的百位数字只能为 1, 尝试发现当被乘数的十位数字为 5 时, 算式可以成立, 如下图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/4.jpg)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/5.jpg)\n\n如上图所示, 考虑到整个算式结果的第二位数字为 8, 且前面还有进位, 且 \\(E + F\\) 的进位最多为 1, 则可知式中的 \\(C + D\\) 值只能是 17 或 18, 算式结果的第一位数字为 1.\n\n\\(B\\) 和被乘数相乘得到两根横线中上边的那个数, 而一个一位数和一个三位数相乘最多为 \\(999 \\times 9 = 8991\\) , 所以 \\(C\\) 只能为 8, \\(D\\) 必须为 9, 进而可知 \\(B\\) 也只能为 9, 被乘数的百位数字也为 9.\n\n同时, \\(A\\) 与被乘数的乘积也是一个三位数, 那么 \\(A\\) 只能为 1, 被乘数的个位是 2, 十位数字是 9.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/6.jpg)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/7.jpg)\n\n如上图所示, 被乘数与 \\(A\\) 的乘积是两根横线中上面的那个数, 又十几乘 \\(A\\) 最大为 \\(19 \\times 9 = 171\\) , 所以其乘积的百位数字是 1. 又其乘积的十位数字是 5, 而只有 \\(17 \\times 9 = 153\\) 或 \\(19 \\times 8 = 152\\) 这两种情况.\n\n尝试发现只有后一种情况是成立的.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_255/images/0.jpg",
@@ -18990,7 +18990,7 @@
       "answer_book_pages": [
         241
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/0.jpg)",
       "solution_markdown": "因乘数的个位数字与被乘数的乘积的百位数字为4,而被乘数的十位数字也为4,所以可推出乘数的个位数字只能为9,且被乘数的个位数字只能是5、6、7、8或9.\n\n\\(①\\) 如果被乘数个位数字为5,算式可以部分表示如下:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/1.jpg)\n\n根据整个算式的计算结果的十位数字为4,则要求乘数的十位数字与被乘数的乘积的个位数字为4. 但由于被乘数的个位数字为5,所以该乘积的个位数字只能是0或5,不满足题意,故被乘数个位数字不能是5.\n\n\\(②\\) 如果被乘数个位数字为6,算式可以部分表示如下:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/2.jpg)\n\n同样根据整个算式的计算结果的十位数字为4,则要求乘数的十位数字与被乘数的乘积的个位数字为3,这样的条件无法满足,故被乘数的个位数字不能是6.\n\n\\(③\\) 如果被乘数个位数字为7,算式可以部分表示如下:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/3.jpg)\n\n同样根据整个算式的计算结果的十位数字为4,则要求乘教的十位数字与被乘数的乘积的个位数字为2. 尝试发现,当乘数的十位数字为6时,算式的条件满足.算式可以表示如下:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/4.jpg)\n\n\\(④\\) 对于被乘数个位数字为8或9的情况,根据前面同样的判断方法,可以推断被乘数的个位数字为8或9均不满足题意.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/0.jpg",
@@ -19035,7 +19035,7 @@
       "answer_book_pages": [
         241
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/5.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/5.jpg)",
       "solution_markdown": "除数与商的第一位数字乘积 \\(\\odot \\times \\square = \\triangle \\odot\\) , 可以看出 \\(\\odot\\) 与 \\(\\square\\) 的乘积个位数字为 \\(\\odot\\) , 且由第一步运算的余数可以看出, \\(\\square\\) 一定是小于 \\(\\odot\\) 的.\n\n所以,满足这样条件的 \\(\\odot\\) 与 \\(\\square\\) 的数字组合只有(5,3)和(8,6).\n\n而(5,3)的数字组合并不满足第一步运算的余数要求,则 \\(\\odot\\) 只能为8, \\(\\square\\) 只能为6,那么 \\(\\triangle\\) 为4.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_256/images/5.jpg"
@@ -19157,7 +19157,7 @@
         242,
         243
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_257/images/1.jpg)\n## 81014或1035",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_257/images/1.jpg)\n## 81014或1035",
       "solution_markdown": "根据第一个除法竖式中前两个减法竖式，可知被除数的千位一定是1，且第一个减法竖式的差一定是1，根据“黄金倒三角”，可得被除数的百位是0，商的百位数字和除数的乘积是9. 如下图所示：\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_257/images/2.jpg)\n\n因 \\(9 = 1\\times 9 = 3\\times 3\\) ，又商的个位数字和除数的乘积一个两位数，所以除数只能是3或9.\n\n\\(①\\) 如果除数是3，那么商的百位数字应该是3.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_257/images/3.jpg)\n\n根据第二个除法竖式，知能整除10的数，只有5和2，所以第二个除数只能是5或2，则被除数的个位只能是偶数或5. 又根据第二减法竖式中，把被除数的后两位数字一起落下来，则被除数的十位数字不可能为0，那么只能是1（如果是2或更大的数，就不能满足第一个竖式).\n\n由此推出第一个竖式中商的十位数字也是3，那么商的个位数字与3乘积的十位数字是2，那么商的个位数字是7、8或9，又第二个除数只能是5或2，所以商的个位数字只能是8，则被除数为1014. 算式可以表示如下：\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_257/images/4.jpg)\n\n\\(②\\) 如果除数是9，那么商的百位数字是1，十位数字也是1.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_257/images/5.jpg)\n\n同理根据第二个除法竖式，知第二个除数只能是5或2，那么被除数的个位只能是偶数或5，且被除数的十位数字不可能为0.\n\n\\(①\\) 如果被除数的十位数字是1，那根据第二个除法竖式，得商的个位数字和9的乘积的十位数字是2，那么被除数的个位数字是7，不满足被除数的个位只\n\n能是偶数或5.\n\n\\(②\\) 如果被除数的十位数字是2或更大的数,则第二个除数只能是5,否则不满足第二个竖式情况,那么被除数的个位数字是0或5. 但根据第一个竖式,得被除数的个位数字只能是5,那么商的个位数字是5,被除数的十位数字是3,则被除数为1035.\n\n算式可以表示如下:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_258/images/0.jpg)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_257/images/1.jpg",
@@ -21831,7 +21831,7 @@
       "answer_book_pages": [
         254
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_268/images/3.jpg)\n## 810棵",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_268/images/3.jpg)\n## 810棵",
       "solution_markdown": "每个间隔的长度为4米，水池周长为40米，所以一共有 \\(40\\div 4 = 10\\) （个）间隔.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_269/images/0.jpg)\n\n从示意图上可以发现树的棵数和间隔数一样多，所以10个间隔正好要种10棵树.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_268/images/3.jpg",
@@ -21906,7 +21906,7 @@
       "answer_book_pages": [
         254
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_269/images/1.jpg)\n1036人；28人；20人",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_269/images/1.jpg)\n1036人；28人；20人",
       "solution_markdown": "这是一个 \\(10\\times 10\\) 的方阵，最外面一层正好每边10人，一共有： \\(10\\times 4 - 4 = 40 - 4 = 36\\) （人）.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_269/images/2.jpg)\n\n从上图不难看出，第二层每边都比第一层少2\n\n人，所以四条边一共少了8人，总人数也就等于36一 \\(8 = 28\\) （人）.\n\n由于 \\(10\\times 10\\) 是偶阵，则最里层是 \\(2\\times 2\\) 的方阵，正好4人.再往外数一层，每层人数也应该加8人，再数一层，再加8人.所以从里往外算起的第三层人数为： \\(4 + 8 + 8 = 20\\) （人）.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_269/images/1.jpg",
@@ -25682,7 +25682,7 @@
       "answer_book_pages": [
         269
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_284/images/1.jpg)\n48厘米",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_284/images/1.jpg)\n48厘米",
       "solution_markdown": "将 \\(GF\\) 、 \\(DE\\) 平移到 \\(HJ\\) 、 \\(IJ\\) ,有\n\n\\[AH + GF + ED = AI = BC = 12(\\text{厘米}).\\]\n\n所以图中所有横向的边长度总和是\n\n\\[AH + GF + ED + BC = 12 + 12 = 24(\\text{厘米}).\\]\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_284/images/2.jpg)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_284/images/3.jpg)\n\n竖向的边 \\(AB = 8\\) 厘米, \\(EF = 4\\) 厘米. \\(CD\\) 比 \\(CI\\) 少一段 \\(ID\\) ,从 \\(GH\\) 上平移一段 \\(HK\\) , \\(GH\\) 剩下的一段 \\(GK\\) 等于 \\(EF\\) . 因此,\n\n\\[CD + GH = CD + HK + GK\\] \\[= IC + EF = 12(\\text{厘米}).\\]\n\n所以竖向边的总长为\n\n\\[AB + EF + CD + GH = 8 + 4 + 12 = 24(\\text{厘米}).\\]\n\n综上所述,这个八边形的周长是 \\(24 + 24 = 48\\) (厘米).",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_284/images/1.jpg",
@@ -26500,7 +26500,7 @@
       "answer_book_pages": [
         273
       ],
-      "answer_short": "如下图所示,答案不唯一,符合题意即可.\n\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_288/images/4.jpg)",
+      "answer_short": "如下图所示,答案不唯一,符合题意即可.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_288/images/4.jpg)",
       "solution_markdown": "奇点数为0个或2个的图形可以一笔画出.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_288/images/4.jpg"
@@ -27241,7 +27241,7 @@
         274,
         275
       ],
-      "answer_short": "(1)\n\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_289/images/2.jpg)\n\n(2)\n\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_289/images/3.jpg)\n\n(3)\n\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_289/images/4.jpg)",
+      "answer_short": "(1)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_289/images/2.jpg)\n\n(2)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_289/images/3.jpg)\n\n(3)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_289/images/4.jpg)",
       "solution_markdown": "(1)6棵树种成3行,每行3棵,则一定有重复计算的,即有的树同时属于其中的2行.\n\n(2)改变一棵树的位置,使它变成4行,仍是每行3棵.\n\n(3)把前两问的图形结合起来,在(2)的图中,三角形的底边中点处再种一棵树.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 3年级/pages/page_289/images/2.jpg",

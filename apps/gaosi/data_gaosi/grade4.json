@@ -1198,7 +1198,7 @@
       "answer_book_pages": [
         155
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_170/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_170/images/0.jpg)",
       "solution_markdown": "在数阵图问题中，一般要从已知条件最多的部分入手分析，如图1所示，可发现左边的线上已知两个数，从这里入手就可以求出这条线上的第三个数，依次类推，可得图2中○内的数，进而得题目答案.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_170/images/1.jpg)\n\n<center>图1</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_170/images/0.jpg",
@@ -1239,7 +1239,7 @@
         155,
         156
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_170/images/2.jpg)\n<center>图2</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_170/images/2.jpg)\n<center>图2</center>",
       "solution_markdown": "先看上面的圆圈，4个数的和是15，其中有两个数是5和7，所以剩下两个数的和是 \\(15 - 5 - 7 = 3\\)\n\n可填的数字是1、2、4、6，所以这两个数只能是1和2.\n\n同理，得左边圆圈剩下两个数的和是 \\(15 - 5 - 3 =\\) 7，所以这两个数只能是1和6. 因为两个圆圈共有1，所以必须把1填在中间. 剩下4填在右边圆圈里，正好满足题意.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_170/images/2.jpg"
@@ -1280,7 +1280,7 @@
       "answer_book_pages": [
         156
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/0.jpg)",
       "solution_markdown": "为叙述方便, 将空白圆圈标上字母, 如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/1.jpg)\n\n比较图中两条粗直线, 它们共有 \\(A\\) . 由于两条直线的和相同, 所以除了 \\(A\\) 之外, 剩下的数求和也得相同, 即 \\(7 + B = 9 + 8 = 17\\) , 由此可得 \\(B = 10\\) .\n\n于是公共和为 \\(8 + 10 + 3 = 21\\)\n\n利用公共和即可填出整个数阵图.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/0.jpg",
@@ -1362,7 +1362,7 @@
       "answer_book_pages": [
         156
       ],
-      "answer_short": "答案不唯一, 例如:\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/3.jpg)",
+      "answer_short": "答案不唯一, 例如:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/3.jpg)",
       "solution_markdown": "因 \\(1 + 2 + 3 + 4 + 5 + 6 + 8 = 28\\) , 即所有数的和是 28. 又上下 2 个大粗圆的和正好等于所有数的和, 则公共和 \\(= 28 \\div 2 = 14\\) . 将空白圆圈都标上字母, 如图 1 所示.\n\n\\(①\\) 若 \\(G = 7\\) , 则 \\(E + F = C + D = A + B = 7\\) , 把 7 分成两个数相加, 只能是 \\(1 + 6 = 2 + 5 = 3 + 4 = 7\\) ; 如图 2 所示, 就是一种正确的填法.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/4.jpg)\n\n<center>图 1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/5.jpg)\n\n<center>图 2</center>\n\n\\(②\\) 若 \\(G = 6\\) , 则 \\(C + D = 6\\) , \\(E + F = A + B = 8\\) , 把 8 分成两个数相加, 只能是 \\(1 + 7 = 3 + 5 = 8\\) , 所以 \\(C\\) 、 \\(D\\) 只能是 2 和 4; 如图 3 所示, 就是一种正确的填法.\n\n\\(③\\) 若 \\(G = 5\\) , 则 \\(C + D = 5\\) , \\(E + F = A + B = 9\\) , 把 9 分成两个数相加, 只能是 \\(2 + 7 = 3 + 6 = 9\\) , 所以 \\(C\\) 、 \\(D\\) 只能是 1 和 4; 如图 4 所示, 就是一种正确的填法.\n\n\\(④\\) 若 \\(G = 4\\) , 则 \\(C + D = 4\\) , \\(E + F = A + B = 10\\) , 把 10 分成两个数相加, 只能是 \\(3 + 7 = 4 + 6 = 10\\) , 但与 \\(G = 4\\) 矛盾, 舍去.\n\n\\(⑤\\) 若 \\(G = 3\\) , 则 \\(C + D = 3\\) , \\(E + F = A + B = 11\\) , 把 11 分成两个数相加, 只能是 \\(4 + 7 = 5 + 6 = 11\\) , 所以 \\(C\\) 、 \\(D\\) 只能是 1 和 2; 如图 5 所示, 就是一种正确的填法.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/6.jpg)\n\n<center>图 3</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/7.jpg)\n\n<center>图 4</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/3.jpg",
@@ -1449,7 +1449,7 @@
       "answer_book_pages": [
         157
       ],
-      "answer_short": "7答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_172/images/2.jpg)",
+      "answer_short": "7答案不唯一,例如:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_172/images/2.jpg)",
       "solution_markdown": "在计算3笔划上各数的总和时,中心圆算了3次,其他圆各算1次.因此3倍的公共和等于所有数的和加上中心圆的2倍.\n\n不妨设中心圆为 \\(A\\) ,则上述关系写成算式就是\n\n\\[3\\times \\text{公共和} = \\text{所有数的和} +2\\times A.\\]\n\n又所有数的和为 \\(1 + 2 + \\dots +6 = 21\\) ,公共和 \\(= 9\\) 所以 \\(A = 3\\) .尝试一下就可以得到答案.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_172/images/2.jpg"
@@ -1487,7 +1487,7 @@
       "answer_book_pages": [
         157
       ],
-      "answer_short": "8答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_172/images/3.jpg)",
+      "answer_short": "8答案不唯一,例如:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_172/images/3.jpg)",
       "solution_markdown": "6个数的总和是 \\(1 + 2 + 3 + 4 + 5 + 6 = 21\\)\n\n由题意,左边正方形4个顶点的数之和是13,因此最右边2个数的和是 \\(21 - 13 = 8\\)\n\n同理,最左边2个数的和也是8,所以中间2个数\n\n的和是 \\(21 - 8 - 8 = 5\\)\n\n8要表示成 \\(1\\sim 6\\) 中两数之和只有2种办法:\n\n\\[2 + 6\\) 和 \\(3 + 5\\)\\]\n\n可以把2、6填在左边,3、5填在右边,剩下1和4的和恰好是5,填在中间即可如答案所示.也可根据公有关系,先求中间的2个数,同样能得到答案.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_172/images/3.jpg"
@@ -1608,7 +1608,7 @@
       "answer_book_pages": [
         158
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/0.jpg)",
       "solution_markdown": "利用中心三角形,可先填出4. 接着再借助其他三角形,依次填出每个圆圈内的数字,如图所示:",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/0.jpg"
@@ -1646,7 +1646,7 @@
       "answer_book_pages": [
         158
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/1.jpg)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/2.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/1.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/2.jpg)",
       "solution_markdown": "如图所示,将三个空白 \\(0\\) 分别用字母 \\(A\\) 、 \\(B\\) 和 \\(C\\) 来表示.比较上面和右边的两个和,这两条边上3个数的和相等,而 \\(B\\) 是它们的公共部分,所以\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/3.jpg)\n\n\\(9 + A = 1 + 16 = 17\\) ,则 \\(A = 8\\)\n\n此时最下面一行3个数都已知了,这3个数之和是 \\(7 + 6 + 8 = 21\\) ,即每条边的和都是21. 因此,\n\n\\(C\\) 为 \\(21 - 1 - 7 = 13\\) , \\(B\\) 为 \\(21 - 1 - 16 = 4\\)\n\n如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/1.jpg",
@@ -1688,7 +1688,7 @@
       "answer_book_pages": [
         158
       ],
-      "answer_short": "\\(③\\) 答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/4.jpg)",
+      "answer_short": "\\(③\\) 答案不唯一,例如:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/4.jpg)",
       "solution_markdown": "在对每个小三角形求和的时候,都是一条边一条边地加的.而每条边上都有2个圆,这样一来这2个圆就总是同时被计算到.于是把位于同一边的2个圆配成对,把这12个圆配成6对,如图1所示.想要3个小三角形的和相同,只要这6对圆的和相同即可.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/5.jpg)\n\n<center>图1</center>\n\n方法一:可以利用等差数列的特点进行首尾搭配.如图2所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/6.jpg)\n\n<center>图2</center>\n\n方法二:因 \\(1 + 2 + \\dots +12 = (1 + 12)\\times 12\\div 2 = 78\\) ,要等分成6组,则每组的和是 \\(78\\div 6 = 13\\)\n\n把13分成两个数相加,自然是: \\(1 + 12 = 2 + 11 = 3 + 10 = 4 + 9 = 5 + 8 = 6 + 7 = 13\\)\n\n按上述分组配对的方法,将 \\(1\\sim 12\\) 这12个数一对对地填入图中即可得到答案.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/4.jpg",
@@ -1730,7 +1730,7 @@
       "answer_book_pages": [
         159
       ],
-      "answer_short": "\\(④\\) 答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/7.jpg)",
+      "answer_short": "\\(④\\) 答案不唯一,例如:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/7.jpg)",
       "solution_markdown": "把图1所示的2个粗线长方形相加,正好就是这8个圆的总和,所以公共和的2倍就是 \\(1 + 2 + 3 + \\dots +8 = 36\\) ,那么公共和就等于18.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/0.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/1.jpg)\n\n<center>图3</center>\n\n图1中每个长方形求和时都是把4个圆相加,在加的时候有一些圆总是同时被计算到.\n\n比如图2中两个粗线圆,它们既属于上面的长方形,也属于左侧的长方形,在计算这2个长方形的时候,它们都被计算到了.再利用图形的对称性,不难看出其他圆也都有类似的特点.由此可见,本题的8个圆圈其实都是成双成对的.\n\n根据它们在求和时,总是被同时计算到,将其分为4组,如图3所示,只要这4组圆的和都相同,那么每个长方形的和也就都相同了.\n\n根据等差数列的规律,将 \\(1\\sim 8\\) 前后搭配即可配成和为9的4组,如图4所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/2.jpg)\n\n<center>图4</center>\n\n依照上述配对方法将 \\(1\\sim 8\\) 配对填入,即得答案.\n\n5答案不唯一,例如:",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/7.jpg",
@@ -1774,7 +1774,7 @@
       "answer_book_pages": [
         159
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/3.jpg)\n<center>图1</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/3.jpg)\n<center>图1</center>",
       "solution_markdown": "第一种情形:0在上,2在下,如答案图1所示.此时第二行一定填3和4,第三行自然就是3和2.\n\n第二种情形:2在上,0在下,如答案图2所示.此时第二行还缺5,一定填2和3,而第三行自然就填4和3.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/3.jpg"
@@ -1853,7 +1853,7 @@
       "answer_book_pages": [
         159
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/5.jpg)\n<center>图2</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/5.jpg)\n<center>图2</center>",
       "solution_markdown": "容易看出这6个数中没有数字0.\n\n当最上面一行的中间的数是1时,它的两边不能是2和3,否则,如图1所示,会出现两个3. 因此,另外两个数最小填2、4. 如图2,当第一行依次填2、1、4时,最下面那个数最小是8.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/6.jpg)\n\n<center>图1</center>\n\n当最上面一行中间的数是2时,第二行的两个数至少为3和6,因此最下面那个数最小是9.\n\n同样,当最上面一行中间的数是3,4,·时,最下面那个数都会大于9.\n\n所以,最下面那个数最小是8.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/5.jpg",
@@ -1894,7 +1894,7 @@
         159,
         160
       ],
-      "answer_short": "8答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/7.jpg)",
+      "answer_short": "8答案不唯一,例如:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/7.jpg)",
       "solution_markdown": "如图1所示,将空白圆圈都标上字母,结合图形本身的对称性,不难发现 \\(D\\) 、 \\(E\\) 连的最多,各有6条;而 \\(A\\) 、 \\(B\\) 、 \\(G\\) 、 \\(H\\) 少一些,各有4条; \\(C\\) 、 \\(F\\) 最少,只有3条.连的线段越多意味着能与其相连的数也就越多.\n\n由题意,得1不能与2连,但能与其他6个数 \\((3\\sim 8)\\) 相连;而2不能与1、3连,只能与其他5个数 \\((4\\sim 8)\\) 相连.同理,3、4、5、6、7也都只能与5个数相\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_175/images/0.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_175/images/1.jpg)\n\n<center>图2</center>\n\n连;至于8,它和1一样,能与6个数 \\((1\\sim 6)\\) 相连.由此可见只有1和8才能和其他6个数字相连,必然得填在 \\(D,E\\) 的位置.\n\n由于 \\(D,E\\) 两个位置是对称的,不妨取 \\(D = 1\\) \\(E = 8\\) .由于2不能与1相连,因此 \\(F\\) 只能填2. 同理,7不能与8相连, \\(C\\) 必须填7. 如图2所示.\n\n现在只剩下 \\(A,B,G,H\\) 要填3、4、5、6. 注意到 \\(A,B\\) 相连、 \\(G,H\\) 相连,因此必须把3、4、5、6搭配成允许相连的2对才行.不难看出方法是唯一的,只能是3、5一对,4、6一对.\n\n由对称性,不妨取 \\(A,B\\) 为3、5, \\(G,H\\) 为4、6. 注意 \\(B\\) 不能填3,因此 \\(A = 3\\) , \\(B = 5\\) . \\(G\\) 不能填6,因此 \\(H = 6\\) , \\(G = 4\\) ,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/7.jpg",
@@ -2014,7 +2014,7 @@
       "answer_book_pages": [
         160
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_175/images/3.jpg)\n## 11 最小是9;最大是12",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_175/images/3.jpg)\n## 11 最小是9;最大是12",
       "solution_markdown": "将这3条边的公共和加起来,其中3个顶点各算了2次,其他3个○各算了1次.\n\n用字母 \\(A,B,C\\) 分别表示这三个顶点,则\n\n\\(3\\times\\) 公共和 \\(=\\) 所有数的和 \\(+\\) \\((A + B + C)\\)\n\n由于所有数的和就是 \\(1\\sim 6\\) 的总和21,所以要使公共和尽量小,就要让 \\(A + B + C\\) 尽量小;要使公共和尽量大,就要让 \\(A + B + C\\) 尽量大.\n\n\\(①\\) 要使每条边的和最小,应该将 \\(A,B,C\\) 取为",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_175/images/3.jpg"
@@ -2151,7 +2151,7 @@
       "answer_book_pages": [
         162
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/1.jpg)",
       "solution_markdown": "先看最下面的圆,已经填出的两个数之和是 \\(2 + 5 = 7\\) ,那么另两个数之和是 \\(28 - 7 = 21\\) ,只能写成 \\(10 + 11\\) 或 \\(9 + 12\\) ,但其中10已经填过了,因此只能填9和12.\n\n如果9填在右边,那么右边圆圈中剩下的一个数是 \\(28 - 7 - 8 - 9 = 4\\) ,但4已在上面的圆中,所以这种情况不满足要求,因此9只能填在左边,如图所示:\n\n这时还剩下3,6,11\n\n三个数,稍做计算很容易填出最后的答案",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/1.jpg"
@@ -2191,7 +2191,7 @@
       "answer_book_pages": [
         162
       ],
-      "answer_short": "(也可以先看最右边的圆)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/2.jpg)",
+      "answer_short": "(也可以先看最右边的圆)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/2.jpg)",
       "solution_markdown": "如图,观察图中用虚线标出的两条直线,易得\n\n上面圆圈 \\(+10 =\\) 左边圆圈 \\(+18\\)\n\n因此上面圆圈中的数要比左边圆圈中的数大8.\n\n同理,得上面圆圈中的数比右边圆圈中的数大6,\n\n左边圆圈中的数比右边圆圈中的数小2.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/3.jpg)\n\n比较大圆的3个数和左边这条直线,它们有一个公共的数:左边的圆圈.因此上面和右边的圆圈两数之和等于18. 再由上面圆圈中的数比右边圆圈中的数大6,可知上面圆圈填 \\((18 + 6)\\div 2 = 12\\) ,右边圆圈填6,从而左边圆圈填4,最后得到的填法如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/2.jpg",
@@ -2232,7 +2232,7 @@
       "answer_book_pages": [
         162
       ],
-      "answer_short": "答案不唯一,例如:\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/4.jpg)",
+      "answer_short": "答案不唯一,例如:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/4.jpg)",
       "solution_markdown": "\\(1\\sim 8\\) 这8个数字之和是\n\n\\[1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36.\\]\n\n因正方体上、下两个面上,4个数之和相等,因此每个面上的4个数的和都是 \\(36\\div 2 = 18\\) .则只要找两组和为9的2个数,那这4个数的和就等于18了.\n\n可以把 \\(1\\sim 8\\) 分成4组:\n\n\\[(1,8)、(2,7)、(3,6)、(4,5),\\]\n\n这样只要把每组数填到竖直的四条边上,那么前、后、左、右这4个面上的就和就都等于18了.\n\n要让上面4个数的和等于18,应在每一组中各挑一个数,发现8、2、3、5这4个数的和就等于18. 很明显,剩下的4个数的和也等于18.\n\n所以可以按如答案所示的填法填写这8个数.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/4.jpg"
@@ -2274,7 +2274,7 @@
         162,
         163
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/5.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/5.jpg)",
       "solution_markdown": "如图1,图中用虚线画出的两条直线上的和相等,因此下面直线上的右边圆圈为9.\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/0.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/1.jpg)\n\n<center>图2</center>\n\n如图2,图中用虚线画出的两条直线上的和相等,易得左边直线上的圆圈比右边直线上的圆圈要大3,但是此时还没填的数只有4、8、10、11、12这5个,其中只有8和11相差3,因此左边直线上填11,右边直线上填8. 此时可以算出每条直线上的数的和为26.\n\n那么剩下的数就很容易填出了,最后的结果如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/5.jpg",
@@ -2317,7 +2317,7 @@
       "answer_book_pages": [
         163
       ],
-      "answer_short": "5答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/2.jpg)",
+      "answer_short": "5答案不唯一,例如:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/2.jpg)",
       "solution_markdown": "由题意,得所有圆圈所填数之和为\n\n\\[1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36.\\]\n\n因小正方形4个顶点处数字之和是大正方形4个顶点处数字之和的一半,则小正方形4个顶点处数字之和为12,大正方形4个顶点处数字之和为24.\n\n在 \\(1\\sim 8\\) 中,和为12的四个数只有 \\(1 + 2 + 3 + 6 =\\) 12和 \\(1 + 2 + 4 + 5 = 12\\) 这2种情况,和为24的四个数只有 \\(4 + 5 + 7 + 8 = 24\\) 和 \\(3 + 6 + 7 + 8 = 24\\) 这2种情况,也就是说7和8一定在大正方形的顶点上.把4个三角形顶点数字的和加起来得到总和,发现大正方形的4个顶点各被计算了4次,而小正方形的顶点各被计算了2次,因此这个总和应该等于 \\(24 + 12\\times 2 = 48\\) ,则每个三角形的3个顶点之和是 \\(48\\div 4 = 12\\)\n\n把8随便填入某个大正方形的顶点,由于每个三角形三个顶点之和为12,所以8只能和1、3在一个三角形中,如图所示.这说明小正方形只能填1、2、3、6这4个数字.稍加尝试即可判断,2不能和1相邻.于是就容易得到最后的答案了.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/3.jpg)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/2.jpg",
@@ -2358,7 +2358,7 @@
       "answer_book_pages": [
         163
       ],
-      "answer_short": "6答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/4.jpg)",
+      "answer_short": "6答案不唯一,例如:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/4.jpg)",
       "solution_markdown": "把这6条线的和加在一起,为 \\(23\\times 6 = 138\\) ,此时6只被计算了1次,而其他的8个数都被计算了2次,因此其他的8个数之和为 \\((138 - 6)\\div 2 = 66\\) ,从而这9个数之和等于 \\(66 + 6 = 72\\)\n\n这9个连续的自然数构成一个项数为9的等差数列,那么中间项是 \\(72\\div 9 = 8\\) ,因此这9个数就是\n\n\\[4、5、6、7、8、9、10、11、12.\\]\n\n所有6条直线中有一条直线最特殊,就是最右边的一条直线,只有这条直线上是2个数,而其他直线上都是3个数,于是有 \\(11 + 12 = 23\\) ,因此最右边的直线只能填11和12,如图所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/5.jpg)\n\n图中用虚线标出的这两条直线上的3个数的和都等于23,因此图中除了这两条直线之外剩下的三个圆圈中的数的和等于 \\(72 - 23 - 23 = 26\\) ,那么左上角所填数为 \\(26 - 11 - 6 = 9\\) ,则左下角填8.\n\n此时还有4、5、7、10这4个数没有填,再利用每条直线上的数的和等于23,很容易填出剩下的数来了,最后的结果如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/4.jpg",
@@ -2824,7 +2824,7 @@
       "answer_book_pages": [
         167
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_182/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_182/images/1.jpg)",
       "solution_markdown": "(1)从除法竖式中不难看出,除数与商的个位9的乘积是783,由 \\(783\\div 9 = 87\\) 可知除数是87.\n\n又因为余数为0,所以被除数就是除数与商之积 \\(87\\times 69 = 6003\\) .完整的竖式如答案所示.\n\n(2)从除法竖式中不难看出,除数与商的十位8的乘积是232,由 \\(232\\div 8 = 29\\) 可知除数是29.\n\n又因为余数为0,所以被除数就是除数与商之积 \\(29\\times 85 = 2465\\) .完整的竖式如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_182/images/1.jpg"
@@ -3271,7 +3271,7 @@
       "answer_book_pages": [
         171
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_185/images/7.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_185/images/7.jpg)",
       "solution_markdown": "\\(①\\) 因为“美” \\(\\times\\) “美”的个位仍是“美”，所以“美”代表的数字是5或6.\n\n如果“美”代表的是5，注意到它与“江”相乘时，积的个位仍然是“江”，所以“江”只能是0或5. 然而“江”代表的数字和“美”一定不同，所以“江”一定不是5；同时“江”作为被乘数的首位，它也不能是0，矛盾. 故“美”代表5的情况不可能满足题意. 所以“美”只能等于6，如图1所示：\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_186/images/0.jpg)\n\n<center>图1</center>\n\n\\(②6\\) 与“江”相乘的积的个位是“江”，与“峡”相乘的积的个位是“峡”. 枚举发现“江”、“峡”代表的数字只可能是2、4、8中的某2个.\n\n注意被乘数是以“江”为首位的三位数，它与乘数的十位“江”相乘时得到的乘积是一个三位数，所以“江”不能是4或8，否则乘积一定超过三位数，不满足题意. 这样“江”只能是2，于是“峡”是4、8之一.\n\n若“峡” \\(= 4\\) ，代入竖式，发现被乘数与乘数的百位相乘得 \\(246\\times 4 = 984\\) ，它不是四位数，与题意不符，所以“峡” \\(= 8\\) . 完整竖式如图2所示：\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_186/images/1.jpg)\n\n<center>图2</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_185/images/7.jpg",
@@ -3391,7 +3391,7 @@
         171,
         172
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_186/images/3.jpg)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_186/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_186/images/3.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_186/images/4.jpg)",
       "solution_markdown": "观察竖式可知，第三行 \\(\\square 7\\) 的首位是6或7.\n\n\\(①\\) 如果 \\(\\square 7\\) 的首位为7，那么\n\n\\[77 = 11\\times 7 = 1\\times 77.\\]\n\n若是 \\(11\\times 7\\) ，则除数为11，商的首位为7. 此时考虑除数与商的个位的乘积，得到 \\(11\\times \\square = \\square \\square \\square\\) ，而 \\(11\\times 9 = 99\\) ，即11乘以一个一位数的最大值为99，不可能为三位数，故 \\(11\\times 7\\) 不满足条件.\n\n若是 \\(77\\times 1\\) ，则除数为77，商的首位为1，那么由于第一步减法中百位相减时没有向千位的借位，故被除数的百位数字只可能为8或9，则第四行的三位数 \\(\\square 7\\) 的首位数字只可能为1或2. 最后通过枚举发现，这种情况不可能.\n\n\\(②\\) 如果 \\(\\square 7\\) 的首位为6，由于 \\(67 = 1\\times 67\\) ，所以除数为67. 同样的方法，得到商为 \\(10\\square\\) ，如图所示.\n\n考虑第二步减法 \\(\\square 7\\square - \\square \\square \\square = 7\\) ，知减数的十位为6或7，从枚举商的个位数字可知，4和7满足该条件，从而可能的商的答案为104或107.\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_187/images/0.jpg)\n\n最后代入原竖式检验可得, 商为 104 时, 被除数是 \\(67 \\times 104 + 7 = 6975\\) , 与被除数首位是 7 矛盾. 因此商为 107, 最后答案为 \\(7176 \\div 67 = 107 \\dots 7\\) , 完整竖式如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_186/images/3.jpg",
@@ -3434,7 +3434,7 @@
       "answer_book_pages": [
         172
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_187/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_187/images/1.jpg)",
       "solution_markdown": "竖式的第二步减法比较特殊, 是一个四位数减去一个三位数, 得到一个两位数. 所以只能是\n\n\\[I = 1, P = 0, A = 9.\\]\n\n第一个乘法算式 \\(1CE \\times E = EHC\\) 中, 已知 \\(E\\) 不能取 0, 1, 9, 又 \\(EXE = C\\) , 则 \\(C\\) 能取 4、5、6, 而 \\(C\\) 、 \\(E\\) 不能重复, 即 \\(C \\neq 5\\) 和 \\(C \\neq 6\\) , 则 \\(C\\) 只能是 4, 那么 \\(E = 2\\) 或 8.\n\n因为 \\(148 \\times 8\\) 的结果不是两位数, 所以 \\(E = 2\\) , 则 \\(C = 4\\) , 从而 \\(H = 8\\) , 原算式如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_187/images/2.jpg)\n\n由 \\(10MT - 994 = 42\\) 可推出: \\(M = 3\\) , \\(T = 6\\) , 从而 \\(G = 7\\) . 代入原式, 最后填出如答案所示的竖式.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_187/images/1.jpg",
@@ -3568,7 +3568,7 @@
         173,
         174
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_188/images/4.jpg)\n<center>图6</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_188/images/4.jpg)\n<center>图6</center>",
       "solution_markdown": "(1)一个首位是3的五位数乘以方框内的一位数后得到一个首位是9的五位数.那么方框内的数一定是3,此时的竖式如图1所示,这时剩下8个各不相同的汉字,恰好是1、2、4、5、6、7、8、0各一个.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_188/images/5.jpg)\n\n<center>图1</center>\n\n因为\"强\"乘以3之后没有进位,所以它只能是2、1或0. 不妨先假设\"强\" \\(= 2\\) . 易知,0不是在乘数中,就是在乘积中. 如果0在乘数中,那么显然它不能在末尾. 如果0在十位,如图2所示.\n\n此时有魏 \\(x3 =\\) 股弦.这时还剩下1、4、5、6、7、8. 经试验发现,\"魏\"无论取其中的哪个数字,在竖式中都会出现重复数字.因此0不能在十位上,只能在百位上,那么此时\"章\" \\(= 6\\) ,如图3所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_188/images/6.jpg)\n\n<center>图3</center>\n\n<center>图4</center>\n\n这时只剩下1、4、5、7、8. 易知,\"魏\"不能取1和5,也不能取4(乘积末位和2重复),只能是7或8.\n\n如果\"魏\" \\(= 7\\) ,那么可以确定\"弦\" \\(= 1\\) ,如图4所示,还剩下4、5、8要填在\"赵\"、\"勾\"、\"股\"的位置.经试验发现,无论\"赵\"取4、5、8中的哪个,都会出现重复数字,所以假设不成立.\n\n所以只能\"魏\" \\(= 8\\) ,这时就可以确定\"弦\" \\(= 4\\) ,如\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_189/images/0.jpg)\n\n图5所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_189/images/1.jpg)\n\n<center>图5</center>\n\n剩下1、5、7要填在\"赵\"、\"勾\"、\"股\"的位置.经试验发现,\"赵\"为5、\"股\"为7、\"勾\"为1时恰好满足题意,如答案所示.\n\n(2)已知\"勾股弦\"代表345,所以个位\"魏\"不能是5,那么方框内的数字只能是偶数2、4、6、8中的一个.如果方框内填4,那么\"韩赵魏\"是380,则数字3重复.同样,如果方框内填6,那么\"韩赵魏\"是070,则数字0重复.因此方框中的数字只能是2或8.\n\n\\(①\\) 若方框里填2,那么\"韩赵魏\"是690,竖式如图6所示,此时还剩下1、2、7、8四个数字要分别填在\"九\"、\"章\"、\"三\"、\"强\"的位置.\n\n因为\"九\"乘以2后没有进位,所以\"九\"只能是1或2. 若\"九\"是1,则\"三\"不能取7或8,只能取2. 此时只剩下7和8,对应\"章\"和\"强\".但试算后发现,无论如何都不能满足要求.\n\n若\"九\"是2,因\"章\"乘以2后至多向前进1,那么\"三\"就只能是4或5,此时必定要出现重复数字.\n\n所以方框内不可能填2.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_189/images/2.jpg)\n\n<center>图6</center>\n\n\\(②\\) 若方框里填8,那么\"韩赵魏\"是760,竖式如图7所示.此时还剩下1、2、8、9四个数字要分别填在\"九\"、\"章\"、\"三\"、\"强\"的位置\n\n因为\"九章\"乘以8后没有进位,所以只能是12,剩下的\"三强\"就是98. 经验算正好成立.\n\n此时找到了唯一的解,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_188/images/4.jpg",
@@ -3654,7 +3654,7 @@
         174,
         175
       ],
-      "answer_short": "所以 \\(ABCDEFG = 3562179\\)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_189/images/4.jpg)",
+      "answer_short": "所以 \\(ABCDEFG = 3562179\\)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_189/images/4.jpg)",
       "solution_markdown": "\\(①\\) 观察除法竖式中最后一步的减法运算,即图1中圆圈内的竖式.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_189/images/5.jpg)\n\n<center>图1</center>\n\n由于差是0,所以减数等于被减数,它们的各位数字也必然相等.因此,它们的十位和个位都是3.\n\n\\(②\\) 因除数与商的百位3相乘后得到一个三位数,而与商的个位相乘得到一个四位数,所以商的个位数字大于百位数字,也就是说商的个位大于3.\n\n如果两数相乘的积的个位是3,那么这两个数的个位只能是1和3,或7和9. 由于最后一个减法运算中减数的个位是奇数3,同时商的个位要大于3,因此除数和商的个位只能是7和9.\n\n如果商的个位是7,而除数的个位是9,那么考虑商的个位与除数的乘积.经验算,得到如图2的乘法竖式,这与最后一步减法中减数的后两位不符.\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_190/images/0.jpg)\n\n<center>图2</center>\n\n因此商的个位是9,而除数的个位是7,原式变成如图3所示的竖式.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_190/images/1.jpg)\n\n<center>图3</center>\n\n\\((3)\\) 先考虑除数的百位数字.因除数与商的百位3的积是三位数,且除数的后两位是37,如果除数的百位取3,则除数与商的百位3的乘积: \\(337\\times 3 = 1011\\) 是四位数,与题意不符,因此除数只能是137或237.\n\n如果除数是237,观察上面竖式中圈起的第二个减法运算,可知被减数不小于300,不大于399,所以商的十位只能是1. 此时除数是237,商是319,代入原竖式计算可以发现并不符合,所以除数不可能为237,只能是137. 所以商的十位乘以137等于300多,易知商的十位只能是2,即商是329.\n\n这时就能写出最终的完整竖式,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_189/images/4.jpg",
@@ -3740,7 +3740,7 @@
       "answer_book_pages": [
         176
       ],
-      "answer_short": "<center>图3</center>\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_190/images/5.jpg)",
+      "answer_short": "<center>图3</center>\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_190/images/5.jpg)",
       "solution_markdown": "被乘数和乘数的首位只能是2、5、8中的数,且它们的积没有进位,所以两个数的首位都只能是2.\n\n再看乘数的个位乘以被乘数得到四位数,且这个四位数的首位是2、5或8,所以被乘数的个位只能是9,其余略.完整竖式如答案所示:",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_190/images/5.jpg"
@@ -3780,7 +3780,7 @@
       "answer_book_pages": [
         176
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/0.jpg)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/0.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/1.jpg)",
       "solution_markdown": "已知 \\(W = 0\\) ,观察前三位可知 \\(T = 1\\) , \\(E = 5\\) , \\(I = 2\\) ,那么个位向十位进1,百位向千位进1.\n\n设十位向百位进了 \\(x\\) ,则有\n\n\\[2(H + N) + 1 = 10x + 1,\\]\n\n\\[2(G + O) + 1 + x = 10 + N.\\]\n\n将 \\(x = 1\\) 、2、3逐个代入试验,只有当 \\(x = 3\\) 时有解.此时 \\(G = 3\\) , \\(O = 4\\) , \\(N = 8\\) , \\(H = 7\\) , \\(Y = 6\\)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/0.jpg",
@@ -3821,7 +3821,7 @@
       "answer_book_pages": [
         176
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/2.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/2.jpg)",
       "solution_markdown": "要把一个图形平均分成4部分,可以先把图形平均分成2份,再把平均分成的2份再一分为二即可,如答案第一、第二行的5种分法.\n\n再观察答案第三行前2个图发现,它们都是利用穿过正方形中心的两条直线把正方形分成了4块.\n\n考虑到正方形的对称性,知道正方形是一个旋转对称图形,利用这个特性旋转上面两条直线,发现过正方形中心的两条互相垂直的直线,都可把正方形分成大小、形状都相同的4块.\n\n更一般地,从中心出发向边界连出一条曲线,再把它依次旋转 \\(90^{\\circ}\\) ,同样可以把正方形分成形状、大小都相同的4块,如答案第三行的第3种分法.\n\n从上面的分析可以看出,满足要求的方法实际上有无穷多种.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/2.jpg"
@@ -3864,7 +3864,7 @@
         176,
         177
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/3.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/3.jpg)",
       "solution_markdown": "先考虑纸片无洞的情形.由正方形的对称性可知,经过大正方形中心点的任意一条直线,都可以把纸片分成面积相等的两部分.\n\n再考虑有空洞的情形.如果空洞刚好处于合适的位置,如图1所示,这时就可以利用对称性来分.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/4.jpg)\n\n<center>图1</center>\n\n当空洞处于一般位置的时候,不再具备对称性.因为题目中并没有要求分成的两部分形状相同,所以只需要考虑面积的因素.\n\n如图2所示,如果分割线不通过空洞,正方形纸片被分成本身的面积是相等的两部分,但是其中一部分中有一个正方形空洞,所以这种剪法不行.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/5.jpg)\n\n<center>图2</center>\n\n<center>图3</center>\n\n如图3所示,如果分割线通过空洞,但空洞没有被平分.因为大正方形分成的两部分面积仍然相同,所以各自挖去空洞的一部分后剩下的面积还是不同,这种剪法仍然不行.\n\n从上面这2种剪法可以看出:要使分成的两部分面积相等,这条直线必须把空洞也分成面积相等的两部分,因为空洞的形状也是正方形,同样由对称性,过空洞中心的任意一条直线也可以把空洞分成面积相等的两部分.因此同时经过空洞正方形的中心与大正\n\n方形的中心的直线就可以把以上图形划分为面积相等的两部分, 即过这 2 个中心点的直线.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_191/images/3.jpg",
@@ -3905,7 +3905,7 @@
       "answer_book_pages": [
         177
       ],
-      "answer_short": "12 个\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_192/images/0.jpg)",
+      "answer_short": "12 个\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_192/images/0.jpg)",
       "solution_markdown": "因为六角星的每条边和正三角形的边相等, 所以它突出来的 6 个角都可以用 1 个三角形填满, 如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_192/images/1.jpg)\n\n剩下的中间部分是一个正六边形, 也不难用三角形填满, 如答案所示, 共可数出 12 个三角形可拼成六角星.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_192/images/0.jpg",
@@ -4030,7 +4030,7 @@
         177,
         178
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_192/images/6.jpg)\n<center>图4</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_192/images/6.jpg)\n<center>图4</center>",
       "solution_markdown": "首先数出图形的方格总数为 12, 所以分成的每块图形各含有 \\(12 \\div 3 = 4\\) 个方格.\n\n再考虑 4 个方格数可能构成的图形, 看哪种可以填满原来的图形, 并恰好每块图形都含有一个 \\(\\bigcirc\\) , 注意 \\(\\bigcirc\\) 在每一块中所处的位置可能是不一样的.\n\n用 4 个方格可以组成如图 1 所示的 5 种图形:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_192/images/7.jpg)\n\n<center>图1</center>\n\n再观察原图, 可以发现填入阴影的 3 格应该分属不同的 3 块, 如图 2 所示:\n\n经试验, 可以找到如答案所示的分割方法.\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/0.jpg)\n\n<center>图2</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/1.jpg)\n\n<center>图1</center>\n\n(2)图形(b)不像前面的题目那样有网格帮助划分图形,所以还是自己添加网格.因为一共要分成4块,所以把左边的正方形分成4小格,同时把右边的等腰直角三角形也类似划分,如图2所示:",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_192/images/6.jpg",
@@ -4072,7 +4072,7 @@
       "answer_book_pages": [
         178
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/2.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/2.jpg)",
       "solution_markdown": "原来图形被格线分成了16个相同的小正方形,要沿格线把图形分成4个相同的部分,那么每个部分就都应该由4个小正方形组成,而由4个小正方形组成的图形只有如图1所示的5种:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/3.jpg)\n\n<center>图1</center>\n\n由图1发现,\"一\"、\"田\"、\"T\"或\"L\"4个字形能拼成一个正方形,但又要每个部分都恰好包含A、B、C、D这四个字母,经尝试找到如答案所示的分割方法.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/2.jpg",
@@ -4116,7 +4116,7 @@
       "answer_book_pages": [
         178
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/4.jpg)",
       "solution_markdown": "(1)要把图形(a)分成4块,但此时一共有5个方格,而为了分成4块一样的图形,必须用其总格数除以4. 很自然地把每个方格再细分为4个小方格,则一共有 \\(5\\times 4 = 20\\) 个小方格,因此可分成每块大小为 \\(20\\div 4 = 5\\) 个小方格,如图1所示.\n\n同样考虑5个小方格的可能情况,再联系本图的特点,从左边开始分析,不难得到如答案所示的划分.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/5.jpg)\n\n<center>图2</center>\n\n注意上面的两个三角形格子各为半格,合起来也等于一个方格,所以图形总的大小为6个方格,因此分成的每块的大小都是1格半,显然右下角的三角形格必须与它左边相邻的方格组成一块,这样一来右上角的三角形格必须与它左边相邻的方格组成一块,如图3所示.因此可以把图形按答案所示方式划分.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/4.jpg",
@@ -4160,7 +4160,7 @@
         178,
         179
       ],
-      "answer_short": "(1)\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/6.jpg)\n\n<center>(2) </center>\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/7.jpg)",
+      "answer_short": "(1)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/6.jpg)\n\n<center>(2) </center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/7.jpg)",
       "solution_markdown": "(1)设原来两张正方形纸片的面积都是1,那么最终拼成的大正方形的面积应该等于2.\n\n从原来正方形的边长入手,很难拼成大正方形的边长.除了利用边长计算正方形面积外,也可以利用正方形对角线算出它的面积.而且连结正方形的对角线可以把正方形分成两个相同的等腰直角三角形,所以可以考虑使最终的正方形由两个相同的等腰直角三角形拼成.把图中的两个正方形沿对角线剪开,然后把4个大等腰直角三角形拼成正方形,如答案所示.\n\n(2)同样可以考虑等腰直角三角形,此时要求保\n\n持一个正方形不变,所以把它放入大正方形中,则大正方形的4个角都多出一个等腰直角三角形,正好把另一个正方形剪成4个等腰直角三角形,然后补在空缺处,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_193/images/6.jpg",
@@ -4200,7 +4200,7 @@
       "answer_book_pages": [
         179
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/0.jpg)",
       "solution_markdown": "这个图形是由16个小正方形组成的,那么拼成的正方形只能是 \\(4\\times 4\\) 的方格表形式.\n\n将该图形与正方形对比,可以看出就是要把左边多余的4格补到上方,如图1所示.因为只能分成2块,所以直接剪开是不行的,要在上方补充4格,且剪开后拼过来的一块一定要有 \\(1\\times 4\\) 的部分,如图2所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/1.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/2.jpg)\n\n<center>图2</center>\n\n同时,这个图形有6格长,所以要把左边多余的部分沿阴影格线剪开,如图3所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/3.jpg)\n\n<center>图3</center>\n\n经试验,可以发现如答案所示的方法满足要求.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/0.jpg",
@@ -4243,7 +4243,7 @@
       "answer_book_pages": [
         179
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/4.jpg)",
       "solution_markdown": "(1)要把正六边形ABCDEF分成6个大小、形\n\n状都相同的图形,注意正六边形正好可以分成6个一样的正三角形,由对称性只需连结AO、BO、CO、DO、EO、FO即可,如答案所示.\n\n(2)要把正六边形ABCDEF分成3个大小、形状都相同的四边形,可以考虑把上面划分的6个三角形两两组合,依次得到3个菱形:ABCO、CDEO、EFAO,如答案所示.\n\n(3)要把正六边形分成3个大小、形状都相同的五边形,题(2)已经分出了四边形,只要想办法再多一条边就可以了.注意到条件中给的提示,利用线段PQ把ABCDEF分成了2个相同的部分,这一点既可以认为利用了正六边形的轴对称性,也可以认为利用了中心对称性(旋转对称性).但是轴对称一般用于把一个图形一分为二,所以这里主要考虑旋转对称性.\n\n可以在题(2)图中,把OA、OC、OE三条线段同时旋转,就可以把正六边形分成三个相同的五边形了,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/4.jpg"
@@ -4286,7 +4286,7 @@
         179,
         180
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/5.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/5.jpg)",
       "solution_markdown": "原来图形被格线分成了16个相同的小正方形,要沿格线把图分成4个相同的部分,那么每个部分就都应该由4个小正方形组成.由4个小正方形组成的图形只有如图1所示的5种:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/6.jpg)\n\n<center>图1</center>\n\n图形中最上面的小正方形显然是最特殊的,所以在尝试的时候就从它开始,可得答案中的图形.\n\n这道题还有其他分割方法,如图2所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/7.jpg)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_194/images/5.jpg",
@@ -4327,7 +4327,7 @@
       "answer_book_pages": [
         180
       ],
-      "answer_short": "<center>图2</center>\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/0.jpg)",
+      "answer_short": "<center>图2</center>\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/0.jpg)",
       "solution_markdown": "这个图形一共有24个三角形小格,因此分成的每个图形都包含有 \\(24 \\div 4 = 6\\) 个三角形小格.\n\n由6个小正三角形组成的图形情况很多,可以发现,左下、右下和上方三个角上的格子都只与旁边一格相邻,分割时不妨让这三格分属不同的三块,故最后一块应该在中间的位置,如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/1.jpg)\n\n经试验,可以找到如答案所示的分割法.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/0.jpg",
@@ -4368,7 +4368,7 @@
       "answer_book_pages": [
         180
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/2.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/2.jpg)",
       "solution_markdown": "如图1所示,注意到沿图中虚线剪开以后,原来图形就变成了2个长方形.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/3.jpg)\n\n<center>图1</center>\n\n经计算,这2块都是长为8、宽为4的长方形.要将图形分成完全相同的4块,只需要按同样的分法将每个长方形都分成相同的2块.由于长方形是中心对称图形,所以任何一条过长方形中心的直线都能将它分成相同的2块,如图2给出4种分法.\n\n更一般地,也可以用折线或者曲线将长方形分割为相同的两部分,如答案所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/4.jpg)\n\n<center>图2</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/2.jpg",
@@ -4410,7 +4410,7 @@
       "answer_book_pages": [
         180
       ],
-      "answer_short": "12个\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/5.jpg)",
+      "answer_short": "12个\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/5.jpg)",
       "solution_markdown": "因为边长为7厘米的正方形面积是49平方厘米,而长4厘米、宽1厘米的长方形面积是4平方厘米,由面积关系,最多能裁剪出12张纸条,这些纸条可以横竖交错安排.先横着裁出1张纸条,剩下的竖着裁,可以裁出3张,接着继续横着裁,如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/6.jpg)\n\n于是可以找到如答案所示的裁剪法.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/5.jpg",
@@ -4451,7 +4451,7 @@
         180,
         181
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/7.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/7.jpg)",
       "solution_markdown": "图中A、B、C、D各有4个,那么分割后的4个图形中A、B、C、D各有1个,所以相邻的2个字母如果相同,那么在它们之间一定有一条分割线将这2个字母分开,这2个相同的字母分别属于2个不同的图形.如图1所示,可以在相同的字母之间画出一些分割线.\n\n由于分割后的4个图形是完全相同的,因此可以假设每旋转 \\(90^{\\circ}\\) ,图形就会完全重合.如图2中的正方形是由完全相同的4个图形组成的,把这个正方形旋转 \\(90^{\\circ}\\) 后的分割线和原来的分割线完全重合,每一部分也和原来的每一部分完全重合.这样将图1旋转\n\n后,与原来的分割线重叠的线段也应该是分割线,从而得到了更多的分割线,如图3所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/0.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/1.jpg)\n\n<center>图2</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/2.jpg)\n\n<center>图3</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/3.jpg)\n\n<center>图4</center>\n\n得到这些分割线后就比较好观察哪些字母应该被分在同一个部分中.很容易看出右下角的字母 \\(D\\) 必然和它左边的 \\(C\\) ,以及左上角的 \\(B\\) 相连结,如图4所示.\n\n再次通过旋转还可以得到其他相连结的部分,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_195/images/7.jpg",
@@ -4500,7 +4500,7 @@
       "answer_book_pages": [
         181
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/4.jpg)",
       "solution_markdown": "(1)把一个正方形分割成若干小正方形,很自然可以想到将它按小方格划分,如图1所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/5.jpg)\n\n<center>图1</center>\n\n而这种方法只能把大正方形分成4个、9个、16\n\n个、25个等情况.要把大正方形分成6个小正方形,而这6个小正方形可以有2种不同的大小,所以可以在上述分割方式中将一些小格重新组合为较大的正方形或将一些小格再细分为更小的小正方形.于是将大正方形划分为9小格,再把其中4格组合起来即可,如图2所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/6.jpg)\n\n<center>图2</center>\n\n(2)如果要使得2种小正方形的总个数是7,可将大正方形划分为4小格,再将其中一小格划分成更小的4小格即可,如图3所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/7.jpg)\n\n<center>图(a)</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/8.jpg)\n\n<center>图(b)</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/4.jpg",
@@ -4544,7 +4544,7 @@
         181,
         182
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/9.jpg)\n<center>图(c)</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/9.jpg)\n<center>图(c)</center>",
       "solution_markdown": "首先从面积考虑,两个小正方形的面积分别是9平方厘米和16平方厘米,它们加起来正好等于大正方形的面积25平方厘米.由于边长都是整数厘米,可以先把图形划分,如图1所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/10.jpg)\n\n<center>图1</center>\n\n由于一共只能切割成4部分,所以尽可能将大多数方格保留在一起.\n\n\\(①\\) 不妨将边长为4厘米的正方形保持不动,然后将边长为3厘米的正方形切割成3部分,添加到另一个正方形的边上即可,如图2所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_197/images/0.jpg)\n\n<center>图2</center>\n\n可看出最小的正方形必须剪成宽度为1厘米的一些图形,注意拐角的位置,可得答案如图(a)所示.\n\n\\(②\\) 同样,也可以试图将边长为3厘米的正方形保留下来,而将边长为4厘米的正方形剪成3块,此时注意到剪出的3块必须是宽度为2厘米的图形,可得到答案如图(b)所示.\n\n\\(③\\) 有了以上2种解法,也可以把2个小正方形各分成2块,然后一起拼成大正方形,如答案图(c)所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_196/images/9.jpg",
@@ -4589,7 +4589,7 @@
       "answer_book_pages": [
         182
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_197/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_197/images/1.jpg)",
       "solution_markdown": "图(a)是从一个 \\(4\\times 7\\) 的长方形去掉左上角 \\(1\\times\\) 3的一块,所以总面积等于25.\n\n于是拼成的正方形边长应该等于5,补上格线后将正方形与图(a)重叠如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_197/images/2.jpg)\n\n可以看出就是将上面 \\(3\\times 2\\) 的部分再剪成2块并拼成右边的部分,于是得到的结果如答案所示.\n\n事实上,用不同的重叠办法还可以发现很多其他的分割方法,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_197/images/1.jpg",
@@ -4630,7 +4630,7 @@
         182,
         183
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_197/images/3.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_197/images/3.jpg)",
       "solution_markdown": "首先算出原图形面积.从图1划分可以计算出图形的面积为 \\(2\\times 3\\times 2 + 6\\times (1 + 2 + 1) = 36\\)\n\n而36恰好是6的平方,所以最后拼出的正方形边长应该是6. 所以分割后每一块横竖两个方向的长度都不能大于6,否则就不能放入正方形了.而这个图形的竖直方向长度为12,而12恰好等于两个6相加,所以可以尝试将图形从中间划分开.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_197/images/4.jpg)\n\n<center>图1</center>\n\n考虑到要分成形状大小完全一样的4块,利用图形的对称性,可以得到如答案所示的拼法.\n\n本题分割方法不唯一,如另一种答案如图2所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/0.jpg)\n\n<center>图2</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_197/images/3.jpg",
@@ -4675,7 +4675,7 @@
       "answer_book_pages": [
         183
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/1.jpg)\n<center>11 </center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/1.jpg)\n<center>11 </center>",
       "solution_markdown": "长方形的面积是 \\(4\\times 9 = 36\\) 平方厘米,所以正方形的边长是6厘米.长方形与正方形相比较,长多了3厘米,宽少了2厘米,所以本题主要就是找到一个能够同时去掉3厘米和补齐2厘米的方法.\n\n先考虑将长去掉3厘米,可以从长方形的边上3厘米处剪开,如图1所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/2.jpg)\n\n<center>图1</center>\n\n而宽需要补充2厘米,所以可以剪下2厘米补过去,如图2所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/3.jpg)\n\n<center>图2</center>\n\n最后,找到如答案所示的分割方法.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/1.jpg",
@@ -4715,7 +4715,7 @@
       "answer_book_pages": [
         183
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/4.jpg)",
       "solution_markdown": "由于剪拼过程保持面积不变,那么最后拼成的正方形大小可以直接通过面积计算得出.计算长方形面积 \\(9\\times (12 + 4) = 144\\) ,而 \\(144 = 12\\times 12\\) ,所以正方形的边长等于12. 要拼成正方形,注意到斜线必须和斜线拼在一起,具体拼法如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/4.jpg"
@@ -4753,7 +4753,7 @@
       "answer_book_pages": [
         183
       ],
-      "answer_short": "38厘米\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/5.jpg)",
+      "answer_short": "38厘米\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/5.jpg)",
       "solution_markdown": "大长方形面积是 \\(3\\times 4\\times 7 = 84\\) 平方厘米,而 \\(84 = 1\\times 84 = 2\\times 42 = 3\\times 28 = 4\\times 21 = 6\\times 14 = 7\\times 12\\) ,分别计算周长,发现长为12厘米、宽为7厘米的长方形周长最小.\n\n故拼出的大长方形周长最小是 \\((7 + 12)\\times 2 = 38\\) 厘米.具体拼法如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/5.jpg"
@@ -4793,7 +4793,7 @@
         183,
         184
       ],
-      "answer_short": "8张\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/6.jpg)",
+      "answer_short": "8张\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/6.jpg)",
       "solution_markdown": "问题要求的是最少的纸片数,所以尽可能的先多用大的纸片去试一试.\n\n首先看一下最多能放多少张边长为4的正方形纸片,依次再放入边长为3的、为2的、为1的.\n\n可以看到,边长为5的大正方形里面最多放入一张边长为4的正方形纸片,如图1所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/7.jpg)\n\n<center>图1</center>\n\n<center>图2</center>\n\n再来看剩下的空间, 是一个宽为 1 的折纸条, 只能放入边长为 1 的正方形纸片, 从图 1 中可以看出一共要用 10 张纸片. 但是也可以发现, 宽为 1 的折纸条很长, 而此时只能放入最小的正方形纸片, 如果宽度更大一些, 就可以放入更大的正方形纸片. 这样的话可以发现最大的正方形纸片就只能是边长为 3 的正方形纸片了, 方法如图 2 所示.\n\n剩下部分是一个宽度为 2 的拐角, 应尽可能多地放入边长为 2 的正方形纸片, 方法如答案所示.\n\n此时一共用了 8 张纸片.\n\n而如果边长为 3、4 的正方形纸片都不用, 只用边长为 1、2 的正方形纸片拼出边长为 5 的正方形, 容易发现边长为 2 的正方形纸片最多只能用 4 张, 此时最少要用 13 张纸片. 故最少需要用 8 张纸片.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_198/images/6.jpg",
@@ -4837,7 +4837,7 @@
       "answer_book_pages": [
         184
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/0.jpg)",
       "solution_markdown": "直接数方格数, 整个图形有 32 个小格, 所以分成的每一部分应该有 8 格, 而 8 个小正方形拼成的图形情况十分复杂, 但是可以发现这个图形的形状很像一个倾斜的正方形, 如图 1 所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/1.jpg)\n\n<center>图 1</center>\n\n所以可以尝试用分割正方形的方法解决本题. 正方形可以按照如图 2 所示的方式分割:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/2.jpg)\n\n<center>图 2</center>\n\n对应的, 可以找到如答案所示的 4 种分法.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/0.jpg",
@@ -4877,7 +4877,7 @@
       "answer_book_pages": [
         184
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/3.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/3.jpg)",
       "solution_markdown": "长方形的面积是 \\(25 \\times 16 = 400\\) 平方厘米, 所以正方形的边长是 20 厘米. 因此要把长方形的长剪掉 5 厘米, 同时要将长方形的宽补上 4 厘米.\n\n可以沿着如图所示图形中的虚线剪.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/4.jpg)\n\n要使剪出来的 2 部分能够相互吻合, 横着的虚线长度都要取 5 厘米, 竖着的虚线长度都要取 4 厘米. 所以刚好有 3 根横着的虚线, 4 根竖着的虚线, 如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/3.jpg",
@@ -4920,7 +4920,7 @@
         184,
         185
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/5.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/5.jpg)",
       "solution_markdown": "长方形的长是 49 厘米, 正方形的边长是 35 厘米, 所以阶梯的长度等于 \\(49 - 35 = 14\\) 厘米.\n\n长方形的宽是 25 厘米, 所以阶梯的高度等于 \\(35 - 25 = 10\\) 厘米.\n\n先按照阶梯法剪成 2 块, 如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/6.jpg)\n\n可以看到, 2 块不能拼成正方形, 下面左边多出来了一格, 同时中间也空了一格. 所以把这个小格单独剪下来拼进去. 最后的剪法如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_199/images/5.jpg",
@@ -4963,7 +4963,7 @@
       "answer_book_pages": [
         185
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/0.jpg)",
       "solution_markdown": "先考虑从面积入手. 因为正方形的面积为 25, 所以分割后 7 个形状不同的矩形的面积之和也是 25. 从而这 7 种矩形的面积都不会太大.\n\n面积为 1 的矩形只有 \\(1 \\times 1\\) 的正方形;\n\n面积为 2 的矩形只有 \\(1 \\times 2\\) 的正方形;\n\n面积为 3 的矩形只有 \\(1 \\times 3\\) 的正方形;\n\n面积为 4 的矩形有 \\(1 \\times 4\\) 的长方形和 \\(2 \\times 2\\) 的正方形 2 种;\n\n面积为 5 的矩形只有 \\(1 \\times 5\\) 的正方形;\n\n面积为 6 的矩形只有 \\(2 \\times 3\\) 的长方形 1 种, 因为 \\(1 \\times 6\\) 的长方形不存在.\n\n从前面的分析可见, 7 种形状不同的矩形面积之和最小为 \\(1 + 2 + 3 + 4 + 4 + 5 + 6 = 25\\) , 而题目中所给出的正方形的面积恰好就是 25.\n\n所以正方形可以被分割成以下 7 种形状: \\(1 \\times 1\\) 的正方形, \\(1 \\times 2\\) 的长方形, \\(1 \\times 3\\) 的长方形, \\(1 \\times 4\\) 的长方形, \\(2 \\times 2\\) 的正方形, \\(1 \\times 5\\) 的长方形, \\(2 \\times 3\\) 的长方形. 如答案所示给出 2 种具体切割的方法.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/1.jpg)\n\n<center>图(a)</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/2.jpg)\n\n<center>图(b)</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/0.jpg",
@@ -5005,7 +5005,7 @@
         185,
         186
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/3.jpg)\n<center>图(c)</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/3.jpg)\n<center>图(c)</center>",
       "solution_markdown": "方法一: 先考虑大正方形的边长. 假设小正方形的边长为 1, 则十字架的面积等于 5, 要拼成的大正\n\n方形的面积也等于 5, \\(5 = 2^{2} + 1^{2}\\) , 由勾股定理, 大正方形的边长就等于直角边为 1 和 2 的直角三角形的斜边长. 在边长为 3 的正方形里, 画出这样的大正方形, 如图 1 所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/4.jpg)\n\n<center>图1</center>\n\n从图 1 中可以看出如答案图 (a) 所示的剪法.\n\n方法二: 先在十字架中找到一个直角边为 1 和 2 的直角三角形, 然后用斜边作为大正方形的边, 把大正方形画出来, 如图 2 所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/5.jpg)\n\n<center>图2</center>\n\n把图形补充成 \\(4 \\times 4\\) 的正方形网格, 如图 3 所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/6.jpg)\n\n<center>图3</center>\n\n从图 3 中可以看出如答案图 (b) 所示的剪法.\n\n方法三: 从上面的分析可以看出, 本题的关键就是拼出正方形的边长, 即从原图中取出如下的一条边, 如图 4 所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/7.jpg)\n\n<center>图4</center>\n\n所以也可以用其他的方法从十字架中取出相应的线段, 如答案图 (c) 所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_200/images/3.jpg",
@@ -5050,7 +5050,7 @@
       "answer_book_pages": [
         186
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/0.jpg)",
       "solution_markdown": "图中所给图形的面积为 \\(5 \\times 7 - 2 \\times 3 = 29\\) , \\(29 = 2^{2} + 5^{2}\\) , 根据勾股定理, 是在所给的图形中找到直角边为 2 和 5 的直角三角形, 这种直角三角形的斜边就构成了拼接后正方形的边. 如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/1.jpg)\n\n从右上角开始切出一个直角边为 2 和 5 的直角三角形, 这个直角三角形的斜边就是最终正方形的边, 通过添加辅助线勾勒出正方形的轮廓.\n\n从图中可以很明显地看到第二刀的位置. 最终剪拼的结果如答案所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/2.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/3.jpg)\n\n<center>图2</center>\n\n完全一样的小正方形, 然后把若干个小正方形重新组合成大正方形, 通过重新组合减少正方形的个数, 直至满足要求.\n\n(1)采用\"从少到多\"的构造思路,\n\n\\(12 = 9 + 3 = 4 + 8\\) , 因此它既可以看作在 \\(3 \\times 3\\) 的基础上增加了 3 个正方形, 也可以看做在 \\(2 \\times 2\\) 的基础上增加了 8 个正方形, 如答案图 1 所示.\n\n(2)采用\"从多到少\"的构造思路, \\(12 = 36 - 15 - 3 \\times 3\\) , 在 \\(6 \\times 6\\) 的网格中重新组合了 1 个 \\(4 \\times 4\\) 的正方形和 3 个 \\(2 \\times 2\\) 的正方形, 如答案图 2 所示.\n\n(3)采用\"从多到少\"的构造思路, \\(12 = 64 - 24 - 8 \\times 2 - 3 \\times 4\\) , 在 \\(8 \\times 8\\) 的网格中重新组合了 1 个 \\(5 \\times 5\\) 的正方形, 2 个 \\(3 \\times 3\\) 的正方形和 4 个 \\(2 \\times 2\\) 的正方形, 如答案图 3 所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/4.jpg)\n\n<center>图1</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/0.jpg",
@@ -5092,7 +5092,7 @@
       "answer_book_pages": [
         186
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/5.jpg)\n<center>图2</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/5.jpg)\n<center>图2</center>",
       "solution_markdown": "(1)构造直角边长分别是1和2的5个直角三角形, 它们可以拼成一个大三角形, 如答案图 1 所示.\n\n(2)构造直角边长分别是2和3的13个直角三角形, 它们可以拼成一个大三角形, 如答案图 2 所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_201/images/5.jpg"
@@ -13733,7 +13733,7 @@
       "answer_book_pages": [
         232
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_247/images/0.jpg)\n2A先理发,然后 \\(B\\) ,最后 \\(C\\) ;81分钟",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_247/images/0.jpg)\n2A先理发,然后 \\(B\\) ,最后 \\(C\\) ;81分钟",
       "solution_markdown": "\\(①\\) 若 \\(A\\) 先理发, \\(B\\) 、 \\(C\\) 需要等待\n\n\\[7 + 7 = 14(\\text{分钟}).\\]\n\n\\(②\\) 若 \\(B\\) 先理发, \\(A\\) 、 \\(C\\) 需要等待\n\n\\[10 + 10 = 20(\\text{分钟}).\\]\n\n\\(③\\) 若 \\(C\\) 先理发, \\(A\\) 、 \\(B\\) 需要等待\n\n\\[40 + 40 = 80(\\text{分钟}).\\]\n\n所以应该让理发时间短的人先理发,那么理发顺序是 \\(A\\) 、 \\(B\\) 、 \\(C\\) 时所用总时间最短,为81分钟.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_247/images/0.jpg"
@@ -14794,7 +14794,7 @@
       "answer_book_pages": [
         237
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_252/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_252/images/0.jpg)",
       "solution_markdown": "首先看图最右面的那列，在这列中，如果棋子在右上角的下面，那么先走的只能把棋子向上走，所以他必败；如果棋子不在这个位置，那么他只要把棋子走到这个位置便可确保胜利.\n\n而为了方便分析，下面在图中先走必胜的位置标“√”，先走必败的位置标“×”，此时如图1所示：\n\n对1和2这两个位置，第一步只要走到右上的“×”处，便可取胜，所以标“√”；对3来说，怎么先走的如何走，都是走到一个“√”处，因为“√”处先走必胜，所以对3先走必败，应当标“×”.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_252/images/1.jpg)\n\n<center>图1</center>\n\n从上面的分析中，可以发现，对一个位置来说，如果它的上、右或右上有一个“×”，那先走的只需要把棋子移动到这些“×”处便可确保胜利；相反，如果它的三个方向上全是“√”，那无论如何走，都是后走的获胜.根据这个规律，便不难知道，对任意一个位置来说，是否先走必胜，从而可以完成这个图，完成后的图如图2所示.\n\n因为棋子最开始在左下角，甲只能向右走，而它右侧全部是“√”，所以乙必胜，每步走时乙只需要把棋子移动到“×”即可.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_252/images/2.jpg)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_252/images/0.jpg",
@@ -17274,7 +17274,7 @@
       "answer_book_pages": [
         249
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_264/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_264/images/0.jpg)",
       "solution_markdown": "在个位中, \\(E + C + E\\) 的末位是 \\(C\\) ,即两个 \\(E\\) 相加后末位是0,因此 \\(E\\) 为5或0.\n\n当 \\(E = 5\\) 时有进位1,当 \\(E = 0\\) 时没有进位.\n\n在十位中, \\(C + B + B\\) 与进位相加后,末位是 \\(C\\) ,所以 \\(B + B\\) 与进位相加后,末位是0,因此个位向十位的进位只能是偶数,于是 \\(E = 0\\) ,个位对十位没有进位.\n\n此时, \\(C + B + B\\) 的末位是 \\(C\\) ,而 \\(B\\) 与 \\(E\\) 不相等,因此 \\(B = 5\\) ,如图1所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_264/images/1.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_264/images/2.jpg)\n\n<center>图2</center>\n\n在百位中, \\(A + D + A + 1\\) 的末位是0,显然 \\(D\\) 只\n\n能是奇数.另一方面,字母 \\(D\\) 作为五位数 \\(D^{0000}C\\) 的首位不会大于2,于是有 \\(D = 1\\) ,如图2所示,那么 \\(A + A\\) 的末位就是8,因此 \\(A = 4\\) 或 \\(A = 9\\)\n\n在千位中:两个 \\(C\\) 的和再加上百位向千位的进位(1或2)等于10,因此 \\(C = 4\\) .由题意, \\(A\\) 不能与 \\(C\\) 重复,所以 \\(A = 9\\)\n\n综上有: \\(A = 9\\) , \\(B = 5\\) , \\(C = 4\\) , \\(D = 1\\) , \\(E = 0\\)\n\n经验证,满足题目要求,因此完整的竖式如答案.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_264/images/0.jpg",
@@ -17354,7 +17354,7 @@
         249,
         250
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_264/images/3.jpg)\n## 3 290",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_264/images/3.jpg)\n## 3 290",
       "solution_markdown": "第一步,考虑个位的求和.\n\n假设个位上的五个数字分别是 \\(A\\) 、 \\(B\\) 、 \\(C\\) 、 \\(D\\) 、 \\(E\\) ,由题意, \\(A\\) 、 \\(B\\) 、 \\(C\\) 、 \\(D\\) 、 \\(E\\) 是顺时针次序的连续五个数字,因此 \\(D + 1\\) 的末位是 \\(E\\) ,则 \\(A + B + C\\) 的末位一定是1. 又由于 \\(B - 1\\) 的末位是 \\(A\\) , \\(B + 1\\) 的末位是 \\(C\\) ,所以 \\(A + B + C\\) 的末位与 \\(B + B + B\\) 的末位是相同的,因此 \\(B + B + B\\) 的末位也是1,则 \\(B = 7\\)\n\n由此可以看出, \\(A\\) 、 \\(B\\) 、 \\(C\\) 、 \\(D\\) 、 \\(E \\) 分别是6、7、8、9、0,个位的求和就是 \\(6 + 7 + 8 + 9 = 30\\)\n\n第二步,考虑十位的求和.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_264/images/4.jpg)\n\n<center>图1</center>\n\n<center>图2</center>\n\n假设十位上的5个数字依次是 \\(F\\) 、 \\(G\\) 、 \\(H\\) 、 \\(I\\) 、 \\(J\\) ,如图1所示,由之前分析可知,个位对十位有进位3,则 \\(F + G + H + I + 3\\) 的末位是 \\(J\\) .由于 \\(F\\) 、 \\(G\\) 、 \\(H\\) 、 \\(I\\) 、 \\(J\\) 也是顺时针次序的连续五个数字,因此 \\(I + 1\\) 的末位是 \\(J\\) ,于是有 \\(F + G + H + 3\\) 的末位为1.\n\n由于 \\(F + 2\\) 的个位和 \\(H\\) 相同,且 \\(G + 1\\) 的个位也与 \\(H\\) 相同,所以有 \\(H + H + H\\) 的末位与 \\(F + G + H + 3\\) 的末位相同,也是1,故 \\(H = 7\\) .由此得到 \\(F\\) 、 \\(G\\) 、 \\(H\\) 、 \\(I\\) 、 \\(J\\)  分别是5、6、7、8、9.\n\n此时原题中的四个加数分别是56、67、78、89,\n\n其和为290. 经验证, 满足题目要求. 此时完整的竖式是如图2所示的形式.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_264/images/3.jpg",
@@ -17397,7 +17397,7 @@
       "answer_book_pages": [
         250
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/0.jpg)",
       "solution_markdown": "由第一个乘数需要比最后的乘积小, 故十位数字只能填1、2、4、5中的一个.\n\n通过枚举试算, 发现当这个十位数字为2、4、5时, 都不可能使积为6; 而只有第一个乘数十位数字是1、第二个乘数为4时, 有 \\(17 \\times 4 = 68\\) , 如图1所示, 满足题意.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/1.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/2.jpg)\n\n<center>图2</center>\n\n还有 \\(1 \\sim 9\\) 中的2、5、9未填, 如图2所示. 尝试后可得加法竖式为 \\(68 + 25 = 93\\) .\n\n综上, 整个算式完成, 如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/0.jpg",
@@ -17437,7 +17437,7 @@
       "answer_book_pages": [
         250
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/3.jpg)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/3.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/4.jpg)",
       "solution_markdown": "如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/5.jpg)\n\n先看三个乘积相加, 显然百位没有向千位进位, 而千位向万位进了1位, 于是 \\(n = 0\\) , \\(m = 5\\) , \\(P = 1\\) , \\(Q = 9\\) . 三个乘积分别是3008、1504、752, 它们的比是 \\(4:2:1\\) , 所以 \\(z:y:x = 4:2:1\\) , 只有 \\(x = 2\\) , \\(y = 4\\) , \\(z = 8\\) 符合条件, 所以 \\(abc = 752 \\div 2 = 376\\) .",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_265/images/3.jpg",
@@ -17565,7 +17565,7 @@
       "answer_book_pages": [
         251
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_266/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_266/images/0.jpg)",
       "solution_markdown": "设算式 \\(a7b\\times m n\\) ,看个位, \\(b\\times m\\) 的个位数字是3, \\(b\\times n\\) 的个位数字是5,由此可知 \\(n = 5\\) , \\(b\\) 、 \\(m\\) 是奇数;由 \\(a7b\\times n\\) 是三位数,可知 \\(a = 1\\) ;由 \\(17b\\times m\\) 是四位数,可知 \\(m\\geqslant 6\\) ,又 \\(m\\) 是奇数,因此 \\(m\\) 可能是7、9;尝试知 \\(m = 9\\) 符合条件,此时 \\(b = 7\\) ,算式见答案.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_266/images/0.jpg"
@@ -17603,7 +17603,7 @@
       "answer_book_pages": [
         251
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_266/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_266/images/1.jpg)",
       "solution_markdown": "首先,商的十位为2,它与除数的乘积是一个以6开头的两位数,可知除数的十位数字一定是3,如图1所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_266/images/2.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_266/images/3.jpg)\n\n<center>图2</center>\n\n再看除数的个位,用2乘以除数所得到的积小于70,故除数的个位数字只能是0到4中的某一个:\n\n\\(①\\) 若除数个位为0或1,找不到一个一位数,它乘以除数所得到积具有1口2的形式,所以除数个位不可能是0或1;\n\n\\(②\\) 若除数个位数字为2,一位数6与32相乘等于192,如图2所示.但此时被除数的十位数字无法填写,所以除数个位也不可能是2;\n\n\\(③\\) 若除数个位数字为3或4,可分别找到对应的一位数,它乘以除数所得到积的形式为1口2.\n\n综上,有两个结果满足题目要求,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_266/images/1.jpg",
@@ -17730,7 +17730,7 @@
       "answer_book_pages": [
         252
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/0.jpg)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/1.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/0.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/1.jpg)",
       "solution_markdown": "观察末位: \\(Y + N + N\\) 的末位是 \\(Y\\) ,那么 \\(N + N\\) 末位是0,所以 \\(N = 0\\) 或5.\n\n再看十位: \\(T + E + E\\) 与个位向十位的进位相加后,末位是 \\(T\\) ,所以 \\(E + E\\) 与个位向十位的进位相加后,末位是0. 因此 \\(N = 0\\) ,个位对十位没有进位;于是 \\(E = 5\\) ,十位对百位有进位1.\n\n故 \\(R + 5 + 5 + 1\\) 得到的个位数是0,从而 \\(R = 9\\) 如图1所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/2.jpg)\n\n<center>图1</center>\n\n发现 \\(O + T + T + 2\\) 得到一个以5为尾数的和,所以 \\(O + 2\\times T\\) 的个位是3.\n\n剩下字母 \\(F\\) 、 \\(O\\) 、 \\(T\\) 、 \\(Y\\) 、 \\(I\\) 、 \\(S\\) 、 \\(V\\) 的选择范围是1、2、3、4、6、7、8这七个数.\n\n从百万位的求和中可以看出, \\(F\\) 不应大于4. 在对十万位的求和中, \\(I + I\\) 的和是偶数,因此万位向十万位有进位1, \\(F\\) 不应小于3,只能是 \\(F = 3\\) 或者 \\(F = 4\\) 同时 \\(I + I\\) 的末位是4,那么 \\(I = 2\\) 或 \\(I = 7\\)\n\n\\(①\\) 如果 \\(F = 3\\) ,则 \\(I = 2\\) ,这是因为如果 \\(I = 7\\) ,那么百万位上的 \\(S = F + F + 1 = 7\\) ,此时 \\(S\\) 与 \\(I\\) 重复,不合题意.\n\n\\(②\\) 如果 \\(F = 4\\) ,也有 \\(I = 2\\) ,这是因为如果 \\(I = 7\\) 那么百万位上的 \\(S = F + F + 1 = 9\\) ,此时与 \\(R = 9\\) 矛盾.\n\n因此,无论 \\(F = 3\\) 还是4,都有 \\(I = 2\\) ,十万位求和时没有进位,于是 \\(S = F + F\\)\n\n原题的竖式有两种可能,如图2、图3所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/3.jpg)\n\n<center>图2</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/4.jpg)\n\n<center>图3</center>\n\n由于千位向万位的进位可能是0、1或2,万位向十万位有进位1,而且不同的字母代表不同的数字,因此当 \\(F = 3\\) 时, \\(V = 1\\) , \\(O\\) 、 \\(T\\) 、 \\(Y\\) 可以从4、7、8中选择;当 \\(F = 4\\) 时, \\(V = 3\\) , \\(O\\) 、 \\(T\\) 、 \\(Y\\) 可以从1、6、7中选择,如图4、图5所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/5.jpg)\n\n<center>图4</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/6.jpg)\n\n<center>图5</center>\n\n又 \\(O + 2\\times T\\) 的个位是3. 当 \\(F = 3\\) 时 \\(O\\) 、 \\(T\\) 、 \\(Y\\) 可以从4、7、8中选择,只有 \\(7 + 2\\times 8 = 23\\) 的个位是3,因此 \\(O = 7\\) , \\(T = 8\\) , \\(Y = 4\\) . 同样地,当 \\(F = 4\\) 时 \\(O\\) 、 \\(T\\) 、 \\(Y\\) 可以从1、6、7中选择. 只有 \\(1 + 2\\times 6 = 13\\) 的个位是3,因此 \\(O = 1\\) , \\(T = 6\\) , \\(Y = 7\\) .\n\n综上,得到两个满足题意的竖式,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_267/images/0.jpg",
@@ -17951,7 +17951,7 @@
       "answer_book_pages": [
         254
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/3.jpg)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/3.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/4.jpg)",
       "solution_markdown": "首先,第一个乘数和3乘积的末位是5,因此第一个乘数个位为5.\n\n其次,第一个乘数乘以2得到一个三位数,所以第一个乘数的百位小于5. 另一方面,第一个乘数乘以乘数的十位得到一个千位为4的四位数,所以第一个乘数的百位至少为4,因为399乘以9也达不到4000.\n\n因此第一个乘数的百位是4,且第二个乘数的十位是9,因为即使499乘以8也达不到4000.\n\n此时竖式如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/5.jpg)\n\n综合原竖式中第3行的数字9,可以发现第一个乘数的十位不是4就是9. 再结合第4行的数字5,就可以得到第一个乘数的十位应该是9. 如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/3.jpg",
@@ -17993,7 +17993,7 @@
         254,
         255
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/6.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/6.jpg)",
       "solution_markdown": "首先观察第一个乘数的个位,它乘以乘数的个、十、百、千位的数字所得结果的个位分别是1、9、9、9. 所以共有四种情况:\n\n\\[① \\square \\square \\square 1 \\times 9991; ② \\square \\square \\square 9 \\times 1119;\\]\n\n\\[③ \\square \\square \\square 7 \\times 7773; ④ \\square \\square \\square 3 \\times 3337.\\]\n\n但是显然,第一种和第二种情况不符合题意.\n\n对于第三种和第四种情况,进行试算.对于第三种情况,可以把竖式改写成如图1所示的形式:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/7.jpg)\n\n<center>图1</center>\n\n因此可以计算出 \\(①\\) 号位是数字0, \\(②\\) 号位是6, \\(③\\) 号位都是6. 竖式就又可改写成如图2所示的形式:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/8.jpg)\n\n<center>图2</center>\n\n此时可计算出 \\(④\\) 号位是数字4, \\(⑤\\) 号位是数字4,\n\n\\(⑥\\) 号位都是2. 竖式就又可改写成如图3所示的形式:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_270/images/0.jpg)\n\n<center>图3</center>\n\n最后,可以计算出 \\(⑦\\) 号位是数字1, \\(⑧\\) 号位是数字0. 因此第三种情况不符合题意.\n\n接下来,尝试第四种情况,竖式如图4所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_270/images/1.jpg)\n\n<center>图4</center>\n\n可计算出 \\(①\\) 号位是数字0, \\(②\\) 号位是4,因此 \\(③\\) 号位都是2. 竖式就又可改写成如图5所示的形式:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_270/images/2.jpg)\n\n<center>图5</center>\n\n此时可计算出 \\(④\\) 号位是数字8, \\(⑤\\) 号位是数字5, \\(⑥\\) 号位都是6. 竖式就又可改写成如图6所示的形式:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_270/images/3.jpg)\n\n<center>图6</center>\n\n最后,可以计算出 \\(⑦\\) 号位是数字1, \\(⑨\\) 号位是数字4. 完整的竖式如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_269/images/6.jpg",
@@ -18043,7 +18043,7 @@
         255,
         256
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_270/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_270/images/4.jpg)",
       "solution_markdown": "首先可以立即得出最后一步的乘积三位数以92为末两位.\n\n其次除数是一个以2为末位的两位数,而它分别与商的百位、个位相乘得到一个两位数和一个三位数,并且它们都以2为末位数字.因此商的百位一定是1,个位一定是6,得到竖式如图1所示.\n\n得到除数以2为末位,它与6相乘得到的是一个以92为末两位的三位数.因此除数的十位乘以6的尾数为8,于是除数就等于82或者32. 对除数的这两种情况展开分析、讨论.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_270/images/5.jpg)\n\n<center>图1</center>\n\n\\(①\\) 除数是82的情形:\n\n第一步乘法得到乘积是82,最后一步乘法得到乘积是492,如图2所示.\n\n第一步乘法得到82,因此减法得到的两位数只可能是14,如图3圆圈中所示.于是在第二步的除法中,得到的商只能是1. 此时商的十位1与除数82乘积是82,而竖式中这个乘积应该是三位数,故而出现矛盾,所以除数为82的情形不可能发生.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_270/images/6.jpg)\n\n<center>图3</center>\n\n<center>图4</center>\n\n\\(②\\) 除数是32的情形:\n\n此时第一步乘法得到乘积是32,最后一步乘法得到乘积是192,如图4所示.\n\n注意到第二步减法中被减数的十位数字是4. 由此可以推导出,除数和商的十位相乘所得乘积的十位为2或者3. 此时用枚举法,枚举出所有可能的一位数字与除数32的乘积如下:\n\n\\[1\\times 32 = 32\\qquad 2\\times 32 = 64\\qquad 3\\times 32 = 96\\]\n\n\\[4\\times 32 = 128\\qquad 5\\times 32 = 160\\qquad 6\\times 32 = 192\\]\n\n\\[7\\times 32 = 224\\qquad 8\\times 32 = 256\\qquad 9\\times 32 = 288\\]\n\n从中可以看出,商的十位只能是4和7. 对这两种情况分别把竖式填充完整,得到的被除数分别是4672和5632,皆满足要求.\n\n综上,得到两个符合题意的竖式,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_270/images/4.jpg",
@@ -18210,7 +18210,7 @@
         257,
         258
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_272/images/1.jpg)\n<center>图2</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_272/images/1.jpg)\n<center>图2</center>",
       "solution_markdown": "\\(①\\) 观察竖式的第二、三、四行,一个三位数与一个两位数的差是一位数,因此这个三位数的百位是1十位是0,且两位数的十位是9,如图1所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_272/images/2.jpg)\n\n<center>图1</center>\n\n\\(②\\) 发现除数等于 \\(9\\square \\div 4\\) ,所以该两位数只能是23或者24. 因为被除数除以除数可以除尽,而且被除数是奇数,因此除数也是奇数,那么除数就只能是23. 此时第三行的两位数是 \\(23\\times 4 = 92\\) ,而第七行的三位数是 \\(23\\times 5 = 115\\)\n\n又知除数与商的个位相乘的积的个位是1,所以商的个位是7,因此第十一行的三位数是 \\(23\\times 7 =\\)\n\n161. 将已求出的结果,以及从竖式结构中看出的商的百位是0,填入原式中,得到图2:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_272/images/3.jpg)\n\n<center>图2</center>\n\n\\(③\\) 观察第八、九行的三位数,很容易判断出第九行的三位数的十位是3或4.\n\n枚举23和一位数的乘积,其中十位是3或4的只有 \\(23\\times 6 = 138\\) ,因此第九行的三位数是138. 此时商的十位是6,第八行的三位数是 \\(138 + 16 = 154\\) . 把新得到的结果填入原式中,得到图3:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_272/images/4.jpg)\n\n<center>图3</center>\n\n容易看出,在上边的算式中,第六行是116.\n\n\\(④\\) 由于第四行两位数是第二行中三位数与92的差,所以其十位是8或9. 而该两位数也是除数23和商万位的乘积与11的和,直接枚举可知,第五行是69,第四行是 \\(69 + 11 = 80\\) ,商的万位是 \\(69\\div 23 = 3\\)\n\n综上所述,本题竖式中除数是23,商是 \\(435067\\) ,被除数是 \\(23\\times 435067 = 10006541\\)\n\n完整的竖式如图4所示:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_273/images/0.jpg)",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_272/images/1.jpg",
@@ -18253,7 +18253,7 @@
       "answer_book_pages": [
         258
       ],
-      "answer_short": "<center>图4</center>\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_273/images/1.jpg)",
+      "answer_short": "<center>图4</center>\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_273/images/1.jpg)",
       "solution_markdown": "\\(①\\) 仔细观察可发现,原竖式第六行的四位数的千位一定是1而百位是0,且第七行的三位数首位一定是9,如图1所示,这样才能出现一个四位数减去一个三位数得到一个两位数的情况.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_273/images/2.jpg)\n\n<center>图1</center>\n\n除数乘以7的结果是三位数,而乘以商的万位和个位却都能得到四位数的乘积,因此商的万位和个位只可能是8或9.\n\n\\(②\\) 进一步观察可发现,除数乘以商的百位得到的是一个百位为9的三位数,而除数乘以7得到的三位数(竖式第5行)的首位必小于9. 所以商的百位也必须大于7,但是又必须小于商的万位和个位.\n\n综合以上信息,得到商的百位是8而万位和个位是9. 此时可得如图2所示的竖式,商是97809.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_273/images/3.jpg)\n\n<center>图2</center>\n\n\\(③\\) 通过以上讨论可知,除数与8的乘积是首位为9的三位数.因此除数不大于124,与9的乘积至多是 \\(124 \\times 9 = 1116\\) . 注意到除数和9的乘积(竖式第八行与第九行的数)不大于1116,所以乘积的前两位只能是10或11. 从而,除数和8的乘积(竖式第七行)至少是 \\(1000 - 11 = 989\\) ,即在989与999之间. 在989与999之间只有992除以8可以除尽, \\(992 \\div 8 = 124\\) ,因此除数是124.\n\n综上所述,得到商是97809,除数是124,被除数是 \\(124 \\times 97809 = 12128316\\) ,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_273/images/1.jpg",
@@ -18423,7 +18423,7 @@
       "answer_book_pages": [
         260
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/0.jpg)",
       "solution_markdown": "除数乘以7等于一个十位是4的三位数(至少为140),而乘以3是一个两位数.除数只可能是在20到33中选,因为 \\(19\\times 7< 140\\) , \\(34\\times 3 > 100\\) ,因此,除数乘以7就在140至231的范围中,不到240,于是除数乘以7必然在140至149的范围中,则除数只可能为20或21.(这是本题中最困难的一步,对于某些重要的条件,有的时候只利用一次的话就很有可能并没有充分挖掘出其中的信息,还需要反复多次利用这同一个条件,不断得到新的有用的信息)\n\n又观察到如果除数是20,则除数乘以商的十位所得三位数的个位必须为8,这不可能.所以除数是21.\n\n最后从下往上进行试算,得到答案是\n\n\\[2038743\\div 21 = 97083.\\]",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/0.jpg"
@@ -18461,7 +18461,7 @@
       "answer_book_pages": [
         260
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/1.jpg)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/2.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/1.jpg)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/2.jpg)",
       "solution_markdown": "先看算式的第3行,\"奇奇 \\(6\\times\\) 奇 \\(=\\) 偶奇偶\".从个位来看,6乘以奇数等于偶数,很正常;从十位来看,奇数乘以奇数应该是奇数,乘积的十位也是奇数,这就意味着个位\" \\(6\\times\\) 奇\"向十位的进位是偶数.而6只有乘以1或者7进位才会为偶数.但是显然1是不符合的.\n\n因此,\"奇奇 \\(6\\times\\) 奇 \\(=\\) 偶奇偶\"就变成了\"奇奇 \\(6\\times\\) \\(7 =\\) 偶奇偶\",显然有被乘数的百位为1,乘积的百位为8,个位为2. 于是又因为 \\(136\\times 7 > 900\\) ,所以题目中的除数就是116,而商的百位是7.\n\n然后,根据算式第5行和第7行的\n\n\" \\(116\\times\\) 奇 \\(=\\) 奇偶偶\"和\" \\(116\\times\\) 偶 \\(=\\) 偶奇偶\",\n\n马上得到商的十位是3或5,而个位是2或6.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/1.jpg",
@@ -18504,7 +18504,7 @@
         260,
         261
       ],
-      "answer_short": "试算,最终确定答案是 \\(84912\\div 116 = 732\\)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/3.jpg)",
+      "answer_short": "试算,最终确定答案是 \\(84912\\div 116 = 732\\)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/3.jpg)",
       "solution_markdown": "竖式中的第一步减法是三位数与两位数的差是一位数,如图1所示,由于最大的一位数是9,因此三位数的百位是1,十位是0,而两位数的十位是9,且一定不小于 \\(F + G + H + I + 3\\) ,如图2所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/4.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/5.jpg)\n\n<center>图2</center>\n\n先把竖式中明显可以填出的数字写在对应的位置,得到如图3所示的形式.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/6.jpg)\n\n<center>图3</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/7.jpg)\n\n<center>图4</center>\n\n\\(①\\) 竖式中倒数第二行的两位数 \\(①\\) 是除数与商的千分位的乘积,因此或除数的个位是0或5,或商的千分位是0或5.\n\n如果除数的个位是0或5,除数与商的个位的乘积 \\(9\\square\\) 在91至99之间,所以 \\(9\\square\\) 的个位是5,那么除数也就只可能是95,可是这又与除数与商的千分位的乘积是两位数 \\(0\\) 矛盾,所以除数的个位不是0或5. 那么商的千分位一定是0或5. 显然商的千分位不是0,因此只能是5. 因此除数与5的乘积是两位数 \\(0\\) ,所以除数是十位为1的偶数,如图4所示.\n\n\\(②\\) 考虑除数与商的个位的乘积: \\(1\\square \\times \\square = 9\\square\\) ,由于除数 \\(1\\square\\) 是偶数,所以 \\(1\\square\\) 一定是12、14、16、18之一,而且 \\(9\\square\\) 也是偶数,只能是92、94、96、98之一.在这些两位数中,满足式子 \\(1\\square \\times \\square = 9\\square\\) 的只有三种情况: \\(12\\times 8 = 96\\) , \\(14\\times 7 = 98\\) , \\(16\\times 6 = 96\\) .\n\n如果除数是12,那么除数乘以商的千分位的5乘积是60,于是除数乘以商的百分位得到一个个位是4的三位数,这不可能,所以除数不是12.\n\n用同样的方法也可以否定除数是14的可能,故除数只能是16. 满足 \\(1 \\square \\times \\square = 9 \\square\\) 的是 \\(16 \\times 6 = 96\\) ,于是商的个位是6. 把对应的结果填入竖式中,得到如图5所示的形式.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_276/images/0.jpg)\n\n<center>图5</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_276/images/1.jpg)\n\n<center>图6</center>\n\n\\(③\\) 除数16与商的千分位5的乘积是 \\(\\square 0\\) ,显然 \\(\\square 0 = 80\\) .此时16与商的百分位的乘积末位就是2,即 \\(16 \\times \\square = \\square \\square 2\\) , \\(16 \\times 2\\) 是两位数32,而 \\(16 \\times 7 = 112\\) ,因此 \\(16 \\times \\square = \\square \\square 2\\) 就是 \\(16 \\times 7 = 112\\) ,于是商的百分位是7. 把已经确定的数字填入竖式中对应的位置,得到如图6所示的形式.\n\n\\(112 + 8 = 120\\) ,所以在第二步减法 \\(\\square 0 - \\square \\square = \\square \\square\\) 中,差是12,即 \\(\\square 0 - \\square \\square = 12\\) .这个减式中减数的末位是8,又是除数16的倍数,那么只能是48,于是商的十分位就是 \\(48 \\div 16 = 3\\)\n\n综上分析有:除数是16,商是6.375,被除数是 \\(16 \\times 6.375 = 102\\) . 此时可得竖式如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_275/images/3.jpg",
@@ -22600,7 +22600,7 @@
         291,
         292
       ],
-      "answer_short": "(1) 12 小时 (2) 12 小时 (3) 12 小时\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_306/images/3.jpg)\n\n\\(①\\) 时刻: 两车出发 \\(②\\) 时刻:第一次迎面相遇 \\(③\\) 时刻:第二次迎面相遇 \\(④\\) 时刻:第三次迎面相遇\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_306/images/4.jpg)\n\n(1)从线段图中看到,两车同时出发同向而行,第一次迎面相遇时,两车经过的路程和是两个全长.\n\n由于两车的速度分别是30千米/时和20千米/时,则两车的速度是和 \\(30 + 20 = 50\\) 千米/时.\n\n所以两车第一次相遇是在出发后 \\(300 \\times 2 \\div 50 = 12\\) 小时.\n\n(2)从第一次迎面相遇开始,到第二次迎面相遇,两车经过的路程和是两个全长.这段过程所需的时间是 \\(300 \\times 2 \\div 50 = 12\\) 小时.\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_307/images/0.jpg)\n\n## 7(1)400千米 (2)0千米",
+      "answer_short": "(1) 12 小时 (2) 12 小时 (3) 12 小时\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_306/images/3.jpg)\n\n\\(①\\) 时刻: 两车出发 \\(②\\) 时刻:第一次迎面相遇 \\(③\\) 时刻:第二次迎面相遇 \\(④\\) 时刻:第三次迎面相遇\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_306/images/4.jpg)\n\n(1)从线段图中看到,两车同时出发同向而行,第一次迎面相遇时,两车经过的路程和是两个全长.\n\n由于两车的速度分别是30千米/时和20千米/时,则两车的速度是和 \\(30 + 20 = 50\\) 千米/时.\n\n所以两车第一次相遇是在出发后 \\(300 \\times 2 \\div 50 = 12\\) 小时.\n\n(2)从第一次迎面相遇开始,到第二次迎面相遇,两车经过的路程和是两个全长.这段过程所需的时间是 \\(300 \\times 2 \\div 50 = 12\\) 小时.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_307/images/0.jpg)\n\n## 7(1)400千米 (2)0千米",
       "solution_markdown": "(1)第一次迎面相遇时,甲走了 \\(600 \\div (2 + 1) \\times 2 = 400\\) 千米,相遇点离 \\(A\\) 地400千米.\n\n(2)第二次迎面相遇时,甲走了 \\(600 \\times 3 \\div (2 + 1) \\times 2 = 1200\\) 千米,相遇点在 \\(A\\) 地.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_306/images/3.jpg",
@@ -23663,7 +23663,7 @@
       "answer_book_pages": [
         303
       ],
-      "answer_short": "1答案不唯一,如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_318/images/0.jpg)",
+      "answer_short": "1答案不唯一,如:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_318/images/0.jpg)",
       "solution_markdown": "全部数字之和等于 \\(1 + 2 + 3 + 4 + 5 + 6 + 7+\\) \\(8 + 9 = 45\\) ,而每一个圆圈都算了2次,则三个圆周上的数字和、三条线段上的数字和都加起来的总和,等于全部数字之和的2倍,即 \\(45\\times 2 = 90\\) ,则每部分的和为 \\(90\\div 6 = 15\\) .而\n\n\\[15 = 1 + 5 + 9 = 1 + 6 + 8 = 2 + 4 + 9 = 2 + 5 + 8\\] \\[= 2 + 6 + 7 = 3 + 4 + 8 = 3 + 5 + 7 = 4 + 5 + 6.\\]\n\n可发现1、3、7、9只出现2次,优先考虑.\n\n若其中一格填1,则与1相连的圆周和线段上的数字分别为6、8和5、9,如图1所示,则与9相连的圆周上只能是2、4. 如图2,则竖线第2空为 \\(15 - 2-\\) \\(8 = 5\\) ,但5已经填过了,不合题意,舍去.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_318/images/1.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_318/images/2.jpg)\n\n<center>图2</center>\n\n如图3,则竖线第2空为 \\(15 - 4 - 8 = 3\\) ,左斜线第2空为 \\(15 - 2 - 6 = 7\\) ,如答案所示,经检验符合题意.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_318/images/3.jpg)\n\n<center>图3</center>\n\n<table><tr><td>8</td><td>1</td><td>6</td></tr><tr><td>3</td><td>5</td><td>7</td></tr><tr><td>4</td><td>9</td><td>2</td></tr></table>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_318/images/0.jpg",
@@ -23706,7 +23706,7 @@
         303,
         304
       ],
-      "answer_short": "简化:横行对应本题的圆圈,竖行对应本题直线,若熟记此基本幻方,就可以快速得到本题答案)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_318/images/4.jpg)",
+      "answer_short": "简化:横行对应本题的圆圈,竖行对应本题直线,若熟记此基本幻方,就可以快速得到本题答案)\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_318/images/4.jpg)",
       "solution_markdown": "(1)幻和等于 \\(16 + 11 + 12 = 39\\) . 第二行已知11和15,中间的数为 \\(39 - 11 - 15 = 13\\) .\n\n此时两条对角线都可以填出:\n\n\\[39 - 12 - 13 = 14,39 - 16 - 13 = 10.\\]\n\n第一行与第三行也可以填出:\n\n\\[39 - 16 - 14 = 9,39 - 12 - 10 = 17.\\]\n\n(2)幻和等于 \\(8 + 5 + 9 + 12 = 34\\)\n\n第二列与第三列可以填出:\n\n\\[34 - 4 - 5 - 11 = 14,34 - 7 - 9 - 16 = 2.\\]\n\n第一行、第三行、第四行可以填出:\n\n\\[34 - 14 - 7 - 12 = 1,34 - 5 - 16 - 3 = 10,\\]\n\n\\[34 - 8 - 11 - 2 = 13.\\]\n\n第一列与第四列可以填出:\n\n\\(34 - 1 - 10 - 8 = 15\\) , \\(34 - 12 - 3 - 13 = 6\\) .",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_318/images/4.jpg"
@@ -23906,7 +23906,7 @@
         304,
         305
       ],
-      "answer_short": "<center>图3</center>\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_319/images/4.jpg)",
+      "answer_short": "<center>图3</center>\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_319/images/4.jpg)",
       "solution_markdown": "数阵图有一个性质:有公共部分的两条直线,去掉公共部分后,每条直线剩下的数之和相等.\n\n如图,考察第二行与第二列,可知 \\(B = 4 + 14 - 6 = 12\\) ,此时还剩下8、9、10、13、17这5个数.\n\n考察第三行与第一列,可知 \\(A + 4 = 6 + F\\) ,得 \\(A - F = 2\\) ,发现只有 \\(A = 10\\) , \\(F = 8\\) 符合.\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/0.jpg)\n\n考察第一行、第一列和斜线,可知 \\(12 + C = D+\\) \\(8 = 4 + E\\) ,所以 \\(C = 9\\) , \\(D = 13\\) , \\(E = 17\\) ,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_319/images/4.jpg",
@@ -23946,7 +23946,7 @@
       "answer_book_pages": [
         305
       ],
-      "answer_short": "答案不唯一,如:\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/1.jpg)\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/2.jpg)",
+      "answer_short": "答案不唯一,如:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/1.jpg)\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/2.jpg)",
       "solution_markdown": "差等于1、2、3、4、5、6的数有多种情况,但是差等于7的两个数只有1和8,因此从1和8填的位置开始考虑.根据对称性,我们只需考虑两种情况:8填在外面的6个圆圈上,或者8填在中间的2个圆圈上.给圆圈标上字母,如图所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/3.jpg)\n\n若将A圈填8,要有两个相连的圆圈之差为7,只能是1和8,所以 \\(B\\) 圈填1. 此时要有差等于6,不可能是8减2了,只能是7减1,所以7要与1相连,将 \\(C\\) 圈填7. 此时要有差等于5,故6必须与1相连,将 \\(D\\) 圈填6. 要有差等于4,故5必须与1相连,将 \\(E\\) 圈填5. 剩下3个数2、3、4填在 \\(F\\) 、 \\(G\\) 、 \\(H\\) 上,差为1、2、3,满足要求.还有别的填法,请自行尝试.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/1.jpg",
@@ -23989,7 +23989,7 @@
       "answer_book_pages": [
         305
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/4.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/4.jpg)",
       "solution_markdown": "全部数字之和等于 \\(1 + 2 + 3 + 4 + 5 = 15\\) ,而每一个圆圈都被计算了2次,则横线上的数字和、竖\n\n线上的数字和与圆周上的数字和都加起来的总和,等于全部数字之和的2倍,即 \\(15\\times 2 = 30\\) ,则每部分的和为 \\(30\\div 3 = 10\\)\n\n圆周上的4个数之和为10,那么中心圆圈内的数就是 \\(15 - 10 = 5\\) ,那么圆周上是1、2、3、4.\n\n再考察两条直线,每条直线的和是10,则直线两端分别是1和4以及2和3,如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_320/images/4.jpg"
@@ -24566,7 +24566,7 @@
       "answer_book_pages": [
         311
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/0.jpg)",
       "solution_markdown": "每一直线上的数的和是\n\n\\[(1 + 2 + 3 + \\dots +19)\\div 5 = 38.\\]\n\n设左上角的数为 \\(a\\) , 按顺时针方向求得各顶点处的数, 如图 1 所示:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/1.jpg)\n\n<center>图1</center>\n\n继而可求得 \\(a\\) 与 \\(24 - a\\) 之间的数是\n\n\\[38 - (a + 24 - a) = 14.\\]\n\n继续填表可得图 2.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/2.jpg)\n\n<center>图2</center>\n\n剩下的 3、9、10、15、16、18 填入六个顶点, 最后结果如答案所示.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/0.jpg",
@@ -24606,7 +24606,7 @@
       "answer_book_pages": [
         311
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/3.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/3.jpg)",
       "solution_markdown": "将大正方形加 3 次, 斜正方形加 2 次, 4 个小正方形各加 1 次, 一共加了 9 个正方形, 每个圆圈都算了 4 次, 因此幻和的 9 倍等于全部数字之和的 4 倍.\n\n\\(1 + 2 + \\dots +9 = 45\\) , 幻和 \\(= 45\\times 4\\div 9 = 20\\) . 大正方形的和是 20, 斜正方形的和也是 20, 全部数字之和为 45, 从而中心圆圈等于 \\(45 - 20\\times 2 = 5\\) .\n\n如图 1, 中间填 5 后, 四个角上的 4 个小三角形的 3 个顶点之和都等于 \\(20 - 5 = 15\\) .\n\n考察相对的两个小三角形 \\(ABC\\) 与 \\(DEF\\) , 每个的 3 个顶点之和都等于 15, 则 \\(G\\) 和 \\(H\\) 里的数的和为 \\(45 - 15 - 15 - 5 = 10\\) .\n\n同理, \\(A\\) 和 \\(F\\) 里的数的和也为 10, 即对角的圆圈只能是 (1, 9)、(2, 8)、(3, 7)、(4, 6).\n\n根据对称性, 如果 9 填在斜正方形顶点上, 假设填在 \\(B\\) , 则 \\(A\\) 、 \\(C\\) 的和与 \\(H\\) 、 \\(E\\) 的和等于 \\(20 - 9 - 5 = 6\\) , 但是和等于 6 的两个数只能是 1、5 与 2、4, 但此时不可能是 1、5, 从而这种情况不成立.\n\n因此如图 2 所示, 9 一定填在一个角上, 设 \\(A\\) 填 9, 则 \\(F\\) 填 1, \\(B\\) 、 \\(C\\) 的和等于 \\(20 - 9 - 5 = 6\\) , 只能是 2 和 4. 还剩下 3、6、7、8 没有填出, 试试便可填出全部, 如答案所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/4.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/5.jpg)\n\n<center>图2</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/3.jpg",
@@ -24652,7 +24652,7 @@
         311,
         312
       ],
-      "answer_short": "答案不唯一, 如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/6.jpg)",
+      "answer_short": "答案不唯一, 如:\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/6.jpg)",
       "solution_markdown": "如图 1, 在空白圆圈内标上字母.\n\n\\[1 + 2 + 3 + 4 + 5 + 6 + 7 = 28.\\]\n\n取 1、6、7 一组, 在前面填上加号; 2、3、4、5 一组, 在前面填上减号, 这两组的和都等于 14.\n\n取 \\(A = 20\\) ,则 \\(B = 20 + 1 = 21\\) , \\(C = 21 - 2 = 19\\) , \\(D = 19 - 3 = 16\\) , \\(E = 16 - 4 = 12\\) , \\(F = 12 - 5 = 7\\) , \\(G = 7 + 6 = 13\\) , 此时 \\(13 + 7 = 20\\) . 如图2所示, 但是题目要求最小的自然数是1, 现在最小的是7, 要变成1, 就需要减去6.7减了6, 其他数也都要减6, 得到命题意的结果, 如答案所示.\n\n若 \\(B = 1\\) , \\(F = 15\\) , 则可得另一种填法.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_327/images/0.jpg)\n\n<center>图1</center>\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_327/images/1.jpg)\n\n<center>图2</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_326/images/6.jpg",
@@ -24693,7 +24693,7 @@
       "answer_book_pages": [
         312
       ],
-      "answer_short": "14, 如图:\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_327/images/2.jpg)",
+      "answer_short": "14, 如图:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_327/images/2.jpg)",
       "solution_markdown": "如图1, 共有8个圆圈在3条横线上, 每个圆圈算了1次, 只有 \\(A\\) 不在横线上.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_327/images/3.jpg)\n\n<center>图1</center>\n\n将这3条横线相加, 则直线和的3倍等于全部数字之和减 \\(A\\) . 全部数字之和为 \\(1 + 2 + \\dots +9 = 45\\) , 验证可知, 只有当 \\(A\\) 为3、6、9时, 全部数字之和减 \\(A\\) 的差除以3才能除尽.\n\n\\(①\\) 如果 \\(A = 9\\) , 则直线和等于 \\((45 - 9)\\div 3 = 12\\) . 如图2, 考虑过 \\(A\\) 的两条斜线 \\(BC\\) 与 \\(DE\\) , \\(B\\) 与 \\(C\\) 的和、 \\(D\\) 与 \\(E\\) 的和都等于 \\(12 - 9 = 3\\) , 但1到9中只有 \\(1 + 2 = 3\\) , 因此这种情况不可能.\n\n\\(②\\) 如果 \\(A = 6\\) , 则直线和等于 \\((45 - 6)\\div 3 = 13\\) . 考察图中两根特殊的直线 \\(BE\\) 和 \\(CF\\) , 它们都只有2个数, 1到9中相加等于13的两个数只有4和9、5和8、6和7, 但 \\(A = 6\\) , 因此 \\(B\\) 、 \\(E\\) 、 \\(C\\) 、 \\(F\\) 为4、9、5、8. 再考虑两根过 \\(A\\) 的斜线 \\(BC\\) , \\(B\\) 与 \\(C\\) 的和等于 \\(13 - 6 = 7\\) , 但 \\(B\\) 、 \\(C\\) 只能取4、9、5、8, 这不可能.\n\n\\(③\\) 如果 \\(A = 3\\) , 则直线和等于 \\((45 - 3)\\div 3 = 14\\) . 同样考察直线 \\(BE\\) 和 \\(CF\\) , 1到9中和等于14的两个\n\n数只有5和9、6和8, 因此 \\(B\\) 、 \\(E\\) 、 \\(C\\) 、 \\(F\\) 为5、9、6、8. 再考虑直线 \\(BC\\) , \\(B\\) 与 \\(C\\) 的和等于 \\(14 - 3 = 11\\) , 因此 \\(B\\) 、 \\(C\\) 只能填5和6. 再尝试一下就可以填出.\n\n综上所述, 每条直线的和都等于14.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_327/images/2.jpg",
@@ -24734,7 +24734,7 @@
         312,
         313
       ],
-      "answer_short": "最大14, 例如: 图1 最小13, 例如: 图2\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_327/images/4.jpg)\n\n<center>图1</center>",
+      "answer_short": "最大14, 例如: 图1 最小13, 例如: 图2\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_327/images/4.jpg)\n\n<center>图1</center>",
       "solution_markdown": "仔细观察图形可发现, 如果只看大三角形角上的3个小三角形, 那么, 除了中心圆圈外, 其他圆圈内的数都加了1次, 于是可得到\n\n幻和 \\(\\times 3 =\\) 所有数之和一中心数 \\(= 45\\) 一中心数, 得幻和最大时中心数应该最小, 幻和最小时中心数应该最大.\n\n(1) 中心数最小是0, 于是幻和最大是\n\n\\[45\\div 3 = 15.\\]\n\n但此时包含中心数的3个三角形填的数之和也是15, 由于中心圆圈填0, 所以另外2个数之和等于15.\n\n\\(0\\sim 9\\) 中只有 \\(7 + 8 = 6 + 9 = 15\\) , 不存在3对数的和是15, 所以幻和不可能等于15.\n\n如果幻和是14, 中心数就等于 \\(45 - 14\\times 3 = 3\\) . 此时包含中心数的3个三角形填的数之和是14, 由于中心圆圈填3, 所以另外2个数之和等于11.\n\n\\(0\\sim 9\\) 中, 有 \\(5 + 6 = 4 + 7 = 2 + 9 = 11\\) . 试算一下发现答案图1满足条件. 因此幻和最大是14.\n\n(2) 中心数最大是9, 于是幻和最小是\n\n\\[(45 - 9)\\div 3 = 12.\\]\n\n但此时包含中心数的3个三角形填的数之和也是12, 由于中心圆圈填9, 所以另外2个数之和等于3.\n\n\\(0\\sim 9\\) 中只有 \\(0 + 3 = 1 + 2 = 3\\) , 不存在3对数的和是3, 所以幻和不可能等于12.\n\n如果幻和是13, 中心数就等于 \\(45 - 13\\times 3 = 6\\) . 此时包含中心数的3个三角形填的数之和是13, 由于中心圆圈填6, 所以另外2个数之和等于7.\n\n\\(0\\sim 9\\) 中, 有 \\(0 + 7 = 2 + 5 = 3 + 4\\) . 试算一下发现答案图2满足条件. 因此幻和最小是13.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_327/images/4.jpg"
@@ -24776,7 +24776,7 @@
       "answer_book_pages": [
         313
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_328/images/0.jpg)",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_328/images/0.jpg)",
       "solution_markdown": "将43拆分成4个13以内的不同自然数之和,只有以下3种方法: \\(43 = 13 + 12 + 11 + 7\\) ,\n\n\\[43 = 13 + 12 + 10 + 8,43 = 13 + 11 + 10 + 9.\\]\n\n如图所示,以 \\(m\\) 、 \\(n\\) 为突破口,首先可以确定 \\(n = 1\\) 或2(否则 \\(n = 5\\) ,要使各个圆圆的数字没有重复,必有 \\(m\\geqslant 6\\) ,此时 \\(d > 13\\) ;若 \\(n\\geqslant 6\\) ,也可推出 \\(d > 13\\) ).\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_328/images/1.jpg)\n\n若 \\(n = 1\\) 、2,尝试不同的 \\(m\\) 值,使得 \\(c\\) 、 \\(d\\) 是上面3个式子中的两个加数,且各个圆圆的数字没有重复.经试验,当 \\(n = 2\\) 、 \\(m = 9\\) 时有答案,如答案所示.\n\n8(1)不能(2)不能(3)和是19,20,21,答案不唯一,例如:\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_328/images/2.jpg)\n\n<center>图1</center>",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_328/images/0.jpg",
@@ -24816,7 +24816,7 @@
       "answer_book_pages": [
         313
       ],
-      "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_328/images/3.jpg)\n<center>图3</center>",
+      "answer_short": "![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_328/images/3.jpg)\n<center>图3</center>",
       "solution_markdown": "(1)将6条直线上的数全部加起来,考察每个圆圆的重数.而每个圆圆都在2条直线上,则总和等于全部数之和的2倍,即\n\n\\[(1 + 2 + \\dots +10)\\times 2 = 110.\\]\n\n每条直线的和等于总和除以6,但110除以6除不尽,因此不能将 \\(1\\sim 10\\) 填入图中满足要求.\n\n(2)全部数字之和为 \\(0 + 1 + \\dots +9 = 45\\) ,6条直线总和等于 \\(45\\times 2 = 90\\) ,每条直线和为 \\(90\\div 6 = 15\\)\n\n上下两条直线的和都等于15,则中间两个圆圈的和等于 \\(45 - 15\\times 2 = 15\\) ,只能是6和9或者7和8,那么0一定在上下两条直线上.\n\n假设0在上面直线上,如果与它相连的中间数是6,那么与它们共线的下面直线上的数为 \\(15 - 6 = 9\\) ,与另外一个中间圆圈重复.\n\n同理,如果与0相连的中间数是9、7、8,都会产生重复,因此0没法填,即不能将 \\(0\\sim 9\\) 填入图中满足要求.\n\n(3)由于6条直线上的数的总和等于10个数之和的2倍,即每条直线和的3倍等于10个数之和,而 \\(1 + 2 + \\dots +11 = 66\\) ,那么只能去掉3、6、9.\n\n\\(①\\) 如果去掉的是3,则10个数之和为 \\(66 - 3 = 63\\) ,每条直线和为 \\(63\\div 3 = 21\\)\n\n上下两条直线的和都等于21,则中间两个圆圈的和等于 \\(63 - 21\\times 2 = 21\\)\n\n只能是10和11,如图所示,发现10在两条直线上,每条直线的两个端点数的和等于 \\(21 - 10 = 11\\)\n\n只能是(2,9)、(4,7)、(5,6),而11也在两条直线上,每条直线的两个端点数的和等于 \\(21 - 11 = 10\\) 只能是(1,9)、(2,8)、(4,6).\n\n注意这8个端点都不相同,所以与10相连的两组端点只能是(4,7)、(5,6),与11相连的两组端点只能是(1,9)、(2,8).\n\n再考虑上面的直线,它的四个圆圈分别在这四组端点中,从(4,7)、(5,6)、(1,9)、(2,8)中各取一个,使得它们的和等于21,取4、6、9、2,便可得到如答案图1所示的填法.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_328/images/4.jpg)\n\n\\(②\\) 如果去掉的是6或9,用同样的方法也可以得到如答案图2和图3所示的填法.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_328/images/3.jpg",
@@ -28082,7 +28082,7 @@
       "answer_book_pages": [
         328
       ],
-      "answer_short": "最短路线:6条\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_343/images/0.jpg)",
+      "answer_short": "最短路线:6条\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_343/images/0.jpg)",
       "solution_markdown": "两点之间线段最短,沿表面从 \\(A\\) 走到 \\(B\\) ,最少要经过两个面,一共有6种走法:\n\n\\(①\\) 如图1所示,从 \\(A\\) 走到 \\(DE\\) 上,再从 \\(DE\\) 上走到 \\(B\\) .\n\n将从 \\(A\\) 走到 \\(B\\) 经过的两个表面 \\(ACDE\\) 和 \\(DEFB\\) 剪下来铺成一个长方形,如图2所示.\n\n![](images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_343/images/1.jpg)\n\n<center>图1</center>\n\n则蚂蚁所走的最短路径是线段 \\(AB\\) .此时线段 \\(AB\\) 与 \\(DE\\) 交于点 \\(G\\) ,那么在正方体上,蚂蚁为了使它所走的路径最短,应该从 \\(A\\) 走到 \\(G\\) ,再从 \\(G\\) 走到 \\(B\\) .\n\n\\(②\\) 从 \\(A\\) 走到 \\(CD\\) 上,再从 \\(CD\\) 上走到 \\(B\\) .\n\n\\(③\\) 从 \\(A\\) 走到 \\(EF\\) 上,再从 \\(EF\\) 上走到 \\(B\\) .\n\n\\(④\\) 从 \\(A\\) 走到 \\(MF\\) 上,再从 \\(MF\\) 上走到 \\(B\\) .\n\n\\(⑤\\) 从 \\(A\\) 走到 \\(CN\\) 上,再从 \\(CN\\) 上走到 \\(B\\) .\n\n\\(⑥\\) 从 \\(A\\) 走到 \\(MN\\) 上,再从 \\(MN\\) 上走到 \\(B\\) .\n\n上面的每一种都可以像 \\(①\\) 一样找到一条最短路线,所以可以选择的最短路径一共有6条.",
       "answer_images": [
         "images_gaosi/ocr_debug/高思导引竞赛数学导引 4年级/pages/page_343/images/0.jpg",
