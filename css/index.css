@@ -282,6 +282,7 @@ body {
 .badge-math { background: #fef3c7; color: #b45309; }
 .badge-lang { background: #f3e8ff; color: #7e22ce; }
 .badge-life { background: #e0e7ff; color: #4338ca; }
+.badge-informatics { background: #cffafe; color: #0e7490; }
 
 .game-card p {
   font-size: 0.91rem;

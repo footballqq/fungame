@@ -1,0 +1,87 @@
+/* C++ Typing Tutor - 设计变量与主题系统 */
+:root {
+  --bg-page: #f3f6fb;
+  --bg-card: #ffffff;
+  --bg-soft: #eef3fa;
+  --bg-code: #f8fafc;
+
+  --text-main: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+
+  --accent-purple: #7c3aed;
+  --accent-purple-soft: #f5f3ff;
+
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --success-border: #a7f3d0;
+
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --warning-border: #fde68a;
+
+  /* 十指对称 5 色体系：红(小指)、橙(无名指)、黄(中指)、绿(食指)、蓝(大拇指) */
+  --finger-l-pinky: #ef4444;
+  --finger-l-ring: #f97316;
+  --finger-l-middle: #eab308;
+  --finger-l-index: #22c55e;
+  --finger-r-index: #22c55e;
+  --finger-r-middle: #eab308;
+  --finger-r-ring: #f97316;
+  --finger-r-pinky: #ef4444;
+  --finger-thumb: #3b82f6;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-key: 0 3px 0 #cbd5e1;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}

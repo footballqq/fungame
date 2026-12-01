@@ -16,8 +16,8 @@
       <h1>🎮 趣味数学游戏集</h1>
       <p>通过生动有趣的可视化互动、逻辑推理与双人/人机对弈，启发数学之美与计算思维</p>
       <div class="hero-stats">
-        <span class="stat-chip">✨ 51 个独立互动程序</span>
-        <span class="stat-chip">📐 5 大探索专区</span>
+        <span class="stat-chip">✨ 52 个独立互动程序</span>
+        <span class="stat-chip">📐 6 大探索专区</span>
         <span class="stat-chip">📱 手机 / 平板 / 4K 全端自适应</span>
       </div>
     </div>
@@ -32,9 +32,10 @@
         <button id="btnClearSearch" class="btn-clear-search" title="清空搜索">✕</button>
       </div>
       <div class="category-pills">
-        <button class="pill-btn active" data-category="all">全部项目 <span class="pill-count">51</span></button>
+        <button class="pill-btn active" data-category="all">全部项目 <span class="pill-count">52</span></button>
         <button class="pill-btn" data-category="concepts">📐 数学概念 <span class="pill-count">9</span></button>
         <button class="pill-btn" data-category="olympiad">🧩 奥数谜题 <span class="pill-count">13</span></button>
+        <button class="pill-btn" data-category="informatics">💻 信息学竞赛 <span class="pill-count">1</span></button>
         <button class="pill-btn" data-category="boardgame">♟️ 棋盘对弈 <span class="pill-count">14</span></button>
         <button class="pill-btn" data-category="language">📖 英语词汇 <span class="pill-count">5</span></button>
         <button class="pill-btn" data-category="life">🌍 生活素养 <span class="pill-count">10</span></button>
@@ -193,7 +194,25 @@
       </div>
     </section>
 
-    <!-- 专区三：策略棋盘与人机对弈 -->
+    <!-- 专区三：信息学竞赛与编程思维 -->
+    <section class="category-section" data-section-category="informatics" id="sec-informatics">
+      <div class="section-header">
+        <div class="section-title">💻 信息学竞赛与编程思维</div>
+        <div class="section-desc">面向信奥与少儿 C++ 初学者：编程盲打指法、语法直觉与经典算法可视化</div>
+      </div>
+      <div class="games-grid">
+        <div class="game-card" data-category="informatics" data-keywords="C++ 打字 盲打 键盘 指法 特殊符号 信息学 信奥 编程 冒泡排序 递归 阶乘 动画 typing tutor cpp">
+          <div class="card-top"><h3>C++ Typing Tutor · 编程盲打</h3><span class="badge badge-informatics">⭐ 信奥启蒙</span></div>
+          <p>少儿 C++ 编程盲打训练！半透明双手十指叠层键盘、{} [] () &lt;&gt; 异手 Shift 专训、实时语法小百科，以及敲完冒泡排序/递归阶乘即看网页动画演示的计时挑战（含 CPS/准确率统计）。</p>
+          <div class="card-actions">
+            <a href="study/hoi2026/CPP_typingtutor/index.html" class="btn-action btn-primary">开始训练</a>
+            <a href="study/hoi2026/CPP_typingtutor/docs/USER_GUIDE.md" class="btn-action btn-indigo">使用说明</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专区四：策略棋盘与人机对弈 -->
     <section class="category-section" data-section-category="boardgame" id="sec-boardgame">
       <div class="section-header">
         <div class="section-title">♟️ 策略棋盘与人机对弈</div>
@@ -399,7 +418,7 @@
   <!-- 页脚版权与技术标识 -->
   <footer>
     <div class="container">
-      <p>&copy; 2026 趣味数学游戏集 · 让学习与思维更有趣 <span style="opacity: 0.6; font-size: 0.85em;">(Ver: 2026.11.30-hub)</span></p>
+      <p>&copy; 2026 趣味数学游戏集 · 让学习与思维更有趣 <span style="opacity: 0.6; font-size: 0.85em;">(Ver: 2026.12.01-hub)</span></p>
       <p style="margin-top: 6px; font-size: 0.82rem; color: #64748b;">纯前端技术栈 · 零外部网络依赖 · 离线开箱即用</p>
     </div>
   </footer>

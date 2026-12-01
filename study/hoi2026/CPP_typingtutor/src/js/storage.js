@@ -1,0 +1,251 @@
+/**
+ * C++ Typing Tutor - LocalStorage 本地持久化与数据导入导出模块
+ * 零后端依赖，兼容 macOS Safari / Chrome 本地文件运行（含内存降级保护）
+ */
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  root.CppTyping = root.CppTyping || {};
+  root.CppTyping.Storage = api;
+})(typeof window !== 'undefined' ? window : globalThis, function (root) {
+  'use strict';
+
+  const STORAGE_KEY = 'cpp_typing_tutor_v1_data';
+  const MAX_HISTORY = 120;
+
+  let memoryFallback = null;
+
+  function createDefaultData() {
+    return {
+      version: 1,
+      settings: {
+        hintLevel: 'full', // 'full' | 'simple' | 'blind'
+        soundEnabled: true,
+        showSyntaxTip: true
+      },
+      totalPracticeSec: 0,
+      dailyPracticeSec: {}, // { 'YYYY-MM-DD': seconds }
+      completedLessons: {}, // { lessonId: { bestAccuracy, bestCpm, count, lastAt } }
+      weakKeys: {},         // { char: totalErrorCount }
+      history: []           // [{ lessonId, mode, title, accuracy, symbolAccuracy, cpm, elapsedSec, hintLevel, date, timestamp }]
+    };
+  }
+
+  function getTodayKey(dateObj) {
+    const d = dateObj || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function getSafeStorage() {
+    try {
+      if (root && root.localStorage) {
+        const testKey = '__cpp_typing_test__';
+        root.localStorage.setItem(testKey, '1');
+        root.localStorage.removeItem(testKey);
+        return root.localStorage;
+      }
+    } catch (_e) {
+      // 部分 Safari 隐私模式或受限本地文件环境可能禁用了 localStorage
+    }
+    return null;
+  }
+
+  function mergeWithDefaults(raw) {
+    const def = createDefaultData();
+    if (!raw || typeof raw !== 'object') return def;
+    return {
+      version: 1,
+      settings: Object.assign({}, def.settings, raw.settings || {}),
+      totalPracticeSec: Number(raw.totalPracticeSec) || 0,
+      dailyPracticeSec: Object.assign({}, raw.dailyPracticeSec || {}),
+      completedLessons: Object.assign({}, raw.completedLessons || {}),
+      weakKeys: Object.assign({}, raw.weakKeys || {}),
+      history: Array.isArray(raw.history) ? raw.history.slice(0, MAX_HISTORY) : []
+    };
+  }
+
+  function loadData() {
+    const ls = getSafeStorage();
+    if (!ls) {
+      if (!memoryFallback) memoryFallback = createDefaultData();
+      return mergeWithDefaults(memoryFallback);
+    }
+    try {
+      const text = ls.getItem(STORAGE_KEY);
+      if (!text) return createDefaultData();
+      return mergeWithDefaults(JSON.parse(text));
+    } catch (_e) {
+      return createDefaultData();
+    }
+  }
+
+  function saveData(data) {
+    const normalized = mergeWithDefaults(data);
+    memoryFallback = normalized;
+    const ls = getSafeStorage();
+    if (!ls) return { ok: false, fallback: true };
+    try {
+      ls.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      return { ok: true, fallback: false };
+    } catch (_e) {
+      return { ok: false, fallback: true };
+    }
+  }
+
+  function updateSettings(partialSettings) {
+    const data = loadData();
+    data.settings = Object.assign({}, data.settings, partialSettings);
+    saveData(data);
+    return data;
+  }
+
+  function recordSession(lesson, stats, nowDate) {
+    const data = loadData();
+    const today = getTodayKey(nowDate);
+    const sec = Math.max(1, Number(stats.elapsedSec) || 0);
+
+    data.totalPracticeSec += sec;
+    data.dailyPracticeSec[today] = (data.dailyPracticeSec[today] || 0) + sec;
+
+    // 更新关卡完成记录
+    if (lesson && lesson.id && !lesson.isCustomWeakLesson) {
+      const prev = data.completedLessons[lesson.id];
+      data.completedLessons[lesson.id] = {
+        bestAccuracy: prev ? Math.max(prev.bestAccuracy, stats.accuracy) : stats.accuracy,
+        bestCpm: prev ? Math.max(prev.bestCpm, stats.cpm) : stats.cpm,
+        count: prev ? prev.count + 1 : 1,
+        lastAt: Date.now()
+      };
+    }
+
+    // 累加薄弱键位错误次数
+    if (stats.errorMap) {
+      Object.keys(stats.errorMap).forEach((ch) => {
+        data.weakKeys[ch] = (data.weakKeys[ch] || 0) + stats.errorMap[ch];
+      });
+    }
+
+    // 查找上一次同一关记录以便对比进步
+    const prevSame = data.history.find((h) => h.lessonId === (lesson ? lesson.id : ''));
+
+    const record = {
+      lessonId: lesson ? lesson.id : 'unknown',
+      mode: lesson ? lesson.mode : 'basics',
+      title: lesson ? lesson.title : '练习',
+      accuracy: stats.accuracy,
+      symbolAccuracy: stats.symbolAccuracy,
+      cpm: stats.cpm,
+      wpm: stats.wpm,
+      elapsedSec: sec,
+      hintLevel: stats.hintLevel || data.settings.hintLevel,
+      topErrorChar: stats.topErrors && stats.topErrors[0] ? stats.topErrors[0].char : null,
+      date: today,
+      timestamp: Date.now()
+    };
+
+    data.history.unshift(record);
+    if (data.history.length > MAX_HISTORY) {
+      data.history = data.history.slice(0, MAX_HISTORY);
+    }
+
+    saveData(data);
+    return {
+      data,
+      record,
+      accuracyDelta: prevSame ? Number((stats.accuracy - prevSame.accuracy).toFixed(1)) : null
+    };
+  }
+
+  /**
+   * 计算当前学习等级（激励用，不限制自由进入）
+   */
+  function computeLevel(data) {
+    const completedIds = Object.keys(data.completedLessons || {});
+    const countMode = (prefix) => completedIds.filter((id) => id.startsWith(prefix)).length;
+
+    const basicsCount = countMode('basics_');
+    const symCount = countMode('sym_');
+    const wordCount = countMode('word_');
+    const codeCount = countMode('code_');
+
+    if (codeCount >= 8 && symCount >= 5) {
+      return { level: 5, name: '编程打字高手', nextTip: '太强了！试着用盲打模式挑战所有 C++ 课程吧！' };
+    }
+    if (codeCount >= 3) {
+      return { level: 4, name: '代码输入者', nextTip: '继续跟着 C++ 课程练习循环、数组和函数代码！' };
+    }
+    if (symCount >= 3 || wordCount >= 3) {
+      return { level: 3, name: '符号小能手', nextTip: '开始挑战「C++ 代码片段」，把符号用进真实程序！' };
+    }
+    if (basicsCount >= 3) {
+      return { level: 2, name: '键盘探索者', nextTip: '去攻克「C++ 符号专项」里的 {} [] () <> 吧！' };
+    }
+    return { level: 1, name: '键盘新手', nextTip: '先从「键盘基础」和基准键位 F / J 开始热身！' };
+  }
+
+  function getWeakKeyList(data, limit) {
+    const wk = (data && data.weakKeys) || {};
+    return Object.keys(wk)
+      .filter((ch) => wk[ch] > 0)
+      .map((ch) => ({ char: ch, count: wk[ch] }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, limit || 10);
+  }
+
+  function getBlindRate(data) {
+    const history = (data && data.history) || [];
+    if (history.length === 0) return 0;
+    const blindCount = history.filter((h) => h.hintLevel === 'blind').length;
+    return Math.round((blindCount / history.length) * 100);
+  }
+
+  function exportJson() {
+    const data = loadData();
+    return JSON.stringify(data, null, 2);
+  }
+
+  function importJson(jsonText) {
+    try {
+      const parsed = JSON.parse(jsonText);
+      if (!parsed || typeof parsed !== 'object' || !parsed.settings || !Array.isArray(parsed.history)) {
+        return { ok: false, error: '文件格式不正确，请选择本应用导出的 JSON 记录文件。' };
+      }
+      const saved = saveData(parsed);
+      return { ok: true, data: loadData(), fallback: saved.fallback };
+    } catch (_e) {
+      return { ok: false, error: 'JSON 解析失败，请检查文件内容是否完整。' };
+    }
+  }
+
+  function resetAllData() {
+    const fresh = createDefaultData();
+    saveData(fresh);
+    return fresh;
+  }
+
+  function isLocalStorageAvailable() {
+    return getSafeStorage() !== null;
+  }
+
+  return {
+    STORAGE_KEY,
+    createDefaultData,
+    getTodayKey,
+    loadData,
+    saveData,
+    updateSettings,
+    recordSession,
+    computeLevel,
+    getWeakKeyList,
+    getBlindRate,
+    exportJson,
+    importJson,
+    resetAllData,
+    isLocalStorageAvailable
+  };
+});

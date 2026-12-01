@@ -33,11 +33,11 @@ def test_index_five_categories_and_pills():
     # 验证分类胶囊
     pills = soup.find_all("button", class_="pill-btn")
     categories = [p["data-category"] for p in pills if p.has_attr("data-category")]
-    expected_categories = ["all", "concepts", "olympiad", "boardgame", "language", "life"]
+    expected_categories = ["all", "concepts", "olympiad", "informatics", "boardgame", "language", "life"]
     assert categories == expected_categories, f"分类胶囊与预期不符: {categories}"
 
-    # 验证五个专区容器
-    for cat in ["concepts", "olympiad", "boardgame", "language", "life"]:
+    # 验证六个专区容器
+    for cat in ["concepts", "olympiad", "informatics", "boardgame", "language", "life"]:
         sec = soup.find("section", attrs={"data-section-category": cat})
         assert sec is not None, f"必须存在专区容器: {cat}"
 
@@ -329,6 +329,27 @@ def test_multiturn_integrated_in_olympiad():
     parent_sec = mt_card.find_parent("section", class_="category-section")
     assert parent_sec is not None and parent_sec.get("data-section-category") == "olympiad"
     assert os.path.isfile(os.path.join(PROJECT_ROOT, "math", "multiturn", "index.html"))
+
+
+def test_cpp_typing_tutor_in_informatics_category():
+    """验证信息学竞赛专区与 C++ Typing Tutor 卡片成功接入且实体文件齐备"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    cpp_link = soup.find("a", href="study/hoi2026/CPP_typingtutor/index.html")
+    assert cpp_link is not None, "必须包含 C++ Typing Tutor 入口链接"
+    cpp_card = cpp_link.find_parent("div", class_="game-card")
+    assert cpp_card is not None
+    assert cpp_card.get("data-category") == "informatics"
+
+    parent_sec = cpp_card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "informatics"
+
+    hrefs = [a["href"] for a in cpp_card.find_all("a")]
+    assert "study/hoi2026/CPP_typingtutor/docs/USER_GUIDE.md" in hrefs
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "study", "hoi2026", "CPP_typingtutor", "index.html"))
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "study", "hoi2026", "CPP_typingtutor", "docs", "USER_GUIDE.md"))
 
 
 

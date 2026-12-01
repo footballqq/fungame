@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>C++ Typing Tutor · 少儿 C++ 编程盲打训练</title>
+  <link rel="stylesheet" href="src/css/variables.css?v=20261201b" />
+  <link rel="stylesheet" href="src/css/layout.css?v=20261201b" />
+  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201b" />
+  <link rel="stylesheet" href="src/css/components.css?v=20261201b" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部导航栏 -->
+    <header class="top-nav">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-logo">C++</div>
+        <div>
+          <h1 class="brand-title">C++ Typing Tutor</h1>
+          <p class="brand-sub">盲打优先 · 准确率为王 · 边敲代码边懂语法</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn" id="btnNavHome">🏠 首页</button>
+        <button type="button" class="btn" id="btnNavProgress">📊 我的进步</button>
+        <button type="button" class="btn" id="btnSoundToggle">🔊 音效：开</button>
+      </div>
+    </header>
+
+    <!-- 视图 1：首页 -->
+    <main id="viewHome">
+      <div class="ime-banner hidden" id="storageWarning">
+        <span>⚠️ 当前浏览器环境限制了本地 LocalStorage，刷新页面后记录可能无法保留；建议随时使用「我的进步 → 导出记录」备份，或使用 Chrome / Safari 常规窗口打开。</span>
+      </div>
+
+      <section class="hero-summary" aria-label="学习概览">
+        <div class="summary-card level-card">
+          <span class="summary-label">当前学习等级</span>
+          <span class="summary-value" id="homeLevelName">Lv.1 键盘新手</span>
+          <span class="summary-hint" id="homeLevelTip">先从基准键位 F / J 开始热身！</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">今日练习时间</span>
+          <span class="summary-value" id="homeTodayTime">0 秒</span>
+          <span class="summary-hint">建议每天 10～15 分钟</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">最近一次准确率</span>
+          <span class="summary-value" id="homeLastAcc" style="color:var(--success);">未开始</span>
+          <span class="summary-hint">初期目标 ≥ 95%</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">已通关关卡</span>
+          <span class="summary-value" id="homeCompletedCount">0 / 0</span>
+          <span class="summary-hint">所有关卡均可自由进入</span>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2 class="section-title">选择训练模块（P0 核心训练）</h2>
+        <span style="font-size:13px;color:var(--text-muted);">提示：请切换到美式英文（ABC）输入法</span>
+      </div>
+
+      <section class="mode-grid" id="modeGrid" aria-label="训练模式"></section>
+
+      <section class="course-strip" aria-label="C++ 课程同步入口">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">📚 跟着 C++ 课程走（点一下直接练对应内容）</h2>
+          <span style="font-size:12px;color:var(--text-muted);">刚学完循环？点「第 5 课：循环」立刻练 for / while！</span>
+        </div>
+        <div class="course-pills" id="coursePills"></div>
+      </section>
+    </main>
+
+    <!-- 视图 2：关卡选择 -->
+    <section id="viewLessons" class="hidden" aria-label="关卡列表">
+      <div class="top-nav" style="padding:14px 18px;">
+        <div>
+          <h2 class="section-title" id="lessonsModeTitle">模式名称</h2>
+          <p class="brand-sub" id="lessonsModeDesc" style="margin-top:2px;"></p>
+        </div>
+        <button type="button" class="btn" id="btnBackToHome">← 返回首页</button>
+      </div>
+      <div class="lesson-list" id="lessonList" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- 视图 3：核心训练页 -->
+    <section id="viewTrainer" class="trainer-layout hidden" aria-label="打字训练">
+      <div class="trainer-topbar">
+        <div class="trainer-meta">
+          <span class="badge" id="trainerModeBadge">模式</span>
+          <strong id="trainerLessonTitle" style="font-size:16px;">关卡标题</strong>
+        </div>
+        <div class="trainer-stats">
+          <div class="stat-chip">
+            <span class="stat-chip-label">进度</span>
+            <span class="stat-chip-val" id="statProgress">0/0</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">准确率（重点）</span>
+            <span class="stat-chip-val accuracy-val" id="statAccuracy">100%</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">每秒字数 CPS</span>
+            <span class="stat-chip-val" id="statCps">0/秒</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">每分 CPM</span>
+            <span class="stat-chip-val" id="statCpm">0</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">用时</span>
+            <span class="stat-chip-val" id="statTimer">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中文输入法冲突提醒 -->
+      <div class="ime-banner hidden" id="imeWarning">
+        <span>⚠️ 检测到中文输入法或全角符号！请按 <strong>CapsLock / 中英切换键</strong> 切换到「英文 ABC」输入法。</span>
+      </div>
+
+      <!-- 语法小百科卡片：边打字边理解 if / else / for / while / {} 等 -->
+      <div class="syntax-tip-card" id="syntaxTipCard">
+        <div class="syntax-tip-head">
+          <div class="syntax-tip-title">
+            <span>💡 语法小百科：</span>
+            <span id="syntaxTipTitle">int（整数类型）</span>
+          </div>
+          <span class="badge badge-purple" id="syntaxTipCategory">数据类型</span>
+        </div>
+        <div class="syntax-tip-body" id="syntaxTipSummary"></div>
+        <div><code class="syntax-tip-example" id="syntaxTipExample"></code></div>
+      </div>
+
+      <!-- 目标文本区域 -->
+      <div class="typing-stage" id="typingStage">
+        <div class="lesson-summary-note">
+          <span id="trainerLessonSummary"></span>
+          <button type="button" class="btn btn-sm" id="btnToggleSyntax">语法百科：开</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="target-text-box" id="targetTextBox" tabindex="0" aria-label="目标输入文本"></div>
+        <div class="feedback-strip" id="feedbackStrip">准备就绪，直接敲击键盘即可开始！</div>
+      </div>
+
+      <!-- 虚拟键盘与双手十指提示 -->
+      <div class="keyboard-panel" id="virtualKeyboardContainer"></div>
+
+      <!-- 底部控制栏 -->
+      <div class="trainer-controls">
+        <div class="control-group">
+          <button type="button" class="btn" id="btnRestart">↻ 重新开始</button>
+          <button type="button" class="btn" id="btnPause">暂停</button>
+          <button type="button" class="btn btn-primary" id="btnNextLesson">下一关 →</button>
+        </div>
+        <button type="button" class="btn" id="btnExitTrainer">退出练习</button>
+      </div>
+    </section>
+
+    <!-- 视图 4：我的进步与数据管理 -->
+    <section id="viewProgress" class="hidden" aria-label="我的进步">
+      <div class="hero-summary" style="grid-template-columns:repeat(3,1fr);">
+        <div class="summary-card">
+          <span class="summary-label">累计练习时间</span>
+          <span class="summary-value" id="progTotalTime">0 秒</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">累计完成次数</span>
+          <span class="summary-value" id="progSessionsCount">0 次</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">盲打模式完成率</span>
+          <span class="summary-value" id="progBlindRate">0%</span>
+        </div>
+      </div>
+
+      <div class="progress-grid" style="margin-top:16px;">
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;">🎯 薄弱键位分析</h3>
+            <button type="button" class="btn btn-purple btn-sm" id="btnPracticeWeak">生成薄弱键位专项练习</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>容易按错的键</th>
+                <th>累计错误</th>
+                <th>指法改进建议</th>
+              </tr>
+            </thead>
+            <tbody id="weakKeysBody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel-card">
+          <h3>📚 C++ 课程同步进度</h3>
+          <div id="courseProgressList"></div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h3 style="margin:0;">🕒 最近练习记录</h3>
+          <div class="control-group">
+            <button type="button" class="btn btn-sm" id="btnExportData">⬇️ 导出学习记录 (JSON)</button>
+            <button type="button" class="btn btn-sm" id="btnImportData">⬆️ 导入学习记录</button>
+            <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
+            <button type="button" class="btn btn-sm btn-danger-outline" id="btnResetData">🗑️ 重置所有数据</button>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>练习内容</th>
+              <th>准确率</th>
+              <th>速度 (CPM)</th>
+              <th>提示等级</th>
+              <th>日期</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- 练习完成结算弹窗（编程挑战含实时算法运行动画演示） -->
+  <div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultBadge">
+    <div class="modal-card" id="resultModalCard">
+      <div>
+        <span class="badge badge-done" id="resultBadge">🌟 非常出色</span>
+        <h3 class="modal-title" style="margin-top:8px;">练习完成！</h3>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--text-secondary);" id="resultMessage"></p>
+      </div>
+      <div class="result-grid four-cols">
+        <div class="result-metric">
+          <div class="result-metric-label">本次准确率</div>
+          <div class="result-metric-val" id="resAccuracy" style="color:var(--success);">100%</div>
+        </div>
+        <div class="result-metric">
+          <div class="result-metric-label">每秒字数 CPS</div>
+          <div class="result-metric-val" id="resCps" style="color:var(--primary);">0/秒</div>
+        </div>
+        <div class="result-metric">
+          <div class="result-metric-label">每分 CPM</div>
+          <div class="result-metric-val" id="resCpm">0</div>
+        </div>
+        <div class="result-metric">
+          <div class="result-metric-label">本次用时</div>
+          <div class="result-metric-val" id="resTime">0 秒</div>
+        </div>
+      </div>
+      <!-- 算法运行效果动画舞台 -->
+      <div class="demo-panel hidden" id="resultDemoPanel">
+        <div class="demo-panel-head">
+          <span class="demo-panel-title" id="resultDemoTitle">🎬 代码运行效果演示</span>
+          <button type="button" class="btn btn-sm" id="btnReplayDemo">↻ 重播动画</button>
+        </div>
+        <div id="resultDemoStage"></div>
+      </div>
+      <div style="font-size:13px;color:var(--text-secondary);background:var(--bg-code);padding:10px 12px;border-radius:8px;" id="resultExtra"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btnResultExit">返回关卡</button>
+        <button type="button" class="btn" id="btnResultRetry">↻ 再练一次</button>
+        <button type="button" class="btn btn-primary" id="btnResultNext">下一关 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 二次确认重置弹窗 -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card" style="max-width:400px;">
+      <h3 class="modal-title" id="confirmTitle">确认重置所有学习记录？</h3>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">
+        此操作将清空累计时长、关卡进度、薄弱键位和历史记录，且无法撤销。建议先点击「导出学习记录」做一份备份。
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btnConfirmCancel">取消</button>
+        <button type="button" class="btn btn-danger-outline" id="btnConfirmOk">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 传统脚本按依赖顺序加载，确保双击 file://index.html 在 macOS Safari / Chrome 下零 CORS 报错 -->
+  <script src="src/js/keyboard-map.js?v=20261201c"></script>
+  <script src="src/js/syntax-tips.js?v=20261201c"></script>
+  <script src="src/js/lessons-data.js?v=20261201c"></script>
+  <script src="src/js/typing-engine.js?v=20261201c"></script>
+  <script src="src/js/storage.js?v=20261201c"></script>
+  <script src="src/js/audio.js?v=20261201c"></script>
+  <script src="src/js/keyboard-view.js?v=20261201c"></script>
+  <script src="src/js/demo-animator.js?v=20261201c"></script>
+  <script src="src/js/app.js?v=20261201c"></script>
+</body>
+</html>
