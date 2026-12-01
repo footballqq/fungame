@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>C++ Typing Tutor · 少儿 C++ 编程盲打训练</title>
-  <link rel="stylesheet" href="src/css/variables.css?v=20261201b" />
-  <link rel="stylesheet" href="src/css/layout.css?v=20261201b" />
-  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201b" />
-  <link rel="stylesheet" href="src/css/components.css?v=20261201b" />
+  <link rel="stylesheet" href="src/css/variables.css?v=20261201d" />
+  <link rel="stylesheet" href="src/css/layout.css?v=20261201d" />
+  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201d" />
+  <link rel="stylesheet" href="src/css/components.css?v=20261201d" />
 </head>
 <body>
   <div class="app-shell">
@@ -23,6 +23,7 @@
       <div class="nav-actions">
         <button type="button" class="btn" id="btnNavHome">🏠 首页</button>
         <button type="button" class="btn" id="btnNavProgress">📊 我的进步</button>
+        <button type="button" class="btn" id="btnNavGuide">📖 使用说明</button>
         <button type="button" class="btn" id="btnSoundToggle">🔊 音效：开</button>
       </div>
     </header>
@@ -225,6 +226,126 @@
         </table>
       </div>
     </section>
+
+    <!-- 视图 5：网页版精美使用说明（为什么这么设计 / 适合谁 / 如何使用） -->
+    <section id="viewGuide" class="guide-shell hidden" aria-label="使用说明与设计理念">
+      <div class="guide-hero">
+        <span class="badge badge-purple" style="align-self:flex-start;">📖 产品理念与上手指南</span>
+        <h2 class="guide-hero-title">把打字变成真正的 C++ 编程基本功</h2>
+        <p class="guide-hero-desc">
+          很多小朋友学 C++ 时，并不是逻辑想不明白，而是写代码总要低头找 <code>{ }</code>、<code>[ ]</code>、<code>( )</code>、<code>&lt; &gt;</code> 和分号 <code>;</code>，打断了思考节奏。
+          <strong>C++ Typing Tutor</strong> 把键盘盲打、编程符号、基础语法理解和经典算法动画融为一体，让孩子每天用 10～15 分钟轻松形成十指肌肉记忆。
+        </p>
+        <div class="guide-hero-actions">
+          <button type="button" class="btn btn-primary" id="btnGuideStartBasics">⌨️ 从基准键位热身开始</button>
+          <button type="button" class="btn btn-purple" id="btnGuideStartSymbols">｛｝ 直接练 C++ 特殊符号</button>
+          <button type="button" class="btn" id="btnGuideStartBubble">🫧 挑战冒泡排序动画</button>
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <h3 class="guide-section-title">💡 为什么这么设计？</h3>
+        <div class="guide-grid-2">
+          <div class="guide-feature-card">
+            <h4>🎯 专攻 C++ 特殊符号与异手 Shift</h4>
+            <p>普通打字软件只练英文文章，而编程最常卡壳的是 <code>{}</code>、<code>[]</code>、<code>()</code>、<code>&lt;&gt;</code>、<code>;</code>、<code>#</code>。我们把符号拆成初级、中级、高级三层，严格按<strong>异手 Shift 规则</strong>同时高亮主键与对应左/右 Shift，帮孩子彻底告别找键。</p>
+          </div>
+          <div class="guide-feature-card">
+            <h4>🖐️ 半透明双手叠层，先求准再求快</h4>
+            <p>初期追求 <strong>95% 以上准确率</strong> 与正确十指习惯，不拿速度施压。对称 5 色双手（红小指、橙无名指、黄中指、绿食指、蓝拇指）直接画在键盘上，扫一眼就能敲；熟练后可逐步切换到「简化提示」与「盲打模式」。</p>
+          </div>
+          <div class="guide-feature-card">
+            <h4>📚 跟着 C++ 课程同步走</h4>
+            <p>所有单词和代码片段严格对应 C++ 入门路线（输出 → 变量 → 输入 → 条件 → 循环 → 数组 → 函数）。今天刚学完循环，点首页「第 5 课：循环」就能直接练 <code>for</code>、<code>while</code> 和循环代码。</p>
+          </div>
+          <div class="guide-feature-card">
+            <h4>🎬 边打字边懂语法，敲完即看动画</h4>
+            <p>训练时上方实时联动「语法小百科」，用大白话讲解 <code>if</code>、<code>else</code>、<code>for</code>、<code>while</code>、<code>%</code> 等是怎么工作的；完成「编程挑战」后立刻播放冒泡排序、递归阶乘等网页动画，看到自己敲的代码真实跑起来！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <h3 class="guide-section-title">👥 这个项目适合谁？</h3>
+        <div class="guide-grid-3">
+          <div class="guide-feature-card">
+            <h4>👦 小学 3～6 年级 C++ / 信奥初学者</h4>
+            <p>刚开始接触 C++ 或准备信息学竞赛，希望把“敲代码”变成肌肉记忆，把大脑注意力留给算法和题目思考。</p>
+          </div>
+          <div class="guide-feature-card">
+            <h4>⌨️ 想告别“二指禅”的编程少年</h4>
+            <p>平时习惯用一两根手指敲键盘、经常漏掉分号或打错大小写括号，想通过直观手势提示纠正十指分工。</p>
+          </div>
+          <div class="guide-feature-card">
+            <h4>👨‍👩‍👧 家长与信奥启蒙老师</h4>
+            <p>纯前端离线运行、零广告零账号，双击网页即可在 Mac / Windows 上使用，每天 10～15 分钟就能轻松跟进薄弱键位。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <h3 class="guide-section-title">🚀 如何使用？（4 步轻松上手）</h3>
+        <div class="guide-step-list">
+          <div class="guide-step">
+            <span class="guide-step-num">1</span>
+            <h4>切换英文输入法</h4>
+            <p>练习前请将系统输入法切换为<strong>美式英文（ABC）</strong>，避免中文全角符号干扰。</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-num">2</span>
+            <h4>选模块或课程</h4>
+            <p>新同学先从「键盘基础」和「符号专项」起步；已有课程进度的直接点首页对应课程标签。</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-num">3</span>
+            <h4>看手势逐步盲打</h4>
+            <p>前 1～2 周使用「完整提示」看双手高亮，准确率稳定 ≥ 95% 后切到「简化提示」→「盲打模式」。</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-num">4</span>
+            <h4>复盘薄弱键位</h4>
+            <p>在「📊 我的进步」查看最常按错的键，一键生成「薄弱键位专项练习」集中消灭！</p>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>每日黄金 13 分钟安排</th>
+              <th>建议内容</th>
+              <th>练习重点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3 分钟</strong></td>
+              <td>键盘基础热身</td>
+              <td>食指轻放 F / J 定位凸点，眼睛看屏幕不低头</td>
+            </tr>
+            <tr>
+              <td><strong>3 分钟</strong></td>
+              <td>C++ 符号专项</td>
+              <td>重点练 <code>{}</code> <code>[]</code> <code>()</code> <code>&lt;&gt;</code> 与左右 Shift 异手配合</td>
+            </tr>
+            <tr>
+              <td><strong>5 分钟</strong></td>
+              <td>同步课程单词 / 代码 / 编程挑战</td>
+              <td>顺便看「语法小百科」，完成挑战看算法运行动画</td>
+            </tr>
+            <tr>
+              <td><strong>2 分钟</strong></td>
+              <td>复盘薄弱键位</td>
+              <td>针对自动统计的错键打一轮短专项练习</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="guide-tip-box">
+        <strong>🖥️ macOS 与本地数据小贴士：</strong>
+        本工具默认通过浏览器 <code>LocalStorage</code> 自动保存全部进度，无需注册登录。如果使用 Safari 无痕窗口或需要更换电脑，只需在「📊 我的进步」中点击 <strong>「⬇️ 导出学习记录 (JSON)」</strong> 即可随时备份，换设备后再点击 <strong>「⬆️ 导入学习记录」</strong> 无缝恢复。
+      </div>
+    </section>
   </div>
 
   <!-- 练习完成结算弹窗（编程挑战含实时算法运行动画演示） -->
@@ -295,6 +416,6 @@
   <script src="src/js/audio.js?v=20261201c"></script>
   <script src="src/js/keyboard-view.js?v=20261201c"></script>
   <script src="src/js/demo-animator.js?v=20261201c"></script>
-  <script src="src/js/app.js?v=20261201c"></script>
+  <script src="src/js/app.js?v=20261201d"></script>
 </body>
 </html>

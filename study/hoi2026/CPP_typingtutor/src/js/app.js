@@ -75,6 +75,9 @@
     dom.viewLessons.classList.toggle('hidden', viewName !== 'lessons');
     dom.viewTrainer.classList.toggle('hidden', viewName !== 'trainer');
     dom.viewProgress.classList.toggle('hidden', viewName !== 'progress');
+    if (dom.viewGuide) {
+      dom.viewGuide.classList.toggle('hidden', viewName !== 'guide');
+    }
 
     if (viewName === 'home') renderHome();
     if (viewName === 'lessons') renderLessonList();
@@ -499,6 +502,27 @@
     dom.brandHome.addEventListener('click', () => switchView('home'));
     dom.btnNavHome.addEventListener('click', () => switchView('home'));
     dom.btnNavProgress.addEventListener('click', () => switchView('progress'));
+    if (dom.btnNavGuide) {
+      dom.btnNavGuide.addEventListener('click', () => switchView('guide'));
+    }
+    if (dom.btnGuideStartBasics) {
+      dom.btnGuideStartBasics.addEventListener('click', () => {
+        const l = LessonsData.getLessonById('basics_1');
+        if (l) startLesson(l);
+      });
+    }
+    if (dom.btnGuideStartSymbols) {
+      dom.btnGuideStartSymbols.addEventListener('click', () => {
+        state.selectedMode = 'symbols';
+        switchView('lessons');
+      });
+    }
+    if (dom.btnGuideStartBubble) {
+      dom.btnGuideStartBubble.addEventListener('click', () => {
+        const l = LessonsData.getLessonById('chal_4');
+        if (l) startLesson(l);
+      });
+    }
 
     dom.btnSoundToggle.addEventListener('click', () => {
       const next = !AudioFX.isEnabled();
@@ -638,8 +662,9 @@
 
   function init() {
     const ids = [
-      'brandHome', 'btnNavHome', 'btnNavProgress', 'btnSoundToggle',
-      'viewHome', 'viewLessons', 'viewTrainer', 'viewProgress',
+      'brandHome', 'btnNavHome', 'btnNavProgress', 'btnNavGuide', 'btnSoundToggle',
+      'viewHome', 'viewLessons', 'viewTrainer', 'viewProgress', 'viewGuide',
+      'btnGuideStartBasics', 'btnGuideStartSymbols', 'btnGuideStartBubble',
       'homeLevelName', 'homeLevelTip', 'homeTodayTime', 'homeLastAcc', 'homeCompletedCount',
       'modeGrid', 'coursePills', 'storageWarning',
       'lessonsModeTitle', 'lessonsModeDesc', 'lessonList', 'btnBackToHome',
@@ -680,7 +705,14 @@
     }
 
     bindEvents();
-    switchView('home');
+    // 支持通过 URL 参数直接打开使用说明（?view=guide）或进度页（?view=progress）
+    const params = new URLSearchParams(root.location ? root.location.search : '');
+    const initialView = params.get('view');
+    if (initialView === 'guide' || initialView === 'progress') {
+      switchView(initialView);
+    } else {
+      switchView('home');
+    }
   }
 
   if (document.readyState === 'loading') {

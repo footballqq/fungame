@@ -347,7 +347,7 @@ def test_cpp_typing_tutor_in_informatics_category():
     assert parent_sec is not None and parent_sec.get("data-section-category") == "informatics"
 
     hrefs = [a["href"] for a in cpp_card.find_all("a")]
-    assert "study/hoi2026/CPP_typingtutor/docs/USER_GUIDE.md" in hrefs
+    assert "study/hoi2026/CPP_typingtutor/index.html?view=guide" in hrefs
     assert os.path.isfile(os.path.join(PROJECT_ROOT, "study", "hoi2026", "CPP_typingtutor", "index.html"))
     assert os.path.isfile(os.path.join(PROJECT_ROOT, "study", "hoi2026", "CPP_typingtutor", "docs", "USER_GUIDE.md"))
 
