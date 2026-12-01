@@ -315,7 +315,7 @@
         item.innerHTML =
           '<div class="lesson-item-head">' +
           `  <span class="lesson-stage">Lesson ${escapeHtml(raw.lessonNumber)}</span>` +
-          `  <span class="badge ${stars >= 3 ? 'badge-done' : ''}">共 ${raw.lines.length} 句${raw.cnTranslation ? ' · 双语' : ''}</span>` +
+          `  <span class="badge ${stars >= 3 ? 'badge-done' : ''}">共 ${raw.lines.length} 句${raw.cnLines && raw.cnLines.length > 0 ? ' · 双语' : ''}</span>` +
           '</div>' +
           `<h4 class="lesson-title">${escapeHtml(raw.title)}${raw.cnTitle ? ` <span style="font-weight:500;color:var(--text-secondary);font-size:14px;">· ${escapeHtml(raw.cnTitle)}</span>` : ''}</h4>` +
           '<div class="lesson-star-row">' +
@@ -485,6 +485,23 @@
     state.virtualKeyboard.highlightChar(expected);
   }
 
+  function getCurrentEnglishLineIndex(session) {
+    if (!session || !session.text) return 0;
+    let lineIdx = 0;
+    const limit = Math.min(session.cursor, session.text.length);
+    for (let i = 0; i < limit; i++) {
+      if (session.text[i] === '\n') lineIdx++;
+    }
+    return lineIdx;
+  }
+
+  function mapEnglishLineToCnLine(enLineIdx, enTotal, cnTotal) {
+    if (cnTotal <= 1) return 0;
+    if (enTotal === cnTotal) return Math.max(0, Math.min(cnTotal - 1, enLineIdx));
+    const ratio = enTotal <= 1 ? 0 : enLineIdx / (enTotal - 1);
+    return Math.max(0, Math.min(cnTotal - 1, Math.round(ratio * (cnTotal - 1))));
+  }
+
   function updateNceCnCard() {
     if (!dom.nceCnCard) return;
     const lesson = state.currentLesson;
@@ -492,15 +509,42 @@
     if (dom.btnToggleNceCn) {
       dom.btnToggleNceCn.textContent = show ? '中文对照：开' : '中文对照：关';
     }
-    if (!lesson || !lesson.isNceLesson || !lesson.cnTranslation || !show) {
+    const cnLines = lesson && Array.isArray(lesson.cnLines) ? lesson.cnLines : [];
+    if (!lesson || !lesson.isNceLesson || cnLines.length === 0 || !show) {
       dom.nceCnCard.classList.add('hidden');
       return;
     }
+
     dom.nceCnCard.classList.remove('hidden');
     dom.nceCnTitle.textContent = lesson.cnTitle
-      ? `🌏 中文参考译文 · ${lesson.cnTitle}`
-      : '🌏 中文参考译文';
-    dom.nceCnBody.textContent = lesson.cnTranslation;
+      ? `🌏 中文同步对照 · ${lesson.cnTitle}`
+      : '🌏 中文同步对照';
+
+    const enTotal = lesson.enLines ? lesson.enLines.length : lesson.text.split('\n').length;
+    const curEnLine = getCurrentEnglishLineIndex(state.session);
+    const activeCnIdx = mapEnglishLineToCnLine(curEnLine, enTotal, cnLines.length);
+
+    if (dom.nceCnBody.dataset.lessonKey !== `${lesson.id}:${lesson.isShortMode ? 's' : 'f'}`) {
+      dom.nceCnBody.dataset.lessonKey = `${lesson.id}:${lesson.isShortMode ? 's' : 'f'}`;
+      dom.nceCnBody.dataset.lastActiveIdx = '';
+      dom.nceCnBody.innerHTML = cnLines
+        .map((line, idx) => `<div class="nce-cn-line" data-cn-idx="${idx}">${escapeHtml(line)}</div>`)
+        .join('');
+    }
+
+    const lineEls = dom.nceCnBody.querySelectorAll('.nce-cn-line');
+    lineEls.forEach((el, idx) => {
+      el.classList.toggle('is-done', idx < activeCnIdx);
+      el.classList.toggle('is-current', idx === activeCnIdx);
+    });
+
+    const activeEl = lineEls[activeCnIdx];
+    if (activeEl && dom.nceCnBody.dataset.lastActiveIdx !== String(activeCnIdx)) {
+      dom.nceCnBody.dataset.lastActiveIdx = String(activeCnIdx);
+      if (typeof activeEl.scrollIntoView === 'function') {
+        activeEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    }
   }
 
   function updateSyntaxTipCard() {
@@ -601,6 +645,7 @@
     updateTrainerStats();
     updateKeyboardHighlight();
     updateSyntaxTipCard();
+    updateNceCnCard();
 
     if (res.finished) {
       onSessionFinished(res.stats);

@@ -1134,15 +1134,16 @@
   }
 }
 
-/* ==================== 新概念英语中英对照译文卡片 ==================== */
+/* ==================== 新概念英语中英对照译文卡片（逐句高亮 + 同步滚动） ==================== */
 .nce-cn-card {
-  background: linear-gradient(90deg, #ecfdf5 0%, #eff6ff 100%);
-  border: 1px solid #a7f3d0;
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
+  background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+  border: 1.5px solid #bbf7d0;
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
 }
 
 .nce-cn-head {
@@ -1153,17 +1154,41 @@
 }
 
 .nce-cn-title {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: #065f46;
 }
 
 .nce-cn-body {
-  font-size: 13.5px;
-  color: var(--text-main);
-  line-height: 1.65;
-  white-space: pre-wrap;
-  max-height: 108px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 136px;
   overflow-y: auto;
-  padding-right: 4px;
+  padding: 2px 6px 2px 2px;
+  scroll-behavior: smooth;
+}
+
+.nce-cn-line {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #64748b;
+  padding: 5px 12px;
+  border-radius: 9px;
+  border-left: 3px solid transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, font-size 0.18s ease;
+}
+
+.nce-cn-line.is-done {
+  color: #059669;
+  opacity: 0.78;
+}
+
+.nce-cn-line.is-current {
+  font-size: 18px;
+  font-weight: 700;
+  color: #064e3b;
+  background: rgba(16, 185, 129, 0.16);
+  border-left-color: #059669;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.08);
 }

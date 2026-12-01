@@ -66,6 +66,68 @@ def normalize_english_line(raw: str) -> str:
     return text
 
 
+def _alpha_key(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def strip_lrc_intro_lines(lines: list[str], title: str, book_number: int) -> list[str]:
+    """批量过滤 LRC 开头的课号(Lesson N)、重复标题、听力指令和导读问题行，使英文正文与中文参考译文首句对齐"""
+    if len(lines) <= 2:
+        return lines
+
+    idx = 0
+    title_key = _alpha_key(title)
+    saw_intro = False
+
+    # 1. 过滤开头 Lesson N 行
+    if idx < len(lines) and re.match(r"^lesson\s+\d+\b", lines[idx], re.I):
+        idx += 1
+        saw_intro = True
+
+    # 2. 过滤重复的英文标题行（仅在有 Lesson 导语或后面紧跟听力指令/问句时移除，避免误伤第1册正文第一句恰好与标题同名如 Excuse me!）
+    if idx < len(lines) and title_key and _alpha_key(lines[idx]) == title_key:
+        next_line = lines[idx + 1] if idx + 1 < len(lines) else ""
+        if saw_intro or "listen" in next_line.lower() or next_line.endswith("?"):
+            idx += 1
+            saw_intro = True
+
+    # 3. 过滤听力指令行（Listen to the tape then answer this question. / First listen...）
+    while idx < len(lines) and re.search(
+        r"listen to the (?:tape|recording)|first listen and then answer|answer (?:this|the) question",
+        lines[idx],
+        re.I,
+    ):
+        idx += 1
+        saw_intro = True
+
+    # 4. 过滤紧随其后的 1 句课前导读问句（如 Whose handbag is it? / Why did the writer complain...?）
+    if idx < len(lines) and lines[idx].rstrip().endswith("?"):
+        if saw_intro or book_number in (2, 3, 4):
+            idx += 1
+
+    # 兜底：避免过滤后为空
+    remaining = lines[idx:]
+    return remaining if remaining else lines
+
+
+def split_cn_sentences(cn_text: str) -> list[str]:
+    """将中文参考译文按句切分，便于前端与英文逐行高亮同步滚动"""
+    if not cn_text:
+        return []
+    out: list[str] = []
+    for para in cn_text.splitlines():
+        p = para.strip()
+        if not p:
+            continue
+        # 按中文句末标点切分，保留紧跟的右引号
+        parts = re.findall(r'[^。！？?!]+[。！？?!]+[”’"\'」』]?|[^。！？?!]+$', p)
+        for seg in parts:
+            s = seg.strip()
+            if s:
+                out.append(s)
+    return out
+
+
 def parse_lrc_lines(lrc_path: Path, encoding_hint: str) -> list[str]:
     raw_bytes = lrc_path.read_bytes()
     text = None
@@ -193,8 +255,10 @@ def main() -> None:
             lrc_path = DATA_DIR / lrc_rel
             enc = item["lyric"].get("encoding", "utf-8-sig")
             lines = parse_lrc_lines(lrc_path, enc)
+            clean_title = normalize_english_line(item["title"]) or item["fileTitle"]
+            lines = strip_lrc_intro_lines(lines, clean_title, bnum)
             if not lines:
-                lines = [normalize_english_line(item["title"]) or "Lesson"]
+                lines = [clean_title or "Lesson"]
 
             # 匹配中文标题与参考译文（第 1 册为双课号 [1, 2]，优先取主课文课号）
             cn_title = ""
@@ -213,6 +277,7 @@ def main() -> None:
                 total_cn_trans += 1
                 book_trans_cnt += 1
 
+            cn_lines = split_cn_sentences(cn_trans)
             lessons_out.append(
                 {
                     "id": item["id"],
@@ -220,9 +285,9 @@ def main() -> None:
                     "bookNumber": bnum,
                     "index": item["index"],
                     "lessonNumber": item["lessonNumber"],
-                    "title": normalize_english_line(item["title"]) or item["fileTitle"],
+                    "title": clean_title,
                     "cnTitle": cn_title,
-                    "cnTranslation": cn_trans,
+                    "cnLines": cn_lines,
                     "description": item["description"],
                     "lines": lines,
                 }
@@ -323,6 +388,11 @@ def main() -> None:
     const titleWithCn = nceLesson.cnTitle
       ? `Lesson ${{nceLesson.lessonNumber}}: ${{nceLesson.title}}（${{nceLesson.cnTitle}}）`
       : `Lesson ${{nceLesson.lessonNumber}}: ${{nceLesson.title}}`;
+    const cnLines = Array.isArray(nceLesson.cnLines) ? nceLesson.cnLines : [];
+    const totalEn = Math.max(1, nceLesson.lines.length);
+    const activeCnLines = shortMode && nceLesson.lines.length > 6 && cnLines.length > 0
+      ? cnLines.slice(0, Math.max(1, Math.min(cnLines.length, Math.round((6 / totalEn) * cnLines.length))))
+      : cnLines;
     return {{
       id: nceLesson.id,
       track: 'nce',
@@ -331,7 +401,9 @@ def main() -> None:
       stage: `${{book ? book.title : '新概念英语'}} · 第 ${{nceLesson.lessonNumber}} 课`,
       title: titleWithCn,
       cnTitle: nceLesson.cnTitle || '',
-      cnTranslation: nceLesson.cnTranslation || '',
+      cnTranslation: activeCnLines.join('\\n'),
+      cnLines: activeCnLines,
+      enLines: lines,
       subtitle: shortMode && nceLesson.lines.length > 6
         ? `热身精简版（前 6 句 / 共 ${{nceLesson.lines.length}} 句）· 行尾按 Enter 换行`
         : `完整课文（共 ${{nceLesson.lines.length}} 句）· 行尾按 Enter 换行`,

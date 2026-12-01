@@ -280,11 +280,15 @@ function testNceDataIntegrity() {
     }
   }
 
-  // 测试中英文对照覆盖率（276 课中应有 270 课以上含中文标题与参考译文）
+  // 测试中英文对照覆盖率与 LRC 导语过滤（Lesson N / Listen to the tape）
   const cnTitleCount = NceData.ALL_LESSONS.filter((l) => l.cnTitle && l.cnTitle.length > 0).length;
-  const cnTransCount = NceData.ALL_LESSONS.filter((l) => l.cnTranslation && l.cnTranslation.length > 0).length;
+  const cnTransCount = NceData.ALL_LESSONS.filter((l) => Array.isArray(l.cnLines) && l.cnLines.length > 0).length;
   assert.ok(cnTitleCount >= 270, `中文标题覆盖率过低: ${cnTitleCount}`);
   assert.ok(cnTransCount >= 270, `中文参考译文覆盖率过低: ${cnTransCount}`);
+
+  const lesson1 = NceData.getLessonById('nce1-001-002');
+  assert.equal(lesson1.lines[0], 'Excuse me!', '第1册第1课应已过滤 Lesson 1 与 Listen 导语行');
+  assert.equal(lesson1.lines.length, lesson1.cnLines.length, '第1册第1课英文与中文句数应 1:1 对齐');
 
   // 测试英文/中文搜索、热身精简模式与下一课切换
   const hits = NceData.searchLessons('Excuse', 'nce1');
