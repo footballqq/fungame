@@ -280,11 +280,20 @@ function testNceDataIntegrity() {
     }
   }
 
-  // 测试搜索、热身精简模式与下一课切换
+  // 测试中英文对照覆盖率（276 课中应有 270 课以上含中文标题与参考译文）
+  const cnTitleCount = NceData.ALL_LESSONS.filter((l) => l.cnTitle && l.cnTitle.length > 0).length;
+  const cnTransCount = NceData.ALL_LESSONS.filter((l) => l.cnTranslation && l.cnTranslation.length > 0).length;
+  assert.ok(cnTitleCount >= 270, `中文标题覆盖率过低: ${cnTitleCount}`);
+  assert.ok(cnTransCount >= 270, `中文参考译文覆盖率过低: ${cnTransCount}`);
+
+  // 测试英文/中文搜索、热身精简模式与下一课切换
   const hits = NceData.searchLessons('Excuse', 'nce1');
   assert.ok(hits.length >= 1 && hits[0].id === 'nce1-001-002');
+  const cnHits = NceData.searchLessons('私人谈话', 'nce2');
+  assert.ok(cnHits.length >= 1 && cnHits[0].id === 'nce2-01', '应支持按中文标题搜索课文');
   const shortLesson = NceData.toTypingLesson(NceData.getLessonById('nce2-01'), true);
   assert.equal(shortLesson.isShortMode, true);
+  assert.ok(shortLesson.cnTranslation.includes('看戏'), 'toTypingLesson 应携带中文参考译文');
   assert.equal(shortLesson.text.split('\n').length, 6);
   const next = NceData.getNextLesson('nce1-001-002');
   assert.equal(next.id, 'nce1-003-004');

@@ -271,7 +271,7 @@
       btn.type = 'button';
       btn.className = 'nce-quick-item';
       btn.innerHTML =
-        `<span><strong>N${raw.bookNumber} · L${escapeHtml(raw.lessonNumber)}</strong> ${escapeHtml(raw.title)}</span>` +
+        `<span><strong>N${raw.bookNumber} · L${escapeHtml(raw.lessonNumber)}</strong> ${escapeHtml(raw.title)}${raw.cnTitle ? ` <small style="color:var(--text-muted);">(${escapeHtml(raw.cnTitle)})</small>` : ''}</span>` +
         `${renderStarsHtml(stars, false)}`;
       btn.addEventListener('click', () => {
         state.selectedNceBookId = raw.bookId;
@@ -315,9 +315,9 @@
         item.innerHTML =
           '<div class="lesson-item-head">' +
           `  <span class="lesson-stage">Lesson ${escapeHtml(raw.lessonNumber)}</span>` +
-          `  <span class="badge ${stars >= 3 ? 'badge-done' : ''}">共 ${raw.lines.length} 句</span>` +
+          `  <span class="badge ${stars >= 3 ? 'badge-done' : ''}">共 ${raw.lines.length} 句${raw.cnTranslation ? ' · 双语' : ''}</span>` +
           '</div>' +
-          `<h4 class="lesson-title">${escapeHtml(raw.title)}</h4>` +
+          `<h4 class="lesson-title">${escapeHtml(raw.title)}${raw.cnTitle ? ` <span style="font-weight:500;color:var(--text-secondary);font-size:14px;">· ${escapeHtml(raw.cnTitle)}</span>` : ''}</h4>` +
           '<div class="lesson-star-row">' +
           `  ${renderStarsHtml(stars, false)}` +
           `  ${statusHtml}` +
@@ -398,6 +398,10 @@
     if (dom.btnToggleSyntax) {
       dom.btnToggleSyntax.classList.toggle('hidden', Boolean(lesson.isNceLesson));
     }
+    if (dom.btnToggleNceCn) {
+      const hasCn = Boolean(lesson.isNceLesson && lesson.cnTranslation);
+      dom.btnToggleNceCn.classList.toggle('hidden', !hasCn);
+    }
 
     dom.imeWarning.classList.add('hidden');
     dom.btnPause.textContent = '暂停';
@@ -411,6 +415,7 @@
     renderTypingText();
     updateTrainerStats();
     updateSyntaxTipCard();
+    updateNceCnCard();
     updateKeyboardHighlight();
     setFeedback('normal', '请切换到英文输入法（ABC），直接敲击键盘开始练习。');
     startTimer();
@@ -478,6 +483,24 @@
     if (!state.virtualKeyboard || !state.session) return;
     const expected = state.session.getExpectedChar();
     state.virtualKeyboard.highlightChar(expected);
+  }
+
+  function updateNceCnCard() {
+    if (!dom.nceCnCard) return;
+    const lesson = state.currentLesson;
+    const show = state.data && state.data.settings.showNceCn !== false;
+    if (dom.btnToggleNceCn) {
+      dom.btnToggleNceCn.textContent = show ? '中文对照：开' : '中文对照：关';
+    }
+    if (!lesson || !lesson.isNceLesson || !lesson.cnTranslation || !show) {
+      dom.nceCnCard.classList.add('hidden');
+      return;
+    }
+    dom.nceCnCard.classList.remove('hidden');
+    dom.nceCnTitle.textContent = lesson.cnTitle
+      ? `🌏 中文参考译文 · ${lesson.cnTitle}`
+      : '🌏 中文参考译文';
+    dom.nceCnBody.textContent = lesson.cnTranslation;
   }
 
   function updateSyntaxTipCard() {
@@ -765,6 +788,13 @@
       state.data = Storage.updateSettings({ showSyntaxTip: next });
       updateSyntaxTipCard();
     });
+    if (dom.btnToggleNceCn) {
+      dom.btnToggleNceCn.addEventListener('click', () => {
+        const next = !(state.data.settings.showNceCn !== false);
+        state.data = Storage.updateSettings({ showNceCn: next });
+        updateNceCnCard();
+      });
+    }
 
     dom.btnRestart.addEventListener('click', () => {
       if (state.currentLesson) startLesson(state.currentLesson);
@@ -900,6 +930,7 @@
       'statProgress', 'statAccuracy', 'statCps', 'statCpm', 'statTimer',
       'imeWarning', 'syntaxTipCard', 'syntaxTipTitle', 'syntaxTipCategory',
       'syntaxTipSummary', 'syntaxTipExample', 'btnToggleSyntax', 'btnToggleNceShort',
+      'nceCnCard', 'nceCnTitle', 'nceCnBody', 'btnToggleNceCn',
       'typingStage', 'progressFill', 'targetTextBox', 'feedbackStrip',
       'virtualKeyboardContainer',
       'btnRestart', 'btnPause', 'btnNextLesson', 'btnExitTrainer',

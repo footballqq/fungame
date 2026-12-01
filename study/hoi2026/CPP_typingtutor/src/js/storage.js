@@ -24,7 +24,8 @@
         activeTrack: 'cpp', // 'cpp' | 'nce'
         hintLevel: 'full', // 'full' | 'simple' | 'blind'
         soundEnabled: true,
-        showSyntaxTip: true
+        showSyntaxTip: true,
+        showNceCn: true
       },
       totalPracticeSec: 0,
       dailyPracticeSec: {}, // { 'YYYY-MM-DD': seconds }

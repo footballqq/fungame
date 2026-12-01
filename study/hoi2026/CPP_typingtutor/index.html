@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>C++ & 新概念英语 Typing Tutor · 少儿双轨盲打训练</title>
-  <link rel="stylesheet" href="src/css/variables.css?v=20261201f" />
-  <link rel="stylesheet" href="src/css/layout.css?v=20261201f" />
-  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201f" />
-  <link rel="stylesheet" href="src/css/components.css?v=20261201f" />
+  <link rel="stylesheet" href="src/css/variables.css?v=20261201g" />
+  <link rel="stylesheet" href="src/css/layout.css?v=20261201g" />
+  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201g" />
+  <link rel="stylesheet" href="src/css/components.css?v=20261201g" />
 </head>
 <body>
   <div class="app-shell">
@@ -156,12 +156,22 @@
         <div><code class="syntax-tip-example" id="syntaxTipExample"></code></div>
       </div>
 
+      <!-- 新概念英语中文对照译文卡片 -->
+      <div class="nce-cn-card hidden" id="nceCnCard">
+        <div class="nce-cn-head">
+          <span class="nce-cn-title" id="nceCnTitle">🌏 中文参考译文</span>
+          <span class="badge badge-done">中英对照</span>
+        </div>
+        <div class="nce-cn-body" id="nceCnBody"></div>
+      </div>
+
       <!-- 目标文本区域 -->
       <div class="typing-stage" id="typingStage">
         <div class="lesson-summary-note">
           <span id="trainerLessonSummary"></span>
           <div style="display:flex;gap:6px;align-items:center;">
             <button type="button" class="btn btn-sm hidden" id="btnToggleNceShort">当前：完整全文</button>
+            <button type="button" class="btn btn-sm hidden" id="btnToggleNceCn">中文对照：开</button>
             <button type="button" class="btn btn-sm" id="btnToggleSyntax">语法百科：开</button>
           </div>
         </div>
@@ -438,12 +448,12 @@
   <script src="src/js/keyboard-map.js?v=20261201f"></script>
   <script src="src/js/syntax-tips.js?v=20261201f"></script>
   <script src="src/js/lessons-data.js?v=20261201f"></script>
-  <script src="src/js/nce-data.js?v=20261201f"></script>
-  <script src="src/js/typing-engine.js?v=20261201f"></script>
-  <script src="src/js/storage.js?v=20261201f"></script>
-  <script src="src/js/audio.js?v=20261201f"></script>
-  <script src="src/js/keyboard-view.js?v=20261201f"></script>
-  <script src="src/js/demo-animator.js?v=20261201f"></script>
-  <script src="src/js/app.js?v=20261201f"></script>
+  <script src="src/js/nce-data.js?v=20261201g"></script>
+  <script src="src/js/typing-engine.js?v=20261201g"></script>
+  <script src="src/js/storage.js?v=20261201g"></script>
+  <script src="src/js/audio.js?v=20261201g"></script>
+  <script src="src/js/keyboard-view.js?v=20261201g"></script>
+  <script src="src/js/demo-animator.js?v=20261201g"></script>
+  <script src="src/js/app.js?v=20261201g"></script>
 </body>
 </html>
