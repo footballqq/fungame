@@ -165,9 +165,38 @@
     dom.modeGrid.innerHTML = '';
 
     if (isNce) {
-      if (dom.homeGridTitle) dom.homeGridTitle.textContent = '选择新概念英语教材（第 1～4 册共 276 课）';
+      if (dom.homeGridTitle) dom.homeGridTitle.textContent = '选择键盘基础或新概念英语教材（第 1～4 册共 276 课）';
       dom.cppCourseStrip.classList.add('hidden');
       dom.nceSearchStrip.classList.remove('hidden');
+
+      // 在新概念英语版首页也直接提供「键盘基础（14关通用十指训练）」入口
+      const basicsMode = LessonsData.getModeById('basics');
+      if (basicsMode) {
+        const basicsLessons = LessonsData.getLessonsByMode('basics');
+        const basicsStars = Storage.summarizeStars(state.data, basicsLessons.map((l) => l.id));
+        const basicsCard = document.createElement('button');
+        basicsCard.type = 'button';
+        basicsCard.className = 'mode-card';
+        basicsCard.innerHTML =
+          '<div class="mode-card-top">' +
+          '  <div class="mode-icon-wrap">' +
+          `    <span class="mode-icon" style="color:${basicsMode.accent}">${basicsMode.icon}</span>` +
+          `    <h3 class="mode-name">${escapeHtml(basicsMode.name)}（通用热身）</h3>` +
+          '  </div>' +
+          '  <span class="badge">14关系统课</span>' +
+          '</div>' +
+          `<p class="mode-desc">${escapeHtml(basicsMode.description)}</p>` +
+          '<div class="mode-footer">' +
+          `  <span>★ ${basicsStars.earnedStars}/${basicsStars.maxStars} · 3★达标 ${basicsStars.threeStarCount}/${basicsLessons.length} 关</span>` +
+          '  <span style="color:var(--primary);font-weight:700;">练键盘基础 →</span>' +
+          '</div>';
+        basicsCard.addEventListener('click', () => {
+          state.selectedNceBookId = 'basics';
+          state.selectedMode = 'basics';
+          switchView('lessons');
+        });
+        dom.modeGrid.appendChild(basicsCard);
+      }
 
       const bookAccents = ['#059669', '#0891b2', '#2563eb', '#7c3aed'];
       const bookBadges = ['英语初阶 · 72课', '实践与进步 · 96课', '培养技能 · 60课', '流利英语 · 48课'];
@@ -200,7 +229,7 @@
 
       renderNceQuickSearch();
     } else {
-      if (dom.homeGridTitle) dom.homeGridTitle.textContent = '选择 C++ 训练模块（共 45 关）';
+      if (dom.homeGridTitle) dom.homeGridTitle.textContent = `选择 C++ 训练模块（共 ${LessonsData.LESSONS.length} 关）`;
       dom.cppCourseStrip.classList.remove('hidden');
       dom.nceSearchStrip.classList.add('hidden');
 
@@ -286,7 +315,7 @@
     state.data = Storage.loadData();
     dom.lessonList.innerHTML = '';
 
-    if (state.track === 'nce' && NceData) {
+    if (state.track === 'nce' && NceData && state.selectedNceBookId !== 'basics') {
       const book = NceData.getBookById(state.selectedNceBookId) || NceData.BOOKS[0];
       if (!book) return;
       dom.lessonsModeTitle.textContent = `📖 ${book.title}（共 ${book.lessonCount} 课）`;
@@ -388,7 +417,7 @@
     dom.trainerLessonTitle.textContent = lesson.title;
     dom.trainerLessonSummary.textContent = lesson.summary || lesson.subtitle;
     dom.targetTextBox.classList.toggle('is-code-mode', lesson.mode === 'code' || lesson.mode === 'challenge');
-    dom.targetTextBox.classList.toggle('is-nce-mode', Boolean(lesson.isNceLesson));
+    dom.targetTextBox.classList.toggle('is-nce-mode', Boolean(lesson.isNceLesson || (lesson.text && lesson.text.includes('\n'))));
 
     if (dom.btnToggleNceShort) {
       const canToggleShort = Boolean(lesson.isNceLesson && lesson.totalLineCount > 6);

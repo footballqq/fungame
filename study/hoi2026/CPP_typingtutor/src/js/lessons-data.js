@@ -16,9 +16,9 @@
     {
       id: 'basics',
       name: '键盘基础',
-      badge: '十指分工',
+      badge: '14关系统课',
       icon: '⌨️',
-      description: '从基准键位 F / J 出发，逐步建立标准十指盲打习惯，先求准再求快。',
+      description: '从基准键位 F / J 出发，每排按键都配真实单词、短句与耐力段落，扎实练出十指盲打习惯。',
       accent: '#2563eb'
     },
     {
@@ -56,7 +56,15 @@
   ];
 
   const COURSES = [
-    { id: 'course_basics', title: '键盘基础与十指分工', lessonIds: ['basics_1', 'basics_2', 'basics_3', 'basics_4', 'basics_5', 'basics_6', 'basics_7'] },
+    {
+      id: 'course_basics',
+      title: '键盘基础与十指分工',
+      lessonIds: [
+        'basics_1', 'basics_2', 'basics_3', 'basics_4', 'basics_5',
+        'basics_6', 'basics_7', 'basics_8', 'basics_9', 'basics_10',
+        'basics_11', 'basics_12', 'basics_13', 'basics_14'
+      ]
+    },
     { id: 'course_symbols', title: 'C++ 核心符号与 Shift', lessonIds: ['sym_1', 'sym_2', 'sym_3', 'sym_4', 'sym_5', 'sym_6', 'sym_7', 'sym_8', 'sym_9'] },
     { id: 'course_io', title: '第 1 课：输出与 Hello World', lessonIds: ['word_2', 'code_1_1', 'code_1_2', 'code_1_3', 'chal_1'] },
     { id: 'course_var', title: '第 2 课：变量与基本运算', lessonIds: ['word_1', 'word_6', 'word_9', 'code_2_1', 'code_2_2'] },
@@ -70,76 +78,146 @@
   ];
 
   const LESSONS = [
-    // ==================== 模式一：键盘基础 ====================
+    // ==================== 模式一：键盘基础（14 关：键位 -> 单词 -> 短句 -> 段落） ====================
     {
       id: 'basics_1',
       mode: 'basics',
-      stage: '第一阶段 · 基准键位',
-      title: '基准键位 ASDF JKL;',
-      subtitle: '左右食指轻放 F 和 J 的凸起定位点，大拇指轻敲空格',
+      stage: '第 1 关 · 基准核心 F J D K',
+      title: '食指与中指定位（F J D K + 空格）',
+      subtitle: '左右食指轻放 F 和 J 的凸起定位点，建立最核心的盲打锚点',
       courseId: 'course_basics',
-      summary: '先把双手自然放到 A S D F 和 J K L ; 上，眼睛看屏幕，不要低头找键。',
-      text: 'fff jjj ddd kkk sss lll aaa ;;; fjd ksl asdf jkl; fjdk slaj ;lka fdsj'
+      summary: '眼睛看屏幕上的双手提示，先稳稳练熟 F、J、D、K 与大拇指空格的交替节奏。',
+      text: 'fff jjj ddd kkk fjf jfj dkd kdk fjdk jfkd dfjk kdfj\nff jj dd kk fjd kfj djk kdf fjdk fjdk jfkd dfjk\nfd jk df kj fjdk jfkd dkjf fjdk jfkd'
     },
     {
       id: 'basics_2',
       mode: 'basics',
-      stage: '第二阶段 · 上排字母',
-      title: '上排字母 QWERT YUIOP',
-      subtitle: '手指从基准行向上伸展敲击后，立即回到基准键位',
+      stage: '第 2 关 · 基准全行 + 真实单词',
+      title: '基准行全键与真实单词（ASDFGHJKL;）',
+      subtitle: '用基准行 9 个字母拼出大量真实英文单词，告别枯燥单键',
       courseId: 'course_basics',
-      summary: '敲完上排字母后，养成手指自动回到 ASDF / JKL; 的好习惯。',
-      text: 'qqq www eee rrr ttt yyy uuu iii ooo ppp qwer tyui opqw rtuy weio'
+      summary: 'G 由左手食指右移按，H 由右手食指左移按，敲完立刻回到 F 和 J！',
+      text: 'aaa sss lll ;;; ggg hhh asdf jkl; fghj asdfg hjkl;\nask dad sad lad all fall hall half flag glad flash glass\nsalad dash ask; dad had a glad lad; a half glass flask;\nask dad; a sad lad had a salad; flash a flag;'
     },
     {
       id: 'basics_3',
       mode: 'basics',
-      stage: '第三阶段 · 下排字母',
-      title: '下排字母 ZXCVB NM,./',
-      subtitle: '感受下排字母和常用逗号、句号、斜杠的键位距离',
+      stage: '第 3 关 · 上排左手区 + 单词',
+      title: '上排左手 QWERT 与高频单词',
+      subtitle: '左手手指从基准行向上伸展敲击 Q W E R T，敲完自动回位',
       courseId: 'course_basics',
-      summary: '下排的逗号 , 句号 . 和斜杠 / 在 C++ 里的注释和小数中经常用到。',
-      text: 'zzz xxx ccc vvv bbb nnn mmm ,,, ... /// zxcv bnm, ./zx cvbn m,./'
+      summary: '结合基准行练习 red、tree、water、great 等真实单词，感受手指上下伸展。',
+      text: 'qqq www eee rrr ttt qwer wert trew qwet rtye\nred tree free west test rest great water sweet start\nstreet wheat earth heart quarter weather sweater\nwe are great; start the test; fresh sweet water;'
     },
     {
       id: 'basics_4',
       mode: 'basics',
-      stage: '第四阶段 · 综合字母',
-      title: '全键盘字母短句热身',
-      subtitle: '把三排字母串联起来，保持稳定均匀的节奏',
+      stage: '第 4 关 · 上排右手区 + 单词',
+      title: '上排右手 YUIOP 与高频单词',
+      subtitle: '右手食指负责 Y U，中指 I，无名指 O，小指 P，配合基准行练词',
       courseId: 'course_basics',
-      summary: '不追求快，先做到每一个字母都用正确的手指敲下去！',
-      text: 'code is fun type with ten fingers keep eyes on screen practice every day'
+      summary: '练习 you、play、look、happy、pupil 等高频单词，让右手四指各司其职。',
+      text: 'yyy uuu iii ooo ppp yuio uiop poiu yiop uopi\nyou your play joy oil pool look pull push lip hope\nhappy pupil pillow yellow holiday follow politely\nyou look happy; play your jolly ukulele; pull up;'
     },
     {
       id: 'basics_5',
       mode: 'basics',
-      stage: '第五阶段 · 数字与热身',
-      title: '数字行 1-0 与基础符号',
-      subtitle: '熟悉数字键位置，为下一步 Shift + 数字打符号做准备',
+      stage: '第 5 关 · 上排+基准行短句段落',
+      title: '上排与基准行英文短句拉练',
+      subtitle: '用已经掌握的 19 个字母连贯输入完整英文小段落',
       courseId: 'course_basics',
-      summary: '数字键在最上排，敲完数字记得让手指回到基准行哦。',
-      text: '111 222 333 444 555 666 777 888 999 000 12345 67890 10 20 50 100 2026'
+      summary: '保持均匀稳定的呼吸和节奏，争取准确率 ≥ 95% 拿下 3★！',
+      text: 'we play happy games after tea with our dad.\nhe likes sweet pears, fresh salads, and hot soup.\nlet us read a great story quietly at the desk.\nwrite your words well, keep your eyes up, and try hard.'
     },
     {
       id: 'basics_6',
       mode: 'basics',
-      stage: '第六阶段 · 大小写 Shift 配合',
-      title: '大小写字母交替（异手 Shift 热身）',
-      subtitle: '左手字母用右 Shift，右手字母用左 Shift，写常量和英文句必备',
+      stage: '第 6 关 · 下排左手区 + 单词',
+      title: '下排左手 ZXCVB 与实用单词',
+      subtitle: '左手手指轻向下移敲击 Z X C V B，注意 C 用左中指、V/B 用左食指',
       courseId: 'course_basics',
-      summary: '体会左右手小指交替按住 Shift 的节奏，为后面的驼峰命名和 C++ 符号热身。',
-      text: 'Aa Ss Dd Ff Jj Kk Ll Hello World Cpp Code Max Min Sum True False'
+      summary: '通过 box、brave、clever、voice、zebra 等单词巩固下排左手区的肌肉记忆。',
+      text: 'zzz xxx ccc vvv bbb zxcv xcvb bvcx zxcb vbzx\nbox fox mix six zoo zero brave clever voice cave wave\nzebra cable above exact extra basic zebra black jacket\na brave clever fox saw a big black zebra by the cave.'
     },
     {
       id: 'basics_7',
       mode: 'basics',
-      stage: '第七阶段 · 盲打短句冲刺',
-      title: '字母数字标点综合短句',
-      subtitle: '把三排字母、数字和常用逗号句号融会贯通',
+      stage: '第 7 关 · 下排右手区 M N 专项',
+      title: '下排右手 N M , . / 与高频词句',
+      subtitle: '专攻 N、M 与逗号句号：右手食指负责 N 和 M，搭配大量真实单词与短句',
       courseId: 'course_basics',
-      summary: '争取准确率冲到 95% 以上拿下 3★！保持呼吸平稳，手指轻敲。',
-      text: 'I can type 100 words, keep 95 percent accuracy, and write clean Cpp code.'
+      summary: 'N 和 M 都由右手食指从 J 向下移敲击，逗号用右中指、句号用右无名指。',
+      text: 'nnn mmm ,,, ... /// nm,. m,./ jnj jmj k,k l.l\nman moon morning name mind mountain summer number\ncommon animal minute moment money memory human autumn\nmany men and women run in the warm morning sun.\nmy mom made nine lemon muffins, and my name is on one.'
+    },
+    {
+      id: 'basics_8',
+      mode: 'basics',
+      stage: '第 8 关 · 全字母核心词汇拉练',
+      title: '全 26 字母高频英语单词长节奏',
+      subtitle: '覆盖 26 个英文字母的 45 个实用词汇，全面打通全键盘流畅度',
+      courseId: 'course_basics',
+      summary: '每敲完一行按 Enter 换行，感受十指在三排字母之间自然游走。',
+      text: 'apple banana orange cherry mango lemon grape peach\nschool teacher student lesson library notebook pencil\ncomputer keyboard screen program puzzle logic science\nfamily friend garden river mountain planet rainbow music\nquick brown fox jumps over the lazy dog every morning.'
+    },
+    {
+      id: 'basics_9',
+      mode: 'basics',
+      stage: '第 9 关 · 英文日常短文（耐力 1）',
+      title: '英文日常小段落盲打耐力训练',
+      subtitle: '连贯输入 4 句日常英语短文，培养 2 分钟不低头看键盘的耐力',
+      courseId: 'course_basics',
+      summary: '先稳后快！遇到不确定的键看一眼屏幕上的双手高亮，不要低头看实体键盘。',
+      text: 'every morning, i wake up at seven and open the window.\nthe fresh air feels cool and birds sing in the green trees.\nafter breakfast, i pack my bag and walk to school with my friend.\nwe enjoy reading English stories and solving fun math puzzles.'
+    },
+    {
+      id: 'basics_10',
+      mode: 'basics',
+      stage: '第 10 关 · 数字行 1-0 与应用',
+      title: '数字行 1～0 与生活数字表达',
+      subtitle: '在真实年份、时间、分数和算式中练熟最上排数字键',
+      courseId: 'course_basics',
+      summary: '敲完上排数字后，手指要养成立刻回到 F / J 基准行的好习惯。',
+      text: '12345 67890 10 20 30 40 50 60 70 80 90 100\nroom 302, bus 45, page 128, year 2026, score 98\nclass starts at 8:30 and ends at 11:45 on day 15.\n12 + 34 = 46, 78 - 25 = 53, 9 * 10 = 90, 100 / 4 = 25.'
+    },
+    {
+      id: 'basics_11',
+      mode: 'basics',
+      stage: '第 11 关 · 大小写异手 Shift 专训',
+      title: '大小写字母交替（星期 / 月份 / 专有名词）',
+      subtitle: '左手大写按右 Shift，右手大写按左 Shift，彻底练顺异手配合',
+      courseId: 'course_basics',
+      summary: '观察虚拟键盘上紫色的 Shift 配合小指提示，把首字母大写练成条件反射。',
+      text: 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday\nJanuary March April June August October December\nBeijing Shanghai London Paris Tokyo New York\nHello Alice! Welcome to Cpp and New Concept English.'
+    },
+    {
+      id: 'basics_12',
+      mode: 'basics',
+      stage: '第 12 关 · 英文标点与对话句',
+      title: '常用英文标点与真实对话句（, . ? ! \' "）',
+      subtitle: '专门攻克新概念英语里最常见的撇号缩写、引号对话与问叹号',
+      courseId: 'course_basics',
+      summary: '注意 don\'t、it\'s 里的单引号不按 Shift，问号 ? 和双引号 " 用左 Shift，感叹号 ! 用右 Shift。',
+      text: '"Excuse me! Is this your new bag?" asked Tom.\n"No, it isn\'t. That\'s Mary\'s bag," said Lucy.\n"Really? Don\'t worry, I\'ll give it back!" Tom smiled.\nWhat a polite, helpful, and cheerful conversation!'
+    },
+    {
+      id: 'basics_13',
+      mode: 'basics',
+      stage: '第 13 关 · 趣味故事段落（耐力 2）',
+      title: '英文小故事完整段落盲打',
+      subtitle: '一段包含大小写、数字与标点的趣味故事，训练真实长文本盲打',
+      courseId: 'course_basics',
+      summary: '可以试着把键盘提示调成「简化提示」，检验自己的十指盲打耐力！',
+      text: 'Last Sunday, Leo visited a small science museum with his sister.\nThey saw 3 bright robots, 12 ancient clocks, and a huge blue globe.\n"Can we build a tiny robot at home?" Leo asked excitedly.\n"Sure! Let\'s learn math and coding step by step," his sister replied.'
+    },
+    {
+      id: 'basics_14',
+      mode: 'basics',
+      stage: '第 14 关 · 全键盘综合毕业测验',
+      title: '十指盲打综合毕业挑战',
+      subtitle: '融合 26 大小写字母、数字、标点与编程词汇的最终检验',
+      courseId: 'course_basics',
+      summary: '拿下 3★（准确率 ≥ 95%）就说明你的英文键盘基本功已经非常扎实啦！',
+      text: 'Good typing habits help you think clearly when writing English or C++.\nKeep your fingers on F and J, stay calm, and aim for 95% accuracy first.\nPractice 15 minutes a day, review weak keys, and watch your speed grow!\nReady for Book 1, Book 2, and coding challenges in 2026? Let\'s go!'
     },
 
     // ==================== 模式二：C++ 特殊符号专项 ====================

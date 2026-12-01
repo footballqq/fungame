@@ -157,7 +157,12 @@ function testSyntaxTips() {
 // 4. 测试内置课程题库完整性（每个字符都可被虚拟键盘映射）
 function testLessonsDataIntegrity() {
   assert.equal(LessonsData.MODES.length, 5);
-  assert.ok(LessonsData.LESSONS.length >= 45, `题库应包含至少 45 关，当前为 ${LessonsData.LESSONS.length}`);
+  assert.ok(LessonsData.LESSONS.length >= 52, `题库应包含至少 52 关，当前为 ${LessonsData.LESSONS.length}`);
+  const basicsLessons = LessonsData.getLessonsByMode('basics');
+  assert.equal(basicsLessons.length, 14, '键盘基础应包含 14 关完整系统课');
+  for (const bl of basicsLessons) {
+    assert.ok(bl.text.length >= 100, `键盘基础关卡 ${bl.id} 内容应足够充实（>=100 字符）`);
+  }
   for (const mode of LessonsData.MODES) {
     const list = LessonsData.getLessonsByMode(mode.id);
     assert.ok(list.length >= 7, `模式 ${mode.id} 至少应有 7 个关卡`);
