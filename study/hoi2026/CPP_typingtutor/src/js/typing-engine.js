@@ -18,15 +18,15 @@
   const RECOMMENDED_STARS = 3;
 
   /**
-   * 5 星评定规则（准确率优先，建议每关至少达到 3 星，但不强制解锁）
-   * 5★: >=99% | 4★: >=97% | 3★: >=95% (达标推荐) | 2★: >=90% | 1★: <90%
+   * 5 星评定规则（友好正反馈，建议每关至少达到 3 星，不强制解锁）
+   * 5★: >=96% | 4★: >=90% | 3★: >=82% (达标推荐) | 2★: >=70% | 1★: <70%
    */
   function computeStars(accuracyPercent) {
     const acc = Number(accuracyPercent) || 0;
-    if (acc >= 99) return 5;
-    if (acc >= 97) return 4;
-    if (acc >= 95) return 3;
-    if (acc >= 90) return 2;
+    if (acc >= 96) return 5;
+    if (acc >= 90) return 4;
+    if (acc >= 82) return 3;
+    if (acc >= 70) return 2;
     return 1;
   }
 
@@ -39,8 +39,8 @@
         stars,
         passedRecommended,
         grade: '五星大师',
-        badge: '★★★★★ 五星完美',
-        message: '太惊艳了！准确率 99% 以上，手指又稳又准，已经形成扎实的盲打肌肉记忆！'
+        badge: '★★★★★ 五星大师',
+        message: '太强了！准确率 96% 以上，又快又稳，妥妥的盲打高手！'
       };
     }
     if (stars === 4) {
@@ -49,7 +49,7 @@
         passedRecommended,
         grade: '四星出色',
         badge: '★★★★☆ 非常出色',
-        message: '已经超过 3★ 推荐标准啦！只差一点点就能冲上 5★ 完美通关！'
+        message: '准确率达到 90% 以上，远远超过 3★ 推荐标准，手感非常流畅！'
       };
     }
     if (stars === 3) {
@@ -58,7 +58,7 @@
         passedRecommended,
         grade: '三星达标',
         badge: '★★★☆☆ 达标掌握',
-        message: '恭喜达到 3★ 推荐标准（≥95%）！可以放心挑战下一关，或调低键盘提示等级继续进阶。'
+        message: '恭喜轻松达到 3★ 推荐标准（≥82%）！可以继续下一关，或挑战更高速度！'
       };
     }
     if (stars === 2) {
@@ -66,8 +66,8 @@
         stars,
         passedRecommended,
         grade: '二星加油',
-        badge: '★★☆☆☆ 差一点 3★',
-        message: '已经很不错了！建议放慢一点点节奏再练一遍，把准确率冲到 95% 拿下 3★ 会更稳哦（也可以直接去下一关）。'
+        badge: '★★☆☆☆ 继续加油',
+        message: '已经越来越顺手啦！稍微放慢一点再练一次，准确率到 82% 就能轻松拿下 3★！'
       };
     }
     return {
@@ -75,7 +75,7 @@
       passedRecommended,
       grade: '一星起步',
       badge: '★☆☆☆☆ 慢一点更稳',
-      message: '完成练习就很棒！刚开始不用急着快，打开完整双手提示再练一次，争取拿下 3★ 推荐星级吧！'
+      message: '完成练习就很棒！先跟着双手高亮熟悉一下键位，下次就能冲上 3★！'
     };
   }
 

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>C++ & 新概念英语 Typing Tutor · 少儿双轨盲打训练</title>
-  <link rel="stylesheet" href="src/css/variables.css?v=20261201h" />
-  <link rel="stylesheet" href="src/css/layout.css?v=20261201h" />
-  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201h" />
-  <link rel="stylesheet" href="src/css/components.css?v=20261201h" />
+  <link rel="stylesheet" href="src/css/variables.css?v=20261201k" />
+  <link rel="stylesheet" href="src/css/layout.css?v=20261201k" />
+  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201k" />
+  <link rel="stylesheet" href="src/css/components.css?v=20261201k" />
 </head>
 <body>
   <div class="app-shell">
@@ -53,7 +53,7 @@
         <div class="summary-card">
           <span class="summary-label">最近一次准确率</span>
           <span class="summary-value" id="homeLastAcc" style="color:var(--success);">未开始</span>
-          <span class="summary-hint">初期目标 ≥ 95%</span>
+          <span class="summary-hint">达标 3★ 目标 ≥ 82%</span>
         </div>
         <div class="summary-card">
           <span class="summary-label">累计星级 / 3★ 达标</span>
@@ -99,7 +99,7 @@
         <button type="button" class="btn" id="btnBackToHome">← 返回首页</button>
       </div>
       <div class="star-rule-banner">
-        <span>⭐ <strong>星级评定标准</strong>：★★★★★ ≥99% · ★★★★☆ ≥97% · <strong>★★★☆☆ ≥95%（推荐达标）</strong> · ★★☆☆☆ ≥90%</span>
+        <span>⭐ <strong>星级评定标准</strong>：★★★★★ ≥96% · ★★★★☆ ≥90% · <strong>★★★☆☆ ≥82%（推荐达标）</strong> · ★★☆☆☆ ≥70%</span>
         <span>🔓 所有关卡自由进入，不强制解锁</span>
       </div>
       <div class="nce-search-bar hidden" id="nceListSearchBar">
@@ -199,19 +199,48 @@
 
     <!-- 视图 4：我的进步与数据管理 -->
     <section id="viewProgress" class="hidden" aria-label="我的进步">
-      <div class="hero-summary" style="grid-template-columns:repeat(3,1fr);">
+      <div class="fun-metrics-grid">
         <div class="summary-card">
-          <span class="summary-label">累计练习时间</span>
-          <span class="summary-value" id="progTotalTime">0 秒</span>
+          <span class="summary-label">⏱️ 累计练习时间</span>
+          <span class="summary-value" id="progTotalTime" style="font-size:20px;">0 秒</span>
         </div>
         <div class="summary-card">
-          <span class="summary-label">累计完成次数</span>
-          <span class="summary-value" id="progSessionsCount">0 次</span>
+          <span class="summary-label">🚀 历史最高速度</span>
+          <span class="summary-value" id="progBestSpeed" style="font-size:20px;color:var(--primary);">0 CPM</span>
+          <span class="summary-hint" id="progBestCps">0 字/秒</span>
         </div>
         <div class="summary-card">
-          <span class="summary-label">盲打模式完成率</span>
-          <span class="summary-value" id="progBlindRate">0%</span>
+          <span class="summary-label">🎯 平均准确率</span>
+          <span class="summary-value" id="progAvgAcc" style="font-size:20px;color:var(--success);">0%</span>
         </div>
+        <div class="summary-card">
+          <span class="summary-label">🔥 连续打卡天数</span>
+          <span class="summary-value" id="progStreakDays" style="font-size:20px;color:#ea580c;">0 天</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">⌨️ 累计敲击字数</span>
+          <span class="summary-value" id="progTotalChars" style="font-size:20px;">0 字</span>
+          <span class="summary-hint" id="progSessionsCount">完成 0 次</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">🙈 盲打完成率</span>
+          <span class="summary-value" id="progBlindRate" style="font-size:20px;">0%</span>
+        </div>
+      </div>
+
+      <!-- 成长速度 & 准确率可视化曲线图 -->
+      <div class="panel-card chart-panel">
+        <div class="chart-header">
+          <div>
+            <h3 style="margin:0;">📈 成长曲线统计图（最近 18 次练习）</h3>
+            <span style="font-size:12px;color:var(--text-muted);">悬停在圆点上可查看对应关卡名称与日期</span>
+          </div>
+          <div class="hint-level-switch" role="group" aria-label="切换统计曲线">
+            <button type="button" class="hint-level-btn active" id="btnChartCpm">📈 速度曲线 (CPM)</button>
+            <button type="button" class="hint-level-btn" id="btnChartAcc">🎯 准确率曲线 (%)</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="progressChartContainer"></div>
       </div>
 
       <div class="progress-grid" style="margin-top:16px;">
@@ -453,8 +482,9 @@
   <script src="src/js/typing-engine.js?v=20261201i"></script>
   <script src="src/js/storage.js?v=20261201i"></script>
   <script src="src/js/audio.js?v=20261201i"></script>
-  <script src="src/js/keyboard-view.js?v=20261201i"></script>
-  <script src="src/js/demo-animator.js?v=20261201i"></script>
-  <script src="src/js/app.js?v=20261201j"></script>
+  <script src="src/js/keyboard-view.js?v=20261201k"></script>
+  <script src="src/js/demo-animator.js?v=20261201k"></script>
+  <script src="src/js/stats-chart.js?v=20261201k"></script>
+  <script src="src/js/app.js?v=20261201k"></script>
 </body>
 </html>

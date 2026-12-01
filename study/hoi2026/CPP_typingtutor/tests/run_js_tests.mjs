@@ -14,6 +14,7 @@ const TypingEngine = require(path.join(jsDir, 'typing-engine.js'));
 const KeyboardView = require(path.join(jsDir, 'keyboard-view.js'));
 const DemoAnimator = require(path.join(jsDir, 'demo-animator.js'));
 const NceData = require(path.join(jsDir, 'nce-data.js'));
+const StatsChart = require(path.join(jsDir, 'stats-chart.js'));
 
 // 1. 测试标准十指分工与 C++ 20 个核心特殊符号键位及异手 Shift 规则
 function testKeyboardMapAndShiftRules() {
@@ -123,15 +124,15 @@ function testTypingEngine() {
   assert.equal(stats.symbolAttempts, 6);
   assert.equal(stats.symbolAccuracy, Number(((5 / 6) * 100).toFixed(1)));
 
-  // 验证 5 星评定梯度（推荐 >= 3 星，不强制解锁）
+  // 验证友好型 5 星评定梯度（推荐 >= 3 星即 >= 82%，不强制解锁）
   assert.equal(TypingEngine.computeStars(100), 5);
-  assert.equal(TypingEngine.computeStars(99), 5);
-  assert.equal(TypingEngine.computeStars(97.5), 4);
-  assert.equal(TypingEngine.computeStars(95), 3);
-  assert.equal(TypingEngine.computeStars(92), 2);
-  assert.equal(TypingEngine.computeStars(85), 1);
-  assert.equal(TypingEngine.evaluateAccuracy(95).passedRecommended, true);
-  assert.equal(TypingEngine.evaluateAccuracy(94.9).passedRecommended, false);
+  assert.equal(TypingEngine.computeStars(96), 5);
+  assert.equal(TypingEngine.computeStars(91), 4);
+  assert.equal(TypingEngine.computeStars(82), 3);
+  assert.equal(TypingEngine.computeStars(75), 2);
+  assert.equal(TypingEngine.computeStars(60), 1);
+  assert.equal(TypingEngine.evaluateAccuracy(82).passedRecommended, true);
+  assert.equal(TypingEngine.evaluateAccuracy(81.9).passedRecommended, false);
 }
 
 // 3. 测试语法小百科上下文联动
@@ -215,11 +216,14 @@ function testStorageModule() {
 
   assert.equal(res.data.totalPracticeSec, 45);
   assert.equal(res.data.completedLessons.sym_2.bestAccuracy, 96.5);
-  assert.equal(res.data.completedLessons.sym_2.bestStars, 3);
-  assert.equal(Storage.getLessonStars({ bestAccuracy: 98.2 }), 4, '老记录无 bestStars 时应自动换算');
+  assert.equal(res.data.completedLessons.sym_2.bestStars, 5);
+  assert.equal(Storage.getLessonStars({ bestAccuracy: 85.0 }), 3, '老记录按新标准 >=82% 应为 3★');
   const summary = Storage.summarizeStars(res.data, ['sym_1', 'sym_2']);
-  assert.equal(summary.earnedStars, 3);
+  assert.equal(summary.earnedStars, 5);
   assert.equal(summary.threeStarCount, 1);
+  const fun = Storage.computeFunMetrics(res.data);
+  assert.equal(fun.bestCpm, 110);
+  assert.equal(fun.streakDays, 1);
   assert.equal(Storage.getWeakKeyList(res.data)[0].char, '{');
 
   // 导出 -> 重置 -> 导入恢复
@@ -308,6 +312,22 @@ function testNceDataIntegrity() {
   assert.equal(next.id, 'nce1-003-004');
 }
 
+// 9. 测试纯 SVG 成长趋势图生成器（速度曲线与准确率曲线）
+function testStatsChart() {
+  const emptyHtml = StatsChart.renderTrendChartSvg([], 'cpm');
+  assert.ok(emptyHtml.includes('chart-empty'));
+
+  const sampleHistory = [
+    { title: 'Lesson 3', date: '2026-12-01', cpm: 160, accuracy: 93 },
+    { title: 'Lesson 2', date: '2026-12-01', cpm: 130, accuracy: 88 },
+    { title: 'Lesson 1', date: '2026-12-01', cpm: 100, accuracy: 82 }
+  ];
+  const cpmSvg = StatsChart.renderTrendChartSvg(sampleHistory, 'cpm');
+  assert.ok(cpmSvg.includes('<svg') && cpmSvg.includes('平均 130 CPM'));
+  const accSvg = StatsChart.renderTrendChartSvg(sampleHistory, 'accuracy');
+  assert.ok(accSvg.includes('<svg') && accSvg.includes('3★ 达标线 82%'));
+}
+
 testKeyboardMapAndShiftRules();
 testTypingEngine();
 testSyntaxTips();
@@ -316,5 +336,6 @@ testStorageModule();
 testHandsOverlaySvg();
 testAlgorithmDemoSteps();
 testNceDataIntegrity();
+testStatsChart();
 
 console.log('ALL_JS_TESTS_PASSED');

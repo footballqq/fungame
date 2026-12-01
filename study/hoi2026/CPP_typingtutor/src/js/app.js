@@ -15,10 +15,12 @@
   const AudioFX = CppTyping.AudioFX;
   const KeyboardView = CppTyping.KeyboardView;
   const DemoAnimator = CppTyping.DemoAnimator;
+  const StatsChart = CppTyping.StatsChart;
 
   const state = {
     track: 'cpp', // 'cpp' | 'nce'
     view: 'home', // 'home' | 'lessons' | 'trainer' | 'progress' | 'guide'
+    chartMetric: 'cpm', // 'cpm' | 'accuracy'
     selectedMode: 'basics',
     selectedNceBookId: 'nce1',
     nceShortMode: false,
@@ -779,14 +781,33 @@
   }
 
   // ==================== 我的进步页渲染 ====================
+  function renderProgressChart() {
+    if (!dom.progressChartContainer || !StatsChart) return;
+    if (dom.btnChartCpm) dom.btnChartCpm.classList.toggle('active', state.chartMetric === 'cpm');
+    if (dom.btnChartAcc) dom.btnChartAcc.classList.toggle('active', state.chartMetric === 'accuracy');
+    dom.progressChartContainer.innerHTML = StatsChart.renderTrendChartSvg(
+      state.data ? state.data.history : [],
+      state.chartMetric,
+      18
+    );
+  }
+
   function renderProgress() {
     state.data = Storage.loadData();
     const weakList = Storage.getWeakKeyList(state.data, 8);
     const blindRate = Storage.getBlindRate(state.data);
+    const fun = Storage.computeFunMetrics(state.data);
 
     dom.progTotalTime.textContent = formatDuration(state.data.totalPracticeSec);
-    dom.progSessionsCount.textContent = `${state.data.history.length} 次`;
+    if (dom.progBestSpeed) dom.progBestSpeed.textContent = `${fun.bestCpm} CPM`;
+    if (dom.progBestCps) dom.progBestCps.textContent = `峰值 ${fun.bestCps} 字/秒`;
+    if (dom.progAvgAcc) dom.progAvgAcc.textContent = state.data.history.length > 0 ? `${fun.avgAccuracy}%` : '-';
+    if (dom.progStreakDays) dom.progStreakDays.textContent = `${fun.streakDays} 天`;
+    if (dom.progTotalChars) dom.progTotalChars.textContent = `${fun.totalCharsTyped.toLocaleString()} 字`;
+    dom.progSessionsCount.textContent = `累计完成 ${state.data.history.length} 次`;
     dom.progBlindRate.textContent = `${blindRate}%`;
+
+    renderProgressChart();
 
     // 薄弱键位表
     if (weakList.length === 0) {
@@ -974,6 +995,20 @@
       switchView('lessons');
     });
 
+    // 统计曲线切换
+    if (dom.btnChartCpm) {
+      dom.btnChartCpm.addEventListener('click', () => {
+        state.chartMetric = 'cpm';
+        renderProgressChart();
+      });
+    }
+    if (dom.btnChartAcc) {
+      dom.btnChartAcc.addEventListener('click', () => {
+        state.chartMetric = 'accuracy';
+        renderProgressChart();
+      });
+    }
+
     // 薄弱键位专项生成
     dom.btnPracticeWeak.addEventListener('click', () => {
       const weakChars = Storage.getWeakKeyList(state.data, 6).map((x) => x.char);
@@ -1054,7 +1089,8 @@
       'typingStage', 'progressFill', 'targetTextBox', 'feedbackStrip',
       'virtualKeyboardContainer',
       'btnRestart', 'btnPause', 'btnNextLesson', 'btnExitTrainer',
-      'progTotalTime', 'progSessionsCount', 'progBlindRate',
+      'progTotalTime', 'progBestSpeed', 'progBestCps', 'progAvgAcc', 'progStreakDays', 'progTotalChars',
+      'progSessionsCount', 'progBlindRate', 'btnChartCpm', 'btnChartAcc', 'progressChartContainer',
       'weakKeysBody', 'btnPracticeWeak', 'courseProgressList', 'historyBody',
       'btnExportData', 'btnImportData', 'importFileInput', 'btnResetData',
       'resultModal', 'resultModalCard', 'resultBadge', 'resultStars', 'resultMessage',

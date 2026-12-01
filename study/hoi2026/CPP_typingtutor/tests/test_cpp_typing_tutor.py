@@ -43,6 +43,7 @@ def test_html_assets_exist_and_no_disallowed_patterns():
     assert 'id="btnTrackCpp"' in html
     assert 'id="btnTrackNce"' in html
     assert 'id="btnFullscreen"' in html
+    assert 'id="progressChartContainer"' in html
     assert "为什么这么设计" in html
     assert "这个项目适合谁" in html
     assert "如何使用" in html
@@ -50,7 +51,7 @@ def test_html_assets_exist_and_no_disallowed_patterns():
 
 def test_js_syntax_and_no_native_dialogs():
     js_files = sorted(SRC_JS_DIR.glob("*.js"))
-    assert len(js_files) == 10, "应包含 10 个核心前端 JS 模块（含 nce-data.js）"
+    assert len(js_files) == 11, "应包含 11 个核心前端 JS 模块（含 nce-data.js 与 stats-chart.js）"
 
     for js_file in js_files:
         content = js_file.read_text(encoding="utf-8")

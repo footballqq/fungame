@@ -148,8 +148,10 @@
       accuracy: stats.accuracy,
       stars: starsEarned,
       symbolAccuracy: stats.symbolAccuracy,
+      cps: typeof stats.cps === 'number' ? stats.cps : Number(((stats.cpm || 0) / 60).toFixed(1)),
       cpm: stats.cpm,
       wpm: stats.wpm,
+      charsCount: Number(stats.completedChars || stats.totalChars || 0),
       elapsedSec: sec,
       hintLevel: stats.hintLevel || data.settings.hintLevel,
       topErrorChar: stats.topErrors && stats.topErrors[0] ? stats.topErrors[0].char : null,
@@ -172,20 +174,65 @@
 
   function computeStarsFromAccuracy(acc) {
     const val = Number(acc) || 0;
-    if (val >= 99) return 5;
-    if (val >= 97) return 4;
-    if (val >= 95) return 3;
-    if (val >= 90) return 2;
+    if (val >= 96) return 5;
+    if (val >= 90) return 4;
+    if (val >= 82) return 3;
+    if (val >= 70) return 2;
     return 1;
   }
 
   /**
-   * 获取某关已获得的最高星级（自动兼容早期没有 bestStars 字段的历史记录）
+   * 获取某关已获得的最高星级（兼容旧标准：始终取 bestAccuracy 按最新标准换算值与 bestStars 的较大值）
    */
   function getLessonStars(record) {
     if (!record) return 0;
-    if (typeof record.bestStars === 'number') return record.bestStars;
-    return computeStarsFromAccuracy(record.bestAccuracy);
+    const fromAcc = computeStarsFromAccuracy(record.bestAccuracy);
+    const stored = typeof record.bestStars === 'number' ? record.bestStars : 0;
+    return Math.max(fromAcc, stored);
+  }
+
+  /**
+   * 计算有趣的成长汇总指标：历史最高速度、平均准确率、连续打卡天数、累计敲击字数
+   */
+  function computeFunMetrics(data, todayDate) {
+    const history = (data && data.history) || [];
+    const daily = (data && data.dailyPracticeSec) || {};
+
+    let bestCpm = 0;
+    let bestCps = 0;
+    let totalCharsTyped = 0;
+    let accSum = 0;
+
+    history.forEach((h) => {
+      const cpm = Number(h.cpm) || 0;
+      const cps = typeof h.cps === 'number' ? h.cps : Number((cpm / 60).toFixed(1));
+      if (cpm > bestCpm) bestCpm = cpm;
+      if (cps > bestCps) bestCps = cps;
+      totalCharsTyped += Number(h.charsCount) || Math.round((cpm * (Number(h.elapsedSec) || 0)) / 60);
+      accSum += Number(h.accuracy) || 0;
+    });
+
+    const avgAccuracy = history.length > 0 ? Number((accSum / history.length).toFixed(1)) : 0;
+
+    // 计算连续练习天数（从今天或昨天往前数）
+    let streakDays = 0;
+    const base = todayDate ? new Date(todayDate.getTime()) : new Date();
+    const todayKey = getTodayKey(base);
+    if (!daily[todayKey]) {
+      base.setDate(base.getDate() - 1);
+    }
+    while (daily[getTodayKey(base)] > 0) {
+      streakDays++;
+      base.setDate(base.getDate() - 1);
+    }
+
+    return {
+      bestCpm,
+      bestCps,
+      avgAccuracy,
+      totalCharsTyped,
+      streakDays
+    };
   }
 
   /**
@@ -293,6 +340,7 @@
     computeLevel,
     getLessonStars,
     summarizeStars,
+    computeFunMetrics,
     getWeakKeyList,
     getBlindRate,
     exportJson,
