@@ -3,22 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>C++ Typing Tutor · 少儿 C++ 编程盲打训练</title>
-  <link rel="stylesheet" href="src/css/variables.css?v=20261201d" />
-  <link rel="stylesheet" href="src/css/layout.css?v=20261201d" />
-  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201d" />
-  <link rel="stylesheet" href="src/css/components.css?v=20261201d" />
+  <title>C++ & 新概念英语 Typing Tutor · 少儿双轨盲打训练</title>
+  <link rel="stylesheet" href="src/css/variables.css?v=20261201f" />
+  <link rel="stylesheet" href="src/css/layout.css?v=20261201f" />
+  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201f" />
+  <link rel="stylesheet" href="src/css/components.css?v=20261201f" />
 </head>
 <body>
   <div class="app-shell">
     <!-- 顶部导航栏 -->
     <header class="top-nav">
       <div class="brand" id="brandHome" role="button" tabindex="0">
-        <div class="brand-logo">C++</div>
+        <div class="brand-logo" id="brandLogo">C++</div>
         <div>
-          <h1 class="brand-title">C++ Typing Tutor</h1>
-          <p class="brand-sub">盲打优先 · 准确率为王 · 边敲代码边懂语法</p>
+          <h1 class="brand-title" id="brandTitle">C++ Typing Tutor</h1>
+          <p class="brand-sub" id="brandSub">盲打优先 · 准确率为王 · 边敲代码边懂语法</p>
         </div>
+      </div>
+      <div class="track-switcher" id="trackSwitcher" role="tablist" aria-label="学习版本切换">
+        <button type="button" class="track-btn active" id="btnTrackCpp" data-track="cpp">💻 C++ 编程版</button>
+        <button type="button" class="track-btn" id="btnTrackNce" data-track="nce">📖 新概念英语版</button>
       </div>
       <div class="nav-actions">
         <button type="button" class="btn" id="btnNavHome">🏠 首页</button>
@@ -51,25 +55,36 @@
           <span class="summary-hint">初期目标 ≥ 95%</span>
         </div>
         <div class="summary-card">
-          <span class="summary-label">已通关关卡</span>
-          <span class="summary-value" id="homeCompletedCount">0 / 0</span>
-          <span class="summary-hint">所有关卡均可自由进入</span>
+          <span class="summary-label">累计星级 / 3★ 达标</span>
+          <span class="summary-value" id="homeCompletedCount">0 ★</span>
+          <span class="summary-hint" id="homeStarsHint">建议每关 ≥ 3★（不强制解锁）</span>
         </div>
       </section>
 
       <div class="section-header">
-        <h2 class="section-title">选择训练模块（P0 核心训练）</h2>
+        <h2 class="section-title" id="homeGridTitle">选择训练模块</h2>
         <span style="font-size:13px;color:var(--text-muted);">提示：请切换到美式英文（ABC）输入法</span>
       </div>
 
       <section class="mode-grid" id="modeGrid" aria-label="训练模式"></section>
 
-      <section class="course-strip" aria-label="C++ 课程同步入口">
+      <section class="course-strip" id="cppCourseStrip" aria-label="C++ 课程同步入口">
         <div class="section-header" style="margin-top:0;">
           <h2 class="section-title">📚 跟着 C++ 课程走（点一下直接练对应内容）</h2>
           <span style="font-size:12px;color:var(--text-muted);">刚学完循环？点「第 5 课：循环」立刻练 for / while！</span>
         </div>
         <div class="course-pills" id="coursePills"></div>
+      </section>
+
+      <section class="course-strip hidden" id="nceSearchStrip" aria-label="新概念英语课文快速检索">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">🔍 新概念英语全 4 册快速找课（共 276 课）</h2>
+          <span style="font-size:12px;color:var(--text-muted);">输入课号（如 001、15）或英文标题关键词，秒开练习</span>
+        </div>
+        <div class="nce-search-bar">
+          <input type="text" class="nce-search-input" id="nceHomeSearchInput" placeholder="搜索课号或标题，例如：001 / Excuse / Conversation..." autocomplete="off" />
+        </div>
+        <div class="nce-quick-results" id="nceHomeQuickResults"></div>
       </section>
     </main>
 
@@ -81,6 +96,13 @@
           <p class="brand-sub" id="lessonsModeDesc" style="margin-top:2px;"></p>
         </div>
         <button type="button" class="btn" id="btnBackToHome">← 返回首页</button>
+      </div>
+      <div class="star-rule-banner">
+        <span>⭐ <strong>星级评定标准</strong>：★★★★★ ≥99% · ★★★★☆ ≥97% · <strong>★★★☆☆ ≥95%（推荐达标）</strong> · ★★☆☆☆ ≥90%</span>
+        <span>🔓 所有关卡自由进入，不强制解锁</span>
+      </div>
+      <div class="nce-search-bar hidden" id="nceListSearchBar">
+        <input type="text" class="nce-search-input" id="nceListSearchInput" placeholder="在本册中搜索课号或英文标题..." autocomplete="off" />
       </div>
       <div class="lesson-list" id="lessonList" style="margin-top:14px;"></div>
     </section>
@@ -138,7 +160,10 @@
       <div class="typing-stage" id="typingStage">
         <div class="lesson-summary-note">
           <span id="trainerLessonSummary"></span>
-          <button type="button" class="btn btn-sm" id="btnToggleSyntax">语法百科：开</button>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="btn btn-sm hidden" id="btnToggleNceShort">当前：完整全文</button>
+            <button type="button" class="btn btn-sm" id="btnToggleSyntax">语法百科：开</button>
+          </div>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progressFill"></div>
@@ -216,6 +241,7 @@
           <thead>
             <tr>
               <th>练习内容</th>
+              <th>星级</th>
               <th>准确率</th>
               <th>速度 (CPM)</th>
               <th>提示等级</th>
@@ -352,7 +378,8 @@
   <div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultBadge">
     <div class="modal-card" id="resultModalCard">
       <div>
-        <span class="badge badge-done" id="resultBadge">🌟 非常出色</span>
+        <span class="badge badge-done" id="resultBadge">★★★★★ 五星完美</span>
+        <div class="star-rating is-lg" id="resultStars" aria-label="本次获得星级"></div>
         <h3 class="modal-title" style="margin-top:8px;">练习完成！</h3>
         <p style="margin:6px 0 0;font-size:14px;color:var(--text-secondary);" id="resultMessage"></p>
       </div>
@@ -408,14 +435,15 @@
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <!-- 传统脚本按依赖顺序加载，确保双击 file://index.html 在 macOS Safari / Chrome 下零 CORS 报错 -->
-  <script src="src/js/keyboard-map.js?v=20261201c"></script>
-  <script src="src/js/syntax-tips.js?v=20261201c"></script>
-  <script src="src/js/lessons-data.js?v=20261201c"></script>
-  <script src="src/js/typing-engine.js?v=20261201c"></script>
-  <script src="src/js/storage.js?v=20261201c"></script>
-  <script src="src/js/audio.js?v=20261201c"></script>
-  <script src="src/js/keyboard-view.js?v=20261201c"></script>
-  <script src="src/js/demo-animator.js?v=20261201c"></script>
-  <script src="src/js/app.js?v=20261201d"></script>
+  <script src="src/js/keyboard-map.js?v=20261201f"></script>
+  <script src="src/js/syntax-tips.js?v=20261201f"></script>
+  <script src="src/js/lessons-data.js?v=20261201f"></script>
+  <script src="src/js/nce-data.js?v=20261201f"></script>
+  <script src="src/js/typing-engine.js?v=20261201f"></script>
+  <script src="src/js/storage.js?v=20261201f"></script>
+  <script src="src/js/audio.js?v=20261201f"></script>
+  <script src="src/js/keyboard-view.js?v=20261201f"></script>
+  <script src="src/js/demo-animator.js?v=20261201f"></script>
+  <script src="src/js/app.js?v=20261201f"></script>
 </body>
 </html>

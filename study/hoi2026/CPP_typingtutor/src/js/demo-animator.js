@@ -115,6 +115,90 @@
     return steps;
   }
 
+  /**
+   * 预先生成「打擂台找最大值」的动画帧
+   */
+  function buildMaxFinderSteps(initialArr) {
+    const arr = (initialArr || [14, 29, 18, 42, 35]).slice();
+    const steps = [];
+    let mx = arr[0];
+    let champIdx = 0;
+
+    steps.push({
+      array: arr,
+      currentIdx: 0,
+      champIdx: 0,
+      mx,
+      changed: true,
+      caption: `第 1 位选手 a[0] = ${mx} 直接登台成为首任擂主！`
+    });
+
+    for (let i = 1; i < arr.length; i++) {
+      const win = arr[i] > mx;
+      if (win) {
+        mx = arr[i];
+        champIdx = i;
+      }
+      steps.push({
+        array: arr,
+        currentIdx: i,
+        champIdx,
+        mx,
+        changed: win,
+        caption: win
+          ? `选手 a[${i}] = ${arr[i]} 挑战成功！打破纪录成为新擂主 mx = ${mx}！`
+          : `选手 a[${i}] = ${arr[i]} 不大于当前擂主 ${mx}，擂主守擂成功！`
+      });
+    }
+
+    steps.push({
+      array: arr,
+      currentIdx: -1,
+      champIdx,
+      mx,
+      changed: false,
+      caption: `打擂台结束！最终最大值为 mx = ${mx}（位于 a[${champIdx}]）！`
+    });
+
+    return steps;
+  }
+
+  /**
+   * 预先生成斐波那契数列递推动画帧
+   */
+  function buildFibonacciSteps(count) {
+    const n = Math.max(3, Math.min(8, count || 7));
+    const seq = [1, 1];
+    const steps = [
+      {
+        seq: seq.slice(),
+        sources: [],
+        newest: -1,
+        caption: '初始化前两项：f[1] = 1，f[2] = 1，准备开始递推！'
+      }
+    ];
+
+    for (let i = 2; i < n; i++) {
+      const nextVal = seq[i - 1] + seq[i - 2];
+      seq.push(nextVal);
+      steps.push({
+        seq: seq.slice(),
+        sources: [i - 2, i - 1],
+        newest: i,
+        caption: `f[${i + 1}] = f[${i}] + f[${i - 1}] = ${seq[i - 1]} + ${seq[i - 2]} = ${nextVal}`
+      });
+    }
+
+    steps.push({
+      seq: seq.slice(),
+      sources: [],
+      newest: -1,
+      caption: `递推完成！前 ${n} 项斐波那契数列：${seq.join(', ')}`
+    });
+
+    return steps;
+  }
+
   const DEMO_REGISTRY = {
     hello_world: {
       title: '🖥️ 控制台开机输出演示',
@@ -307,6 +391,81 @@
         };
         renderStep();
       }
+    },
+
+    max_finder: {
+      title: '🏆 打擂台找最大值动画（mx = max(mx, a[i])）',
+      play(container, registerTimer) {
+        const steps = buildMaxFinderSteps([14, 29, 18, 42, 35]);
+        container.innerHTML =
+          '<div class="demo-arena" id="demoArena"></div>' +
+          '<div class="demo-caption" id="demoCaption"></div>';
+
+        const arenaEl = container.querySelector('#demoArena');
+        const capEl = container.querySelector('#demoCaption');
+
+        let idx = 0;
+        const renderStep = () => {
+          const st = steps[idx];
+          arenaEl.innerHTML = st.array
+            .map((val, pos) => {
+              const isChamp = pos === st.champIdx;
+              const isCur = pos === st.currentIdx;
+              const cls = ['demo-arena-card'];
+              if (isChamp) cls.push('is-champ');
+              if (isCur) cls.push('is-challenger');
+              return (
+                `<div class="${cls.join(' ')}">` +
+                `  <span class="demo-crown">${isChamp ? '👑 擂主' : `a[${pos}]`}</span>` +
+                `  <strong>${val}</strong>` +
+                '</div>'
+              );
+            })
+            .join('');
+          capEl.textContent = st.caption;
+
+          idx++;
+          if (idx < steps.length) {
+            const t = setTimeout(renderStep, 900);
+            registerTimer(t, false);
+          }
+        };
+        renderStep();
+      }
+    },
+
+    fibonacci_seq: {
+      title: '🐰 斐波那契数列递推动画（f[i] = f[i-1] + f[i-2]）',
+      play(container, registerTimer) {
+        const steps = buildFibonacciSteps(7);
+        container.innerHTML =
+          '<div class="demo-fib-row" id="demoFibRow"></div>' +
+          '<div class="demo-caption" id="demoCaption"></div>';
+
+        const rowEl = container.querySelector('#demoFibRow');
+        const capEl = container.querySelector('#demoCaption');
+
+        let idx = 0;
+        const renderStep = () => {
+          const st = steps[idx];
+          rowEl.innerHTML = st.seq
+            .map((val, pos) => {
+              const cls = ['demo-fib-cell'];
+              if (st.sources.includes(pos)) cls.push('is-source');
+              if (pos === st.newest) cls.push('is-newest');
+              return `<div class="${cls.join(' ')}"><span class="demo-fib-idx">f[${pos + 1}]</span><strong>${val}</strong></div>`;
+            })
+            .join('');
+          capEl.textContent = st.caption;
+
+          idx++;
+          if (idx < steps.length) {
+            const t = setTimeout(renderStep, 820);
+            registerTimer(t, false);
+          }
+        };
+        renderStep();
+      }
     }
   };
 
@@ -353,6 +512,8 @@
     DemoPlayer,
     getDemoMeta,
     buildBubbleSortSteps,
-    buildFactorialSteps
+    buildFactorialSteps,
+    buildMaxFinderSteps,
+    buildFibonacciSteps
   };
 });

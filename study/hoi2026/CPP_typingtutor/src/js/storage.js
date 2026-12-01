@@ -21,6 +21,7 @@
     return {
       version: 1,
       settings: {
+        activeTrack: 'cpp', // 'cpp' | 'nce'
         hintLevel: 'full', // 'full' | 'simple' | 'blind'
         soundEnabled: true,
         showSyntaxTip: true
@@ -112,11 +113,17 @@
     data.totalPracticeSec += sec;
     data.dailyPracticeSec[today] = (data.dailyPracticeSec[today] || 0) + sec;
 
-    // 更新关卡完成记录
+    // 更新关卡完成记录与最高星级
+    const starsEarned = typeof stats.stars === 'number'
+      ? stats.stars
+      : computeStarsFromAccuracy(stats.accuracy);
+
     if (lesson && lesson.id && !lesson.isCustomWeakLesson) {
       const prev = data.completedLessons[lesson.id];
+      const prevStars = prev ? getLessonStars(prev) : 0;
       data.completedLessons[lesson.id] = {
         bestAccuracy: prev ? Math.max(prev.bestAccuracy, stats.accuracy) : stats.accuracy,
+        bestStars: Math.max(prevStars, starsEarned),
         bestCpm: prev ? Math.max(prev.bestCpm, stats.cpm) : stats.cpm,
         count: prev ? prev.count + 1 : 1,
         lastAt: Date.now()
@@ -138,6 +145,7 @@
       mode: lesson ? lesson.mode : 'basics',
       title: lesson ? lesson.title : '练习',
       accuracy: stats.accuracy,
+      stars: starsEarned,
       symbolAccuracy: stats.symbolAccuracy,
       cpm: stats.cpm,
       wpm: stats.wpm,
@@ -158,6 +166,47 @@
       data,
       record,
       accuracyDelta: prevSame ? Number((stats.accuracy - prevSame.accuracy).toFixed(1)) : null
+    };
+  }
+
+  function computeStarsFromAccuracy(acc) {
+    const val = Number(acc) || 0;
+    if (val >= 99) return 5;
+    if (val >= 97) return 4;
+    if (val >= 95) return 3;
+    if (val >= 90) return 2;
+    return 1;
+  }
+
+  /**
+   * 获取某关已获得的最高星级（自动兼容早期没有 bestStars 字段的历史记录）
+   */
+  function getLessonStars(record) {
+    if (!record) return 0;
+    if (typeof record.bestStars === 'number') return record.bestStars;
+    return computeStarsFromAccuracy(record.bestAccuracy);
+  }
+
+  /**
+   * 汇总指定关卡列表（或全站）的总星数与达到 3★ 推荐标准的关卡数
+   */
+  function summarizeStars(data, lessonIds) {
+    const completed = (data && data.completedLessons) || {};
+    const ids = Array.isArray(lessonIds) ? lessonIds : Object.keys(completed);
+    let earnedStars = 0;
+    let threeStarCount = 0;
+    ids.forEach((id) => {
+      const rec = completed[id];
+      if (!rec) return;
+      const s = getLessonStars(rec);
+      earnedStars += s;
+      if (s >= 3) threeStarCount++;
+    });
+    return {
+      earnedStars,
+      maxStars: ids.length * 5,
+      threeStarCount,
+      totalLessons: ids.length
     };
   }
 
@@ -241,6 +290,8 @@
     updateSettings,
     recordSession,
     computeLevel,
+    getLessonStars,
+    summarizeStars,
     getWeakKeyList,
     getBlindRate,
     exportJson,

@@ -187,6 +187,104 @@
       summary: '给代码里的名字分“班级”，防止不同工具库里的重名打架。',
       howItWorks: 'C++ 官方把 cin、cout、string 都放在名为 std（standard 标准）的命名空间里。',
       example: 'using namespace std;'
+    },
+    vector: {
+      title: 'vector（动态数组）',
+      category: '信奥容器',
+      summary: '可以自动变长变短的神奇数组，信奥比赛最常用的容器之一。',
+      howItWorks: '普通数组长度固定，而 vector<int> v; 可以随时用 push_back 往末尾追加新数字。',
+      example: 'vector<int> v;'
+    },
+    sort: {
+      title: 'sort（一键排序）',
+      category: '算法库',
+      summary: 'C++ 标准库自带的超快排序函数，一行代码就能把数组从小到大排好。',
+      howItWorks: 'sort(a, a + n) 表示把数组 a 从第 0 个到第 n-1 个元素按升序排列。',
+      example: 'sort(a, a + n);'
+    },
+    swap: {
+      title: 'swap（交换两个变量）',
+      category: '算法库',
+      summary: '把两个变量盒子里的东西互换一下，不用自己写临时变量 tmp。',
+      howItWorks: '在冒泡排序里，swap(a[j], a[j + 1]); 可以把相邻两个数干净利落地换位置。',
+      example: 'swap(a, b);'
+    },
+    max: {
+      title: 'max（取较大值）',
+      category: '算法库',
+      summary: '比较两个数，返回更大的那一个。',
+      howItWorks: 'mx = max(mx, a[i]); 可以把“如果更大就更新擂主”写成清爽的一行！',
+      example: 'int m = max(a, b);'
+    },
+    min: {
+      title: 'min（取较小值）',
+      category: '算法库',
+      summary: '比较两个数，返回更小的那一个。',
+      howItWorks: '求最便宜价格、最短步数时，常写 ans = min(ans, cur);。',
+      example: 'int m = min(a, b);'
+    },
+    abs: {
+      title: 'abs（求绝对值）',
+      category: '数学函数',
+      summary: '把负数变成正数，正数和 0 保持不变，用来算两个点的距离很方便。',
+      howItWorks: '比如 abs(-7) 结果是 7，abs(a - b) 表示数轴上 a 和 b 相距多远。',
+      example: 'int dist = abs(a - b);'
+    },
+    float: {
+      title: 'float（单精度小数）',
+      category: '数据类型',
+      summary: '和 double 一样用来存小数，但占内存更小、精度略低。',
+      howItWorks: '做信息学题目时一般优先用 double 防止精度不够，认识 float 方便读懂代码。',
+      example: 'float score = 95.5;'
+    },
+    switch: {
+      title: 'switch（多路开关）',
+      category: '分支控制',
+      summary: '当一个变量有好几种固定取值时，用 switch 配合 case 比写很多 if-else 更清晰。',
+      howItWorks: '电脑会直接跳到匹配的那一条 case 分支执行，记得末尾通常要加 break。',
+      example: 'switch (day) { case 1: ... break; }'
+    },
+    case: {
+      title: 'case（分支选项）',
+      category: '分支控制',
+      summary: '写在 switch 大括号里，后面跟具体数值和冒号 :。',
+      howItWorks: '比如 case 1: 表示“当变量等于 1 时，从这里开始执行”。',
+      example: 'case 1: cout << "Mon"; break;'
+    },
+    default: {
+      title: 'default（默认兜底分支）',
+      category: '分支控制',
+      summary: '写在 switch 最后，当所有 case 都没匹配上时就走这里。',
+      howItWorks: '作用就像 if-else 里的最后一个 else，负责处理所有其他情况。',
+      example: 'default: cout << "Other";'
+    },
+    do: {
+      title: 'do（先做再判断循环）',
+      category: '循环控制',
+      summary: '与 while 组成 do { ... } while (条件); 循环。',
+      howItWorks: '和普通 while 不同，do-while 会先执行一次大括号里的代码，再检查要不要继续。',
+      example: 'do { x++; } while (x < 5);'
+    },
+    sizeof: {
+      title: 'sizeof（测内存大小）',
+      category: '运算符',
+      summary: '算出某个类型或变量在电脑内存里占了多少字节（Byte）。',
+      howItWorks: '例如 sizeof(int) 通常是 4 字节，sizeof(long long) 是 8 字节。',
+      example: 'cout << sizeof(int);'
+    },
+    auto: {
+      title: 'auto（自动推导类型）',
+      category: '现代 C++',
+      summary: '让编译器根据等号右边的值，自己猜出变量应该是什么类型。',
+      howItWorks: '写 auto x = 10; 编译器会自动把 x 当成 int，写复杂容器遍历时特别省事。',
+      example: 'auto sum = 0;'
+    },
+    size: {
+      title: 'size()（求长度）',
+      category: '成员函数',
+      summary: '查询字符串 string 或容器 vector 里面现在一共有多少个元素。',
+      howItWorks: 's.size() 中间的点号 . 表示“调用 s 自己身上的工具”。',
+      example: 'cout << s.size();'
     }
   };
 

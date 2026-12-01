@@ -56,15 +56,17 @@
   ];
 
   const COURSES = [
-    { id: 'course_basics', title: '键盘基础与十指分工', lessonIds: ['basics_1', 'basics_2', 'basics_3', 'basics_4', 'basics_5'] },
-    { id: 'course_symbols', title: 'C++ 核心符号与 Shift', lessonIds: ['sym_1', 'sym_2', 'sym_3', 'sym_4', 'sym_5', 'sym_6', 'sym_7'] },
+    { id: 'course_basics', title: '键盘基础与十指分工', lessonIds: ['basics_1', 'basics_2', 'basics_3', 'basics_4', 'basics_5', 'basics_6', 'basics_7'] },
+    { id: 'course_symbols', title: 'C++ 核心符号与 Shift', lessonIds: ['sym_1', 'sym_2', 'sym_3', 'sym_4', 'sym_5', 'sym_6', 'sym_7', 'sym_8', 'sym_9'] },
     { id: 'course_io', title: '第 1 课：输出与 Hello World', lessonIds: ['word_2', 'code_1_1', 'code_1_2', 'code_1_3', 'chal_1'] },
-    { id: 'course_var', title: '第 2 课：变量与基本运算', lessonIds: ['word_1', 'word_6', 'code_2_1', 'code_2_2'] },
+    { id: 'course_var', title: '第 2 课：变量与基本运算', lessonIds: ['word_1', 'word_6', 'word_9', 'code_2_1', 'code_2_2'] },
     { id: 'course_input', title: '第 3 课：键盘输入 cin', lessonIds: ['code_3_1'] },
-    { id: 'course_if', title: '第 4 课：条件判断 if / else', lessonIds: ['word_3', 'code_4_1', 'code_4_2', 'chal_2'] },
+    { id: 'course_if', title: '第 4 课：条件判断 if / else', lessonIds: ['word_3', 'word_8', 'code_4_1', 'code_4_2', 'chal_2'] },
     { id: 'course_loop', title: '第 5 课：循环 for / while', lessonIds: ['word_4', 'code_5_1', 'code_5_2', 'chal_3'] },
-    { id: 'course_array', title: '第 6 课：数组与排序算法', lessonIds: ['code_6_1', 'chal_4'] },
-    { id: 'course_func', title: '第 7 课：函数与递归阶乘', lessonIds: ['word_5', 'code_7_1', 'chal_5'] }
+    { id: 'course_array', title: '第 6 课：数组与排序算法', lessonIds: ['word_7', 'code_6_1', 'chal_4'] },
+    { id: 'course_func', title: '第 7 课：函数与递归阶乘', lessonIds: ['word_5', 'code_7_1', 'chal_5'] },
+    { id: 'course_string', title: '第 8 课：字符串 string', lessonIds: ['code_8_1'] },
+    { id: 'course_algo', title: '第 9 课：打擂台与递推算法', lessonIds: ['code_9_1', 'chal_6', 'chal_7'] }
   ];
 
   const LESSONS = [
@@ -118,6 +120,26 @@
       courseId: 'course_basics',
       summary: '数字键在最上排，敲完数字记得让手指回到基准行哦。',
       text: '111 222 333 444 555 666 777 888 999 000 12345 67890 10 20 50 100 2026'
+    },
+    {
+      id: 'basics_6',
+      mode: 'basics',
+      stage: '第六阶段 · 大小写 Shift 配合',
+      title: '大小写字母交替（异手 Shift 热身）',
+      subtitle: '左手字母用右 Shift，右手字母用左 Shift，写常量和英文句必备',
+      courseId: 'course_basics',
+      summary: '体会左右手小指交替按住 Shift 的节奏，为后面的驼峰命名和 C++ 符号热身。',
+      text: 'Aa Ss Dd Ff Jj Kk Ll Hello World Cpp Code Max Min Sum True False'
+    },
+    {
+      id: 'basics_7',
+      mode: 'basics',
+      stage: '第七阶段 · 盲打短句冲刺',
+      title: '字母数字标点综合短句',
+      subtitle: '把三排字母、数字和常用逗号句号融会贯通',
+      courseId: 'course_basics',
+      summary: '争取准确率冲到 95% 以上拿下 3★！保持呼吸平稳，手指轻敲。',
+      text: 'I can type 100 words, keep 95 percent accuracy, and write clean Cpp code.'
     },
 
     // ==================== 模式二：C++ 特殊符号专项 ====================
@@ -198,6 +220,28 @@
       summary: '这段序列来自一个包含头文件、循环和判断的真实 C++ 程序骨架。',
       text: '#<> ; (){ << "" << ; = + ; ( > ) { << ; } ( = ; < ; ++ ) { >> []; } ; }'
     },
+    {
+      id: 'sym_8',
+      mode: 'symbols',
+      stage: '高级 · 条件运算符专训',
+      title: '比较与逻辑运算符 == != <= >= && ||',
+      subtitle: '专攻 if / while 括号里最常连用的双字符运算符',
+      courseId: 'course_symbols',
+      tipKey: '&',
+      summary: '注意区分赋值 = 和相等 ==，竖线 | 在回车上方由左 Shift + \\ 输入。',
+      text: '== != <= >= && || ! == != <= >= && || ( == ) && ( != ) || ( <= )'
+    },
+    {
+      id: 'sym_9',
+      mode: 'symbols',
+      stage: '高级 · 复合赋值与注释',
+      title: '复合赋值 += -= *= /= %= 与注释 //',
+      subtitle: '熟练输入累加、自减、取余赋值和单行/多行注释符号',
+      courseId: 'course_symbols',
+      tipKey: '/',
+      summary: '+= 和 ++ 在循环计数里出现频率极高，// 用来写给人看的程序注释。',
+      text: '+= -= *= /= %= ++ -- // /* */ += -= ++ -- // a += b; i++; /* ok */'
+    },
 
     // ==================== 模式三：C++ 单词训练 ====================
     {
@@ -265,6 +309,39 @@
       tipKey: 'long',
       summary: '像真正写程序一样，把类型和变量名用空格连接起来。',
       text: 'int sum long long n double pi char ch bool ok return result string name'
+    },
+    {
+      id: 'word_7',
+      mode: 'words',
+      stage: '第六组 · 信奥算法高频词',
+      title: '排序与容器词汇（vector / sort / swap / max）',
+      subtitle: '信息学竞赛几乎每道题都会用到的标准库工具词',
+      courseId: 'course_array',
+      tipKey: 'sort',
+      summary: '敲到每个词时看看上方「语法小百科」，提前认识信奥最趁手的工具函数！',
+      text: 'vector sort swap max min abs vector sort swap max min abs size'
+    },
+    {
+      id: 'word_8',
+      mode: 'words',
+      stage: '第七组 · 分支与进阶词',
+      title: '多路开关与进阶词（switch / case / auto）',
+      subtitle: '扩展 C++ 关键字词汇量，读懂更多真实代码',
+      courseId: 'course_if',
+      tipKey: 'switch',
+      summary: 'switch-case 用来做多选一，auto 让编译器自动帮你推导变量类型。',
+      text: 'switch case default do sizeof auto switch case default auto sizeof'
+    },
+    {
+      id: 'word_9',
+      mode: 'words',
+      stage: '综合 · 易混关键字节奏练',
+      title: '全套核心关键字混合拉练',
+      subtitle: '在数据类型、输入输出、判断和循环词之间流畅切换',
+      courseId: 'course_var',
+      tipKey: 'double',
+      summary: '这是一次综合检验，放稳节奏争取拿下 3★ 以上！',
+      text: 'int double float char bool string if else for while cin cout return void'
     },
 
     // ==================== 模式四：C++ 代码片段训练（按课程分段） ====================
@@ -400,6 +477,28 @@
       summary: 'add 函数接收两个整数 a 和 b，算完后用 return 把它们的和交回去。',
       text: 'int add(int a, int b) {\n    return a + b;\n}'
     },
+    {
+      id: 'code_8_1',
+      mode: 'code',
+      stage: '第 8 课 · 字符串',
+      title: '定义字符串并输出长度 s.size()',
+      subtitle: '练习 string、双引号 "" 与成员函数点号 .',
+      courseId: 'course_string',
+      tipKey: 'string',
+      summary: 'string 用来存一整段文字，s.size() 可以立刻告诉你它有几个字符。',
+      text: 'string s = "C++";\ncout << s << endl;\ncout << s.size() << endl;'
+    },
+    {
+      id: 'code_9_1',
+      mode: 'code',
+      stage: '第 9 课 · 算法启蒙',
+      title: '打擂台求数组最大值',
+      subtitle: '信奥必会第一算法：结合数组、for 循环与 if 更新擂主 mx',
+      courseId: 'course_algo',
+      tipKey: 'max',
+      summary: '先让第一个数 a[0] 当擂主 mx，后面每个数依次挑战，更大就成为新擂主！',
+      text: 'int mx = a[0];\nfor (int i = 1; i < n; i++) {\n    if (a[i] > mx) {\n        mx = a[i];\n    }\n}'
+    },
 
     // ==================== 模式五：编程挑战 · 敲完即看算法动画 ====================
     {
@@ -461,6 +560,30 @@
       demoId: 'factorial_recursion',
       summary: '函数自己调用自己就是递归！注意先写出口 if (n <= 1) return 1; 哦。',
       text: 'int fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}'
+    },
+    {
+      id: 'chal_6',
+      mode: 'challenge',
+      stage: '挑战 6 · 打擂台算法',
+      title: '打擂台找最大值（Max Finder）',
+      subtitle: '敲完触发擂台动画，看谁能一路守擂成功戴上冠军皇冠！',
+      courseId: 'course_algo',
+      tipKey: 'max',
+      demoId: 'max_finder',
+      summary: '用 max(mx, a[i]) 简洁写法，体验信奥最经典的“打擂台”极值思想。',
+      text: 'int mx = a[0];\nfor (int i = 1; i < n; i++) {\n    mx = max(mx, a[i]);\n}\ncout << mx << endl;'
+    },
+    {
+      id: 'chal_7',
+      mode: 'challenge',
+      stage: '挑战 7 · 斐波那契递推',
+      title: '生成斐波那契数列（Fibonacci）',
+      subtitle: '敲完触发数列生长动画，看前两项相加如何长出 1, 1, 2, 3, 5, 8, 13！',
+      courseId: 'course_algo',
+      tipKey: 'for',
+      demoId: 'fibonacci_seq',
+      summary: '每一项都等于前两项之和：f[i] = f[i - 1] + f[i - 2]，这是动态规划的起点！',
+      text: 'f[1] = 1;\nf[2] = 1;\nfor (int i = 3; i <= n; i++) {\n    f[i] = f[i - 1] + f[i - 2];\n}'
     }
   ];
 

@@ -15,32 +15,67 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (KeyboardMap) {
   'use strict';
 
+  const RECOMMENDED_STARS = 3;
+
+  /**
+   * 5 星评定规则（准确率优先，建议每关至少达到 3 星，但不强制解锁）
+   * 5★: >=99% | 4★: >=97% | 3★: >=95% (达标推荐) | 2★: >=90% | 1★: <90%
+   */
+  function computeStars(accuracyPercent) {
+    const acc = Number(accuracyPercent) || 0;
+    if (acc >= 99) return 5;
+    if (acc >= 97) return 4;
+    if (acc >= 95) return 3;
+    if (acc >= 90) return 2;
+    return 1;
+  }
+
   function evaluateAccuracy(accuracyPercent) {
-    if (accuracyPercent >= 98) {
+    const stars = computeStars(accuracyPercent);
+    const passedRecommended = stars >= RECOMMENDED_STARS;
+
+    if (stars === 5) {
       return {
-        grade: '非常出色',
-        badge: '🌟 非常出色',
-        message: '太棒了！手指又稳又准，已经形成很棒的盲打肌肉记忆啦！'
+        stars,
+        passedRecommended,
+        grade: '五星大师',
+        badge: '★★★★★ 五星完美',
+        message: '太惊艳了！准确率 99% 以上，手指又稳又准，已经形成扎实的盲打肌肉记忆！'
       };
     }
-    if (accuracyPercent >= 95) {
+    if (stars === 4) {
       return {
-        grade: '已经掌握',
-        badge: '✅ 已经掌握',
-        message: '准确率达到 95% 以上，非常扎实！可以继续下一关，或者试着调低键盘提示等级。'
+        stars,
+        passedRecommended,
+        grade: '四星出色',
+        badge: '★★★★☆ 非常出色',
+        message: '已经超过 3★ 推荐标准啦！只差一点点就能冲上 5★ 完美通关！'
       };
     }
-    if (accuracyPercent >= 90) {
+    if (stars === 3) {
       return {
-        grade: '继续练习',
-        badge: '💪 继续练习',
-        message: '已经很不错了！再放慢一点点节奏，把容易按错的那一两个键记牢就能突破 95%。'
+        stars,
+        passedRecommended,
+        grade: '三星达标',
+        badge: '★★★☆☆ 达标掌握',
+        message: '恭喜达到 3★ 推荐标准（≥95%）！可以放心挑战下一关，或调低键盘提示等级继续进阶。'
+      };
+    }
+    if (stars === 2) {
+      return {
+        stars,
+        passedRecommended,
+        grade: '二星加油',
+        badge: '★★☆☆☆ 差一点 3★',
+        message: '已经很不错了！建议放慢一点点节奏再练一遍，把准确率冲到 95% 拿下 3★ 会更稳哦（也可以直接去下一关）。'
       };
     }
     return {
-      grade: '建议降低难度',
-      badge: '🐢 慢一点更稳',
-      message: '没关系，刚开始练盲打不用急着快！打开完整指法提示，看清左右 Shift 和手指再练一遍吧。'
+      stars,
+      passedRecommended,
+      grade: '一星起步',
+      badge: '★☆☆☆☆ 慢一点更稳',
+      message: '完成练习就很棒！刚开始不用急着快，打开完整双手提示再练一次，争取拿下 3★ 推荐星级吧！'
     };
   }
 
@@ -252,6 +287,7 @@
         ? Math.min(100, Math.round((this.cursor / this.text.length) * 100))
         : 0;
 
+      const evaluation = evaluateAccuracy(accuracy);
       return {
         totalChars: this.text.length,
         completedChars: this.cursor,
@@ -260,6 +296,7 @@
         correctAttempts: this.correctAttempts,
         errorAttempts: this.errorAttempts,
         accuracy,
+        stars: evaluation.stars,
         symbolAttempts: this.symbolAttempts,
         symbolCorrect: this.symbolCorrect,
         symbolAccuracy,
@@ -271,13 +308,15 @@
         errorMap: Object.assign({}, this.errorMap),
         topErrors,
         hintLevel: this.hintLevel,
-        evaluation: evaluateAccuracy(accuracy)
+        evaluation
       };
     }
   }
 
   return {
+    RECOMMENDED_STARS,
     TypingSession,
+    computeStars,
     evaluateAccuracy
   };
 });

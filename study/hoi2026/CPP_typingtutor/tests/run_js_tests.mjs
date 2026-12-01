@@ -13,6 +13,7 @@ const LessonsData = require(path.join(jsDir, 'lessons-data.js'));
 const TypingEngine = require(path.join(jsDir, 'typing-engine.js'));
 const KeyboardView = require(path.join(jsDir, 'keyboard-view.js'));
 const DemoAnimator = require(path.join(jsDir, 'demo-animator.js'));
+const NceData = require(path.join(jsDir, 'nce-data.js'));
 
 // 1. 测试标准十指分工与 C++ 20 个核心特殊符号键位及异手 Shift 规则
 function testKeyboardMapAndShiftRules() {
@@ -121,6 +122,16 @@ function testTypingEngine() {
   assert.equal(stats.symbolCorrect, 5);
   assert.equal(stats.symbolAttempts, 6);
   assert.equal(stats.symbolAccuracy, Number(((5 / 6) * 100).toFixed(1)));
+
+  // 验证 5 星评定梯度（推荐 >= 3 星，不强制解锁）
+  assert.equal(TypingEngine.computeStars(100), 5);
+  assert.equal(TypingEngine.computeStars(99), 5);
+  assert.equal(TypingEngine.computeStars(97.5), 4);
+  assert.equal(TypingEngine.computeStars(95), 3);
+  assert.equal(TypingEngine.computeStars(92), 2);
+  assert.equal(TypingEngine.computeStars(85), 1);
+  assert.equal(TypingEngine.evaluateAccuracy(95).passedRecommended, true);
+  assert.equal(TypingEngine.evaluateAccuracy(94.9).passedRecommended, false);
 }
 
 // 3. 测试语法小百科上下文联动
@@ -146,13 +157,15 @@ function testSyntaxTips() {
 // 4. 测试内置课程题库完整性（每个字符都可被虚拟键盘映射）
 function testLessonsDataIntegrity() {
   assert.equal(LessonsData.MODES.length, 5);
+  assert.ok(LessonsData.LESSONS.length >= 45, `题库应包含至少 45 关，当前为 ${LessonsData.LESSONS.length}`);
   for (const mode of LessonsData.MODES) {
     const list = LessonsData.getLessonsByMode(mode.id);
-    assert.ok(list.length >= 5, `模式 ${mode.id} 至少应有 5 个关卡`);
+    assert.ok(list.length >= 7, `模式 ${mode.id} 至少应有 7 个关卡`);
   }
 
-  // 验证编程挑战模式 5 关均绑定有效动画演示
+  // 验证编程挑战模式 7 关均绑定有效动画演示
   const challenges = LessonsData.getLessonsByMode('challenge');
+  assert.equal(challenges.length, 7);
   for (const chal of challenges) {
     assert.ok(chal.demoId && DemoAnimator.getDemoMeta(chal.demoId), `挑战关 ${chal.id} 缺少有效 demoId`);
   }
@@ -197,6 +210,11 @@ function testStorageModule() {
 
   assert.equal(res.data.totalPracticeSec, 45);
   assert.equal(res.data.completedLessons.sym_2.bestAccuracy, 96.5);
+  assert.equal(res.data.completedLessons.sym_2.bestStars, 3);
+  assert.equal(Storage.getLessonStars({ bestAccuracy: 98.2 }), 4, '老记录无 bestStars 时应自动换算');
+  const summary = Storage.summarizeStars(res.data, ['sym_1', 'sym_2']);
+  assert.equal(summary.earnedStars, 3);
+  assert.equal(summary.threeStarCount, 1);
   assert.equal(Storage.getWeakKeyList(res.data)[0].char, '{');
 
   // 导出 -> 重置 -> 导入恢复
@@ -239,6 +257,37 @@ function testAlgorithmDemoSteps() {
   assert.ok(factSteps.length >= 7, '递归阶乘应包含压栈与回传步骤');
   const lastFact = factSteps[factSteps.length - 1];
   assert.equal(lastFact.stack[0].result, 24, 'fact(4) 最终结果应为 24');
+
+  const maxSteps = DemoAnimator.buildMaxFinderSteps([14, 29, 18, 42, 35]);
+  assert.equal(maxSteps[maxSteps.length - 1].mx, 42, '打擂台最终最大值应为 42');
+  assert.equal(maxSteps[maxSteps.length - 1].champIdx, 3);
+
+  const fibSteps = DemoAnimator.buildFibonacciSteps(7);
+  assert.deepEqual(fibSteps[fibSteps.length - 1].seq, [1, 1, 2, 3, 5, 8, 13], '前 7 项斐波那契数列应正确');
+}
+
+// 8. 测试新概念英语 4 册 276 课离线数据包完整性与美式键盘 100% 可敲性
+function testNceDataIntegrity() {
+  assert.equal(NceData.BOOKS.length, 4, '应包含新概念英语第 1～4 册');
+  assert.equal(NceData.ALL_LESSONS.length, 276, '应包含全部 276 篇课文');
+
+  for (const raw of NceData.ALL_LESSONS) {
+    assert.ok(raw.lines.length > 0, `课文 ${raw.id} 不应为空`);
+    const typingLesson = NceData.toTypingLesson(raw, false);
+    assert.ok(!typingLesson.text.toLowerCase().includes('tysoft'), `课文 ${raw.id} 不应残留广告水印`);
+    for (const ch of typingLesson.text) {
+      assert.ok(KeyboardMap.getCharInfo(ch), `NCE 课文 ${raw.id} 存在虚拟键盘未映射字符: ${JSON.stringify(ch)}`);
+    }
+  }
+
+  // 测试搜索、热身精简模式与下一课切换
+  const hits = NceData.searchLessons('Excuse', 'nce1');
+  assert.ok(hits.length >= 1 && hits[0].id === 'nce1-001-002');
+  const shortLesson = NceData.toTypingLesson(NceData.getLessonById('nce2-01'), true);
+  assert.equal(shortLesson.isShortMode, true);
+  assert.equal(shortLesson.text.split('\n').length, 6);
+  const next = NceData.getNextLesson('nce1-001-002');
+  assert.equal(next.id, 'nce1-003-004');
 }
 
 testKeyboardMapAndShiftRules();
@@ -248,5 +297,6 @@ testLessonsDataIntegrity();
 testStorageModule();
 testHandsOverlaySvg();
 testAlgorithmDemoSteps();
+testNceDataIntegrity();
 
 console.log('ALL_JS_TESTS_PASSED');

@@ -9,6 +9,7 @@
   const KeyboardMap = CppTyping.KeyboardMap;
   const SyntaxTips = CppTyping.SyntaxTips;
   const LessonsData = CppTyping.LessonsData;
+  const NceData = CppTyping.NceData;
   const TypingEngine = CppTyping.TypingEngine;
   const Storage = CppTyping.Storage;
   const AudioFX = CppTyping.AudioFX;
@@ -16,8 +17,11 @@
   const DemoAnimator = CppTyping.DemoAnimator;
 
   const state = {
-    view: 'home', // 'home' | 'lessons' | 'trainer' | 'progress'
+    track: 'cpp', // 'cpp' | 'nce'
+    view: 'home', // 'home' | 'lessons' | 'trainer' | 'progress' | 'guide'
     selectedMode: 'basics',
+    selectedNceBookId: 'nce1',
+    nceShortMode: false,
     currentLesson: null,
     session: null,
     timerId: null,
@@ -56,6 +60,16 @@
     return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
   }
 
+  function renderStarsHtml(stars, isLarge) {
+    const n = Math.max(0, Math.min(5, Number(stars) || 0));
+    let html = `<span class="star-rating${isLarge ? ' is-lg' : ''}" title="${n} / 5 星">`;
+    for (let i = 1; i <= 5; i++) {
+      html += i <= n ? '<span class="star-filled">★</span>' : '<span class="star-empty">☆</span>';
+    }
+    html += '</span>';
+    return html;
+  }
+
   function showToast(msg) {
     if (!dom.toast) return;
     dom.toast.textContent = msg;
@@ -84,68 +98,156 @@
     if (viewName === 'progress') renderProgress();
   }
 
+  function setActiveTrack(track, navigateHome) {
+    state.track = track === 'nce' && NceData ? 'nce' : 'cpp';
+    state.data = Storage.updateSettings({ activeTrack: state.track });
+    updateTrackHeaderUI();
+    if (navigateHome !== false) {
+      switchView('home');
+    }
+  }
+
+  function updateTrackHeaderUI() {
+    const isNce = state.track === 'nce';
+    if (dom.btnTrackCpp) dom.btnTrackCpp.classList.toggle('active', !isNce);
+    if (dom.btnTrackNce) dom.btnTrackNce.classList.toggle('active', isNce);
+    if (dom.brandLogo) {
+      dom.brandLogo.textContent = isNce ? 'NCE' : 'C++';
+      dom.brandLogo.style.background = isNce
+        ? 'linear-gradient(135deg, #059669, #0891b2)'
+        : 'linear-gradient(135deg, #2563eb, #7c3aed)';
+    }
+    if (dom.brandTitle) {
+      dom.brandTitle.textContent = isNce ? '新概念英语 Typing Tutor' : 'C++ Typing Tutor';
+    }
+    if (dom.brandSub) {
+      dom.brandSub.textContent = isNce
+        ? '第 1～4 册 276 课全收录 · 边盲打边熟读英文原句'
+        : '盲打优先 · 准确率为王 · 边敲代码边懂语法';
+    }
+  }
+
+  function resolveNextLesson(lesson) {
+    if (!lesson) return null;
+    if (lesson.isNceLesson && NceData) {
+      const nextRaw = NceData.getNextLesson(lesson.id);
+      return nextRaw ? NceData.toTypingLesson(nextRaw, state.nceShortMode) : null;
+    }
+    return LessonsData.getNextLesson(lesson.id);
+  }
+
   // ==================== 首页渲染 ====================
   function renderHome() {
     state.data = Storage.loadData();
+    updateTrackHeaderUI();
     const todayKey = Storage.getTodayKey();
     const todaySec = state.data.dailyPracticeSec[todayKey] || 0;
     const levelInfo = Storage.computeLevel(state.data);
     const lastRecord = state.data.history[0] || null;
-    const completedCount = Object.keys(state.data.completedLessons).length;
-    const totalLessons = LessonsData.LESSONS.length;
+    const isNce = state.track === 'nce' && Boolean(NceData);
+
+    const allLessonIds = isNce
+      ? NceData.ALL_LESSONS.map((l) => l.id)
+      : LessonsData.LESSONS.map((l) => l.id);
+    const starSummary = Storage.summarizeStars(state.data, allLessonIds);
 
     dom.homeLevelName.textContent = `Lv.${levelInfo.level} ${levelInfo.name}`;
-    dom.homeLevelTip.textContent = levelInfo.nextTip;
+    dom.homeLevelTip.textContent = isNce
+      ? '每天敲 1～2 篇新概念英语，盲打与语感双提升！'
+      : levelInfo.nextTip;
     dom.homeTodayTime.textContent = formatDuration(todaySec);
     dom.homeLastAcc.textContent = lastRecord ? `${lastRecord.accuracy}%` : '未开始';
-    dom.homeCompletedCount.textContent = `${completedCount} / ${totalLessons}`;
+    dom.homeCompletedCount.textContent = `${starSummary.earnedStars} / ${starSummary.maxStars} ★`;
+    if (dom.homeStarsHint) {
+      dom.homeStarsHint.textContent = `已达 3★ 推荐标准 ${starSummary.threeStarCount} / ${starSummary.totalLessons} 关（不强制解锁）`;
+    }
 
-    // 渲染四大核心模式卡片
     dom.modeGrid.innerHTML = '';
-    LessonsData.MODES.forEach((mode) => {
-      const modeLessons = LessonsData.getLessonsByMode(mode.id);
-      const doneInMode = modeLessons.filter((l) => Boolean(state.data.completedLessons[l.id])).length;
 
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'mode-card';
-      card.innerHTML =
-        '<div class="mode-card-top">' +
-        '  <div class="mode-icon-wrap">' +
-        `    <span class="mode-icon" style="color:${mode.accent}">${mode.icon}</span>` +
-        `    <h3 class="mode-name">${escapeHtml(mode.name)}</h3>` +
-        '  </div>' +
-        `  <span class="badge ${mode.id === 'symbols' ? 'badge-purple' : ''}">${escapeHtml(mode.badge)}</span>` +
-        '</div>' +
-        `<p class="mode-desc">${escapeHtml(mode.description)}</p>` +
-        '<div class="mode-footer">' +
-        `  <span>已完成 ${doneInMode} / ${modeLessons.length} 关</span>` +
-        '  <span style="color:var(--primary);font-weight:700;">进入练习 →</span>' +
-        '</div>';
+    if (isNce) {
+      if (dom.homeGridTitle) dom.homeGridTitle.textContent = '选择新概念英语教材（第 1～4 册共 276 课）';
+      dom.cppCourseStrip.classList.add('hidden');
+      dom.nceSearchStrip.classList.remove('hidden');
 
-      card.addEventListener('click', () => {
-        state.selectedMode = mode.id;
-        switchView('lessons');
+      const bookAccents = ['#059669', '#0891b2', '#2563eb', '#7c3aed'];
+      const bookBadges = ['英语初阶 · 72课', '实践与进步 · 96课', '培养技能 · 60课', '流利英语 · 48课'];
+
+      NceData.BOOKS.forEach((book, idx) => {
+        const bStar = Storage.summarizeStars(state.data, book.lessons.map((l) => l.id));
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'mode-card';
+        card.innerHTML =
+          '<div class="mode-card-top">' +
+          '  <div class="mode-icon-wrap">' +
+          `    <span class="mode-icon" style="color:${bookAccents[idx % 4]}">N${book.bookNumber}</span>` +
+          `    <h3 class="mode-name">${escapeHtml(book.title)}</h3>` +
+          '  </div>' +
+          `  <span class="badge badge-done">${escapeHtml(bookBadges[idx] || `${book.lessonCount}课`)}</span>` +
+          '</div>' +
+          `<p class="mode-desc">${escapeHtml(book.englishTitle)} · ${escapeHtml(book.subtitle)}</p>` +
+          '<div class="mode-footer">' +
+          `  <span>★ ${bStar.earnedStars}/${bStar.maxStars} · 3★达标 ${bStar.threeStarCount}/${book.lessonCount} 课</span>` +
+          '  <span style="color:#059669;font-weight:700;">选择课文 →</span>' +
+          '</div>';
+
+        card.addEventListener('click', () => {
+          state.selectedNceBookId = book.id;
+          switchView('lessons');
+        });
+        dom.modeGrid.appendChild(card);
       });
-      dom.modeGrid.appendChild(card);
-    });
 
-    // 渲染“跟着 C++ 课程走”快捷入口
-    dom.coursePills.innerHTML = '';
-    LessonsData.COURSES.forEach((course) => {
-      const doneAll = course.lessonIds.every((id) => Boolean(state.data.completedLessons[id]));
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `course-pill ${doneAll ? 'is-done' : ''}`;
-      btn.textContent = `${doneAll ? '✓ ' : ''}${course.title}`;
-      btn.addEventListener('click', () => {
-        // 优先进入该课程下尚未完成的第一关，否则进入第一关
-        const targetId = course.lessonIds.find((id) => !state.data.completedLessons[id]) || course.lessonIds[0];
-        const lesson = LessonsData.getLessonById(targetId);
-        if (lesson) startLesson(lesson);
+      renderNceQuickSearch();
+    } else {
+      if (dom.homeGridTitle) dom.homeGridTitle.textContent = '选择 C++ 训练模块（共 45 关）';
+      dom.cppCourseStrip.classList.remove('hidden');
+      dom.nceSearchStrip.classList.add('hidden');
+
+      LessonsData.MODES.forEach((mode) => {
+        const modeLessons = LessonsData.getLessonsByMode(mode.id);
+        const modeStarSummary = Storage.summarizeStars(state.data, modeLessons.map((l) => l.id));
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'mode-card';
+        card.innerHTML =
+          '<div class="mode-card-top">' +
+          '  <div class="mode-icon-wrap">' +
+          `    <span class="mode-icon" style="color:${mode.accent}">${mode.icon}</span>` +
+          `    <h3 class="mode-name">${escapeHtml(mode.name)}</h3>` +
+          '  </div>' +
+          `  <span class="badge ${mode.id === 'symbols' ? 'badge-purple' : ''}">${escapeHtml(mode.badge)}</span>` +
+          '</div>' +
+          `<p class="mode-desc">${escapeHtml(mode.description)}</p>` +
+          '<div class="mode-footer">' +
+          `  <span>★ ${modeStarSummary.earnedStars}/${modeStarSummary.maxStars} · 3★达标 ${modeStarSummary.threeStarCount}/${modeLessons.length} 关</span>` +
+          '  <span style="color:var(--primary);font-weight:700;">进入练习 →</span>' +
+          '</div>';
+
+        card.addEventListener('click', () => {
+          state.selectedMode = mode.id;
+          switchView('lessons');
+        });
+        dom.modeGrid.appendChild(card);
       });
-      dom.coursePills.appendChild(btn);
-    });
+
+      // 渲染“跟着 C++ 课程走”快捷入口
+      dom.coursePills.innerHTML = '';
+      LessonsData.COURSES.forEach((course) => {
+        const doneAll = course.lessonIds.every((id) => Boolean(state.data.completedLessons[id]));
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `course-pill ${doneAll ? 'is-done' : ''}`;
+        btn.textContent = `${doneAll ? '✓ ' : ''}${course.title}`;
+        btn.addEventListener('click', () => {
+          const targetId = course.lessonIds.find((id) => !state.data.completedLessons[id]) || course.lessonIds[0];
+          const lesson = LessonsData.getLessonById(targetId);
+          if (lesson) startLesson(lesson);
+        });
+        dom.coursePills.appendChild(btn);
+      });
+    }
 
     // 存储可用性提醒
     if (!Storage.isLocalStorageAvailable()) {
@@ -153,9 +255,82 @@
     }
   }
 
+  function renderNceQuickSearch() {
+    if (!NceData || !dom.nceHomeQuickResults) return;
+    const query = dom.nceHomeSearchInput ? dom.nceHomeSearchInput.value : '';
+    const matches = NceData.searchLessons(query).slice(0, 6);
+    dom.nceHomeQuickResults.innerHTML = '';
+    if (matches.length === 0) {
+      dom.nceHomeQuickResults.innerHTML = '<div style="font-size:13px;color:var(--text-muted);padding:6px 0;">未找到匹配的新概念课文，请换个课号或关键词试试。</div>';
+      return;
+    }
+    matches.forEach((raw) => {
+      const rec = state.data.completedLessons[raw.id];
+      const stars = Storage.getLessonStars(rec);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nce-quick-item';
+      btn.innerHTML =
+        `<span><strong>N${raw.bookNumber} · L${escapeHtml(raw.lessonNumber)}</strong> ${escapeHtml(raw.title)}</span>` +
+        `${renderStarsHtml(stars, false)}`;
+      btn.addEventListener('click', () => {
+        state.selectedNceBookId = raw.bookId;
+        startLesson(NceData.toTypingLesson(raw, state.nceShortMode));
+      });
+      dom.nceHomeQuickResults.appendChild(btn);
+    });
+  }
+
   // ==================== 关卡列表渲染 ====================
   function renderLessonList() {
     state.data = Storage.loadData();
+    dom.lessonList.innerHTML = '';
+
+    if (state.track === 'nce' && NceData) {
+      const book = NceData.getBookById(state.selectedNceBookId) || NceData.BOOKS[0];
+      if (!book) return;
+      dom.lessonsModeTitle.textContent = `📖 ${book.title}（共 ${book.lessonCount} 课）`;
+      dom.lessonsModeDesc.textContent = `${book.englishTitle} · ${book.subtitle}`;
+      dom.nceListSearchBar.classList.remove('hidden');
+
+      const query = dom.nceListSearchInput ? dom.nceListSearchInput.value : '';
+      const rawLessons = NceData.searchLessons(query, book.id);
+      if (rawLessons.length === 0) {
+        dom.lessonList.innerHTML = '<div class="panel-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">未找到匹配的课文，请清空搜索框查看全册。</div>';
+        return;
+      }
+
+      rawLessons.forEach((raw) => {
+        const rec = state.data.completedLessons[raw.id];
+        const stars = Storage.getLessonStars(rec);
+        let statusHtml = '<span class="star-status-note">未练习 · 建议目标 3★</span>';
+        if (rec) {
+          statusHtml = stars >= 3
+            ? `<span class="star-status-note is-passed">✅ 已达 3★（最高 ${rec.bestAccuracy}%）</span>`
+            : `<span class="star-status-note is-encourage">💪 最高 ${rec.bestAccuracy}% · 建议冲 3★</span>`;
+        }
+        const preview = raw.lines.slice(0, 2).join('\n');
+        const item = document.createElement('div');
+        item.className = 'lesson-item';
+        item.innerHTML =
+          '<div class="lesson-item-head">' +
+          `  <span class="lesson-stage">Lesson ${escapeHtml(raw.lessonNumber)}</span>` +
+          `  <span class="badge ${stars >= 3 ? 'badge-done' : ''}">共 ${raw.lines.length} 句</span>` +
+          '</div>' +
+          `<h4 class="lesson-title">${escapeHtml(raw.title)}</h4>` +
+          '<div class="lesson-star-row">' +
+          `  ${renderStarsHtml(stars, false)}` +
+          `  ${statusHtml}` +
+          '</div>' +
+          `<div class="lesson-preview">${escapeHtml(preview)}</div>`;
+
+        item.addEventListener('click', () => startLesson(NceData.toTypingLesson(raw, state.nceShortMode)));
+        dom.lessonList.appendChild(item);
+      });
+      return;
+    }
+
+    dom.nceListSearchBar.classList.add('hidden');
     const mode = LessonsData.getModeById(state.selectedMode);
     if (!mode) return;
 
@@ -163,10 +338,17 @@
     dom.lessonsModeDesc.textContent = mode.description;
 
     const lessons = LessonsData.getLessonsByMode(mode.id);
-    dom.lessonList.innerHTML = '';
 
     lessons.forEach((lesson) => {
       const rec = state.data.completedLessons[lesson.id];
+      const stars = Storage.getLessonStars(rec);
+      let statusHtml = '<span class="star-status-note">未练习 · 建议目标 3★</span>';
+      if (rec) {
+        statusHtml = stars >= 3
+          ? `<span class="star-status-note is-passed">✅ 已达 3★ 推荐标准（最高 ${rec.bestAccuracy}%）</span>`
+          : `<span class="star-status-note is-encourage">💪 最高 ${rec.bestAccuracy}% · 建议再冲 3★</span>`;
+      }
+
       const item = document.createElement('div');
       item.className = 'lesson-item';
       item.innerHTML =
@@ -175,11 +357,15 @@
         '  <div style="display:flex;gap:6px;align-items:center;">' +
         (lesson.demoId ? '<span class="badge badge-purple">🎬 含动画演示</span>' : '') +
         (rec
-          ? `<span class="badge badge-done">最高 ${rec.bestAccuracy}% · 练过 ${rec.count} 次</span>`
-          : '<span class="badge">待练习</span>') +
+          ? `<span class="badge ${stars >= 3 ? 'badge-done' : ''}">练过 ${rec.count} 次</span>`
+          : '<span class="badge">自由进入</span>') +
         '  </div>' +
         '</div>' +
         `<h4 class="lesson-title">${escapeHtml(lesson.title)}</h4>` +
+        '<div class="lesson-star-row">' +
+        `  ${renderStarsHtml(stars, false)}` +
+        `  ${statusHtml}` +
+        '</div>' +
         `<p class="lesson-subtitle">${escapeHtml(lesson.subtitle)}</p>` +
         `<div class="lesson-preview">${escapeHtml(lesson.text)}</div>`;
 
@@ -197,11 +383,21 @@
     const hintLevel = state.data.settings.hintLevel || 'full';
     state.session = new TypingEngine.TypingSession(lesson.text, { hintLevel });
 
-    const mode = LessonsData.getModeById(lesson.mode);
-    dom.trainerModeBadge.textContent = mode ? mode.name : '专项练习';
+    const mode = lesson.isNceLesson ? null : LessonsData.getModeById(lesson.mode);
+    dom.trainerModeBadge.textContent = lesson.isNceLesson ? lesson.stage : (mode ? mode.name : '专项练习');
     dom.trainerLessonTitle.textContent = lesson.title;
     dom.trainerLessonSummary.textContent = lesson.summary || lesson.subtitle;
     dom.targetTextBox.classList.toggle('is-code-mode', lesson.mode === 'code' || lesson.mode === 'challenge');
+    dom.targetTextBox.classList.toggle('is-nce-mode', Boolean(lesson.isNceLesson));
+
+    if (dom.btnToggleNceShort) {
+      const canToggleShort = Boolean(lesson.isNceLesson && lesson.totalLineCount > 6);
+      dom.btnToggleNceShort.classList.toggle('hidden', !canToggleShort);
+      dom.btnToggleNceShort.textContent = lesson.isShortMode ? '切换：完整全文' : '切换：热身前 6 句';
+    }
+    if (dom.btnToggleSyntax) {
+      dom.btnToggleSyntax.classList.toggle('hidden', Boolean(lesson.isNceLesson));
+    }
 
     dom.imeWarning.classList.add('hidden');
     dom.btnPause.textContent = '暂停';
@@ -259,6 +455,10 @@
     }
 
     dom.targetTextBox.innerHTML = parts.join('');
+    const currentEl = dom.targetTextBox.querySelector('.ch.current');
+    if (currentEl && typeof currentEl.scrollIntoView === 'function') {
+      currentEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   }
 
   function updateTrainerStats() {
@@ -284,7 +484,7 @@
     const show = state.data && state.data.settings.showSyntaxTip !== false;
     dom.btnToggleSyntax.textContent = show ? '语法百科：开' : '语法百科：关';
 
-    if (!show || !state.session || !state.currentLesson) {
+    if (!show || !state.session || !state.currentLesson || state.currentLesson.isNceLesson) {
       dom.syntaxTipCard.classList.add('hidden');
       return;
     }
@@ -392,6 +592,9 @@
     state.data = saved.data;
 
     dom.resultBadge.textContent = stats.evaluation.badge;
+    if (dom.resultStars) {
+      dom.resultStars.innerHTML = renderStarsHtml(stats.stars, true);
+    }
     dom.resultMessage.textContent = stats.evaluation.message;
     dom.resAccuracy.textContent = `${stats.accuracy}%`;
     dom.resCps.textContent = `${stats.cps}/秒`;
@@ -433,7 +636,7 @@
     }
     dom.resultExtra.textContent = extras.join('  |  ');
 
-    const nextLesson = LessonsData.getNextLesson(state.currentLesson.id);
+    const nextLesson = resolveNextLesson(state.currentLesson);
     dom.btnResultNext.classList.toggle('hidden', !nextLesson);
     dom.resultModal.classList.remove('hidden');
   }
@@ -478,14 +681,16 @@
     // 最近练习历史
     const recent = state.data.history.slice(0, 12);
     if (recent.length === 0) {
-      dom.historyBody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">暂无练习记录，快去完成第一关吧！</td></tr>';
+      dom.historyBody.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);text-align:center;">暂无练习记录，快去完成第一关吧！</td></tr>';
     } else {
       const hintLabels = { full: '完整提示', simple: '简化提示', blind: '盲打' };
       dom.historyBody.innerHTML = recent
         .map((h) => {
+          const stars = typeof h.stars === 'number' ? h.stars : TypingEngine.computeStars(h.accuracy);
           return (
             '<tr>' +
             `<td>${escapeHtml(h.title)}</td>` +
+            `<td>${renderStarsHtml(stars, false)}</td>` +
             `<td style="font-weight:700;color:${h.accuracy >= 95 ? 'var(--success)' : 'var(--text-main)'};">${h.accuracy}%</td>` +
             `<td>${h.cpm}</td>` +
             `<td>${hintLabels[h.hintLevel] || '完整提示'}</td>` +
@@ -499,6 +704,26 @@
 
   // ==================== 事件绑定与初始化 ====================
   function bindEvents() {
+    if (dom.btnTrackCpp) {
+      dom.btnTrackCpp.addEventListener('click', () => setActiveTrack('cpp', true));
+    }
+    if (dom.btnTrackNce) {
+      dom.btnTrackNce.addEventListener('click', () => setActiveTrack('nce', true));
+    }
+    if (dom.nceHomeSearchInput) {
+      dom.nceHomeSearchInput.addEventListener('input', renderNceQuickSearch);
+    }
+    if (dom.nceListSearchInput) {
+      dom.nceListSearchInput.addEventListener('input', renderLessonList);
+    }
+    if (dom.btnToggleNceShort) {
+      dom.btnToggleNceShort.addEventListener('click', () => {
+        if (!state.currentLesson || !state.currentLesson.rawNceLesson) return;
+        state.nceShortMode = !state.nceShortMode;
+        startLesson(NceData.toTypingLesson(state.currentLesson.rawNceLesson, state.nceShortMode));
+      });
+    }
+
     dom.brandHome.addEventListener('click', () => switchView('home'));
     dom.btnNavHome.addEventListener('click', () => switchView('home'));
     dom.btnNavProgress.addEventListener('click', () => switchView('progress'));
@@ -562,11 +787,11 @@
 
     dom.btnNextLesson.addEventListener('click', () => {
       if (!state.currentLesson) return;
-      const next = LessonsData.getNextLesson(state.currentLesson.id);
+      const next = resolveNextLesson(state.currentLesson);
       if (next) {
         startLesson(next);
       } else {
-        showToast('这已经是本模式的最后一关啦！');
+        showToast('这已经是本册/本模式的最后一关啦！');
       }
     });
 
@@ -590,7 +815,7 @@
     dom.btnResultNext.addEventListener('click', () => {
       if (state.demoPlayer) state.demoPlayer.stop();
       dom.resultModal.classList.add('hidden');
-      const next = LessonsData.getNextLesson(state.currentLesson.id);
+      const next = resolveNextLesson(state.currentLesson);
       if (next) startLesson(next);
     });
     dom.btnResultExit.addEventListener('click', () => {
@@ -662,23 +887,26 @@
 
   function init() {
     const ids = [
-      'brandHome', 'btnNavHome', 'btnNavProgress', 'btnNavGuide', 'btnSoundToggle',
+      'brandHome', 'brandLogo', 'brandTitle', 'brandSub',
+      'btnTrackCpp', 'btnTrackNce',
+      'btnNavHome', 'btnNavProgress', 'btnNavGuide', 'btnSoundToggle',
       'viewHome', 'viewLessons', 'viewTrainer', 'viewProgress', 'viewGuide',
       'btnGuideStartBasics', 'btnGuideStartSymbols', 'btnGuideStartBubble',
-      'homeLevelName', 'homeLevelTip', 'homeTodayTime', 'homeLastAcc', 'homeCompletedCount',
-      'modeGrid', 'coursePills', 'storageWarning',
-      'lessonsModeTitle', 'lessonsModeDesc', 'lessonList', 'btnBackToHome',
+      'homeLevelName', 'homeLevelTip', 'homeTodayTime', 'homeLastAcc', 'homeCompletedCount', 'homeStarsHint',
+      'homeGridTitle', 'modeGrid', 'cppCourseStrip', 'coursePills',
+      'nceSearchStrip', 'nceHomeSearchInput', 'nceHomeQuickResults', 'storageWarning',
+      'lessonsModeTitle', 'lessonsModeDesc', 'nceListSearchBar', 'nceListSearchInput', 'lessonList', 'btnBackToHome',
       'trainerModeBadge', 'trainerLessonTitle', 'trainerLessonSummary',
       'statProgress', 'statAccuracy', 'statCps', 'statCpm', 'statTimer',
       'imeWarning', 'syntaxTipCard', 'syntaxTipTitle', 'syntaxTipCategory',
-      'syntaxTipSummary', 'syntaxTipExample', 'btnToggleSyntax',
+      'syntaxTipSummary', 'syntaxTipExample', 'btnToggleSyntax', 'btnToggleNceShort',
       'typingStage', 'progressFill', 'targetTextBox', 'feedbackStrip',
       'virtualKeyboardContainer',
       'btnRestart', 'btnPause', 'btnNextLesson', 'btnExitTrainer',
       'progTotalTime', 'progSessionsCount', 'progBlindRate',
       'weakKeysBody', 'btnPracticeWeak', 'courseProgressList', 'historyBody',
       'btnExportData', 'btnImportData', 'importFileInput', 'btnResetData',
-      'resultModal', 'resultModalCard', 'resultBadge', 'resultMessage',
+      'resultModal', 'resultModalCard', 'resultBadge', 'resultStars', 'resultMessage',
       'resAccuracy', 'resCps', 'resCpm', 'resTime',
       'resultDemoPanel', 'resultDemoTitle', 'resultDemoStage', 'btnReplayDemo',
       'resultExtra', 'btnResultRetry', 'btnResultNext', 'btnResultExit',
@@ -705,8 +933,16 @@
     }
 
     bindEvents();
-    // 支持通过 URL 参数直接打开使用说明（?view=guide）或进度页（?view=progress）
+    // 支持通过 URL 参数直接选择轨道（?track=nce|cpp）或打开使用说明（?view=guide）
     const params = new URLSearchParams(root.location ? root.location.search : '');
+    const trackParam = params.get('track');
+    if (trackParam === 'nce' || trackParam === 'cpp') {
+      state.track = trackParam;
+    } else {
+      state.track = state.data.settings.activeTrack === 'nce' ? 'nce' : 'cpp';
+    }
+    updateTrackHeaderUI();
+
     const initialView = params.get('view');
     if (initialView === 'guide' || initialView === 'progress') {
       switchView(initialView);
