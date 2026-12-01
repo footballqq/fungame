@@ -295,6 +295,26 @@ def test_gaosi_integrated_next_to_yingchun():
     assert sec_cards.index(gaosi_card) == sec_cards.index(yingchun_card) + 1, "高思导引题库卡片应紧邻迎春杯卡片之后"
 
 
+def test_nce_integrated_in_language():
+    """验证新概念英语学习系统成功接入英语与双语词汇专区"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+
+    nce_link = soup.find("a", href="https://circlecal.pages.dev/apps/nce/")
+    assert nce_link is not None, "必须包含新概念英语学习系统入口 https://circlecal.pages.dev/apps/nce/"
+
+    nce_card = nce_link.find_parent("div", class_="game-card")
+    assert nce_card is not None
+    assert nce_card.get("data-category") == "language", "新概念英语学习系统类别必须为 language"
+
+    parent_sec = nce_card.find_parent("section", class_="category-section")
+    assert parent_sec is not None
+    assert parent_sec.get("data-section-category") == "language", "必须坐落在英语与双语词汇专区内"
+
+
+
 def test_multiturn_integrated_in_olympiad():
     """验证多次往返行程小大师成功接入奥数谜题专区且实体文件存在"""
     with open(INDEX_HTML, "r", encoding="utf-8") as f:
