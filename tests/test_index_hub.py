@@ -352,5 +352,24 @@ def test_cpp_typing_tutor_in_informatics_category():
     assert os.path.isfile(os.path.join(PROJECT_ROOT, "study", "hoi2026", "CPP_typingtutor", "docs", "USER_GUIDE.md"))
 
 
+def test_ioi_integrated_in_informatics():
+    """验证信息学奥赛自主学习系统成功接入信息学竞赛专区"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    ioi_link = soup.find("a", href="https://circlecal.pages.dev/apps/ioi/")
+    assert ioi_link is not None, "必须包含信息学奥赛自主学习系统入口 https://circlecal.pages.dev/apps/ioi/"
+
+    ioi_card = ioi_link.find_parent("div", class_="game-card")
+    assert ioi_card is not None
+    assert ioi_card.get("data-category") == "informatics", "信息学奥赛自主学习系统类别必须为 informatics"
+
+    parent_sec = ioi_card.find_parent("section", class_="category-section")
+    assert parent_sec is not None
+    assert parent_sec.get("data-section-category") == "informatics", "必须坐落在信息学竞赛与编程思维专区内"
+
+
+
 
 
