@@ -194,8 +194,8 @@ def test_fold_origami_puzzle_in_olympiad_category():
     assert "math/fold/README.md" in fold_hrefs, "必须包含原理解析文档直达按键"
 
 
-def test_hoi2026_stage2_in_olympiad_category():
-    """验证 2026 海淀信奥第二赛段计算思维特训营成功接入奥数谜题专区 (olympiad) 且入口齐备"""
+def test_hoi2026_stage2_in_informatics_category():
+    """验证 2026 海淀信奥第二赛段计算思维特训营成功接入信息学竞赛专区 (informatics) 且入口齐备"""
     with open(INDEX_HTML, "r", encoding="utf-8") as f:
         html = f.read()
 
@@ -206,12 +206,12 @@ def test_hoi2026_stage2_in_olympiad_category():
     assert hoi_link is not None, "必须包含 2026 海淀信奥第二赛段计算思维特训营入口链接"
     hoi_card = hoi_link.find_parent("div", class_="game-card")
     assert hoi_card is not None
-    assert hoi_card.get("data-category") == "olympiad", "特训营类别必须为 olympiad"
+    assert hoi_card.get("data-category") == "informatics", "特训营类别必须为 informatics"
 
     # 验证所在父专区
     parent_sec = hoi_card.find_parent("section", class_="category-section")
     assert parent_sec is not None
-    assert parent_sec.get("data-section-category") == "olympiad", "必须坐落在奥数思维与组合极值谜题专区内"
+    assert parent_sec.get("data-section-category") == "informatics", "必须坐落在信息学竞赛与编程思维专区内"
 
     # 验证实体文件存在
     target_html = os.path.join(PROJECT_ROOT, "study", "hoi2026", "web_stage2", "index.html")
