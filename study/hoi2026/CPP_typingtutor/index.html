@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>C++ & 新概念英语 Typing Tutor · 少儿双轨盲打训练</title>
-  <link rel="stylesheet" href="src/css/variables.css?v=20261201k" />
-  <link rel="stylesheet" href="src/css/layout.css?v=20261201k" />
-  <link rel="stylesheet" href="src/css/keyboard.css?v=20261201k" />
-  <link rel="stylesheet" href="src/css/components.css?v=20261201k" />
+  <link rel="stylesheet" href="src/css/variables.css?v=20261204a" />
+  <link rel="stylesheet" href="src/css/layout.css?v=20261204a" />
+  <link rel="stylesheet" href="src/css/keyboard.css?v=20261204a" />
+  <link rel="stylesheet" href="src/css/components.css?v=20261204a" />
 </head>
 <body>
   <div class="app-shell">
@@ -96,7 +96,10 @@
           <h2 class="section-title" id="lessonsModeTitle">模式名称</h2>
           <p class="brand-sub" id="lessonsModeDesc" style="margin-top:2px;"></p>
         </div>
-        <button type="button" class="btn" id="btnBackToHome">← 返回首页</button>
+        <div class="control-group">
+          <button type="button" class="btn btn-primary hidden" id="btnNewTemplate">➕ 新建预设模板</button>
+          <button type="button" class="btn" id="btnBackToHome">← 返回首页</button>
+        </div>
       </div>
       <div class="star-rule-banner">
         <span>⭐ <strong>星级评定标准</strong>：★★★★★ ≥96% · ★★★★☆ ≥90% · <strong>★★★☆☆ ≥82%（推荐达标）</strong> · ★★☆☆☆ ≥70%</span>
@@ -458,11 +461,42 @@
     </div>
   </div>
 
-  <!-- 二次确认重置弹窗 -->
+  <!-- 新建 / 编辑自定义预设模板弹窗 -->
+  <div class="modal-backdrop hidden" id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
+    <div class="modal-card" style="max-width:560px;">
+      <h3 class="modal-title" id="templateModalTitle">➕ 新建预设模板</h3>
+      <div class="template-form">
+        <div class="form-field">
+          <label class="form-label" for="tplNameInput">模板名称（必填）</label>
+          <input type="text" id="tplNameInput" class="form-input" placeholder="例如：信奥通用主框架 / 二分查找模板 / 快读模板" maxlength="40" autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="tplNoteInput">一句话说明（选填）</label>
+          <input type="text" id="tplNoteInput" class="form-input" placeholder="例如：每次上机比赛前先盲打 3 遍热身" maxlength="80" autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="tplTextInput">预设代码 / 英文内容（仅支持美式键盘字符与换行）</label>
+          <textarea id="tplTextInput" class="form-textarea" spellcheck="false" placeholder="#include <iostream>&#10;using namespace std;&#10;&#10;int main() {&#10;    int n;&#10;    cin >> n;&#10;    return 0;&#10;}"></textarea>
+          <div class="form-meta-row">
+            <span>提示：Tab 会自动转为 4 个空格，支持多行空行</span>
+            <span id="tplMetaCount">0 行 · 0 字符</span>
+          </div>
+        </div>
+        <div class="form-error hidden" id="tplFormError"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btnTplCancel">取消</button>
+        <button type="button" class="btn" id="btnTplSave">💾 仅保存</button>
+        <button type="button" class="btn btn-primary" id="btnTplSaveAndStart">🚀 保存并立即练习</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用二次确认弹窗（用于重置数据或删除自定义模板） -->
   <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal-card" style="max-width:400px;">
       <h3 class="modal-title" id="confirmTitle">确认重置所有学习记录？</h3>
-      <p style="margin:0;font-size:14px;color:var(--text-secondary);">
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);" id="confirmDesc">
         此操作将清空累计时长、关卡进度、薄弱键位和历史记录，且无法撤销。建议先点击「导出学习记录」做一份备份。
       </p>
       <div class="modal-actions">
@@ -480,11 +514,11 @@
   <script src="src/js/lessons-data.js?v=20261201i"></script>
   <script src="src/js/nce-data.js?v=20261201i"></script>
   <script src="src/js/typing-engine.js?v=20261201i"></script>
-  <script src="src/js/storage.js?v=20261201i"></script>
-  <script src="src/js/audio.js?v=20261201i"></script>
-  <script src="src/js/keyboard-view.js?v=20261201k"></script>
-  <script src="src/js/demo-animator.js?v=20261201k"></script>
-  <script src="src/js/stats-chart.js?v=20261201k"></script>
-  <script src="src/js/app.js?v=20261201k"></script>
+  <script src="src/js/storage.js?v=20261204a"></script>
+  <script src="src/js/audio.js?v=20261204a"></script>
+  <script src="src/js/keyboard-view.js?v=20261204a"></script>
+  <script src="src/js/demo-animator.js?v=20261204a"></script>
+  <script src="src/js/stats-chart.js?v=20261204a"></script>
+  <script src="src/js/app.js?v=20261204a"></script>
 </body>
 </html>

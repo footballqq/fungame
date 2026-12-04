@@ -239,6 +239,34 @@ function testStorageModule() {
   // 非法 JSON 导入必须拒绝
   const badImport = Storage.importJson('{"bad": true}');
   assert.equal(badImport.ok, false);
+
+  // 测试用户自定义预设模板：默认预置、新建、编辑、删除、非 ASCII 校验与 JSON 导出恢复
+  const defaults = Storage.getCustomTemplates();
+  assert.ok(defaults.length >= 2, '默认应预置至少 2 个信奥常用模板');
+  assert.ok(defaults[0].text.includes('#include <iostream>'));
+
+  const added = Storage.saveCustomTemplate({
+    name: '二分查找模板',
+    note: '信奥高频',
+    text: 'int l = 0, r = n - 1;\r\nwhile (l < r) {\n\tint mid = (l + r) / 2;\n}'
+  });
+  assert.equal(added.ok, true);
+  assert.ok(!added.template.text.includes('\t') && !added.template.text.includes('\r'), '应自动将 Tab 转为 4 空格并规范换行');
+
+  const edited = Storage.saveCustomTemplate({
+    id: added.template.id,
+    name: '二分查找模板 v2',
+    note: '更新备注',
+    text: added.template.text
+  });
+  assert.equal(edited.ok, true);
+  assert.equal(edited.template.name, '二分查找模板 v2');
+
+  const invalid = Storage.saveCustomTemplate({ name: '非法字符', text: 'int a = 1；' });
+  assert.equal(invalid.ok, false, '包含中文全角分号时应友好拒绝');
+
+  const afterDel = Storage.deleteCustomTemplate(added.template.id);
+  assert.ok(!afterDel.customTemplates.some((t) => t.id === added.template.id));
 }
 
 // 6. 测试双手 SVG 叠层包含全部 10 根手指与左右小指 Shift 标记

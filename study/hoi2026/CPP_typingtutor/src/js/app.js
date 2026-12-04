@@ -24,6 +24,8 @@
     selectedMode: 'basics',
     selectedNceBookId: 'nce1',
     nceShortMode: false,
+    editingTemplateId: null,
+    pendingConfirmAction: null,
     currentLesson: null,
     session: null,
     timerId: null,
@@ -168,8 +170,29 @@
     }
   }
 
+  function toCustomTypingLesson(tpl) {
+    return {
+      id: tpl.id,
+      mode: 'custom',
+      stage: '自定义预设模板',
+      title: tpl.name,
+      subtitle: tpl.note || '用户自定义本地模板 · 可反复照着练习盲打',
+      summary: tpl.note || '这是你保存在本地的自定义代码模板，保持正确十指姿势多练几遍吧！',
+      text: tpl.text,
+      isCustomTemplate: true
+    };
+  }
+
   function resolveNextLesson(lesson) {
     if (!lesson) return null;
+    if (lesson.isCustomTemplate) {
+      const list = Storage.getCustomTemplates(state.data);
+      const idx = list.findIndex((t) => t.id === lesson.id);
+      if (idx >= 0 && idx < list.length - 1) {
+        return toCustomTypingLesson(list[idx + 1]);
+      }
+      return null;
+    }
     if (lesson.isNceLesson && NceData) {
       const nextRaw = NceData.getNextLesson(lesson.id);
       return nextRaw ? NceData.toTypingLesson(nextRaw, state.nceShortMode) : null;
@@ -303,6 +326,31 @@
         dom.modeGrid.appendChild(card);
       });
 
+      // 新增第 6 张卡片：「📝 我的预设模板（自定义代码本地库）」
+      const customList = Storage.getCustomTemplates(state.data);
+      const customStars = Storage.summarizeStars(state.data, customList.map((t) => t.id));
+      const customCard = document.createElement('button');
+      customCard.type = 'button';
+      customCard.className = 'mode-card';
+      customCard.innerHTML =
+        '<div class="mode-card-top">' +
+        '  <div class="mode-icon-wrap">' +
+        '    <span class="mode-icon" style="color:#0284c7">📝</span>' +
+        '    <h3 class="mode-name">我的预设模板</h3>' +
+        '  </div>' +
+        '  <span class="badge badge-done">本地保存 · 可自定义</span>' +
+        '</div>' +
+        '<p class="mode-desc">自由预设多个常用 C++ 竞赛框架（如 main 模板、freopen、二分等），起个名字存到本地，随时反复照着敲！</p>' +
+        '<div class="mode-footer">' +
+        `  <span>已存 ${customList.length} 个模板 · ★ ${customStars.earnedStars}/${customStars.maxStars}</span>` +
+        '  <span style="color:var(--primary);font-weight:700;">管理与练习 →</span>' +
+        '</div>';
+      customCard.addEventListener('click', () => {
+        state.selectedMode = 'custom';
+        switchView('lessons');
+      });
+      dom.modeGrid.appendChild(customCard);
+
       // 渲染“跟着 C++ 课程走”快捷入口
       dom.coursePills.innerHTML = '';
       LessonsData.COURSES.forEach((course) => {
@@ -356,6 +404,73 @@
   function renderLessonList() {
     state.data = Storage.loadData();
     dom.lessonList.innerHTML = '';
+    if (dom.btnNewTemplate) {
+      dom.btnNewTemplate.classList.toggle('hidden', !(state.track === 'cpp' && state.selectedMode === 'custom'));
+    }
+
+    if (state.track === 'cpp' && state.selectedMode === 'custom') {
+      dom.nceListSearchBar.classList.add('hidden');
+      dom.lessonsModeTitle.textContent = '📝 我的预设模板（本地自定义库）';
+      dom.lessonsModeDesc.textContent = '把信奥比赛常敲的代码框架存成预设模板，随时反复盲打巩固肌肉记忆（自动保存至本地）。';
+
+      const list = Storage.getCustomTemplates(state.data);
+      if (list.length === 0) {
+        dom.lessonList.innerHTML =
+          '<div class="panel-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:32px;">' +
+          '  还没有预设模板，点击右上角 <strong>「➕ 新建预设模板」</strong> 录入你的第一个 C++ 框架吧！' +
+          '</div>';
+        return;
+      }
+
+      list.forEach((tpl) => {
+        const rec = state.data.completedLessons[tpl.id];
+        const stars = Storage.getLessonStars(rec);
+        let statusHtml = '<span class="star-status-note">未练习 · 建议目标 3★</span>';
+        if (rec) {
+          statusHtml = stars >= 3
+            ? `<span class="star-status-note is-passed">✅ 已达 3★（最高 ${rec.bestAccuracy}%）</span>`
+            : `<span class="star-status-note is-encourage">💪 最高 ${rec.bestAccuracy}% · 建议再冲 3★</span>`;
+        }
+
+        const lineCnt = tpl.text.split('\n').length;
+        const item = document.createElement('div');
+        item.className = 'lesson-item';
+        item.innerHTML =
+          '<div class="lesson-item-head">' +
+          `  <span class="lesson-stage">自定义模板 · ${lineCnt} 行</span>` +
+          (rec
+            ? `<span class="badge ${stars >= 3 ? 'badge-done' : ''}">练过 ${rec.count} 次</span>`
+            : '<span class="badge">本地已保存</span>') +
+          '</div>' +
+          `<h4 class="lesson-title">${escapeHtml(tpl.name)}</h4>` +
+          '<div class="lesson-star-row">' +
+          `  ${renderStarsHtml(stars, false)}` +
+          `  ${statusHtml}` +
+          '</div>' +
+          (tpl.note ? `<p class="lesson-subtitle">${escapeHtml(tpl.note)}</p>` : '') +
+          `<div class="lesson-preview">${escapeHtml(tpl.text)}</div>` +
+          '<div class="template-card-actions">' +
+          '  <button type="button" class="btn btn-sm" data-act="edit">✏️ 编辑</button>' +
+          '  <button type="button" class="btn btn-sm btn-danger-outline" data-act="delete">🗑️ 删除</button>' +
+          '  <button type="button" class="btn btn-sm btn-primary" data-act="start">▶ 开始练习</button>' +
+          '</div>';
+
+        item.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-act]');
+          if (btn) {
+            e.stopPropagation();
+            const act = btn.dataset.act;
+            if (act === 'edit') openTemplateModal(tpl);
+            if (act === 'delete') confirmDeleteTemplate(tpl);
+            if (act === 'start') startLesson(toCustomTypingLesson(tpl));
+            return;
+          }
+          startLesson(toCustomTypingLesson(tpl));
+        });
+        dom.lessonList.appendChild(item);
+      });
+      return;
+    }
 
     if (state.track === 'nce' && NceData && state.selectedNceBookId !== 'basics') {
       const book = NceData.getBookById(state.selectedNceBookId) || NceData.BOOKS[0];
@@ -454,11 +569,13 @@
     const hintLevel = state.data.settings.hintLevel || 'full';
     state.session = new TypingEngine.TypingSession(lesson.text, { hintLevel });
 
-    const mode = lesson.isNceLesson ? null : LessonsData.getModeById(lesson.mode);
-    dom.trainerModeBadge.textContent = lesson.isNceLesson ? lesson.stage : (mode ? mode.name : '专项练习');
+    const mode = lesson.isNceLesson || lesson.isCustomTemplate ? null : LessonsData.getModeById(lesson.mode);
+    dom.trainerModeBadge.textContent = lesson.isNceLesson
+      ? lesson.stage
+      : (lesson.isCustomTemplate ? '📝 我的预设模板' : (mode ? mode.name : '专项练习'));
     dom.trainerLessonTitle.textContent = lesson.title;
     dom.trainerLessonSummary.textContent = lesson.summary || lesson.subtitle;
-    dom.targetTextBox.classList.toggle('is-code-mode', lesson.mode === 'code' || lesson.mode === 'challenge');
+    dom.targetTextBox.classList.toggle('is-code-mode', lesson.mode === 'code' || lesson.mode === 'challenge' || Boolean(lesson.isCustomTemplate));
     dom.targetTextBox.classList.toggle('is-nce-mode', Boolean(lesson.isNceLesson || (lesson.text && lesson.text.includes('\n'))));
 
     if (dom.btnToggleNceShort) {
@@ -661,7 +778,13 @@
 
   function handleGlobalKeyDown(e) {
     if (state.view !== 'trainer' || !state.session) return;
-    if (!dom.resultModal.classList.contains('hidden') || !dom.confirmModal.classList.contains('hidden')) return;
+    if (
+      !dom.resultModal.classList.contains('hidden') ||
+      !dom.confirmModal.classList.contains('hidden') ||
+      (dom.templateModal && !dom.templateModal.classList.contains('hidden'))
+    ) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
     // 放行浏览器/系统组合快捷键（Cmd/Ctrl/Alt）
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -860,6 +983,75 @@
     }
   }
 
+  // ==================== 自定义预设模板弹窗与通用确认弹窗 ====================
+  function updateTemplateMetaCount() {
+    if (!dom.tplMetaCount || !dom.tplTextInput) return;
+    const normalized = Storage.normalizeTemplateText(dom.tplTextInput.value);
+    const lines = normalized ? normalized.split('\n').length : 0;
+    dom.tplMetaCount.textContent = `${lines} 行 · ${normalized.length} 字符`;
+  }
+
+  function openTemplateModal(tpl) {
+    if (!dom.templateModal) return;
+    state.editingTemplateId = tpl ? tpl.id : null;
+    dom.templateModalTitle.textContent = tpl ? '✏️ 编辑预设模板' : '➕ 新建预设模板';
+    dom.tplNameInput.value = tpl ? tpl.name : '';
+    dom.tplNoteInput.value = tpl ? (tpl.note || '') : '';
+    dom.tplTextInput.value = tpl ? tpl.text : '';
+    dom.tplFormError.classList.add('hidden');
+    updateTemplateMetaCount();
+    dom.templateModal.classList.remove('hidden');
+    dom.tplNameInput.focus();
+  }
+
+  function closeTemplateModal() {
+    if (dom.templateModal) dom.templateModal.classList.add('hidden');
+    state.editingTemplateId = null;
+  }
+
+  function handleSaveTemplate(startImmediately) {
+    const res = Storage.saveCustomTemplate({
+      id: state.editingTemplateId,
+      name: dom.tplNameInput.value,
+      note: dom.tplNoteInput.value,
+      text: dom.tplTextInput.value
+    });
+    if (!res.ok) {
+      dom.tplFormError.textContent = res.error || '保存失败，请检查输入内容';
+      dom.tplFormError.classList.remove('hidden');
+      return;
+    }
+    state.data = res.data;
+    closeTemplateModal();
+    showToast(`预设模板「${res.template.name}」已保存到本地！`);
+    if (startImmediately) {
+      startLesson(toCustomTypingLesson(res.template));
+    } else {
+      renderLessonList();
+    }
+  }
+
+  function openConfirmDialog(title, desc, okText, onConfirm) {
+    dom.confirmTitle.textContent = title;
+    if (dom.confirmDesc) dom.confirmDesc.textContent = desc;
+    dom.btnConfirmOk.textContent = okText || '确认';
+    state.pendingConfirmAction = onConfirm;
+    dom.confirmModal.classList.remove('hidden');
+  }
+
+  function confirmDeleteTemplate(tpl) {
+    openConfirmDialog(
+      `确认删除模板「${tpl.name}」？`,
+      '删除后将从本地预设列表中移除（不影响历史统计记录）。',
+      '确认删除',
+      () => {
+        state.data = Storage.deleteCustomTemplate(tpl.id);
+        renderLessonList();
+        showToast(`已删除预设模板「${tpl.name}」`);
+      }
+    );
+  }
+
   // ==================== 事件绑定与初始化 ====================
   function bindEvents() {
     if (dom.btnTrackCpp) {
@@ -1054,17 +1246,56 @@
     });
 
     dom.btnResetData.addEventListener('click', () => {
-      dom.confirmModal.classList.remove('hidden');
+      openConfirmDialog(
+        '确认重置所有学习记录？',
+        '此操作将清空累计时长、关卡进度、薄弱键位、自定义模板和历史记录，且无法撤销。建议先点击「导出学习记录」做一份备份。',
+        '确认清空',
+        () => {
+          state.data = Storage.resetAllData();
+          renderProgress();
+          showToast('已清空全部本地学习记录');
+        }
+      );
     });
     dom.btnConfirmCancel.addEventListener('click', () => {
       dom.confirmModal.classList.add('hidden');
+      state.pendingConfirmAction = null;
     });
     dom.btnConfirmOk.addEventListener('click', () => {
       dom.confirmModal.classList.add('hidden');
-      state.data = Storage.resetAllData();
-      renderProgress();
-      showToast('已清空全部本地学习记录');
+      const fn = state.pendingConfirmAction;
+      state.pendingConfirmAction = null;
+      if (typeof fn === 'function') fn();
     });
+
+    // 自定义预设模板弹窗事件
+    if (dom.btnNewTemplate) {
+      dom.btnNewTemplate.addEventListener('click', () => openTemplateModal(null));
+    }
+    if (dom.btnTplCancel) {
+      dom.btnTplCancel.addEventListener('click', closeTemplateModal);
+    }
+    if (dom.btnTplSave) {
+      dom.btnTplSave.addEventListener('click', () => handleSaveTemplate(false));
+    }
+    if (dom.btnTplSaveAndStart) {
+      dom.btnTplSaveAndStart.addEventListener('click', () => handleSaveTemplate(true));
+    }
+    if (dom.tplTextInput) {
+      dom.tplTextInput.addEventListener('input', updateTemplateMetaCount);
+      // 在代码框内按 Tab 插入 4 个空格，体验像真正的编辑器
+      dom.tplTextInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = dom.tplTextInput.selectionStart;
+          const end = dom.tplTextInput.selectionEnd;
+          const val = dom.tplTextInput.value;
+          dom.tplTextInput.value = val.slice(0, start) + '    ' + val.slice(end);
+          dom.tplTextInput.selectionStart = dom.tplTextInput.selectionEnd = start + 4;
+          updateTemplateMetaCount();
+        }
+      });
+    }
 
     // 全局真实键盘输入监听
     document.addEventListener('keydown', handleGlobalKeyDown);
@@ -1080,7 +1311,7 @@
       'homeLevelName', 'homeLevelTip', 'homeTodayTime', 'homeLastAcc', 'homeCompletedCount', 'homeStarsHint',
       'homeGridTitle', 'modeGrid', 'cppCourseStrip', 'coursePills',
       'nceSearchStrip', 'nceHomeSearchInput', 'nceHomeQuickResults', 'storageWarning',
-      'lessonsModeTitle', 'lessonsModeDesc', 'nceListSearchBar', 'nceListSearchInput', 'lessonList', 'btnBackToHome',
+      'lessonsModeTitle', 'lessonsModeDesc', 'btnNewTemplate', 'nceListSearchBar', 'nceListSearchInput', 'lessonList', 'btnBackToHome',
       'trainerModeBadge', 'trainerLessonTitle', 'trainerLessonSummary',
       'statProgress', 'statAccuracy', 'statCps', 'statCpm', 'statTimer',
       'imeWarning', 'syntaxTipCard', 'syntaxTipTitle', 'syntaxTipCategory',
@@ -1097,7 +1328,9 @@
       'resAccuracy', 'resCps', 'resCpm', 'resTime',
       'resultDemoPanel', 'resultDemoTitle', 'resultDemoStage', 'btnReplayDemo',
       'resultExtra', 'btnResultRetry', 'btnResultNext', 'btnResultExit',
-      'confirmModal', 'btnConfirmCancel', 'btnConfirmOk', 'toast'
+      'templateModal', 'templateModalTitle', 'tplNameInput', 'tplNoteInput', 'tplTextInput',
+      'tplMetaCount', 'tplFormError', 'btnTplCancel', 'btnTplSave', 'btnTplSaveAndStart',
+      'confirmModal', 'confirmTitle', 'confirmDesc', 'btnConfirmCancel', 'btnConfirmOk', 'toast'
     ];
     ids.forEach((id) => {
       dom[id] = $(id);

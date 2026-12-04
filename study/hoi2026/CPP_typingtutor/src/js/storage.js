@@ -17,6 +17,29 @@
 
   let memoryFallback = null;
 
+  const DEFAULT_CUSTOM_TEMPLATES = [
+    {
+      id: 'custom_oi_main',
+      name: '信奥通用主框架',
+      note: '比赛最常敲的标准输入输出主程序结构',
+      text: '#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    return 0;\n}',
+      createdAt: 1700000001000,
+      updatedAt: 1700000001000
+    },
+    {
+      id: 'custom_oi_freopen',
+      name: '万能头 + 文件读写模板',
+      note: 'CSP / 信奥正式赛场常用 freopen 模板',
+      text: '#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen("in.txt", "r", stdin);\n    freopen("out.txt", "w", stdout);\n    return 0;\n}',
+      createdAt: 1700000002000,
+      updatedAt: 1700000002000
+    }
+  ];
+
+  function cloneDefaultTemplates() {
+    return DEFAULT_CUSTOM_TEMPLATES.map((t) => Object.assign({}, t));
+  }
+
   function createDefaultData() {
     return {
       version: 1,
@@ -31,6 +54,7 @@
       dailyPracticeSec: {}, // { 'YYYY-MM-DD': seconds }
       completedLessons: {}, // { lessonId: { bestAccuracy, bestCpm, count, lastAt } }
       weakKeys: {},         // { char: totalErrorCount }
+      customTemplates: cloneDefaultTemplates(),
       history: []           // [{ lessonId, mode, title, accuracy, symbolAccuracy, cpm, elapsedSec, hintLevel, date, timestamp }]
     };
   }
@@ -67,6 +91,18 @@
       dailyPracticeSec: Object.assign({}, raw.dailyPracticeSec || {}),
       completedLessons: Object.assign({}, raw.completedLessons || {}),
       weakKeys: Object.assign({}, raw.weakKeys || {}),
+      customTemplates: Array.isArray(raw.customTemplates)
+        ? raw.customTemplates
+            .filter((t) => t && typeof t.name === 'string' && typeof t.text === 'string' && t.text.trim().length > 0)
+            .map((t) => ({
+              id: String(t.id || `custom_${Date.now()}`),
+              name: t.name.trim(),
+              note: typeof t.note === 'string' ? t.note.trim() : '',
+              text: normalizeTemplateText(t.text),
+              createdAt: Number(t.createdAt) || Date.now(),
+              updatedAt: Number(t.updatedAt) || Date.now()
+            }))
+        : cloneDefaultTemplates(),
       history: Array.isArray(raw.history) ? raw.history.slice(0, MAX_HISTORY) : []
     };
   }
@@ -325,6 +361,101 @@
     return fresh;
   }
 
+  /**
+   * 规范化用户预设代码文本：统一换行、Tab 转 4 空格、去除行尾多余空白
+   */
+  function normalizeTemplateText(rawText) {
+    return String(rawText || '')
+      .replace(/\r\n/g, '\n')
+      .replace(/\r/g, '\n')
+      .replace(/\t/g, '    ')
+      .split('\n')
+      .map((line) => line.replace(/[ \u00a0]+$/g, ''))
+      .join('\n')
+      .replace(/^\n+|\n+$/g, '');
+  }
+
+  function validateTemplateText(rawText) {
+    const normalized = normalizeTemplateText(rawText);
+    if (!normalized) {
+      return { ok: false, error: '代码内容不能为空哦！' };
+    }
+    const invalidChars = [];
+    for (let i = 0; i < normalized.length; i++) {
+      const ch = normalized[i];
+      if (ch === '\n') continue;
+      const code = ch.charCodeAt(0);
+      if (code < 32 || code > 126) {
+        if (!invalidChars.includes(ch)) invalidChars.push(ch);
+      }
+    }
+    if (invalidChars.length > 0) {
+      return {
+        ok: false,
+        error: `包含无法在美式英文键盘直接输入的字符：${invalidChars.slice(0, 5).join(' ')}，请改为英文半角符号。`
+      };
+    }
+    return { ok: true, text: normalized };
+  }
+
+  function getCustomTemplates(data) {
+    const d = data || loadData();
+    return Array.isArray(d.customTemplates) ? d.customTemplates : [];
+  }
+
+  function saveCustomTemplate(payload) {
+    const name = String((payload && payload.name) || '').trim();
+    if (!name) {
+      return { ok: false, error: '请给这个预设模板起一个名字！' };
+    }
+    const check = validateTemplateText(payload && payload.text);
+    if (!check.ok) {
+      return check;
+    }
+
+    const data = loadData();
+    const list = Array.isArray(data.customTemplates) ? data.customTemplates.slice() : [];
+    const now = Date.now();
+    const note = String((payload && payload.note) || '').trim();
+
+    let savedItem = null;
+    if (payload && payload.id) {
+      const idx = list.findIndex((t) => t.id === payload.id);
+      if (idx >= 0) {
+        savedItem = Object.assign({}, list[idx], {
+          name,
+          note,
+          text: check.text,
+          updatedAt: now
+        });
+        list[idx] = savedItem;
+      }
+    }
+
+    if (!savedItem) {
+      savedItem = {
+        id: `custom_${now}_${Math.floor(Math.random() * 1000)}`,
+        name,
+        note,
+        text: check.text,
+        createdAt: now,
+        updatedAt: now
+      };
+      list.unshift(savedItem);
+    }
+
+    data.customTemplates = list;
+    saveData(data);
+    return { ok: true, template: savedItem, data: loadData() };
+  }
+
+  function deleteCustomTemplate(templateId) {
+    const data = loadData();
+    data.customTemplates = (data.customTemplates || []).filter((t) => t.id !== templateId);
+    saveData(data);
+    return loadData();
+  }
+
   function isLocalStorageAvailable() {
     return getSafeStorage() !== null;
   }
@@ -346,6 +477,11 @@
     exportJson,
     importJson,
     resetAllData,
+    normalizeTemplateText,
+    validateTemplateText,
+    getCustomTemplates,
+    saveCustomTemplate,
+    deleteCustomTemplate,
     isLocalStorageAvailable
   };
 });
