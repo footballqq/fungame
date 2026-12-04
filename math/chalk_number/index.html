@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="pillowfort:mobile-ready">
+  <title>黑板密码 — 数论炼金与无限同余攻防</title>
+  <link rel="stylesheet" href="styles.css?v=20261204">
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+  <canvas id="particles-canvas"></canvas>
+
+  <div id="app">
+    <!-- Top HUD Bar -->
+    <header id="top-hud" class="hud-bar">
+      <div class="hud-left">
+        <div class="brand-badge">黑板密码</div>
+        <div class="stat-pill" id="round-pill">第 1 / ∞ 关</div>
+        <div class="stat-pill coin-pill" id="coin-pill">粉笔币: 3</div>
+        <div class="stat-pill score-pill" id="score-pill">总分: 0</div>
+        <div class="stat-pill combo-pill" id="combo-pill">连击: 0</div>
+      </div>
+
+      <div class="modules-strip" id="modules-strip" aria-label="运算模块槽位">
+        <!-- 5 module slots rendered dynamically -->
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-rules" class="chalk-btn btn-cyan" type="button">计算规则</button>
+        <button id="btn-guide" class="chalk-btn btn-secondary" type="button">特征图鉴</button>
+        <button id="btn-mute" class="chalk-btn btn-icon" type="button" aria-label="切换音效">音效: 开</button>
+        <button id="btn-restart" class="chalk-btn btn-danger-outline" type="button">重开</button>
+        <a href="../../index.html" class="chalk-btn btn-secondary" title="返回趣味数学游戏集主页">主页</a>
+      </div>
+    </header>
+
+    <!-- Main Chalkboard Stage -->
+    <main id="stage">
+      <!-- Enemy & Congruence Shield Panel -->
+      <section class="enemy-panel chalk-box" id="enemy-panel">
+        <div class="enemy-header">
+          <span class="enemy-round-tag" id="enemy-tag">第 1 关 · 算术门卫</span>
+          <span class="enemy-hp-text mono" id="enemy-hp-text">150 / 150</span>
+        </div>
+
+        <div class="enemy-visual-row">
+          <div class="enemy-sigil-wrap" id="enemy-sigil-wrap">
+            <svg id="enemy-sigil" viewBox="0 0 120 120" class="enemy-sigil" aria-hidden="true"></svg>
+          </div>
+          <div class="enemy-info">
+            <h2 class="enemy-name" id="enemy-name">零号哨兵</h2>
+            <div class="hp-bar-track">
+              <div class="hp-bar-fill" id="enemy-hp-bar"></div>
+            </div>
+            <div class="shield-box" id="shield-box">
+              <div class="shield-title" id="shield-title">同余护盾</div>
+              <div class="shield-cond mono" id="shield-cond">≡ 1 (mod 3)</div>
+              <div class="shield-second mono" id="shield-second" hidden></div>
+              <div class="shield-hint" id="shield-hint">命中余数破盾 2× 伤害</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="defense-states" id="defense-states" hidden></div>
+      </section>
+
+      <!-- Chalkboard Calculation & Property Scanner Panel -->
+      <section class="terminal-panel chalk-box" id="terminal-panel">
+        <div class="terminal-top">
+          <div class="terminal-top-left">
+            <span class="terminal-label">运算草稿区</span>
+            <span class="selection-count mono" id="selection-count">已选 0/5 张</span>
+          </div>
+          <span class="terminal-tip" id="terminal-tip">交替点选数字与运算符（拼接 ‖ 才合并数字）</span>
+        </div>
+
+        <!-- Selected Formula Tray -->
+        <div class="formula-row" id="formula-row">
+          <div class="formula-slots" id="formula-slots">
+            <div class="formula-placeholder">点击下方手牌组成算式…</div>
+          </div>
+          <div class="formula-equals mono" id="formula-equals">= ?</div>
+        </div>
+
+        <!-- Live Preview & Congruence Status -->
+        <div class="preview-bar" id="preview-bar">
+          <div class="preview-mod mono" id="preview-mod">余数校验: 等待输入</div>
+          <div class="preview-traits" id="preview-traits"></div>
+        </div>
+
+        <!-- Live Defense State Evaluation Preview -->
+        <div class="preview-defense" id="preview-defense" hidden></div>
+
+        <!-- Live Formula Breakdown Preview (total damage hidden until played) -->
+        <div class="preview-calc mono" id="preview-calc">
+          选择数字与运算符后，此处将展开基础分与倍率公式（总伤害出牌后结算）
+        </div>
+
+        <!-- Sequential Scanner Cascade / Attack Result -->
+        <div class="scanner-stage" id="scanner-stage">
+          <div class="scanner-idle" id="scanner-idle">
+            组合素数、勾股素数、完全数、水仙花数等 37 种数论特征，出牌后触发扫描并结算总伤害！
+          </div>
+          <div class="scanner-pills" id="scanner-pills"></div>
+          <div class="scanner-total mono" id="scanner-total"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Hand & Controls -->
+    <footer id="hand-dock">
+      <div class="hand-meta-row">
+        <div class="counters-group">
+          <span class="counter-chip plays-chip" id="plays-chip">出牌: 4</span>
+          <span class="counter-chip discards-chip" id="discards-chip">弃牌: 3</span>
+          <span class="counter-chip deck-chip" id="deck-chip">牌库: 40</span>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-clear" class="chalk-btn btn-secondary" type="button" disabled>清空</button>
+          <button id="btn-discard" class="chalk-btn btn-coral" type="button" disabled>弃牌重抽</button>
+          <button id="btn-play" class="chalk-btn btn-primary" type="button" disabled>出牌运算</button>
+        </div>
+      </div>
+
+      <div class="hand-cards" id="hand-cards" role="list" aria-label="手牌区">
+        <!-- 8 hand cards rendered dynamically -->
+      </div>
+    </footer>
+  </div>
+
+  <!-- Title Screen Overlay -->
+  <div id="overlay-title" class="modal-overlay active">
+    <div class="chalk-modal title-modal">
+      <div class="title-eyebrow mono">CHALKBOARD CIPHER · 无限数论终端</div>
+      <h1 class="game-title">黑板密码</h1>
+      <p class="title-subtitle">
+        用数字与运算符炼成奇异整数，扫描 37 种数论特征叠加倍率，精准击破无限波次的同余护盾！
+      </p>
+      <div class="title-formula-preview mono">
+        <span>14 ‖ 5 = 145 (阶乘和数+勾股弦数)</span>
+        <span>·</span>
+        <span>基础 × 倍率 × 破盾 = 总伤害</span>
+      </div>
+      <div class="title-actions">
+        <button id="btn-start" class="chalk-btn btn-primary btn-lg" type="button">开始演算</button>
+        <button id="btn-title-rules" class="chalk-btn btn-cyan btn-lg" type="button">计算规则</button>
+        <button id="btn-title-guide" class="chalk-btn btn-secondary btn-lg" type="button">特征图鉴</button>
+      </div>
+      <div class="title-best mono" id="title-best">历史最高分: 0 · 最高关卡: 第 1 关</div>
+    </div>
+  </div>
+
+  <!-- Between-Round Computational Module Shop Overlay -->
+  <div id="overlay-shop" class="modal-overlay">
+    <div class="chalk-modal shop-modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">运算模块终端</h2>
+          <p class="modal-subtitle" id="shop-subtitle">关卡突破！挑选模块强化你的数论终端</p>
+        </div>
+        <div class="shop-wallet mono" id="shop-wallet">粉笔币: 0</div>
+      </div>
+
+      <div class="shop-owned-bar">
+        <span class="shop-section-label">已装配模块（点击可卸下退还半价）：</span>
+        <div class="shop-owned-list" id="shop-owned-list"></div>
+      </div>
+
+      <div class="shop-offers" id="shop-offers">
+        <!-- 3 module cards -->
+      </div>
+
+      <div class="shop-upgrade-row">
+        <div class="shop-upgrade-info">
+          <div class="shop-upgrade-title" id="shop-overclock-title">终端算力超频 (Lv.0)</div>
+          <div class="shop-upgrade-desc" id="shop-overclock-desc">永久提升基础分与倍率（随等级边际递减），且按触发特征数共鸣生效（个位数大幅衰减）</div>
+        </div>
+        <button id="btn-shop-overclock" class="chalk-btn btn-cyan" type="button">超频强化 (5币)</button>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-shop-reroll" class="chalk-btn btn-secondary" type="button">刷新模块 (2币)</button>
+        <button id="btn-shop-next" class="chalk-btn btn-primary" type="button">进入下一关</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calculation Rules / Manual Modal -->
+  <div id="overlay-rules" class="modal-overlay">
+    <div class="chalk-modal rules-modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">详细说明书 &amp; 计算规则</h2>
+          <p class="modal-subtitle">透明结算：手牌出牌、同余护盾、敌方防御姿态与特征叠加公式一览</p>
+        </div>
+        <button id="btn-close-rules" class="chalk-btn btn-secondary" type="button">关闭</button>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-card-title">1. 手牌与出牌规则（每次最多 5 张）</div>
+          <p class="rule-card-body">
+            • 每关手牌上限 <strong>8 张</strong>，拥有基础 <strong>4 次出牌</strong>与 <strong>3 次弃牌重抽</strong>。<br>
+            • 每次出牌最多选择 <strong class="hl-yellow">5 张手牌</strong>（草稿区实时显示 <code>已选 X/5 张</code>），必须<strong>数字与运算符交替</strong>（如 <code>1 ‖ 5 + 3</code>）。<br>
+            • <strong>显式拼接</strong>：相邻数字牌<strong>不会</strong>自动拼接，必须放入<strong>「拼接 (‖)」</strong>牌才能首尾合并（如 <code>1 ‖ 5 = 15</code>，每张拼接牌额外 <code>+12</code> 基础分，<code>0</code> 不能作拼接首位）。<br>
+            • 运算优先级：<strong class="hl-cyan">拼接 (‖) &gt; 乘法 (×) &gt; 加减 (+ / −)</strong>，目标数值须在 <code>1 ~ 999,999</code>。
+          </p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-card-title">2. 什么是同余护盾？不破盾会怎样？</div>
+          <p class="rule-card-body">
+            • <code>n ≡ b (mod m)</code> 表示 <code>n ÷ m</code> 的余数等于 <code>b</code>（例：<code>16 ÷ 3 = 5 余 1</code>，即 <code>16 ≡ 1 (mod 3)</code>）。<br>
+            • <strong class="hl-yellow">命中破盾</strong>：触发破盾暴击！单盾总倍率 <strong class="hl-yellow">×2.0</strong>（共振仪 <strong>×3.0</strong>）并奖 <strong>+1 粉笔币</strong>；若敌人未倒下，护盾目标余数会重铸变化。<br>
+            • <strong>未破盾会怎样？</strong>：攻击<strong>依然正常命中并扣除敌方生命</strong>（基础分 × 特征倍率），只是没有破盾倍率加成与粉笔币奖励，也不会中断已有连击（只要触发数论特征即可延续连击）。<br>
+            • <strong>双重护盾（第 5 关起）</strong>：只中主余数为半破盾（<code>×1.5</code>）；<strong>同时满足主余数与附加条件</strong>为完全破盾（<strong class="hl-yellow">×2.8</strong>，共振仪 <strong>×4.0</strong> + <strong>+2 币</strong>）。
+          </p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-card-title">3. 数论特征倍率 &amp; 运算模块叠加</div>
+          <p class="rule-card-body">
+            • <strong>多特征叠加</strong>：单个整数会经过 37 项数论特征扫描，<strong>同时满足多少项就全部相加叠加</strong>（如 <code>37</code> 同时命中 5 项特征；<code>145</code> 命中 4 项）。<br>
+            • <strong>个位数与共鸣规则</strong>：数值 <code>&lt; 10</code> 仅激活前 2 项特征，且超频与连击共鸣衰减至 <code>35%</code>；炼成 <code>≥ 10</code> 且触发多项特征可激活 <code>85% ~ 115%</code> 完整共鸣。<br>
+            • <strong>模块与超频</strong>：战后商店可装配最多 5 个「运算模块」及购买「算力超频」（等级越高收益边际递减，且需高特征数共鸣发挥威力）。
+          </p>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-card-title">4. 最终伤害计算公式（出牌后结算）</div>
+          <p class="rule-card-body">
+            • <strong class="hl-yellow">总伤害 = 四舍五入( 总基础分 × 总倍率 × 防御系数 )</strong><br>
+            • <strong>总基础分</strong> = 数值底分（<code>4 + 位数×3 + min(20, ⌊√n⌋)</code>）+ 多牌组合（≥3张每多1张 <code>+8</code>）+ 拼接奖励（<code>+12/张</code>）+ 特征基础分 + 模块/超频 + 连击底分。<br>
+            • <strong>总倍率</strong> = <code>(1.0 + 特征倍率之和 + 模块倍率 + 连击倍率) × 破盾倍率</code>。<br>
+            • <strong>防御系数</strong>：破除敌方壁垒/结界/试炼为 <code>1.0×</code> 全额伤害；未破除则按关卡波次每项减伤 <code>50% ~ 75%</code>。
+          </p>
+        </div>
+
+        <div class="rule-card rule-card-wide">
+          <div class="rule-card-title">5. 敌方防御状态与破解手段（第 2 关起登场）</div>
+          <p class="rule-card-body">
+            • <strong class="hl-cyan">合数壁垒 / 素数壁垒</strong>：合数壁垒需<strong>素数</strong>击穿，素数壁垒需<strong>合数</strong>（≥4 的非素数）击穿；未破除将受到 <code>50% ~ 75%</code> 减伤。<br>
+            • <strong class="hl-yellow">奇偶结界（奇数 / 偶数结界）</strong>：需炼成对应<strong>奇数</strong>或<strong>偶数</strong>破除结界；奇偶不符将受到 <code>50% ~ 75%</code> 减伤。<br>
+            • <strong class="hl-yellow">特征试炼 (≥N 项)</strong>：单次出牌须激活至少 <code>N</code> 项数论特征方可通过试炼；不足将受到 <code>50% ~ 75%</code> 减伤。<br>
+            • <strong class="hl-yellow">低数壁垒 (≥N)</strong>：第 5 关起出现，需炼成 <code>≥ N</code> 的整数方能贯通；过小数值伤害降低 <code>55% ~ 75%</code>。<br>
+            • <strong class="hl-cyan">同余再生</strong>：未破除同余护盾时，敌方受击存活后回复 <code>10% ~ 18%</code> 最大生命；<strong>精准或擦边破盾</strong>可打断本次再生。<br>
+            • <strong>姿态轮换 &amp; 多重防线</strong>：高阶波次与首领同时拥有多项防御姿态，并在受击后轮换姿态，必须依赖特征组合与破盾破解！
+          </p>
+        </div>
+
+        <div class="rule-card rule-card-wide">
+          <div class="rule-card-title">6. 连击 (Combo) 与无限关卡</div>
+          <p class="rule-card-body">
+            • 出牌触发任意数论特征或命中主护盾，连击 <code>+1</code>；否则清零。连击提供基础分与倍率（8 层后边际递减，且随当次特征共鸣生效）。<br>
+            • 本游戏为<strong>无限关卡制</strong>，波次越深敌人血量、护盾门槛与多重防御姿态急速攀升，需持续构筑高特征组合与针对性模块才能走得更远！
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Property Guide Modal -->
+  <div id="overlay-guide" class="modal-overlay">
+    <div class="chalk-modal guide-modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">数论特征图鉴 <span class="guide-progress mono" id="guide-progress">0 / 37</span></h2>
+          <p class="modal-subtitle">单个数值可同时触发多项特征并叠加倍率；按稀有度分为 普通 / 进阶 / 稀有 / 传说</p>
+        </div>
+        <button id="btn-close-guide" class="chalk-btn btn-secondary" type="button">关闭</button>
+      </div>
+      <div class="guide-tabs" id="guide-tabs">
+        <button class="guide-tab active" data-cat="all" type="button">全部</button>
+        <button class="guide-tab" data-cat="geometry" type="button">勾股与几何</button>
+        <button class="guide-tab" data-cat="divisor" type="button">因子与整除</button>
+        <button class="guide-tab" data-cat="digit" type="button">位运算与趣味</button>
+        <button class="guide-tab" data-cat="sequence" type="button">经典数列</button>
+      </div>
+      <div class="guide-grid" id="guide-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="overlay-end" class="modal-overlay">
+    <div class="chalk-modal end-modal">
+      <div class="end-badge" id="end-badge">演算终止</div>
+      <h2 class="modal-title" id="end-title">演算结束</h2>
+      <p class="modal-subtitle" id="end-subtitle">你的数论直觉点亮了整块黑板。</p>
+      <div class="end-stats" id="end-stats"></div>
+      <div class="modal-footer">
+        <button id="btn-play-again" class="chalk-btn btn-primary btn-lg" type="button">再战一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip Floating Box -->
+  <div id="tooltip" class="chalk-tooltip" role="tooltip" hidden></div>
+
+  <script src="dist/bundle.js?v=20261204"></script>
+</body>
+</html>
