@@ -12,7 +12,15 @@ import {
   shuffleArray,
 } from './data';
 import { evaluateSelection, PROPERTIES } from './numberTheory';
-import { LifetimeRecords, loadRecords, saveRecords } from './platform';
+import {
+  clearRunProgress,
+  LifetimeRecords,
+  loadRecords,
+  loadRunProgress,
+  SavedRunProgress,
+  saveRecords,
+  saveRunProgress,
+} from './platform';
 import {
   AttackBreakdown,
   Card,
@@ -69,6 +77,7 @@ class ChalkboardCipherGame {
     discoveredProps: [],
   };
   private runDiscoveredProps = new Set<string>();
+  private savedProgress: SavedRunProgress | null = null;
 
   // Resolving cascade state (driven by game time for deterministic sim())
   private resolveTimer = 0;
@@ -119,6 +128,7 @@ class ChalkboardCipherGame {
     btnMute: document.getElementById('btn-mute') as HTMLButtonElement,
     btnRestart: document.getElementById('btn-restart') as HTMLButtonElement,
     overlayTitle: document.getElementById('overlay-title')!,
+    btnContinue: document.getElementById('btn-continue') as HTMLButtonElement,
     btnStart: document.getElementById('btn-start') as HTMLButtonElement,
     btnTitleRules: document.getElementById('btn-title-rules') as HTMLButtonElement,
     btnTitleGuide: document.getElementById('btn-title-guide') as HTMLButtonElement,
@@ -169,6 +179,14 @@ class ChalkboardCipherGame {
       this.runDiscoveredProps.add(p);
     }
     this.el.titleBest.textContent = `历史最高分: ${this.records.highScore} · 最高关卡: 第 ${this.records.bestRound} 关`;
+    this.savedProgress = await loadRunProgress();
+    if (this.savedProgress) {
+      this.el.btnContinue.hidden = false;
+      this.el.btnContinue.textContent = `继续第 ${this.savedProgress.round} 关 (${this.savedProgress.score}分)`;
+      this.el.btnStart.textContent = '重新开始';
+      this.el.btnStart.classList.remove('btn-primary');
+      this.el.btnStart.classList.add('btn-secondary');
+    }
     this.renderGuide();
   }
 
@@ -189,10 +207,23 @@ class ChalkboardCipherGame {
     window.addEventListener('pointerdown', unlockAudio, { once: true });
     window.addEventListener('keydown', unlockAudio, { once: true });
 
+    this.el.btnContinue.addEventListener('click', () => {
+      audio.unlock();
+      audio.play('tap');
+      this.resumeSavedRun();
+    });
+
     this.el.btnStart.addEventListener('click', () => {
       audio.unlock();
       audio.play('tap');
       this.startNewRun();
+    });
+
+    window.addEventListener('pagehide', () => this.persistProgress());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        this.persistProgress();
+      }
     });
 
     this.el.btnTitleRules.addEventListener('click', () => {
@@ -364,6 +395,78 @@ class ChalkboardCipherGame {
     this.drawUpToHandSize();
     this.resetScannerIdle();
     this.renderAll();
+    this.persistProgress();
+  }
+
+  private persistProgress(): void {
+    if (this.phase !== 'playing' && this.phase !== 'shop') return;
+    const progress: SavedRunProgress = {
+      version: 1,
+      savedAt: Date.now(),
+      phase: this.phase,
+      round: this.round,
+      score: this.score,
+      coins: this.coins,
+      combo: this.combo,
+      overclockLevel: this.overclockLevel,
+      bestSingleHit: this.bestSingleHit,
+      enemy: this.enemy,
+      enemyHp: this.enemyHp,
+      deck: this.deck,
+      discardPile: this.discardPile,
+      hand: this.hand,
+      playsLeft: this.playsLeft,
+      discardsLeft: this.discardsLeft,
+      modules: this.modules,
+      shopOffers: this.shopOffers,
+    };
+    this.savedProgress = progress;
+    void saveRunProgress(progress);
+  }
+
+  public resumeSavedRun(): void {
+    const saved = this.savedProgress;
+    if (!saved) {
+      this.startNewRun();
+      return;
+    }
+    this.el.overlayTitle.classList.remove('active');
+    this.el.overlayEnd.classList.remove('active');
+    this.el.overlayGuide.classList.remove('active');
+    this.el.overlayRules.classList.remove('active');
+
+    this.round = saved.round;
+    this.score = saved.score;
+    this.coins = saved.coins;
+    this.combo = saved.combo;
+    this.overclockLevel = saved.overclockLevel;
+    this.bestSingleHit = saved.bestSingleHit;
+    this.enemy = saved.enemy;
+    this.enemyHp = saved.enemyHp;
+    this.deck = saved.deck;
+    this.discardPile = saved.discardPile;
+    this.hand = saved.hand;
+    this.playsLeft = saved.playsLeft;
+    this.discardsLeft = saved.discardsLeft;
+    this.modules = saved.modules;
+    this.shopOffers = Array.isArray(saved.shopOffers) ? saved.shopOffers : [];
+    this.selectedIds = [];
+    this.activeBreakdown = null;
+    this.pendingRoundClear = false;
+    this.pendingDefeat = false;
+
+    this.resetScannerIdle();
+    if (saved.phase === 'shop') {
+      this.phase = 'shop';
+      this.renderAll();
+      this.el.shopSubtitle.textContent = `已恢复第 ${this.round} 关后商店进度`;
+      this.renderShop();
+      this.el.overlayShop.classList.add('active');
+    } else {
+      this.phase = 'playing';
+      this.el.overlayShop.classList.remove('active');
+      this.renderAll();
+    }
   }
 
   private drawFromDeck(): Card {
@@ -459,6 +562,7 @@ class ChalkboardCipherGame {
     const rect = this.el.handCards.getBoundingClientRect();
     this.fx.spawnChalkBurst(rect.left + rect.width / 2, rect.top + 30, '#fb7185', 16, 130);
     this.renderAll();
+    this.persistProgress();
   }
 
   public playSelected(): void {
@@ -688,6 +792,7 @@ class ChalkboardCipherGame {
     this.drawUpToHandSize();
     this.phase = 'playing';
     this.renderAll();
+    this.persistProgress();
   }
 
   private onEnemyDefeated(): void {
@@ -707,6 +812,8 @@ class ChalkboardCipherGame {
   private onDefeat(): void {
     this.pendingDefeat = false;
     this.phase = 'gameover';
+    this.savedProgress = null;
+    void clearRunProgress();
     this.syncRecords();
     this.renderAll();
     this.showEndModal();
@@ -736,6 +843,7 @@ class ChalkboardCipherGame {
         : '挑选运算模块强化你的数论终端';
     this.renderShop();
     this.el.overlayShop.classList.add('active');
+    this.persistProgress();
   }
 
   private rollShopOffers(): void {
@@ -755,6 +863,7 @@ class ChalkboardCipherGame {
     this.rollShopOffers();
     this.renderShop();
     this.renderTopHud();
+    this.persistProgress();
   }
 
   private buyOverclock(): void {
@@ -768,6 +877,7 @@ class ChalkboardCipherGame {
     audio.play('coin');
     this.renderShop();
     this.renderTopHud();
+    this.persistProgress();
   }
 
   private buyModule(idx: number): void {
@@ -788,6 +898,7 @@ class ChalkboardCipherGame {
     audio.play('coin');
     this.renderShop();
     this.renderTopHud();
+    this.persistProgress();
   }
 
   private sellModule(idx: number): void {
@@ -799,6 +910,7 @@ class ChalkboardCipherGame {
     audio.play('coin');
     this.renderShop();
     this.renderTopHud();
+    this.persistProgress();
   }
 
   private advanceToNextRound(): void {

@@ -1,3 +1,5 @@
+import { Card, EnemyDef, ModuleDef } from './types';
+
 const memFallback = new Map<string, unknown>();
 
 export interface LifetimeRecords {
@@ -5,6 +7,29 @@ export interface LifetimeRecords {
   bestRound: number;
   discoveredProps: string[];
 }
+
+export interface SavedRunProgress {
+  version: number;
+  savedAt: number;
+  phase: 'playing' | 'shop';
+  round: number;
+  score: number;
+  coins: number;
+  combo: number;
+  overclockLevel: number;
+  bestSingleHit: number;
+  enemy: EnemyDef;
+  enemyHp: number;
+  deck: Card[];
+  discardPile: Card[];
+  hand: Card[];
+  playsLeft: number;
+  discardsLeft: number;
+  modules: ModuleDef[];
+  shopOffers: (ModuleDef & { sold?: boolean })[];
+}
+
+const RUN_PROGRESS_KEY = 'run_progress';
 
 const DEFAULT_RECORDS: LifetimeRecords = {
   highScore: 0,
@@ -69,4 +94,50 @@ export async function saveRecords(records: LifetimeRecords): Promise<void> {
     storageSet('best_round', records.bestRound),
     storageSet('discovered_props', records.discoveredProps),
   ]);
+}
+
+function isValidSavedProgress(data: unknown): data is SavedRunProgress {
+  if (!data || typeof data !== 'object') return false;
+  const p = data as Partial<SavedRunProgress>;
+  return (
+    p.version === 1 &&
+    (p.phase === 'playing' || p.phase === 'shop') &&
+    typeof p.round === 'number' &&
+    Number.isFinite(p.round) &&
+    p.round >= 1 &&
+    typeof p.score === 'number' &&
+    typeof p.coins === 'number' &&
+    typeof p.enemyHp === 'number' &&
+    Boolean(p.enemy && typeof p.enemy === 'object' && typeof p.enemy.maxHp === 'number') &&
+    Array.isArray(p.deck) &&
+    Array.isArray(p.discardPile) &&
+    Array.isArray(p.hand) &&
+    Array.isArray(p.modules)
+  );
+}
+
+export async function loadRunProgress(): Promise<SavedRunProgress | null> {
+  const raw = await storageGet<unknown>(RUN_PROGRESS_KEY, null);
+  return isValidSavedProgress(raw) ? raw : null;
+}
+
+export async function saveRunProgress(progress: SavedRunProgress): Promise<void> {
+  await storageSet(RUN_PROGRESS_KEY, progress);
+}
+
+export async function clearRunProgress(): Promise<void> {
+  memFallback.delete(RUN_PROGRESS_KEY);
+  try {
+    const pf = window.pillowfort?.storage;
+    if (pf?.delete) {
+      await pf.delete(RUN_PROGRESS_KEY);
+    }
+  } catch {
+    // ignore
+  }
+  try {
+    window.localStorage.removeItem(`cc_${RUN_PROGRESS_KEY}`);
+  } catch {
+    // ignore
+  }
 }
