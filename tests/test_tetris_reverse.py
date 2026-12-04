@@ -80,3 +80,18 @@ def test_index_hub_links_tetris_reverse():
     card = new_link.find_parent("div", class_="game-card")
     assert card is not None
     assert card.get("data-category") == "boardgame"
+
+
+def test_mobile_fullscreen_and_compact_layout():
+    """验证手机端全屏按钮与精简布局规则存在"""
+    with open(GAME_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+    assert 'id="btn-fullscreen"' in html
+    assert "viewport-fit=cover" in html
+
+    with open(os.path.join(GAME_DIR, "styles.css"), "r", encoding="utf-8") as f:
+        css = f.read()
+    assert ".pseudo-fullscreen" in css
+    assert ".ai-thought-pill" in css
+    assert ".dock-status-strip" in css
+

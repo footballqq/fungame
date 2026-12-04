@@ -203,6 +203,21 @@ kbd {
   transform: scale(0.95);
 }
 
+.icon-btn.active {
+  border-color: var(--cyan);
+  background: rgba(0, 240, 255, 0.22);
+  color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+}
+
+body.pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
+}
+
 /* Main Arena */
 #arena {
   flex: 1;
@@ -1503,38 +1518,82 @@ kbd {
 
 @media (max-width: 780px) {
   #app {
-    padding: 6px 8px 8px;
-    gap: 6px;
+    padding: max(4px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom));
+    gap: 5px;
   }
 
   .hud-bar {
-    padding: 6px 10px;
-    gap: 6px;
-    flex-wrap: wrap;
+    padding: 4px 8px;
+    gap: 4px;
+    flex-wrap: nowrap;
   }
 
-  .hide-sm {
+  .hud-left, .hud-center, .hud-right {
+    gap: 5px;
+  }
+
+  .hide-sm,
+  .hud-level-name,
+  #hud-ai-tier,
+  .danger-meter-wrap,
+  .hud-score-box .metric-label {
     display: none;
   }
 
-  .hud-level-name {
-    font-size: 14px;
+  .hud-level-badge {
+    padding: 2px 6px;
+    font-size: 12px;
   }
 
-  .danger-meter-wrap {
-    width: 46px;
+  .metric-label {
+    font-size: 11px;
+  }
+
+  .metric-value {
+    font-size: 13px;
+  }
+
+  .hud-divider {
+    height: 13px;
+  }
+
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    border-radius: 6px;
   }
 
   #arena {
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
   }
 
   #board-section {
     height: auto;
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
     width: 100%;
+    gap: 0;
+  }
+
+  .ai-thought-pill {
+    display: none;
+  }
+
+  .event-banner {
+    top: 8px;
+    padding: 4px 10px;
+    gap: 6px;
+  }
+
+  .event-tag {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  .event-text {
+    font-size: 12px;
   }
 
   .neon-frame {
@@ -1545,59 +1604,99 @@ kbd {
 
   #tactical-dock {
     width: 100%;
-    padding: 7px 10px;
-    gap: 5px;
+    padding: 5px 7px;
+    gap: 4px;
     flex-shrink: 0;
     justify-content: flex-start;
   }
 
-  .dock-status-strip, .cards-header {
-    font-size: 12px;
-  }
-
-  .card-hand {
-    gap: 6px;
-  }
-
-  .card-send-area {
-    padding: 5px 4px 4px;
-    gap: 2px;
-  }
-
-  .card-preview {
-    width: 44px;
-    height: 44px;
-  }
-
-  .card-name {
-    font-size: 12px;
-  }
-
-  .card-sub {
+  .dock-status-strip,
+  .cards-header,
+  .hoard-header,
+  .card-hotkey,
+  .card-sub,
+  .forge-explain,
+  .energy-label-row,
+  .hoard-slot-meta {
     display: none;
   }
 
+  .card-hand {
+    gap: 5px;
+  }
+
+  .block-card {
+    border-radius: 8px;
+  }
+
+  .card-send-area {
+    padding: 3px 4px 2px;
+    gap: 2px;
+  }
+
+  .card-rarity-tag {
+    font-size: 9px;
+    padding: 1px 4px;
+  }
+
+  .card-preview {
+    width: 32px;
+    height: 32px;
+  }
+
+  .card-name {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .card-hoard-btn {
+    padding: 3px 4px;
+    font-size: 11px;
+  }
+
   .hoard-section {
-    padding: 5px 8px;
-    gap: 4px;
+    padding: 3px 5px;
+    gap: 0;
+    border-radius: 7px;
+  }
+
+  .hoard-slots {
+    gap: 5px;
   }
 
   .hoard-slot {
-    min-height: 44px;
-    padding: 4px 6px;
+    min-height: 30px;
+    padding: 2px 5px;
+    gap: 4px;
+    border-radius: 6px;
+  }
+
+  .hoard-slot.empty {
+    font-size: 10px;
   }
 
   .hoard-preview {
-    width: 30px;
-    height: 30px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .hoard-slot-name {
+    font-size: 11px;
   }
 
   .energy-forge-bar {
-    padding: 6px 10px;
+    padding: 4px 7px;
+    gap: 8px;
+    border-radius: 8px;
   }
 
-  .forge-explain {
-    font-size: 10px;
+  .forge-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 7px;
   }
 
   .title-panel, .modal-panel {

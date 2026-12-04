@@ -1885,6 +1885,7 @@
       __publicField(this, "energyPctEl", document.getElementById("energy-pct"));
       __publicField(this, "energyFillEl", document.getElementById("energy-fill"));
       __publicField(this, "btnForge", document.getElementById("btn-forge"));
+      __publicField(this, "btnFullscreen", document.getElementById("btn-fullscreen"));
       __publicField(this, "btnMute", document.getElementById("btn-mute"));
       __publicField(this, "btnPause", document.getElementById("btn-pause"));
       // Title & Info Overlays
@@ -2152,6 +2153,10 @@
         this.lbMode = "time";
         this.renderLeaderboard();
       });
+      this.btnFullscreen.addEventListener("click", () => {
+        this.audio.unlock();
+        void this.toggleFullscreen();
+      });
       this.btnMute.addEventListener("click", () => {
         this.audio.unlock();
         this.toggleMute();
@@ -2252,6 +2257,10 @@
         if (this.rulesOpen || this.leaderboardOpen) {
           return;
         }
+        if (e.key === "f" || e.key === "F") {
+          void this.toggleFullscreen();
+          return;
+        }
         if (e.key === "m" || e.key === "M") {
           this.toggleMute();
           return;
@@ -2282,10 +2291,44 @@
           this.openForgeModal();
         }
       });
-      window.addEventListener("resize", () => {
+      const handleViewportResize = () => {
         this.renderCardHand();
         this.renderHoardSlots();
-      });
+      };
+      window.addEventListener("resize", handleViewportResize);
+      window.visualViewport?.addEventListener("resize", handleViewportResize);
+      document.addEventListener("fullscreenchange", () => this.syncFullscreenBtn());
+      document.addEventListener("webkitfullscreenchange", () => this.syncFullscreenBtn());
+    }
+    isFullscreenActive() {
+      const doc = document;
+      return Boolean(document.fullscreenElement || doc.webkitFullscreenElement || document.body.classList.contains("pseudo-fullscreen"));
+    }
+    syncFullscreenBtn() {
+      const active = this.isFullscreenActive();
+      this.btnFullscreen.classList.toggle("active", active);
+      this.btnFullscreen.textContent = active ? "\u2715" : "\u26F6";
+      this.btnFullscreen.title = active ? "\u9000\u51FA\u5168\u5C4F (F)" : "\u5168\u5C4F\u5207\u6362 (F)";
+    }
+    async toggleFullscreen() {
+      const doc = document;
+      const root = document.documentElement;
+      try {
+        if (document.fullscreenElement || doc.webkitFullscreenElement) {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+          document.body.classList.remove("pseudo-fullscreen");
+        } else if (root.requestFullscreen) {
+          await root.requestFullscreen();
+        } else if (root.webkitRequestFullscreen) {
+          await root.webkitRequestFullscreen();
+        } else {
+          document.body.classList.toggle("pseudo-fullscreen");
+        }
+      } catch {
+        document.body.classList.toggle("pseudo-fullscreen");
+      }
+      this.syncFullscreenBtn();
     }
     toggleMute() {
       const next = !this.audio.isMuted();

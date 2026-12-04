@@ -87,6 +87,7 @@ class ReverseBlockGame {
   private energyPctEl = document.getElementById('energy-pct') as HTMLElement;
   private energyFillEl = document.getElementById('energy-fill') as HTMLElement;
   private btnForge = document.getElementById('btn-forge') as HTMLButtonElement;
+  private btnFullscreen = document.getElementById('btn-fullscreen') as HTMLButtonElement;
   private btnMute = document.getElementById('btn-mute') as HTMLButtonElement;
   private btnPause = document.getElementById('btn-pause') as HTMLButtonElement;
 
@@ -387,6 +388,11 @@ class ReverseBlockGame {
       this.renderLeaderboard();
     });
 
+    this.btnFullscreen.addEventListener('click', () => {
+      this.audio.unlock();
+      void this.toggleFullscreen();
+    });
+
     this.btnMute.addEventListener('click', () => {
       this.audio.unlock();
       this.toggleMute();
@@ -499,6 +505,10 @@ class ReverseBlockGame {
         return;
       }
 
+      if (e.key === 'f' || e.key === 'F') {
+        void this.toggleFullscreen();
+        return;
+      }
       if (e.key === 'm' || e.key === 'M') {
         this.toggleMute();
         return;
@@ -531,10 +541,52 @@ class ReverseBlockGame {
       }
     });
 
-    window.addEventListener('resize', () => {
+    const handleViewportResize = () => {
       this.renderCardHand();
       this.renderHoardSlots();
-    });
+    };
+    window.addEventListener('resize', handleViewportResize);
+    window.visualViewport?.addEventListener('resize', handleViewportResize);
+    document.addEventListener('fullscreenchange', () => this.syncFullscreenBtn());
+    document.addEventListener('webkitfullscreenchange', () => this.syncFullscreenBtn());
+  }
+
+  private isFullscreenActive(): boolean {
+    const doc = document as Document & { webkitFullscreenElement?: Element | null };
+    return Boolean(document.fullscreenElement || doc.webkitFullscreenElement || document.body.classList.contains('pseudo-fullscreen'));
+  }
+
+  private syncFullscreenBtn(): void {
+    const active = this.isFullscreenActive();
+    this.btnFullscreen.classList.toggle('active', active);
+    this.btnFullscreen.textContent = active ? '✕' : '⛶';
+    this.btnFullscreen.title = active ? '退出全屏 (F)' : '全屏切换 (F)';
+  }
+
+  private async toggleFullscreen(): Promise<void> {
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void>;
+    };
+    const root = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void>;
+    };
+    try {
+      if (document.fullscreenElement || doc.webkitFullscreenElement) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+        document.body.classList.remove('pseudo-fullscreen');
+      } else if (root.requestFullscreen) {
+        await root.requestFullscreen();
+      } else if (root.webkitRequestFullscreen) {
+        await root.webkitRequestFullscreen();
+      } else {
+        document.body.classList.toggle('pseudo-fullscreen');
+      }
+    } catch {
+      document.body.classList.toggle('pseudo-fullscreen');
+    }
+    this.syncFullscreenBtn();
   }
 
   private toggleMute(): void {
