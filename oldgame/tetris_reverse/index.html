@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="pillowfort:mobile-ready">
+  <title>逆向方块对决 · Reverse Block Duel</title>
+  <link rel="stylesheet" href="styles.css?v=20261204">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Neon HUD Bar -->
+    <header id="hud-top" class="hud-bar">
+      <div class="hud-left">
+        <div class="hud-stage-wrap">
+          <span id="hud-level" class="hud-level-badge">第 1 关</span>
+          <span id="hud-level-name" class="hud-level-name">新兵试炼</span>
+        </div>
+        <div class="hud-ai-badge" id="hud-ai-tier">初级 AI</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-metric">
+          <span class="metric-label">剩余发块</span>
+          <span id="hud-turns" class="metric-value mono-num">20</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-metric">
+          <span class="metric-label">AI 栈高</span>
+          <div class="danger-meter-wrap">
+            <div id="hud-height-bar" class="danger-meter-fill"></div>
+          </div>
+          <span id="hud-height-pct" class="metric-value mono-num">0%</span>
+        </div>
+        <div class="hud-divider hide-md"></div>
+        <div class="hud-metric hide-md">
+          <span class="metric-label">空洞</span>
+          <span id="hud-holes" class="metric-value mono-num accent-magenta">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-score-box">
+          <span class="metric-label">得分</span>
+          <span id="hud-score" class="metric-value mono-num accent-cyan">0</span>
+        </div>
+        <div class="hud-score-box hide-sm">
+          <span class="metric-label">用时</span>
+          <span id="hud-timer" class="metric-value mono-num">00:00.0</span>
+        </div>
+        <div class="hud-score-box hide-md">
+          <span class="metric-label">最高</span>
+          <span id="hud-highscore" class="metric-value mono-num accent-amber">0</span>
+        </div>
+        <button id="btn-mute" class="icon-btn" title="音效开关 (M)" aria-label="音效开关">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="暂停 / 规则" aria-label="暂停">⏸</button>
+      </div>
+    </header>
+
+    <!-- Main Arena -->
+    <main id="arena">
+      <!-- Well Column -->
+      <section id="board-section">
+        <div id="ai-thought-pill" class="ai-thought-pill">等待发块...</div>
+        <div id="event-banner" class="event-banner hidden">
+          <span class="event-tag">突发事件</span>
+          <span id="event-banner-text" class="event-text">重力加速！</span>
+        </div>
+
+        <div id="board-frame" class="neon-frame">
+          <canvas id="game-canvas"></canvas>
+        </div>
+      </section>
+
+      <!-- Tactical Architect Dock -->
+      <aside id="tactical-dock">
+        <div class="dock-status-strip">
+          <div class="status-pill" id="active-event-pill">
+            <span class="dot"></span>
+            <span id="active-event-label">战场稳定 · 下个事件 <b id="next-event-in" class="mono-num">4</b> 回合</span>
+          </div>
+          <div class="ai-clear-pill">
+            <span>AI 已消行: <b id="hud-lines-cleared" class="mono-num">0</b></span>
+          </div>
+        </div>
+
+        <div class="cards-header">
+          <span class="cards-title">选择投喂积木 <span class="hotkey-hint">[1 / 2 / 3]</span></span>
+          <span id="turn-hint" class="turn-hint">点卡牌发送 · 点「囤积」暂存</span>
+        </div>
+
+        <div id="card-hand" class="card-hand">
+          <!-- 3 cards populated by TS -->
+        </div>
+
+        <!-- Hoard / Reserve Slots -->
+        <div class="hoard-section">
+          <div class="hoard-header">
+            <span class="hoard-title">囤积槽 / 暂存区 <span id="hoard-count" class="hoard-count mono-num">0/3</span></span>
+            <span class="hoard-hint">点已囤方块连发施压 <span class="hotkey-hint">[Q / W / E]</span></span>
+          </div>
+          <div id="hoard-slots" class="hoard-slots">
+            <!-- 3 hoard slots populated by TS -->
+          </div>
+        </div>
+
+        <!-- Custom Block Forge Ultimate -->
+        <div class="energy-forge-bar">
+          <div class="energy-info">
+            <div class="energy-label-row">
+              <span>恶意能量 · 5格诅咒</span>
+              <span id="energy-pct" class="mono-num">0%</span>
+            </div>
+            <div class="energy-track">
+              <div id="energy-fill" class="energy-fill"></div>
+            </div>
+            <div class="forge-explain"><b>5格诅咒</b>：能量满100%可手绘 <b>4–6格(如5格)怪异方块</b> 卡死AI（带石化）</div>
+          </div>
+          <button id="btn-forge" class="forge-btn" disabled title="5格诅咒：能量满100%时在4×4网格手绘4–6格(如5格)怪异方块卡死AI (Space)">
+            <span class="forge-icon">✦</span>
+            <span>手绘5格诅咒</span>
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Title Screen Overlay -->
+    <div id="overlay-title" class="overlay-screen">
+      <div class="title-panel">
+        <div class="title-kicker">REVERSE BLOCK DUEL · 街机逆向方块对决</div>
+        <h1 class="game-title">逆向方块对决</h1>
+        <p class="title-subtitle">
+          你不是接方块的人——你是<strong>深渊出题官</strong>！<br>
+          挑选或囤积刁钻方块连发投喂电脑，配合突发事件与手绘5格诅咒块，逼迫 AI 顶出红色警戒线！
+        </p>
+
+        <!-- High-contrast Core Rules Summary directly on Title Screen -->
+        <div class="title-rules-card">
+          <div class="rule-row">
+            <span class="rule-badge badge-cyan">你的目标</span>
+            <span class="rule-text">点击方块立即发给 AI，或点<b>「囤积」</b>存进 <b>3 格暂存区</b>留待连发；蓄满能量按 <kbd>Space</kbd> 启动<b>「手绘5格诅咒」</b>，在网格自画 <b>4–6 格怪块</b>卡死电脑！</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-badge badge-lime">你如何赢</span>
+            <span class="rule-text">把电脑棋盘堆满并<b>顶出顶部红色警戒线</b>（电脑爆仓），你即刻获胜过关！</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-badge badge-crimson">电脑如何赢</span>
+            <span class="rule-text">若电脑顶住本关全部发块回合且<b>未顶出红线</b>，则电脑成功守住，挑战失败。</span>
+          </div>
+        </div>
+
+        <div class="level-select-grid" id="title-level-list">
+          <!-- Level pills populated dynamically -->
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-start" class="primary-cta" aria-label="Start Play 开始挑战" data-action="start">▶ 开始挑战</button>
+          <div class="title-secondary-actions">
+            <button id="btn-open-rules" class="secondary-btn">📖 详细规则与事件</button>
+            <button id="btn-open-leaderboard" class="secondary-btn arcade-btn">🏆 全球排行榜</button>
+          </div>
+        </div>
+
+        <div class="title-tips">
+          <span>快捷键: <b>1 / 2 / 3</b> 发块</span>
+          <span><b>Q / W / E</b> 放囤积块</span>
+          <span><b>Space</b> 手绘5格诅咒</span>
+          <span><b>M</b> 静音</span>
+          <span><b>P</b> 暂停</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Rules Modal -->
+    <div id="overlay-rules" class="overlay-screen hidden">
+      <div class="modal-panel rules-panel">
+        <div class="modal-badge">ARCHITECT HANDBOOK · 规则手册</div>
+        <h2 class="modal-title">详细规则与战场机制</h2>
+
+        <div class="rules-scroll-body">
+          <section class="rules-section">
+            <h3>1. 出题官基本玩法 & 囤积连发</h3>
+            <ul>
+              <li>每回合从下方 <b>3 张积木牌</b>中点击卡牌（或按 <b>1 / 2 / 3</b>）投喂给电脑 AI。</li>
+              <li><b>囤积暂存区（3槽）</b>：点击卡牌上的<b>「+ 囤积」</b>按钮，可免费将该方块存入暂存区并补发新牌（不消耗回合）。随时点击暂存区方块或按 <b>Q / W / E</b> 即可连续释放！</li>
+              <li><b>什么是「5格诅咒」？</b>：普通方块只有4格，而「5格/手绘诅咒块」指能量满 <b>100%</b> 后按 <kbd>Space</kbd> 或点击「手绘5格诅咒」打开 4×4 画板，自由绘制 <b>4–6 格（如 5 格）相连的怪异异形</b>（附带石化装甲），专门卡死 AI！</li>
+            </ul>
+          </section>
+
+          <section class="rules-section">
+            <h3>2. 胜负判定规则（必看）</h3>
+            <ul>
+              <li><b class="accent-lime">电脑爆仓 = 你赢了（过关）</b>：当电脑落块后，有方块越过/停留在棋盘顶部的<b>红色虚线警戒线</b>上方（第 0 行或更高），或底部垃圾行将方块顶出红线，电脑即刻爆仓失败，你获得本关胜利并赢得剩余回合速胜奖励！</li>
+              <li><b class="accent-magenta">电脑守住 = 挑战失败</b>：如果在剩余发块数量归零时，电脑仍未触及红色警戒线，则代表电脑成功抗压守关，本关挑战失败。</li>
+            </ul>
+          </section>
+
+          <section class="rules-section">
+            <h3>3. 特殊积木与诅咒特性</h3>
+            <ul>
+              <li><b>常规 4 格</b>：基础方块，适合填充或加速堆积，但容易被 AI 消行。</li>
+              <li><b>棘手 5 格</b>：U/W/X/F/N/P 等五格畸变块，极易制造空洞与地形落差。</li>
+              <li><b>石化重块 / 手绘5格诅咒</b>：带白色交叉装甲标记，需要被消除 <b>2 次</b>才会碎裂。</li>
+              <li><b>冰霜锁链块</b>：冻结所在格 <b>3 回合</b>，冻结期间该行即使填满也无法消除！</li>
+              <li><b>裂隙双子 / 斜角碎裂</b>：隔空或不连续结构，落点后必定在中间留下难以清理的空洞。</li>
+            </ul>
+          </section>
+
+          <section class="rules-section">
+            <h3>4. 六大随机突发事件与 AI 等级</h3>
+            <ul>
+              <li><b>重力加速</b>：下落速度翻倍，AI 极易在移动途中撞柱卡死。</li>
+              <li><b>底部垃圾行</b>：立即从底部顶起一层残破废料，压缩 AI 生存空间。</li>
+              <li><b>冰封格子</b>：随机冻结 AI 棋盘中 3 个格子，3 回合内阻止消行。</li>
+              <li><b>奇形怪状</b>：下两回合必定涌现大量 5 格棘手块与极难诅咒块。</li>
+              <li><b>迷雾干扰</b>：乱码迷雾遮蔽棋盘中区，导致 AI 落点评估出现偏差。</li>
+              <li><b>磁力偏移</b>：方块半空受磁力牵引水平偏移 1 格，强行破坏 AI 算计。</li>
+              <li><b>AI 智商梯度</b>：第 1–12 关 AI 从易失误的「初级学徒机」逐步进化为「宗师奇点」，善用囤积连发可有效克制。</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-rules-close" class="primary-cta">明白了，返回</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Retro Arcade Global Leaderboard Modal -->
+    <div id="overlay-leaderboard" class="overlay-screen hidden">
+      <div class="modal-panel leaderboard-panel">
+        <div class="arcade-marquee">
+          <span class="marquee-dot"></span>
+          <span>ARCADE HALL OF FAME · 全球街机榜</span>
+          <span class="marquee-dot"></span>
+        </div>
+        <h2 class="modal-title arcade-title">全球排行榜</h2>
+
+        <div class="personal-best-strip">
+          <div class="pb-item">
+            <span class="pb-label">你的最高得分</span>
+            <b id="lb-personal-score" class="pb-val mono-num accent-cyan">0</b>
+          </div>
+          <div class="pb-item">
+            <span class="pb-label">最快通关用时</span>
+            <b id="lb-personal-time" class="pb-val mono-num accent-amber">--:--.-</b>
+          </div>
+        </div>
+
+        <div class="lb-tabs">
+          <button id="tab-lb-score" class="lb-tab active" type="button">🏆 最高得分榜</button>
+          <button id="tab-lb-time" class="lb-tab" type="button">⚡ 通关极速榜</button>
+        </div>
+
+        <div class="lb-table-wrap">
+          <div class="lb-header-row">
+            <span>名次</span>
+            <span>代号</span>
+            <span>战绩</span>
+            <span>最高得分</span>
+            <span>通关用时</span>
+          </div>
+          <div id="leaderboard-list" class="lb-rows">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-lb-close" class="primary-cta">返回</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Block Forge Modal -->
+    <div id="overlay-forge" class="overlay-screen hidden">
+      <div class="modal-panel forge-panel">
+        <div class="modal-badge">恶意能量满载 · 5格诅咒自定义</div>
+        <h2 class="modal-title">手绘 5 格诅咒积木</h2>
+        <p class="modal-desc">在 4×4 霓虹矩阵中涂抹 <b>4 至 6 格（如 5 格）</b>相连的怪异形状，附带石化装甲，专用来卡死电脑 AI！</p>
+        <div id="forge-grid" class="forge-grid"></div>
+        <div class="forge-meta">
+          <span>已选格子: <b id="forge-count" class="mono-num">0</b> / 6</span>
+          <span id="forge-valid-msg" class="forge-msg">请至少连接 4 格</span>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-forge-clear" class="secondary-btn">重置画板</button>
+          <button id="btn-forge-cancel" class="secondary-btn">取消</button>
+          <button id="btn-forge-hoard" class="secondary-btn" disabled>存入囤积槽</button>
+          <button id="btn-forge-send" class="primary-cta" disabled>立即投喂！</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause / Stage Menu Modal -->
+    <div id="overlay-pause" class="overlay-screen hidden">
+      <div class="modal-panel">
+        <div class="modal-badge">系统暂停</div>
+        <h2 class="modal-title">对决暂停中</h2>
+        <p class="modal-desc" id="pause-stage-desc"></p>
+        <div class="modal-actions vertical">
+          <button id="btn-resume" class="primary-cta">继续对决</button>
+          <button id="btn-pause-rules" class="secondary-btn">📖 查看游戏规则</button>
+          <button id="btn-restart-stage" class="secondary-btn">重新开始本关</button>
+          <button id="btn-back-title" class="secondary-btn">返回主菜单选关</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result (Victory / Defeat) Overlay -->
+    <div id="overlay-result" class="overlay-screen hidden">
+      <div class="modal-panel result-panel" id="result-panel">
+        <div id="result-badge" class="modal-badge">关卡突破 · 玩家胜利</div>
+        <h2 id="result-title" class="modal-title">电脑爆仓！你赢了！</h2>
+        <p id="result-subtitle" class="modal-desc"></p>
+        <div id="result-stats" class="result-stats"></div>
+
+        <!-- Arcade Initials Entry for Leaderboard -->
+        <div id="result-record-box" class="arcade-entry-box hidden">
+          <div class="arcade-entry-header">
+            <span id="record-entry-badge" class="record-badge">NEW RECORD · 登记街机代号</span>
+          </div>
+          <div class="initials-picker-row">
+            <div class="initial-slot" data-slot="0">
+              <button type="button" class="slot-arrow slot-up" data-slot="0" aria-label="上一字母">▲</button>
+              <input id="initial-input-0" class="slot-char mono-num" maxlength="1" value="A" aria-label="代号第1位">
+              <button type="button" class="slot-arrow slot-down" data-slot="0" aria-label="下一字母">▼</button>
+            </div>
+            <div class="initial-slot" data-slot="1">
+              <button type="button" class="slot-arrow slot-up" data-slot="1" aria-label="上一字母">▲</button>
+              <input id="initial-input-1" class="slot-char mono-num" maxlength="1" value="C" aria-label="代号第2位">
+              <button type="button" class="slot-arrow slot-down" data-slot="1" aria-label="下一字母">▼</button>
+            </div>
+            <div class="initial-slot" data-slot="2">
+              <button type="button" class="slot-arrow slot-up" data-slot="2" aria-label="上一字母">▲</button>
+              <input id="initial-input-2" class="slot-char mono-num" maxlength="1" value="E" aria-label="代号第3位">
+              <button type="button" class="slot-arrow slot-down" data-slot="2" aria-label="下一字母">▼</button>
+            </div>
+            <button id="btn-submit-record" type="button" class="submit-record-btn">登记上榜</button>
+          </div>
+          <div id="result-record-status" class="record-status hidden">✓ 战绩已收录至全球街机排行榜！</div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-result-next" class="primary-cta">下一关</button>
+          <button id="btn-result-retry" class="secondary-btn">再战本关</button>
+          <button id="btn-result-lb" class="secondary-btn arcade-btn">🏆 全球排行榜</button>
+          <button id="btn-result-menu" class="secondary-btn">返回菜单</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dist/bundle.js?v=20261204"></script>
+</body>
+</html>
