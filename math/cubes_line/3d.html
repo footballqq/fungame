@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 长方体体对角线穿格交互演示</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      overflow: hidden;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      user-select: none;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+    /* Custom range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #e2e8f0;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2563eb;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.4);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    /* Scrollbar styling for panels */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+  <!-- Import Map for Three.js ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D WebGL Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Top Header Bar (Mobile toggles + Title) -->
+  <header class="fixed top-3 left-3 right-3 z-20 pointer-events-none flex items-center justify-between gap-2">
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="toggle-left-btn" class="lg:hidden glass-panel px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white transition flex items-center gap-1.5" title="展开/收起控制面板">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+        <span>设置</span>
+      </button>
+      <div class="glass-panel px-4 py-2 rounded-2xl flex items-center gap-2.5">
+        <div class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse"></div>
+        <h1 class="text-sm sm:text-base font-bold text-slate-800 tracking-tight">长方体体对角线穿格 3D 演示</h1>
+      </div>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2">
+      <div class="hidden md:flex glass-panel px-3 py-1.5 rounded-xl text-xs text-slate-500 items-center gap-2">
+        <span>🖱️ 左键旋转</span>
+        <span>·</span>
+        <span>滚轮缩放</span>
+        <span>·</span>
+        <span>右键平移</span>
+      </div>
+      <button id="toggle-right-btn" class="lg:hidden glass-panel px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white transition flex items-center gap-1.5" title="展开/收起分析面板">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span>俯视图与公式</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Control Panel -->
+  <aside id="left-panel" class="fixed top-16 left-3 bottom-24 z-10 w-72 sm:w-80 glass-panel rounded-2xl p-4 flex flex-col gap-4 overflow-y-auto custom-scroll transition-transform duration-300 -translate-x-[120%] lg:translate-x-0">
+    <!-- Presets -->
+    <section>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">经典案例预设</h2>
+      <div class="grid grid-cols-1 gap-1.5" id="preset-container">
+        <button data-a="3" data-b="2" data-c="1" class="preset-btn text-left px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/80 text-blue-800 text-xs font-medium hover:bg-blue-100/80 transition flex justify-between items-center">
+          <span>1. 本题周期 3×2×1</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-blue-200/70 text-blue-900">高=1</span>
+        </button>
+        <button data-a="3" data-b="2" data-c="4" class="preset-btn text-left px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-slate-700 text-xs font-medium hover:bg-slate-100 transition flex justify-between items-center">
+          <span>2. 避坑反例 3×2×4</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">发生换层</span>
+        </button>
+        <button data-a="3" data-b="2" data-c="2" class="preset-btn text-left px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-slate-700 text-xs font-medium hover:bg-slate-100 transition flex justify-between items-center">
+          <span>3. 穿棱演示 3×2×2</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">中点穿棱</span>
+        </button>
+        <button data-a="6" data-b="4" data-c="2" class="preset-btn text-left px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-slate-700 text-xs font-medium hover:bg-slate-100 transition flex justify-between items-center">
+          <span>4. 多周期穿顶点 6×4×2</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-800">2个周期</span>
+        </button>
+      </div>
+    </section>
+
+    <hr class="border-slate-200/80" />
+
+    <!-- Custom Dimensions -->
+    <section class="flex flex-col gap-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">自定义尺寸 (1×1×1 小正方体)</h2>
+
+      <div>
+        <div class="flex justify-between text-xs font-medium mb-1">
+          <span class="text-slate-600">长 <span class="text-rose-600 font-bold">a</span> (X轴)</span>
+          <span id="val-a" class="font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded">3</span>
+        </div>
+        <input id="slider-a" type="range" min="1" max="8" value="3" class="w-full" />
+      </div>
+
+      <div>
+        <div class="flex justify-between text-xs font-medium mb-1">
+          <span class="text-slate-600">宽 <span class="text-emerald-600 font-bold">b</span> (Z轴)</span>
+          <span id="val-b" class="font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded">2</span>
+        </div>
+        <input id="slider-b" type="range" min="1" max="8" value="2" class="w-full" />
+      </div>
+
+      <div>
+        <div class="flex justify-between text-xs font-medium mb-1">
+          <span class="text-slate-600">高 <span class="text-blue-600 font-bold">c</span> (Y轴·层数)</span>
+          <span id="val-c" class="font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded">1</span>
+        </div>
+        <input id="slider-c" type="range" min="1" max="8" value="1" class="w-full" />
+      </div>
+    </section>
+
+    <hr class="border-slate-200/80" />
+
+    <!-- Camera Views -->
+    <section>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">视角切换</h2>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button id="view-3d" class="view-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-white hover:bg-slate-700 transition">3D 透视</button>
+        <button id="view-top" class="view-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition">俯视图 (从上往下)</button>
+        <button id="view-front" class="view-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">正视图 (长×高)</button>
+        <button id="view-side" class="view-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">侧视图 (宽×高)</button>
+      </div>
+    </section>
+
+    <hr class="border-slate-200/80" />
+
+    <!-- Display Toggles -->
+    <section class="flex flex-col gap-2.5">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">显示选项</h2>
+
+      <label class="flex items-center justify-between cursor-pointer text-xs font-medium text-slate-700">
+        <span>显示未穿过格子线框</span>
+        <input id="toggle-grid" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded cursor-pointer" />
+      </label>
+
+      <label class="flex items-center justify-between cursor-pointer text-xs font-medium text-slate-700">
+        <span>按楼层(高度)区分颜色</span>
+        <input id="toggle-layer-color" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded cursor-pointer" />
+      </label>
+
+      <label class="flex items-center justify-between cursor-pointer text-xs font-medium text-slate-700">
+        <span>显示穿面/穿棱/穿顶点标记</span>
+        <input id="toggle-markers" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded cursor-pointer" />
+      </label>
+
+      <!-- Legend for markers -->
+      <div class="mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-600">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></span>穿面(1面)</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>穿棱(2面)</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>穿顶点(3面)</span>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Right Floating Panel: 2D Top-Down Mini-Map & Formula -->
+  <aside id="right-panel" class="fixed top-16 right-3 bottom-24 z-10 w-80 sm:w-88 glass-panel rounded-2xl p-4 flex flex-col gap-3.5 overflow-y-auto custom-scroll transition-transform duration-300 translate-x-[120%] lg:translate-x-0">
+    <!-- 2D Top-Down Projection -->
+    <section>
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">2D 俯视图实时投影 (长 a × 宽 b)</h2>
+        <span id="top-dim-label" class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">3 × 2</span>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-2 flex justify-center items-center">
+        <canvas id="topdown-canvas" width="260" height="170" class="w-full h-auto max-h-44"></canvas>
+      </div>
+
+      <!-- Comparison Metrics -->
+      <div class="grid grid-cols-2 gap-2 mt-2.5">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2 text-center">
+          <div class="text-[11px] text-slate-500">俯视图格子数</div>
+          <div id="metric-top" class="text-xl font-bold text-slate-800">4</div>
+        </div>
+        <div class="bg-blue-50 border border-blue-200/80 rounded-xl p-2 text-center">
+          <div class="text-[11px] text-blue-600 font-medium">3D 实际穿过</div>
+          <div id="metric-3d" class="text-xl font-bold text-blue-700">4</div>
+        </div>
+      </div>
+
+      <!-- Insight Badge -->
+      <div id="comparison-badge" class="mt-2 p-2.5 rounded-xl text-xs font-medium leading-relaxed border">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <hr class="border-slate-200/80" />
+
+    <!-- Inclusion-Exclusion Formula Breakdown -->
+    <section class="flex flex-col gap-2">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">容斥原理公式实时拆解</h2>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs space-y-2">
+        <div class="text-slate-500 font-mono text-[11px] leading-snug">
+          N = a + b + c - gcd(a,b) - gcd(b,c) - gcd(c,a) + gcd(a,b,c)
+        </div>
+        <div id="formula-substituted" class="font-mono text-xs font-semibold text-slate-800 break-words leading-relaxed">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Event Breakdown -->
+      <div class="grid grid-cols-3 gap-1.5 text-center mt-1">
+        <div class="bg-blue-50/70 border border-blue-200/60 rounded-xl py-1.5 px-1">
+          <div class="text-[10px] text-blue-600 font-medium">内部穿面</div>
+          <div id="count-face" class="text-sm font-bold text-blue-800">3</div>
+        </div>
+        <div class="bg-amber-50/70 border border-amber-200/60 rounded-xl py-1.5 px-1">
+          <div class="text-[10px] text-amber-700 font-medium">内部穿棱</div>
+          <div id="count-edge" class="text-sm font-bold text-amber-800">0</div>
+        </div>
+        <div class="bg-rose-50/70 border border-rose-200/60 rounded-xl py-1.5 px-1">
+          <div class="text-[10px] text-rose-600 font-medium">内部穿顶点</div>
+          <div id="count-vertex" class="text-sm font-bold text-rose-800">0</div>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-500 leading-relaxed">
+        💡 起点进入第 1 个正方体；之后每发生 1 次内部穿越事件（无论穿面、穿棱还是穿顶点），都只进入 <strong class="text-slate-700">1 个</strong> 新的正方体。
+      </p>
+    </section>
+  </aside>
+
+  <!-- Bottom Playback Control Bar -->
+  <footer class="fixed bottom-3 left-3 right-3 z-20 flex justify-center pointer-events-none">
+    <div class="pointer-events-auto glass-panel rounded-2xl px-4 py-2.5 w-full max-w-3xl flex flex-col gap-2">
+      <!-- Top Row: Status + Event Badge -->
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span id="status-cube" class="font-bold text-slate-800">第 4 / 4 个正方体</span>
+          <span id="status-layer" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">第 1 层</span>
+        </div>
+        <div id="status-event" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 transition-all">
+          准备就绪
+        </div>
+      </div>
+
+      <!-- Bottom Row: Buttons + Progress Slider -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Play / Pause -->
+        <button id="btn-play" class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-sm transition shrink-0" title="播放 / 暂停">
+          <svg id="icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+
+        <!-- Step Backward -->
+        <button id="btn-prev" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition shrink-0" title="上一个正方体">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <!-- Step Forward -->
+        <button id="btn-next" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition shrink-0" title="下一个正方体">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <!-- Reset -->
+        <button id="btn-reset" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition shrink-0" title="重置到起点">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+
+        <!-- Progress Slider -->
+        <div class="flex-1 flex items-center gap-2">
+          <input id="progress-slider" type="range" min="0" max="1000" value="1000" class="w-full" />
+          <span id="progress-pct" class="text-xs font-mono text-slate-500 w-9 text-right shrink-0">100%</span>
+        </div>
+
+        <!-- Speed Selector -->
+        <button id="btn-speed" class="px-2.5 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition shrink-0" title="切换播放速度">
+          1x
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // =========================================================================
+    // 1. EXACT MATHEMATICAL ENGINE (Zero Floating-Point Errors)
+    // =========================================================================
+    function gcd(x, y) {
+      x = Math.abs(x);
+      y = Math.abs(y);
+      while (y !== 0) {
+        const temp = y;
+        y = x % y;
+        x = temp;
+      }
+      return x;
+    }
+
+    function gcd3(x, y, z) {
+      return gcd(gcd(x, y), z);
+    }
+
+    /**
+     * Computes exact crossed cubes and interior crossing events for a cuboid of size (a, b, c).
+     * Coordinate convention:
+     *   长 a -> X-axis (0..a)
+     *   宽 b -> Z-axis (0..b)
+     *   高 c -> Y-axis (0..c)
+     */
+    function computeDiagonalData(a, b, c) {
+      // Map reduced fraction "p/q" -> { p, q, t, axes: Set<'x'|'y'|'z'> }
+      const crossingMap = new Map();
+
+      function addCrossing(num, den, axis) {
+        const g = gcd(num, den);
+        const p = num / g;
+        const q = den / g;
+        const key = `${p}/${q}`;
+        if (!crossingMap.has(key)) {
+          crossingMap.set(key, { p, q, t: p / q, axes: new Set() });
+        }
+        crossingMap.get(key).axes.add(axis);
+      }
+
+      for (let i = 1; i < a; i++) addCrossing(i, a, 'x');
+      for (let j = 1; j < b; j++) addCrossing(j, b, 'z');
+      for (let k = 1; k < c; k++) addCrossing(k, c, 'y');
+
+      // Sort unique interior crossing times strictly using exact cross-multiplication
+      const events = Array.from(crossingMap.values()).sort((u, v) => u.p * v.q - v.p * u.q);
+
+      let faceCount = 0;
+      let edgeCount = 0;
+      let vertexCount = 0;
+
+      events.forEach(ev => {
+        const count = ev.axes.size;
+        if (count === 1) {
+          ev.type = 'face';
+          ev.label = '穿面 (1个面)';
+          faceCount++;
+        } else if (count === 2) {
+          ev.type = 'edge';
+          ev.label = '穿棱 (同时穿2个面)';
+          edgeCount++;
+        } else {
+          ev.type = 'vertex';
+          ev.label = '穿顶点 (同时穿3个面)';
+          vertexCount++;
+        }
+      });
+
+      // Build intervals [t_0, t_1], [t_1, t_2], ..., [t_last, 1]
+      const boundaries = [0, ...events.map(e => e.t), 1];
+      const cubes = [];
+
+      for (let m = 0; m < boundaries.length - 1; m++) {
+        const tStart = boundaries[m];
+        const tEnd = boundaries[m + 1];
+        const tMid = (tStart + tEnd) / 2;
+
+        const ix = Math.min(a - 1, Math.floor(a * tMid));
+        const iy = Math.min(c - 1, Math.floor(c * tMid)); // vertical height layer
+        const iz = Math.min(b - 1, Math.floor(b * tMid));
+
+        cubes.push({
+          index: m,
+          ix,
+          iy,
+          iz,
+          tStart,
+          tEnd,
+          entryEvent: m > 0 ? events[m - 1] : null
+        });
+      }
+
+      // Compute 2D top-down projected squares (a x b)
+      const topSquareSet = new Set();
+      const topSquares = [];
+      cubes.forEach(cube => {
+        const key = `${cube.ix},${cube.iz}`;
+        if (!topSquareSet.has(key)) {
+          topSquareSet.add(key);
+          topSquares.push({ ix: cube.ix, iz: cube.iz });
+        }
+      });
+
+      const gab = gcd(a, b);
+      const gbc = gcd(b, c);
+      const gca = gcd(c, a);
+      const gabc = gcd3(a, b, c);
+      const formulaN = a + b + c - gab - gbc - gca + gabc;
+      const topN = a + b - gab;
+
+      return {
+        a, b, c,
+        cubes,
+        events,
+        topSquares,
+        counts: { face: faceCount, edge: edgeCount, vertex: vertexCount },
+        gcds: { gab, gbc, gca, gabc },
+        totalN: formulaN,
+        topN
+      };
+    }
+
+    // =========================================================================
+    // 2. APP STATE
+    // =========================================================================
+    const state = {
+      a: 3,
+      b: 2,
+      c: 1,
+      t: 1.0, // 0..1 progress along diagonal
+      isPlaying: false,
+      speed: 1, // 0.5, 1, 2
+      showUncrossedGrid: true,
+      colorByLayer: true,
+      showMarkers: true,
+      data: null
+    };
+
+    // Layer color palette (vibrant, clean, easy to distinguish layers)
+    const LAYER_COLORS = [
+      0x3b82f6, // Layer 1: Blue
+      0x10b981, // Layer 2: Emerald
+      0xf59e0b, // Layer 3: Amber
+      0x8b5cf6, // Layer 4: Violet
+      0xec4899, // Layer 5: Pink
+      0x06b6d4, // Layer 6: Cyan
+      0xf97316, // Layer 7: Orange
+      0x6366f1  // Layer 8: Indigo
+    ];
+
+    // =========================================================================
+    // 3. THREE.JS SCENE SETUP
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf1f5f9);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(6, 5, 6);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxDistance = 60;
+    controls.minDistance = 2;
+
+    // Studio Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.78);
+    scene.add(ambientLight);
+
+    const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.75);
+    dirLight1.position.set(10, 18, 12);
+    scene.add(dirLight1);
+
+    const dirLight2 = new THREE.DirectionalLight(0xe0f2fe, 0.45);
+    dirLight2.position.set(-12, -6, -10);
+    scene.add(dirLight2);
+
+    // Root group for cuboid geometry
+    const cuboidGroup = new THREE.Group();
+    scene.add(cuboidGroup);
+
+    // References to dynamic 3D objects
+    let uncrossedGridObj = null;
+    let crossedCubeMeshes = [];
+    let markerMeshes = [];
+    let activeTubeMesh = null;
+    let movingDotMesh = null;
+    let diagStart = new THREE.Vector3();
+    let diagEnd = new THREE.Vector3();
+    let diagDir = new THREE.Vector3();
+    let diagLength = 1;
+
+    // Helper: create crisp text sprite for axis labels
+    function createLabelSprite(text, colorHex = '#334155') {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 96;
+      const ctx = canvas.getContext('2d');
+      ctx.font = 'bold 38px "Inter", "Noto Sans SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Pill background
+      const metrics = ctx.measureText(text);
+      const padX = 24;
+      const w = Math.min(240, metrics.width + padX * 2);
+      const h = 58;
+      const x = (256 - w) / 2;
+      const y = (96 - h) / 2;
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 16);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(203, 213, 225, 0.9)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = colorHex;
+      ctx.fillText(text, 128, 49);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.minFilter = THREE.LinearFilter;
+      const material = new THREE.SpriteMaterial({ map: texture, depthTest: false, transparent: true });
+      const sprite = new THREE.Sprite(material);
+      sprite.scale.set(1.4, 0.525, 1);
+      sprite.renderOrder = 20;
+      return sprite;
+    }
+
+    // Clear and rebuild entire 3D cuboid for current (a, b, c)
+    function rebuildScene() {
+      // Dispose old children cleanly
+      while (cuboidGroup.children.length > 0) {
+        const child = cuboidGroup.children[0];
+        cuboidGroup.remove(child);
+        child.traverse(obj => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+            else obj.material.dispose();
+          }
+        });
+      }
+
+      crossedCubeMeshes = [];
+      markerMeshes = [];
+
+      const { a, b, c, cubes, events } = state.data;
+      const ox = -a / 2;
+      const oy = -c / 2;
+      const oz = -b / 2;
+
+      // 1. Outer Bounding Box (Crisp Dark Wireframe)
+      const outerGeo = new THREE.BoxGeometry(a, c, b);
+      const outerEdges = new THREE.EdgesGeometry(outerGeo);
+      const outerMat = new THREE.LineBasicMaterial({ color: 0x1e293b, linewidth: 2 });
+      const outerBox = new THREE.LineSegments(outerEdges, outerMat);
+      cuboidGroup.add(outerBox);
+      outerGeo.dispose();
+
+      // Axis Labels
+      const labelA = createLabelSprite(`长 a=${a}`, '#e11d48');
+      labelA.position.set(0, oy - 0.45, oz + b + 0.45);
+      cuboidGroup.add(labelA);
+
+      const labelB = createLabelSprite(`宽 b=${b}`, '#059669');
+      labelB.position.set(ox + a + 0.55, oy - 0.45, 0);
+      cuboidGroup.add(labelB);
+
+      const labelC = createLabelSprite(`高 c=${c}`, '#2563eb');
+      labelC.position.set(ox - 0.55, 0, oz + b + 0.35);
+      cuboidGroup.add(labelC);
+
+      // 2. Uncrossed Grid Lines (Single batched LineSegments for high performance)
+      const gridVerts = [];
+      // Lines parallel to X
+      for (let y = 0; y <= c; y++) {
+        for (let z = 0; z <= b; z++) {
+          gridVerts.push(ox, oy + y, oz + z, ox + a, oy + y, oz + z);
+        }
+      }
+      // Lines parallel to Y
+      for (let x = 0; x <= a; x++) {
+        for (let z = 0; z <= b; z++) {
+          gridVerts.push(ox + x, oy, oz + z, ox + x, oy + c, oz + z);
+        }
+      }
+      // Lines parallel to Z
+      for (let x = 0; x <= a; x++) {
+        for (let y = 0; y <= c; y++) {
+          gridVerts.push(ox + x, oy + y, oz, ox + x, oy + y, oz + b);
+        }
+      }
+      const gridGeo = new THREE.BufferGeometry();
+      gridGeo.setAttribute('position', new THREE.Float32BufferAttribute(gridVerts, 3));
+      const gridMat = new THREE.LineBasicMaterial({
+        color: 0x94a3b8,
+        transparent: true,
+        opacity: 0.28
+      });
+      uncrossedGridObj = new THREE.LineSegments(gridGeo, gridMat);
+      uncrossedGridObj.visible = state.showUncrossedGrid;
+      cuboidGroup.add(uncrossedGridObj);
+
+      // 3. Crossed Unit Cubes
+      const unitBoxGeo = new THREE.BoxGeometry(0.96, 0.96, 0.96);
+      const unitEdgeGeo = new THREE.EdgesGeometry(unitBoxGeo);
+
+      cubes.forEach((cube, idx) => {
+        const group = new THREE.Group();
+        group.position.set(ox + cube.ix + 0.5, oy + cube.iy + 0.5, oz + cube.iz + 0.5);
+
+        const baseColor = getCubeColor(cube, idx, cubes.length);
+
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: baseColor,
+          transparent: true,
+          opacity: 0.58,
+          roughness: 0.2,
+          metalness: 0.05,
+          depthWrite: false
+        });
+        const mesh = new THREE.Mesh(unitBoxGeo, mat);
+
+        const edgeMat = new THREE.LineBasicMaterial({
+          color: baseColor,
+          transparent: true,
+          opacity: 0.95
+        });
+        const edges = new THREE.LineSegments(unitEdgeGeo, edgeMat);
+
+        group.add(mesh);
+        group.add(edges);
+        cuboidGroup.add(group);
+
+        crossedCubeMeshes.push({
+          group,
+          mesh,
+          edges,
+          cube,
+          baseColor
+        });
+      });
+
+      // 4. Space Diagonal (Dashed Full Path + Active Crimson Tube + Moving Glowing Sphere)
+      diagStart.set(ox, oy, oz);
+      diagEnd.set(ox + a, oy + c, oz + b);
+      diagDir.subVectors(diagEnd, diagStart);
+      diagLength = diagDir.length();
+      const diagUnitDir = diagDir.clone().normalize();
+
+      // Dashed guide line
+      const dashGeo = new THREE.BufferGeometry().setFromPoints([diagStart, diagEnd]);
+      const dashMat = new THREE.LineDashedMaterial({
+        color: 0xef4444,
+        dashSize: 0.18,
+        gapSize: 0.12,
+        transparent: true,
+        opacity: 0.55
+      });
+      const dashLine = new THREE.Line(dashGeo, dashMat);
+      dashLine.computeLineDistances();
+      cuboidGroup.add(dashLine);
+
+      // Active traversed tube (unit height cylinder oriented along diagonal)
+      const tubeGeo = new THREE.CylinderGeometry(0.045, 0.045, 1, 16);
+      const tubeMat = new THREE.MeshStandardMaterial({
+        color: 0xdc2626,
+        emissive: 0x991b1b,
+        emissiveIntensity: 0.35,
+        roughness: 0.3
+      });
+      activeTubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
+      activeTubeMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diagUnitDir);
+      cuboidGroup.add(activeTubeMesh);
+
+      // Moving glowing sphere at current t
+      const dotGeo = new THREE.SphereGeometry(0.11, 20, 20);
+      const dotMat = new THREE.MeshStandardMaterial({
+        color: 0xfef08a,
+        emissive: 0xef4444,
+        emissiveIntensity: 0.9,
+        roughness: 0.2
+      });
+      movingDotMesh = new THREE.Mesh(dotGeo, dotMat);
+      movingDotMesh.renderOrder = 15;
+      cuboidGroup.add(movingDotMesh);
+
+      // 5. Crossing Event Markers (Face / Edge / Vertex)
+      const markerGeo = new THREE.SphereGeometry(0.085, 16, 16);
+      events.forEach(ev => {
+        let color = 0x3b82f6; // Face: Blue
+        let scale = 1.0;
+        if (ev.type === 'edge') {
+          color = 0xf59e0b; // Edge: Amber
+          scale = 1.25;
+        } else if (ev.type === 'vertex') {
+          color = 0xe11d48; // Vertex: Rose/Red
+          scale = 1.45;
+        }
+
+        const mat = new THREE.MeshStandardMaterial({
+          color,
+          emissive: color,
+          emissiveIntensity: 0.4,
+          roughness: 0.25
+        });
+        const m = new THREE.Mesh(markerGeo, mat);
+        m.position.lerpVectors(diagStart, diagEnd, ev.t);
+        m.scale.setScalar(scale);
+        m.renderOrder = 12;
+        cuboidGroup.add(m);
+        markerMeshes.push({ mesh: m, t: ev.t, baseScale: scale });
+      });
+
+      updateProgressVisuals();
+    }
+
+    function getCubeColor(cube, idx, total) {
+      if (state.colorByLayer) {
+        return LAYER_COLORS[cube.iy % LAYER_COLORS.length];
+      } else {
+        // Smooth cool teal-blue to indigo progression
+        const ratio = total > 1 ? idx / (total - 1) : 0;
+        const c = new THREE.Color().setHSL(0.54 + ratio * 0.16, 0.78, 0.52);
+        return c.getHex();
+      }
+    }
+
+    function updateCubeColors() {
+      const total = crossedCubeMeshes.length;
+      crossedCubeMeshes.forEach((item, idx) => {
+        const col = getCubeColor(item.cube, idx, total);
+        item.baseColor = col;
+        item.mesh.material.color.setHex(col);
+        item.edges.material.color.setHex(col);
+      });
+    }
+
+    // =========================================================================
+    // 4. UPDATE VISUALS FOR CURRENT PROGRESS t
+    // =========================================================================
+    function updateProgressVisuals() {
+      const t = state.t;
+      const { cubes, events } = state.data;
+
+      // Update active diagonal tube
+      if (activeTubeMesh) {
+        if (t <= 0.0005) {
+          activeTubeMesh.visible = false;
+        } else {
+          activeTubeMesh.visible = true;
+          const len = diagLength * t;
+          activeTubeMesh.scale.set(1, len, 1);
+          activeTubeMesh.position.lerpVectors(diagStart, diagEnd, t * 0.5);
+        }
+      }
+
+      // Update moving dot
+      if (movingDotMesh) {
+        movingDotMesh.position.lerpVectors(diagStart, diagEnd, t);
+      }
+
+      // Determine active cube index
+      let activeIdx = -1;
+      if (t > 0) {
+        activeIdx = cubes.findIndex(c => t >= c.tStart && t <= c.tEnd + 1e-9);
+        if (activeIdx === -1) activeIdx = cubes.length - 1;
+      }
+
+      // Update crossed cubes visibility, scale, and active highlight
+      crossedCubeMeshes.forEach((item, idx) => {
+        const { group, mesh, edges, cube, baseColor } = item;
+        if (t <= cube.tStart && t < 1) {
+          group.visible = false;
+        } else {
+          group.visible = true;
+          const isCurrent = idx === activeIdx && t > 0 && t < 1;
+
+          // Smooth pop-in scale when just entered
+          const enterProgress = Math.min(1, (t - cube.tStart) / Math.max(0.02, (cube.tEnd - cube.tStart) * 0.35));
+          const s = 0.7 + 0.3 * enterProgress;
+          group.scale.setScalar(isCurrent ? s * 1.03 : s);
+
+          if (isCurrent) {
+            mesh.material.opacity = 0.78;
+            mesh.material.emissive.setHex(baseColor);
+            mesh.material.emissiveIntensity = 0.28;
+            edges.material.color.setHex(0x0f172a);
+          } else {
+            mesh.material.opacity = 0.48;
+            mesh.material.emissive.setHex(0x000000);
+            mesh.material.emissiveIntensity = 0;
+            edges.material.color.setHex(baseColor);
+          }
+        }
+      });
+
+      // Update crossing event markers
+      markerMeshes.forEach(item => {
+        item.mesh.visible = state.showMarkers && t >= item.t - 1e-6;
+      });
+
+      // Update Playback UI text
+      const statusCube = document.getElementById('status-cube');
+      const statusLayer = document.getElementById('status-layer');
+      const statusEvent = document.getElementById('status-event');
+
+      if (t <= 0) {
+        statusCube.textContent = `第 0 / ${cubes.length} 个正方体`;
+        statusLayer.textContent = `起点 (0, 0, 0)`;
+        statusEvent.textContent = '点击播放或拖动进度条';
+        statusEvent.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+      } else {
+        const curCube = cubes[Math.max(0, activeIdx)];
+        statusCube.textContent = `第 ${curCube.index + 1} / ${cubes.length} 个正方体`;
+        statusLayer.textContent = `第 ${curCube.iy + 1} 层 (高 y=${curCube.iy + 1})`;
+
+        // Check if near a crossing event
+        let nearEvent = null;
+        for (const ev of events) {
+          if (Math.abs(t - ev.t) < 0.035) {
+            nearEvent = ev;
+            break;
+          }
+        }
+
+        if (t >= 0.999) {
+          statusEvent.textContent = `到达终点 · 共穿过 ${cubes.length} 个`;
+          statusEvent.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (nearEvent) {
+          if (nearEvent.type === 'face') {
+            statusEvent.textContent = '经过：穿面 (进入新格子)';
+            statusEvent.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800';
+          } else if (nearEvent.type === 'edge') {
+            statusEvent.textContent = '⚡ 穿棱！(同时穿2个面)';
+            statusEvent.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+          } else {
+            statusEvent.textContent = '✨ 穿顶点！(同时穿3个面)';
+            statusEvent.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800';
+          }
+        } else {
+          statusEvent.textContent = `当前坐标格 (${curCube.ix + 1}, ${curCube.iz + 1}, 第${curCube.iy + 1}层)`;
+          statusEvent.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+        }
+      }
+
+      // Sync slider & percentage
+      document.getElementById('progress-slider').value = Math.round(t * 1000);
+      document.getElementById('progress-pct').textContent = `${Math.round(t * 100)}%`;
+
+      // Sync 2D Top-Down Mini-Map
+      drawTopDownMiniMap();
+    }
+
+    // =========================================================================
+    // 5. 2D TOP-DOWN PROJECTION MINI-MAP (Canvas)
+    // =========================================================================
+    const topCanvas = document.getElementById('topdown-canvas');
+    const topCtx = topCanvas.getContext('2d');
+
+    function drawTopDownMiniMap() {
+      const { a, b, cubes } = state.data;
+      const t = state.t;
+
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = 260;
+      const cssH = 170;
+      if (topCanvas.width !== cssW * dpr || topCanvas.height !== cssH * dpr) {
+        topCanvas.width = cssW * dpr;
+        topCanvas.height = cssH * dpr;
+      }
+      topCtx.save();
+      topCtx.scale(dpr, dpr);
+      topCtx.clearRect(0, 0, cssW, cssH);
+
+      const pad = 22;
+      const availW = cssW - pad * 2;
+      const availH = cssH - pad * 2;
+      const cellSize = Math.min(availW / a, availH / b);
+      const gridW = cellSize * a;
+      const gridH = cellSize * b;
+      const startX = (cssW - gridW) / 2;
+      const startY = (cssH - gridH) / 2;
+
+      // Determine how many layers are crossed in each 2D cell up to current t
+      const cellCounts = new Map();
+      cubes.forEach(cube => {
+        if (t > cube.tStart || t >= 1) {
+          const key = `${cube.ix},${cube.iz}`;
+          cellCounts.set(key, (cellCounts.get(key) || 0) + 1);
+        }
+      });
+
+      // Draw cells
+      for (let ix = 0; ix < a; ix++) {
+        for (let iz = 0; iz < b; iz++) {
+          const x = startX + ix * cellSize;
+          const y = startY + iz * cellSize;
+          const count = cellCounts.get(`${ix},${iz}`) || 0;
+
+          if (count > 0) {
+            // Highlight crossed 2D square; deeper color if multiple layers overlap!
+            topCtx.fillStyle = count > 1 ? 'rgba(244, 63, 94, 0.28)' : 'rgba(59, 130, 246, 0.22)';
+            topCtx.fillRect(x, y, cellSize, cellSize);
+
+            // If multiple layers overlap in this 2D square, show badge like "×2"
+            if (count > 1) {
+              topCtx.fillStyle = '#be123c';
+              topCtx.font = `bold ${Math.max(10, Math.min(13, cellSize * 0.35))}px Inter, sans-serif`;
+              topCtx.textAlign = 'center';
+              topCtx.textBaseline = 'middle';
+              topCtx.fillText(`×${count}`, x + cellSize / 2, y + cellSize / 2);
+            }
+          } else {
+            topCtx.fillStyle = '#f8fafc';
+            topCtx.fillRect(x, y, cellSize, cellSize);
+          }
+
+          topCtx.strokeStyle = '#cbd5e1';
+          topCtx.lineWidth = 1;
+          topCtx.strokeRect(x, y, cellSize, cellSize);
+        }
+      }
+
+      // Outer border
+      topCtx.strokeStyle = '#334155';
+      topCtx.lineWidth = 1.8;
+      topCtx.strokeRect(startX, startY, gridW, gridH);
+
+      // Axis labels
+      topCtx.fillStyle = '#64748b';
+      topCtx.font = '11px Inter, "Noto Sans SC", sans-serif';
+      topCtx.textAlign = 'center';
+      topCtx.fillText(`长 a = ${a}`, startX + gridW / 2, startY + gridH + 14);
+
+      topCtx.save();
+      topCtx.translate(startX - 11, startY + gridH / 2);
+      topCtx.rotate(-Math.PI / 2);
+      topCtx.fillText(`宽 b = ${b}`, 0, 0);
+      topCtx.restore();
+
+      // Projected dashed full diagonal
+      topCtx.beginPath();
+      topCtx.setLineDash([4, 3]);
+      topCtx.moveTo(startX, startY);
+      topCtx.lineTo(startX + gridW, startY + gridH);
+      topCtx.strokeStyle = 'rgba(239, 68, 68, 0.45)';
+      topCtx.lineWidth = 1.5;
+      topCtx.stroke();
+      topCtx.setLineDash([]);
+
+      // Projected active diagonal
+      const curX = startX + gridW * t;
+      const curY = startY + gridH * t;
+      topCtx.beginPath();
+      topCtx.moveTo(startX, startY);
+      topCtx.lineTo(curX, curY);
+      topCtx.strokeStyle = '#dc2626';
+      topCtx.lineWidth = 2.4;
+      topCtx.stroke();
+
+      // Moving red dot
+      topCtx.beginPath();
+      topCtx.arc(curX, curY, 4.5, 0, Math.PI * 2);
+      topCtx.fillStyle = '#ef4444';
+      topCtx.fill();
+      topCtx.strokeStyle = '#ffffff';
+      topCtx.lineWidth = 1.5;
+      topCtx.stroke();
+
+      topCtx.restore();
+    }
+
+    // =========================================================================
+    // 6. UPDATE FORMULA & INSIGHT PANEL
+    // =========================================================================
+    function updateFormulaPanel() {
+      const { a, b, c, totalN, topN, gcds, counts } = state.data;
+
+      document.getElementById('top-dim-label').textContent = `${a} × ${b}`;
+      document.getElementById('metric-top').textContent = topN;
+      document.getElementById('metric-3d').textContent = totalN;
+
+      const badge = document.getElementById('comparison-badge');
+      if (totalN === topN && c === 1) {
+        badge.className = 'mt-2 p-2.5 rounded-xl text-xs font-medium leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-800';
+        badge.innerHTML = '✅ <strong>高 = 1，单层一一对应</strong>：俯视图的每个格子下面只有 1 个正方体，所以只看俯视图就行！';
+      } else if (totalN === topN && c > 1) {
+        badge.className = 'mt-2 p-2.5 rounded-xl text-xs font-medium leading-relaxed border bg-amber-50 border-amber-200 text-amber-800';
+        badge.innerHTML = '⚠️ <strong>巧合相等！</strong>高 &gt; 1 时本会发生换层，但因为对角线恰好同时<strong>穿棱/穿顶点</strong>，抵消了换层带来的增量。';
+      } else {
+        const diff = totalN - topN;
+        badge.className = 'mt-2 p-2.5 rounded-xl text-xs font-medium leading-relaxed border bg-rose-50 border-rose-200 text-rose-800';
+        badge.innerHTML = `🚨 <strong>注意！高 &gt; 1 发生换层</strong>：俯视图里标有 <strong>×2/×3</strong> 的格子上下摞了多个被穿过的正方体，光看俯视图会漏算 <strong>${diff}</strong> 个！`;
+      }
+
+      document.getElementById('formula-substituted').innerHTML =
+        `N = ${a} + ${b} + ${c} - ${gcds.gab} - ${gcds.gbc} - ${gcds.gca} + ${gcds.gabc} = <span class="text-blue-700 text-sm">${totalN}</span>`;
+
+      document.getElementById('count-face').textContent = counts.face;
+      document.getElementById('count-edge').textContent = counts.edge;
+      document.getElementById('count-vertex').textContent = counts.vertex;
+    }
+
+    // =========================================================================
+    // 7. SMOOTH CAMERA TRANSITIONS
+    // =========================================================================
+    const camAnim = {
+      active: false,
+      startPos: new THREE.Vector3(),
+      endPos: new THREE.Vector3(),
+      startTarget: new THREE.Vector3(),
+      endTarget: new THREE.Vector3(),
+      startFov: 45,
+      endFov: 45,
+      progress: 0,
+      duration: 0.65
+    };
+
+    function animateCameraTo(viewType) {
+      const { a, b, c } = state;
+      const maxDim = Math.max(a, b, c);
+      camAnim.startPos.copy(camera.position);
+      camAnim.startTarget.copy(controls.target);
+      camAnim.startFov = camera.fov;
+      camAnim.endTarget.set(0, 0, 0);
+      camAnim.progress = 0;
+      camAnim.active = true;
+
+      if (viewType === '3d') {
+        camAnim.endFov = 45;
+        const dist = maxDim * 1.9 + 2.2;
+        camAnim.endPos.set(dist * 0.85, dist * 0.72, dist * 0.95);
+      } else if (viewType === 'top') {
+        // Narrow FOV + high Y position gives a crisp orthographic-like top-down projection
+        camAnim.endFov = 18;
+        const dist = Math.max(a, b) * 3.8 + 4;
+        camAnim.endPos.set(0, dist, 0.001); // tiny Z offset to keep +Z pointing down cleanly
+      } else if (viewType === 'front') {
+        camAnim.endFov = 32;
+        const dist = Math.max(a, c) * 2.4 + 3;
+        camAnim.endPos.set(0, 0, dist);
+      } else if (viewType === 'side') {
+        camAnim.endFov = 32;
+        const dist = Math.max(b, c) * 2.4 + 3;
+        camAnim.endPos.set(dist, 0, 0);
+      }
+
+      // Highlight active view button
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.className = 'view-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
+      });
+      const activeBtn = document.getElementById(`view-${viewType}`);
+      if (activeBtn) {
+        activeBtn.className = 'view-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-white hover:bg-slate-700 transition';
+      }
+    }
+
+    // Cancel camera animation if user manually interacts
+    controls.addEventListener('start', () => {
+      camAnim.active = false;
+    });
+
+    // =========================================================================
+    // 8. UI EVENT BINDINGS
+    // =========================================================================
+    function applyDimensions(a, b, c, resetCam = false) {
+      state.a = a;
+      state.b = b;
+      state.c = c;
+      document.getElementById('slider-a').value = a;
+      document.getElementById('slider-b').value = b;
+      document.getElementById('slider-c').value = c;
+      document.getElementById('val-a').textContent = a;
+      document.getElementById('val-b').textContent = b;
+      document.getElementById('val-c').textContent = c;
+
+      state.data = computeDiagonalData(a, b, c);
+      rebuildScene();
+      updateFormulaPanel();
+
+      if (resetCam) {
+        animateCameraTo('3d');
+      }
+    }
+
+    // Presets
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const a = parseInt(btn.dataset.a, 10);
+        const b = parseInt(btn.dataset.b, 10);
+        const c = parseInt(btn.dataset.c, 10);
+
+        // Update preset styling
+        document.querySelectorAll('.preset-btn').forEach(bEl => {
+          bEl.classList.remove('border-blue-200', 'bg-blue-50/80', 'text-blue-800');
+          bEl.classList.add('border-slate-200', 'bg-white/70', 'text-slate-700');
+        });
+        btn.classList.remove('border-slate-200', 'bg-white/70', 'text-slate-700');
+        btn.classList.add('border-blue-200', 'bg-blue-50/80', 'text-blue-800');
+
+        state.t = 0;
+        setPlaying(true);
+        applyDimensions(a, b, c, true);
+      });
+    });
+
+    // Sliders
+    ['a', 'b', 'c'].forEach(dim => {
+      document.getElementById(`slider-${dim}`).addEventListener('input', e => {
+        const val = parseInt(e.target.value, 10);
+        state[dim] = val;
+        applyDimensions(state.a, state.b, state.c, false);
+      });
+    });
+
+    // Camera views
+    document.getElementById('view-3d').addEventListener('click', () => animateCameraTo('3d'));
+    document.getElementById('view-top').addEventListener('click', () => animateCameraTo('top'));
+    document.getElementById('view-front').addEventListener('click', () => animateCameraTo('front'));
+    document.getElementById('view-side').addEventListener('click', () => animateCameraTo('side'));
+
+    // Toggles
+    document.getElementById('toggle-grid').addEventListener('change', e => {
+      state.showUncrossedGrid = e.target.checked;
+      if (uncrossedGridObj) uncrossedGridObj.visible = state.showUncrossedGrid;
+    });
+
+    document.getElementById('toggle-layer-color').addEventListener('change', e => {
+      state.colorByLayer = e.target.checked;
+      updateCubeColors();
+      updateProgressVisuals();
+    });
+
+    document.getElementById('toggle-markers').addEventListener('change', e => {
+      state.showMarkers = e.target.checked;
+      updateProgressVisuals();
+    });
+
+    // Playback Controls
+    function setPlaying(playing) {
+      state.isPlaying = playing;
+      document.getElementById('icon-play').classList.toggle('hidden', playing);
+      document.getElementById('icon-pause').classList.toggle('hidden', !playing);
+    }
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      if (!state.isPlaying && state.t >= 0.999) {
+        state.t = 0;
+      }
+      setPlaying(!state.isPlaying);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      setPlaying(false);
+      state.t = 0;
+      updateProgressVisuals();
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      setPlaying(false);
+      const { cubes } = state.data;
+      // Jump to midpoint of previous cube
+      let targetT = 0;
+      for (let i = cubes.length - 1; i >= 0; i--) {
+        const mid = (cubes[i].tStart + cubes[i].tEnd) / 2;
+        if (mid < state.t - 0.005) {
+          targetT = mid;
+          break;
+        }
+      }
+      state.t = targetT;
+      updateProgressVisuals();
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      setPlaying(false);
+      const { cubes } = state.data;
+      // Jump to midpoint of next cube
+      let targetT = 1;
+      for (let i = 0; i < cubes.length; i++) {
+        const mid = (cubes[i].tStart + cubes[i].tEnd) / 2;
+        if (mid > state.t + 0.005) {
+          targetT = mid;
+          break;
+        }
+      }
+      state.t = targetT;
+      updateProgressVisuals();
+    });
+
+    document.getElementById('progress-slider').addEventListener('input', e => {
+      setPlaying(false);
+      state.t = parseInt(e.target.value, 10) / 1000;
+      updateProgressVisuals();
+    });
+
+    const SPEEDS = [0.5, 1, 2];
+    document.getElementById('btn-speed').addEventListener('click', e => {
+      const nextIdx = (SPEEDS.indexOf(state.speed) + 1) % SPEEDS.length;
+      state.speed = SPEEDS[nextIdx];
+      e.target.textContent = `${state.speed}x`;
+    });
+
+    // Mobile drawer toggles
+    const leftPanel = document.getElementById('left-panel');
+    const rightPanel = document.getElementById('right-panel');
+    document.getElementById('toggle-left-btn').addEventListener('click', () => {
+      leftPanel.classList.toggle('-translate-x-[120%]');
+      rightPanel.classList.add('translate-x-[120%]');
+    });
+    document.getElementById('toggle-right-btn').addEventListener('click', () => {
+      rightPanel.classList.toggle('translate-x-[120%]');
+      leftPanel.classList.add('-translate-x-[120%]');
+    });
+
+    // Resize Handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // 9. ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      // Progress animation
+      if (state.isPlaying) {
+        state.t += dt * 0.22 * state.speed;
+        if (state.t >= 1) {
+          state.t = 1;
+          setPlaying(false);
+        }
+        updateProgressVisuals();
+      }
+
+      // Smooth camera preset animation
+      if (camAnim.active) {
+        camAnim.progress = Math.min(1, camAnim.progress + dt / camAnim.duration);
+        const ease = 1 - Math.pow(1 - camAnim.progress, 3); // cubic ease-out
+        camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+        camera.fov = THREE.MathUtils.lerp(camAnim.startFov, camAnim.endFov, ease);
+        camera.updateProjectionMatrix();
+
+        if (camAnim.progress >= 1) {
+          camAnim.active = false;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // Initialize default 3×2×1 scene and start loop
+    applyDimensions(3, 2, 1, true);
+    animate();
+  </script>
+</body>
+</html>

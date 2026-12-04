@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>长方体体对角线穿格 · 3D 交互实验室</title>
+  <link rel="stylesheet" href="css/style.css?v=20261204" />
+  <link rel="stylesheet" href="css/lab.css?v=20261204" />
+  <link rel="stylesheet" href="css/quiz.css?v=20261204" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D WebGL 画布 -->
+  <div id="canvas-container"></div>
+
+  <!-- 顶部导航栏 -->
+  <header class="top-header">
+    <div class="header-group">
+      <a href="../../index.html" class="glass-panel back-home-link" title="返回趣味数学游戏集主页">← 主页</a>
+      <button id="toggle-left-btn" type="button" class="glass-panel icon-pill-btn mobile-only-btn lab-only-ui" title="展开/收起控制面板">⚙ 设置</button>
+      <div class="glass-panel title-pill">
+        <span class="title-dot"></span>
+        <h1>长方体体对角线穿格探秘</h1>
+      </div>
+    </div>
+
+    <div class="header-group">
+      <div class="glass-panel mode-switcher" role="tablist" aria-label="学习模式切换">
+        <button id="mode-study-btn" type="button" class="mode-btn active">📖 题目与思考</button>
+        <button id="mode-lab-btn" type="button" class="mode-btn">🧊 3D 动手实验</button>
+      </div>
+      <div class="glass-panel hint-pill lab-only-ui">
+        <span>🖱️ 左键旋转</span><span>·</span><span>滚轮缩放</span><span>·</span><span>右键平移</span>
+      </div>
+      <button id="btn-mute" type="button" class="glass-panel icon-pill-btn" title="开启或关闭音效">🔊 音效</button>
+      <button id="toggle-right-btn" type="button" class="glass-panel icon-pill-btn mobile-only-btn lab-only-ui" title="展开/收起分析面板">📊 俯视图</button>
+    </div>
+  </header>
+
+  <!-- 题目、思考测验与分步详解浮层 -->
+  <main id="study-overlay" class="study-overlay custom-scroll">
+    <div class="study-container">
+      <!-- 原题卡片 -->
+      <section class="problem-card" aria-label="原题重现">
+        <div class="problem-card-top">
+          <span id="problem-badge" class="problem-badge">经典奥数</span>
+          <span id="quiz-score-badge" class="score-badge">思维闯关：0 / 5</span>
+        </div>
+        <h2 id="problem-title" class="problem-title">长方体体对角线穿格问题</h2>
+        <p id="problem-statement" class="problem-statement"></p>
+        <div class="problem-hint-row">
+          <p id="problem-hint" class="problem-hint"></p>
+          <button id="btn-start-lab-from-problem" type="button" class="btn-study-primary">🧊 进入 3D 实验室动手数</button>
+        </div>
+      </section>
+
+      <!-- 学习模式子标签 -->
+      <nav class="study-tabs" aria-label="学习内容标签">
+        <button type="button" class="study-tab-btn active" data-tab="quiz">🧠 考一考（思维闯关）</button>
+        <button type="button" class="study-tab-btn" data-tab="solution">💡 分步详解（防剧透）</button>
+        <button type="button" class="study-tab-btn" data-tab="challenge">🎲 随机尺寸挑战</button>
+      </nav>
+
+      <!-- 考一考面板 -->
+      <section id="pane-quiz" class="study-tab-pane">
+        <div id="quiz-list" class="quiz-list"></div>
+      </section>
+
+      <!-- 分步详解面板 -->
+      <section id="pane-solution" class="study-tab-pane hidden">
+        <div id="solution-steps-list" class="solution-steps-list"></div>
+      </section>
+
+      <!-- 随机挑战面板 -->
+      <section id="pane-challenge" class="study-tab-pane hidden">
+        <div id="random-challenge-box"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 3D 实验室：左侧控制面板 -->
+  <aside id="left-panel" class="glass-panel side-panel left-panel custom-scroll lab-only-ui">
+    <section>
+      <h2 class="panel-sec-title">经典案例预设</h2>
+      <div class="preset-list">
+        <button type="button" data-a="3" data-b="2" data-c="1" class="preset-btn active">
+          <span>1. 本题周期 3×2×1</span>
+          <span class="preset-tag tag-blue">高=1</span>
+        </button>
+        <button type="button" data-a="3" data-b="2" data-c="4" class="preset-btn">
+          <span>2. 避坑反例 3×2×4</span>
+          <span class="preset-tag tag-rose">发生换层</span>
+        </button>
+        <button type="button" data-a="3" data-b="2" data-c="2" class="preset-btn">
+          <span>3. 穿棱演示 3×2×2</span>
+          <span class="preset-tag tag-amber">中点穿棱</span>
+        </button>
+        <button type="button" data-a="6" data-b="4" data-c="2" class="preset-btn">
+          <span>4. 多周期穿顶点 6×4×2</span>
+          <span class="preset-tag tag-purple">2个周期</span>
+        </button>
+      </div>
+    </section>
+
+    <hr class="panel-divider" />
+
+    <section class="dim-group">
+      <h2 class="panel-sec-title">自定义尺寸 (1×1×1 小正方体)</h2>
+      <div>
+        <div class="dim-row-head">
+          <span>长 <span class="dim-a">a</span> (X轴)</span>
+          <span id="val-a" class="dim-val">3</span>
+        </div>
+        <input id="slider-a" type="range" min="1" max="8" value="3" />
+      </div>
+      <div>
+        <div class="dim-row-head">
+          <span>宽 <span class="dim-b">b</span> (Z轴)</span>
+          <span id="val-b" class="dim-val">2</span>
+        </div>
+        <input id="slider-b" type="range" min="1" max="8" value="2" />
+      </div>
+      <div>
+        <div class="dim-row-head">
+          <span>高 <span class="dim-c">c</span> (Y轴·层数)</span>
+          <span id="val-c" class="dim-val">1</span>
+        </div>
+        <input id="slider-c" type="range" min="1" max="8" value="1" />
+      </div>
+    </section>
+
+    <hr class="panel-divider" />
+
+    <section>
+      <h2 class="panel-sec-title">视角切换</h2>
+      <div class="view-grid">
+        <button id="view-3d" type="button" class="view-btn active">3D 透视</button>
+        <button id="view-top" type="button" class="view-btn">俯视图 (从上往下)</button>
+        <button id="view-front" type="button" class="view-btn">正视图 (长×高)</button>
+        <button id="view-side" type="button" class="view-btn">侧视图 (宽×高)</button>
+      </div>
+    </section>
+
+    <hr class="panel-divider" />
+
+    <section class="toggle-list">
+      <h2 class="panel-sec-title">显示选项</h2>
+      <label class="toggle-item">
+        <span>显示未穿过格子线框</span>
+        <input id="toggle-grid" type="checkbox" checked />
+      </label>
+      <label class="toggle-item">
+        <span>按楼层(高度)区分颜色</span>
+        <input id="toggle-layer-color" type="checkbox" checked />
+      </label>
+      <label class="toggle-item">
+        <span>显示穿面/穿棱/穿顶点标记</span>
+        <input id="toggle-markers" type="checkbox" checked />
+      </label>
+      <div class="legend-box">
+        <span><i class="legend-dot dot-blue"></i>穿面(1面)</span>
+        <span><i class="legend-dot dot-amber"></i>穿棱(2面)</span>
+        <span><i class="legend-dot dot-rose"></i>穿顶点(3面)</span>
+      </div>
+    </section>
+  </aside>
+
+  <!-- 3D 实验室：右侧俯视图与公式面板 -->
+  <aside id="right-panel" class="glass-panel side-panel right-panel custom-scroll lab-only-ui">
+    <section>
+      <div class="topdown-head">
+        <h2 class="panel-sec-title" style="margin:0;">2D 俯视图实时投影 (长 a × 宽 b)</h2>
+        <span id="top-dim-label" class="dim-badge">3 × 2</span>
+      </div>
+      <div class="topdown-canvas-wrap">
+        <canvas id="topdown-canvas" width="260" height="170"></canvas>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">俯视图格子数</div>
+          <div id="metric-top" class="metric-num">4</div>
+        </div>
+        <div class="metric-card highlight">
+          <div class="metric-label">3D 实际穿过</div>
+          <div id="metric-3d" class="metric-num">4</div>
+        </div>
+      </div>
+      <div id="comparison-badge" class="insight-badge insight-emerald"></div>
+    </section>
+
+    <hr class="panel-divider" />
+
+    <section style="display:flex;flex-direction:column;gap:8px;">
+      <h2 class="panel-sec-title" style="margin:0;">容斥原理公式实时拆解</h2>
+      <div class="formula-card">
+        <div class="formula-template">N = a + b + c - gcd(a,b) - gcd(b,c) - gcd(c,a) + gcd(a,b,c)</div>
+        <div id="formula-substituted" class="formula-sub"></div>
+      </div>
+      <div class="event-counts-grid">
+        <div class="event-box event-face">
+          <div class="event-name">内部穿面</div>
+          <div id="count-face" class="event-val">3</div>
+        </div>
+        <div class="event-box event-edge">
+          <div class="event-name">内部穿棱</div>
+          <div id="count-edge" class="event-val">0</div>
+        </div>
+        <div class="event-box event-vertex">
+          <div class="event-name">内部穿顶点</div>
+          <div id="count-vertex" class="event-val">0</div>
+        </div>
+      </div>
+      <p class="formula-tip">💡 起点进入第 1 个正方体；之后每发生 1 次内部穿越事件（无论穿面、穿棱还是穿顶点），都只进入 <strong>1 个</strong> 新的正方体。</p>
+    </section>
+  </aside>
+
+  <!-- 3D 实验室：底部播放控制条 -->
+  <footer class="playback-footer lab-only-ui">
+    <div class="glass-panel playback-bar">
+      <div class="playback-top">
+        <div class="playback-status-left">
+          <span id="status-cube" class="status-cube-text">第 4 / 4 个正方体</span>
+          <span id="status-layer" class="status-layer-pill">第 1 层</span>
+        </div>
+        <div id="status-event" class="status-badge badge-neutral">准备就绪</div>
+      </div>
+      <div class="playback-controls">
+        <button id="btn-play" type="button" class="ctrl-btn primary" title="播放 / 暂停">
+          <svg id="icon-play" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" class="hidden" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button id="btn-prev" type="button" class="ctrl-btn" title="上一个正方体">◀</button>
+        <button id="btn-next" type="button" class="ctrl-btn" title="下一个正方体">▶</button>
+        <button id="btn-reset" type="button" class="ctrl-btn" title="重置到起点">↺</button>
+        <div class="progress-wrap">
+          <input id="progress-slider" type="range" min="0" max="1000" value="1000" />
+          <span id="progress-pct" class="progress-pct">100%</span>
+        </div>
+        <button id="btn-speed" type="button" class="ctrl-btn speed-btn" title="切换播放速度">1x</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast 提示 -->
+  <div id="toast-box" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initApp } from './js/ui.js?v=20261204';
+    initApp();
+  </script>
+</body>
+</html>
