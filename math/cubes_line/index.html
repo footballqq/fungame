@@ -51,7 +51,7 @@
       <section class="problem-card" aria-label="原题重现">
         <div class="problem-card-top">
           <span id="problem-badge" class="problem-badge">经典奥数</span>
-          <span id="quiz-score-badge" class="score-badge">思维闯关：0 / 5</span>
+          <span id="quiz-score-badge" class="score-badge">思维闯关：0 / 7</span>
         </div>
         <h2 id="problem-title" class="problem-title">长方体体对角线穿格问题</h2>
         <p id="problem-statement" class="problem-statement"></p>
@@ -65,6 +65,7 @@
       <nav class="study-tabs" aria-label="学习内容标签">
         <button type="button" class="study-tab-btn active" data-tab="quiz">🧠 考一考（思维闯关）</button>
         <button type="button" class="study-tab-btn" data-tab="solution">💡 分步详解（防剧透）</button>
+        <button type="button" class="study-tab-btn" data-tab="deep">🔬 深度原理（时间轴与gcd）</button>
         <button type="button" class="study-tab-btn" data-tab="challenge">🎲 随机尺寸挑战</button>
       </nav>
 
@@ -76,6 +77,11 @@
       <!-- 分步详解面板 -->
       <section id="pane-solution" class="study-tab-pane hidden">
         <div id="solution-steps-list" class="solution-steps-list"></div>
+      </section>
+
+      <!-- 深度原理面板 -->
+      <section id="pane-deep" class="study-tab-pane hidden">
+        <div id="deep-principles-box" class="deep-principles-list"></div>
       </section>
 
       <!-- 随机挑战面板 -->
@@ -105,6 +111,10 @@
         <button type="button" data-a="6" data-b="4" data-c="2" class="preset-btn">
           <span>4. 多周期穿顶点 6×4×2</span>
           <span class="preset-tag tag-purple">2个周期</span>
+        </button>
+        <button type="button" data-a="6" data-b="4" data-c="3" class="preset-btn">
+          <span>5. 穿棱大赏 6×4×3</span>
+          <span class="preset-tag tag-amber">3次穿棱</span>
         </button>
       </div>
     </section>

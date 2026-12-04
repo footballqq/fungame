@@ -93,6 +93,34 @@ THINKING_QUESTIONS[4].answer = q5Data.totalN; // 16
 THINKING_QUESTIONS[4].explanation =
   `方法一（容斥公式）：N = 12 + 8 + 6 - gcd(12,8) - gcd(8,6) - gcd(6,12) + gcd(12,8,6) = 26 - 4 - 2 - 6 + 2 = ${q5Data.totalN}。方法二（周期缩放）：gcd(12,8,6) = ${gcd3(12, 8, 6)}，最小周期为 6 × 4 × 3（穿过 8 个），乘以 2 得 ${q5Data.totalN} 个！`;
 
+THINKING_QUESTIONS.push(
+  {
+    id: 'q6',
+    type: 'choice',
+    tag: '第 6 关 · 公式直觉',
+    prompt: '在 3 × 2 × 2 中，内部其实只穿过了 1 条棱（t = 1/2），但标准容斥公式却减了 gcd(3,2)+gcd(2,2)+gcd(2,3) = 4。为什么减的不是内部棱数 1？',
+    options: [
+      { id: 'A', text: '因为标准公式把终点顶点 t = 1 也算进了穿墙时刻集合，多算的终点最后通过 +gcd(a,b,c) 补回来了' },
+      { id: 'B', text: '因为 3 × 2 × 2 其实穿过了 4 条内部棱' },
+      { id: 'C', text: '因为公式在 3D 下只是近似估算' },
+      { id: 'D', text: '因为起点 (0,0,0) 也算作穿棱' }
+    ],
+    answer: 'A',
+    explanation: '太透彻了！标准集合 A、B、C 统计的是 t ∈ (0, 1] 内的所有“穿墙时刻”（含终点 t = 1）。内部棱的数量其实是 gcd - 1，多出来的那个 1 是终点；只算内部穿墙的公式展开后常数项 1 - 3 + 3 - 1 = 0 恰好完全抵消！',
+    demo: { a: 3, b: 2, c: 2, t: 0.5, view: '3d', label: '在 3D 中查看 3×2×2 唯一内部穿棱' }
+  },
+  {
+    id: 'q7',
+    type: 'number',
+    tag: '第 7 关 · 抄近道计数',
+    prompt: '用“拐弯走 + 抄近道”思路思考 6 × 4 × 3：不抄近道时基准要走 1 + 5 + 3 + 2 = 11 格。请问半路上它一共撞上了几条内部棱（即总共“省掉”了几格）？',
+    answer: 3,
+    placeholder: '请输入整数（省掉的格数）',
+    explanation: 'x 和 y 同时撞墙：gcd(6,4) - 1 = 1 次（t = 1/2）；x 和 z 同时撞墙：gcd(6,3) - 1 = 2 次（t = 1/3, 2/3）；y 和 z 互质撞不到一起（0 次）。总共省掉 1 + 2 = 3 格，最终穿过 11 - 3 = 8 个正方体！',
+    demo: { a: 6, b: 4, c: 3, t: 1, view: '3d', label: '在 3D 中查看 6×4×3 的 3 次黄色穿棱' }
+  }
+);
+
 /**
  * 4 步防剧透分步详解
  */
@@ -161,3 +189,17 @@ export function generateRandomChallenge() {
     gcds: data.gcds
   };
 }
+
+/**
+ * 6 × 4 × 3 案例的 8 步穿墙时刻表（支持在 3D 实验室中点击直达对应时刻 t）
+ */
+export const DEEP_TIMELINE_643 = [
+  { step: 1, tLabel: '1/6', tVal: 1 / 6, coord: '(1, 0.67, 0.5)', event: '长 x = 1（穿面）', type: 'face', note: '进入第 2 格' },
+  { step: 2, tLabel: '1/4', tVal: 1 / 4, coord: '(1.5, 1, 0.75)', event: '宽 b = 1（穿面）', type: 'face', note: '进入第 3 格' },
+  { step: 3, tLabel: '1/3', tVal: 1 / 3, coord: '(2, 1.33, 1)', event: '长 x = 2, 高 c = 1（穿棱）', type: 'edge', note: '省 1 格（进入第 4 格）' },
+  { step: 4, tLabel: '1/2', tVal: 1 / 2, coord: '(3, 2, 1.5)', event: '长 x = 3, 宽 b = 2（穿棱）', type: 'edge', note: '省 1 格（进入第 5 格）' },
+  { step: 5, tLabel: '2/3', tVal: 2 / 3, coord: '(4, 2.67, 2)', event: '长 x = 4, 高 c = 2（穿棱）', type: 'edge', note: '省 1 格（进入第 6 格）' },
+  { step: 6, tLabel: '3/4', tVal: 3 / 4, coord: '(4.5, 3, 2.25)', event: '宽 b = 3（穿面）', type: 'face', note: '进入第 7 格' },
+  { step: 7, tLabel: '5/6', tVal: 5 / 6, coord: '(5, 3.33, 2.5)', event: '长 x = 5（穿面）', type: 'face', note: '进入第 8 格' },
+  { step: 8, tLabel: '1', tVal: 1, coord: '(6, 4, 3)', event: '终点顶点', type: 'vertex', note: '离开第 8 格，结束' }
+];

@@ -45,7 +45,7 @@ def test_math_engine_via_node():
     """使用 Node.js 验证 math_engine.js 核心数学计算与穿面/穿棱/穿顶点逻辑"""
     js_script = """
     import { computeDiagonalData } from './math/cubes_line/js/math_engine.js';
-    import { THINKING_QUESTIONS } from './math/cubes_line/js/quiz_data.js';
+    import { THINKING_QUESTIONS, DEEP_TIMELINE_643 } from './math/cubes_line/js/quiz_data.js';
     import assert from 'node:assert/strict';
 
     const d300 = computeDiagonalData(300, 200, 100);
@@ -73,6 +73,13 @@ def test_math_engine_via_node():
     const d1286 = computeDiagonalData(12, 8, 6);
     assert.equal(d1286.totalN, 16);
     assert.equal(THINKING_QUESTIONS[4].answer, 16);
+
+    const d643 = computeDiagonalData(6, 4, 3);
+    assert.equal(d643.totalN, 8);
+    assert.deepEqual(d643.counts, { face: 4, edge: 3, vertex: 0 });
+    assert.equal(THINKING_QUESTIONS.length, 7);
+    assert.equal(THINKING_QUESTIONS[6].answer, 3);
+    assert.equal(DEEP_TIMELINE_643.length, 8);
     console.log('MATH_ENGINE_OK');
     """
     res = subprocess.run(

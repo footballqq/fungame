@@ -3,6 +3,7 @@ import {
   ORIGINAL_PROBLEM,
   THINKING_QUESTIONS,
   SOLUTION_STEPS,
+  DEEP_TIMELINE_643,
   generateRandomChallenge
 } from './quiz_data.js';
 import { soundEngine } from './audio.js';
@@ -183,6 +184,7 @@ export function initApp() {
 
     renderQuizList();
     renderSolutionSteps();
+    renderDeepPrinciples();
     renderRandomChallenge();
     updateScoreBadge();
   }
@@ -343,6 +345,100 @@ export function initApp() {
       card.appendChild(head);
       card.appendChild(content);
       containerEl.appendChild(card);
+    });
+  }
+
+  function renderDeepPrinciples() {
+    const box = document.getElementById('deep-principles-box');
+    if (!box) return;
+
+    const rowsHtml = DEEP_TIMELINE_643.map(
+      (r) => `
+      <tr class="tl-row tl-${r.type}" data-t="${r.tVal}">
+        <td>${r.step}</td>
+        <td><strong>${r.tLabel}</strong></td>
+        <td><code>${r.coord}</code></td>
+        <td><span class="tl-pill tl-pill-${r.type}">${r.event}</span></td>
+        <td>${r.note}</td>
+        <td><button type="button" class="btn-tl-jump" data-t="${r.tVal}">🎯 定位</button></td>
+      </tr>
+    `
+    ).join('');
+
+    box.innerHTML = `
+      <div class="deep-card">
+        <h3 class="deep-title">⏱️ 一、为什么公式减 gcd(a, b) 而不是 gcd(a, b) - 1？</h3>
+        <p>穿过一条内部棱，确实相当于<strong>“省了” 1 个正方体</strong>。很多人疑惑 <code>3 × 2 × 2</code> 内部只穿了 1 条棱，为什么公式里却减了 <code>gcd(3,2)+gcd(2,2)+gcd(2,3) = 4</code>？</p>
+        <p>秘密在于：标准公式把<strong>终点顶点 (t = 1)</strong> 也算进了“穿墙时刻”集合中！</p>
+        <div class="deep-grid-3">
+          <div class="deep-mini-box">
+            <strong>穿长墙集合 A (x=1,2,3)</strong>
+            <div>A = { 1/3, 2/3, <strong>1</strong> } → |A| = 3</div>
+          </div>
+          <div class="deep-mini-box">
+            <strong>穿宽墙集合 B (b=1,2)</strong>
+            <div>B = { <strong>1/2</strong>, <strong>1</strong> } → |B| = 2</div>
+          </div>
+          <div class="deep-mini-box">
+            <strong>穿高墙集合 C (c=1,2)</strong>
+            <div>C = { <strong>1/2</strong>, <strong>1</strong> } → |C| = 2</div>
+          </div>
+        </div>
+        <p style="margin-top:10px;">用容斥求并集 <strong>|A ∪ B ∪ C|</strong>：先全加得 7；再减两两重合（<code>A∩B={1}</code>、<code>A∩C={1}</code>、<code>B∩C={1/2, 1}</code>，共减 4）；此时终点 <code>t=1</code> 被加 3 次又减 3 次变成 0 次，最后 <code>+gcd(3,2,2) = +1</code> 补回终点，得 <strong>4 个去重时刻</strong> {1/3, 1/2, 2/3, 1}！</p>
+        <div class="formula-box" style="margin-top:8px;">
+          只算内部穿墙：N = 1 + (a-1) + (b-1) + (c-1) - (gcd(a,b)-1) - (gcd(b,c)-1) - (gcd(c,a)-1) + (gcd(a,b,c)-1)<br>
+          常数项 1 - 3 + 3 - 1 = 0 恰好全部抵消，化简后就是标准公式！
+        </div>
+        <div class="quiz-card-actions">
+          <button type="button" class="btn-demo-link" id="deep-demo-322">🧊 在 3D 中查看 3×2×2 的 t = 1/2 穿棱</button>
+        </div>
+      </div>
+
+      <div class="deep-card">
+        <h3 class="deep-title">✂️ 二、6 × 4 × 3 案例：“拐弯走 + 抄近道”与 8 步时刻表</h3>
+        <p><code>6 × 4 × 3</code> 内部<strong>没有穿过任何顶点</strong>，但<strong>穿过了 3 条内部棱</strong>：</p>
+        <ul class="deep-ul">
+          <li><strong>不抄近道基准</strong>：起点自带 1 格 + 跨过 5 面长墙 + 3 面宽墙 + 2 面高墙 = <strong>11 格</strong>。</li>
+          <li><strong>半路抄近道（穿棱省格子）</strong>：长与宽同时撞墙 <code>gcd(6,4)-1 = 1</code> 次（t=1/2）；长与高同时撞墙 <code>gcd(6,3)-1 = 2</code> 次（t=1/3, 2/3）；宽与高互质撞不到（0 次）。共省掉 <strong>3 格</strong>，最终 11 - 3 = <strong>8 格</strong>！</li>
+        </ul>
+        <div class="tl-table-wrap">
+          <table class="tl-table">
+            <thead>
+              <tr>
+                <th>步</th><th>时刻 t</th><th>坐标 (长, 宽, 高)</th><th>穿越事件</th><th>说明</th><th>3D 联动</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="deep-card">
+        <h3 class="deep-title">📐 三、为什么 gcd 决定了撞上几条内部棱？（相似性 + 整除）</h3>
+        <p>把三维压扁成二维看：<strong>最大公约数 g 决定了整条对角线能被精准切成 g 段一模一样的最小重复单元</strong>，衔接点恰好落在 <code>1/g, 2/g, ..., (g-1)/g</code> 处。</p>
+        <div class="deep-grid-2">
+          <div class="deep-mini-box ok-box">
+            <strong>✅ 6 × 4 俯视图（gcd = 2，整除锁定格点）</strong>
+            <div>切一半得到最小整数单元 <strong>3 × 2</strong>。相似性把中点锁定在红线上，公约数 2 保证中点坐标 <strong>(3, 2) 全是整数</strong>，红线必然精准穿过这个网格交叉点（即 3D 中的一条竖直内部棱）！</div>
+          </div>
+          <div class="deep-mini-box warn-box">
+            <strong>⚠️ 5 × 3 俯视图（gcd = 1，无法整除）</strong>
+            <div>按相似性同样可以切一半，中点 (2.5, 1.5) 也确实在红线上，但因为 2.5 和 1.5 不是整数，这个点悬在格子中间，<strong>不是</strong>网格交叉点，所以半路不会穿棱！</div>
+          </div>
+        </div>
+        <p class="deep-summary-line">💡 <strong>一句话总结</strong>：<strong>相似性</strong>把等分点锁定在<strong>红线上</strong>，<strong>公约数（整除）</strong>把等分点锁定在<strong>网格交叉点上</strong>，两者一重合，对角线就必然精准穿棱！</p>
+      </div>
+    `;
+
+    document.getElementById('deep-demo-322').addEventListener('click', () => {
+      jumpToDemo({ a: 3, b: 2, c: 2, t: 0.5, view: '3d' });
+    });
+
+    box.querySelectorAll('.btn-tl-jump').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tVal = parseFloat(btn.dataset.t);
+        jumpToDemo({ a: 6, b: 4, c: 3, t: tVal, view: '3d' });
+      });
     });
   }
 
