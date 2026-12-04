@@ -70,15 +70,15 @@
         <div class="terminal-top">
           <div class="terminal-top-left">
             <span class="terminal-label">运算草稿区</span>
-            <span class="selection-count mono" id="selection-count">已选 0/5 张</span>
+            <span class="selection-count mono" id="selection-count">已用 0/5 数字</span>
           </div>
-          <span class="terminal-tip" id="terminal-tip">交替点选数字与运算符（拼接 ‖ 才合并数字）</span>
+          <span class="terminal-tip" id="terminal-tip">交替点选下方数字与常驻运算符（除法 ÷ 须整除，拼接 ‖ 合并数字）</span>
         </div>
 
         <!-- Selected Formula Tray -->
         <div class="formula-row" id="formula-row">
           <div class="formula-slots" id="formula-slots">
-            <div class="formula-placeholder">点击下方手牌组成算式…</div>
+            <div class="formula-placeholder">点选下方数字与运算符组成算式…</div>
           </div>
           <div class="formula-equals mono" id="formula-equals">= ?</div>
         </div>
@@ -113,18 +113,26 @@
       <div class="hand-meta-row">
         <div class="counters-group">
           <span class="counter-chip plays-chip" id="plays-chip">出牌: 4</span>
-          <span class="counter-chip discards-chip" id="discards-chip">弃牌: 3</span>
-          <span class="counter-chip deck-chip" id="deck-chip">牌库: 40</span>
+          <span class="counter-chip discards-chip" id="discards-chip">重随: 3</span>
+          <span class="counter-chip deck-chip" id="deck-chip">随机池: 1~99</span>
         </div>
         <div class="action-buttons">
           <button id="btn-clear" class="chalk-btn btn-secondary" type="button" disabled>清空</button>
-          <button id="btn-discard" class="chalk-btn btn-coral" type="button" disabled>弃牌重抽</button>
+          <button id="btn-discard" class="chalk-btn btn-coral" type="button" disabled>重随数字</button>
           <button id="btn-play" class="chalk-btn btn-primary" type="button" disabled>出牌运算</button>
         </div>
       </div>
 
+      <div class="operator-bar" id="operator-bar" role="group" aria-label="常驻运算符">
+        <button class="op-btn" type="button" data-op="+">+</button>
+        <button class="op-btn" type="button" data-op="-">−</button>
+        <button class="op-btn" type="button" data-op="×">×</button>
+        <button class="op-btn" type="button" data-op="÷">÷</button>
+        <button class="op-btn op-concat" type="button" data-op="concat">‖ 拼接</button>
+      </div>
+
       <div class="hand-cards" id="hand-cards" role="list" aria-label="手牌区">
-        <!-- 8 hand cards rendered dynamically -->
+        <!-- 5 random number cards (1~99) rendered dynamically -->
       </div>
     </footer>
   </div>
@@ -135,12 +143,12 @@
       <div class="title-eyebrow mono">CHALKBOARD CIPHER · 无限数论终端</div>
       <h1 class="game-title">黑板密码</h1>
       <p class="title-subtitle">
-        用数字与运算符炼成奇异整数，扫描 37 种数论特征叠加倍率，精准击破无限波次的同余护盾！
+        每轮随机抽取 5 个 1~99 整数，随时调用加减乘除与拼接符炼成奇异整数，扫描 37 种数论特征击破同余护盾！
       </p>
       <div class="title-formula-preview mono">
-        <span>14 ‖ 5 = 145 (阶乘和数+勾股弦数)</span>
+        <span>17 ‖ 29 = 1729 (出租车数)</span>
         <span>·</span>
-        <span>基础 × 倍率 × 破盾 = 总伤害</span>
+        <span>+ − × ÷ ‖ 随时可用</span>
       </div>
       <div class="title-actions">
         <button id="btn-continue" class="chalk-btn btn-primary btn-lg" type="button" hidden>继续演算</button>
@@ -200,12 +208,12 @@
 
       <div class="rules-grid">
         <div class="rule-card">
-          <div class="rule-card-title">1. 手牌与出牌规则（每次最多 5 张）</div>
+          <div class="rule-card-title">1. 随机数字与常驻运算符</div>
           <p class="rule-card-body">
-            • 每关手牌上限 <strong>8 张</strong>，拥有基础 <strong>4 次出牌</strong>与 <strong>3 次弃牌重抽</strong>。<br>
-            • 每次出牌最多选择 <strong class="hl-yellow">5 张手牌</strong>（草稿区实时显示 <code>已选 X/5 张</code>），必须<strong>数字与运算符交替</strong>（如 <code>1 ‖ 5 + 3</code>）。<br>
-            • <strong>显式拼接</strong>：相邻数字牌<strong>不会</strong>自动拼接，必须放入<strong>「拼接 (‖)」</strong>牌才能首尾合并（如 <code>1 ‖ 5 = 15</code>，每张拼接牌额外 <code>+12</code> 基础分，<code>0</code> 不能作拼接首位）。<br>
-            • 运算优先级：<strong class="hl-cyan">拼接 (‖) &gt; 乘法 (×) &gt; 加减 (+ / −)</strong>，目标数值须在 <code>1 ~ 999,999</code>。
+            • 每轮手牌固定提供 <strong>5 个 1~99 随机整数</strong>，拥有基础 <strong>4 次出牌</strong>与 <strong>3 次重随数字</strong>（选中要替换的数字牌点击重随）。<br>
+            • <strong class="hl-cyan">运算符随时可用</strong>：<code>+</code>、<code>−</code>、<code>×</code>、<code>÷</code>、<code>‖ 拼接</code> 常驻在手牌上方，不占手牌位、不限使用次数。<br>
+            • <strong>显式拼接与整除</strong>：<code>‖</code> 将两个数字首尾合并（如 <code>17 ‖ 29 = 1729</code>，每张拼接额外 <code>+12</code> 基础分）；<strong>除法 <code>÷</code> 必须整除</strong>，不可出现小数或除以 0。<br>
+            • 运算优先级：<strong class="hl-cyan">拼接 (‖) &gt; 乘除 (× / ÷) &gt; 加减 (+ / −)</strong>，目标数值须在 <code>1 ~ 999,999</code>。
           </p>
         </div>
 

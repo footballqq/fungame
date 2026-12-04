@@ -3286,7 +3286,7 @@
         expression: "",
         usedConcat: false,
         concatCount: 0,
-        errorHint: "\u8BF7\u70B9\u9009 1 \u81F3 5 \u5F20\u624B\u724C\u7EC4\u6210\u7B97\u5F0F"
+        errorHint: "\u8BF7\u70B9\u9009\u6570\u5B57\u724C\u4E0E\u8FD0\u7B97\u7B26\u7EC4\u6210\u7B97\u5F0F"
       };
     }
     const exprParts = cards.map(
@@ -3331,7 +3331,7 @@
           expression: rawExpr,
           usedConcat: false,
           concatCount: 0,
-          errorHint: "\u6570\u5B57\u724C\u4E4B\u95F4\u5FC5\u987B\u653E\u5165\u8FD0\u7B97\u7B26\uFF08+\u3001\u2212\u3001\xD7 \u6216 \u62FC\u63A5\u2016\uFF09"
+          errorHint: "\u6570\u5B57\u4E4B\u95F4\u5FC5\u987B\u653E\u5165\u8FD0\u7B97\u7B26\uFF08+\u3001\u2212\u3001\xD7\u3001\xF7 \u6216 \u62FC\u63A5\u2016\uFF09"
         };
       }
     }
@@ -3369,7 +3369,7 @@
     let idx = 0;
     while (idx < tokens.length) {
       const tok = tokens[idx];
-      if (tok.type === "op" && tok.op === "\xD7") {
+      if (tok.type === "op" && (tok.op === "\xD7" || tok.op === "\xF7")) {
         const prev = addTokens.pop();
         const next = tokens[idx + 1];
         if (!prev || prev.type !== "num" || !next || next.type !== "num") {
@@ -3379,10 +3379,34 @@
             expression: rawExpr,
             usedConcat,
             concatCount,
-            errorHint: "\u4E58\u6CD5\u7B97\u5F0F\u683C\u5F0F\u65E0\u6548"
+            errorHint: tok.op === "\xF7" ? "\u9664\u6CD5\u7B97\u5F0F\u683C\u5F0F\u65E0\u6548" : "\u4E58\u6CD5\u7B97\u5F0F\u683C\u5F0F\u65E0\u6548"
           };
         }
-        addTokens.push({ type: "num", val: prev.val * next.val });
+        if (tok.op === "\xF7") {
+          if (next.val === 0) {
+            return {
+              valid: false,
+              value: null,
+              expression: rawExpr,
+              usedConcat,
+              concatCount,
+              errorHint: "\u9664\u6570\u4E0D\u80FD\u4E3A 0"
+            };
+          }
+          if (prev.val % next.val !== 0) {
+            return {
+              valid: false,
+              value: null,
+              expression: rawExpr,
+              usedConcat,
+              concatCount,
+              errorHint: `${prev.val} \xF7 ${next.val} \u65E0\u6CD5\u6574\u9664`
+            };
+          }
+          addTokens.push({ type: "num", val: Math.trunc(prev.val / next.val) });
+        } else {
+          addTokens.push({ type: "num", val: prev.val * next.val });
+        }
         idx += 2;
       } else {
         addTokens.push(tok);
@@ -4338,11 +4362,6 @@
     syncEnemyDefenses(enemy);
     return enemy.defenseCycle[enemy.defenseCycleIndex];
   }
-  function getNextRotatingDefense(enemy) {
-    if (!enemy.defenseCycle || enemy.defenseCycle.length <= 1) return null;
-    const nextIdx = ((enemy.defenseCycleIndex ?? 0) + 1) % enemy.defenseCycle.length;
-    return enemy.defenseCycle[nextIdx];
-  }
   var ENEMY_ROUNDS = [
     {
       round: 1,
@@ -4682,26 +4701,38 @@
     return `c_${cardUidCounter++}`;
   }
   function createNumberCard(value) {
-    const isSpecial = value >= 10;
     return {
       id: nextId(),
       kind: "number",
       value,
       label: String(value),
-      subLabel: isSpecial ? "\u590D\u5408\u6570" : "\u6570\u5B57"
+      subLabel: value >= 10 ? "\u4E24\u4F4D\u6570" : "\u4E2A\u4F4D\u6570"
     };
+  }
+  function createRandomNumberCard() {
+    const value = Math.floor(Math.random() * 99) + 1;
+    return createNumberCard(value);
+  }
+  function drawRandomHand(count = 5) {
+    const hand = [];
+    for (let i = 0; i < count; i++) {
+      hand.push(createRandomNumberCard());
+    }
+    return hand;
   }
   function createOperatorCard(op) {
     const labels = {
       "+": "+",
       "-": "\u2212",
       "\xD7": "\xD7",
+      "\xF7": "\xF7",
       concat: "\u62FC\u63A5"
     };
     const subs = {
       "+": "\u52A0\u6CD5",
       "-": "\u51CF\u6CD5",
       "\xD7": "\u4E58\u6CD5",
+      "\xF7": "\u6574\u9664",
       concat: "\u70BC\u91D1\u62FC\u63A5"
     };
     return {
@@ -4712,39 +4743,6 @@
       label: labels[op],
       subLabel: subs[op]
     };
-  }
-  function buildStartingDeck() {
-    const deck = [];
-    const digitCounts = {
-      0: 2,
-      1: 4,
-      2: 3,
-      3: 4,
-      4: 2,
-      5: 3,
-      6: 2,
-      7: 3,
-      8: 2,
-      9: 2
-    };
-    for (const [dStr, count] of Object.entries(digitCounts)) {
-      const d = Number(dStr);
-      for (let i = 0; i < count; i++) deck.push(createNumberCard(d));
-    }
-    const specials = [10, 11, 12, 13, 14, 15, 17, 19, 25, 28, 36, 37, 45, 50, 100];
-    for (const v of specials) {
-      deck.push(createNumberCard(v));
-    }
-    const ops = [
-      ["+", 5],
-      ["-", 4],
-      ["\xD7", 4],
-      ["concat", 6]
-    ];
-    for (const [op, count] of ops) {
-      for (let i = 0; i < count; i++) deck.push(createOperatorCard(op));
-    }
-    return shuffleArray(deck);
   }
   function shuffleArray(arr) {
     const copy = [...arr];
@@ -4817,7 +4815,7 @@
   function isValidSavedProgress(data) {
     if (!data || typeof data !== "object") return false;
     const p = data;
-    return p.version === 1 && (p.phase === "playing" || p.phase === "shop") && typeof p.round === "number" && Number.isFinite(p.round) && p.round >= 1 && typeof p.score === "number" && typeof p.coins === "number" && typeof p.enemyHp === "number" && Boolean(p.enemy && typeof p.enemy === "object" && typeof p.enemy.maxHp === "number") && Array.isArray(p.deck) && Array.isArray(p.discardPile) && Array.isArray(p.hand) && Array.isArray(p.modules);
+    return p.version === 2 && (p.phase === "playing" || p.phase === "shop") && typeof p.round === "number" && Number.isFinite(p.round) && p.round >= 1 && typeof p.score === "number" && typeof p.coins === "number" && typeof p.enemyHp === "number" && Boolean(p.enemy && typeof p.enemy === "object" && typeof p.enemy.maxHp === "number") && Array.isArray(p.hand) && Array.isArray(p.modules);
   }
   async function loadRunProgress() {
     const raw = await storageGet(RUN_PROGRESS_KEY, null);
@@ -4842,7 +4840,7 @@
   }
 
   // math/chalk_number/src/main.ts
-  var HAND_SIZE = 8;
+  var HAND_SIZE = 5;
   var MAX_SELECT = 5;
   var MAX_MODULES = 5;
   var BASE_PLAYS = 4;
@@ -4869,7 +4867,7 @@
       __publicField(this, "deck", []);
       __publicField(this, "discardPile", []);
       __publicField(this, "hand", []);
-      __publicField(this, "selectedIds", []);
+      __publicField(this, "formulaCards", []);
       __publicField(this, "playsLeft", BASE_PLAYS);
       __publicField(this, "discardsLeft", BASE_DISCARDS);
       __publicField(this, "modules", []);
@@ -4921,6 +4919,7 @@
         playsChip: document.getElementById("plays-chip"),
         discardsChip: document.getElementById("discards-chip"),
         deckChip: document.getElementById("deck-chip"),
+        operatorBar: document.getElementById("operator-bar"),
         handCards: document.getElementById("hand-cards"),
         btnClear: document.getElementById("btn-clear"),
         btnDiscard: document.getElementById("btn-discard"),
@@ -4991,9 +4990,8 @@
       this.round = 1;
       this.enemy = createEnemyForRound(1);
       this.enemyHp = this.enemy.maxHp;
-      this.deck = buildStartingDeck();
-      this.hand = [];
-      this.drawUpToHandSize();
+      this.deck = [];
+      this.hand = drawRandomHand(HAND_SIZE);
       this.renderAll();
     }
     bindEvents() {
@@ -5066,6 +5064,12 @@
       this.el.btnClear.addEventListener("click", () => this.clearSelection());
       this.el.btnDiscard.addEventListener("click", () => this.discardSelected());
       this.el.btnPlay.addEventListener("click", () => this.playSelected());
+      this.el.operatorBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".op-btn");
+        if (!btn) return;
+        const op = btn.dataset.op;
+        if (op) this.addOperator(op);
+      });
       this.el.btnShopOverclock.addEventListener("click", () => this.buyOverclock());
       this.el.btnShopReroll.addEventListener("click", () => this.rerollShop());
       this.el.btnShopNext.addEventListener("click", () => this.advanceToNextRound());
@@ -5106,13 +5110,33 @@
           return;
         }
         if (this.phase !== "playing") return;
-        if (e.key >= "1" && e.key <= "8") {
+        if (e.key >= "1" && e.key <= "5") {
           const idx = Number(e.key) - 1;
           this.selectCardIndex(idx);
+        } else if (e.key === "+") {
+          e.preventDefault();
+          this.addOperator("+");
+        } else if (e.key === "-") {
+          e.preventDefault();
+          this.addOperator("-");
+        } else if (e.key === "*") {
+          e.preventDefault();
+          this.addOperator("\xD7");
+        } else if (e.key === "/") {
+          e.preventDefault();
+          this.addOperator("\xF7");
+        } else if (e.key === "|") {
+          e.preventDefault();
+          this.addOperator("concat");
         } else if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           this.playSelected();
-        } else if (e.key === "Backspace" || e.key.toLowerCase() === "d") {
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          if (this.formulaCards.length > 0) {
+            this.removeFormulaItem(this.formulaCards.length - 1);
+          }
+        } else if (e.key.toLowerCase() === "d") {
           e.preventDefault();
           this.discardSelected();
         } else if (e.key === "Escape" || e.key.toLowerCase() === "c") {
@@ -5138,7 +5162,7 @@
       this.overclockLevel = 0;
       this.bestSingleHit = 0;
       this.modules = [];
-      this.selectedIds = [];
+      this.formulaCards = [];
       this.activeBreakdown = null;
       this.pendingRoundClear = false;
       this.pendingDefeat = false;
@@ -5154,10 +5178,10 @@
       const extraBuffer = this.modules.filter((m) => m.id === "buffer_register").length;
       this.playsLeft = BASE_PLAYS + extraBuffer;
       this.discardsLeft = BASE_DISCARDS + extraBuffer;
-      this.deck = buildStartingDeck();
+      this.deck = [];
       this.discardPile = [];
       this.hand = [];
-      this.selectedIds = [];
+      this.formulaCards = [];
       this.activeBreakdown = null;
       this.phase = "playing";
       this.drawUpToHandSize();
@@ -5168,7 +5192,7 @@
     persistProgress() {
       if (this.phase !== "playing" && this.phase !== "shop") return;
       const progress = {
-        version: 1,
+        version: 2,
         savedAt: Date.now(),
         phase: this.phase,
         round: this.round,
@@ -5215,7 +5239,7 @@
       this.discardsLeft = saved.discardsLeft;
       this.modules = saved.modules;
       this.shopOffers = Array.isArray(saved.shopOffers) ? saved.shopOffers : [];
-      this.selectedIds = [];
+      this.formulaCards = [];
       this.activeBreakdown = null;
       this.pendingRoundClear = false;
       this.pendingDefeat = false;
@@ -5232,38 +5256,9 @@
         this.renderAll();
       }
     }
-    drawFromDeck() {
-      if (this.deck.length === 0) {
-        if (this.discardPile.length > 0) {
-          this.deck = shuffleArray(this.discardPile);
-          this.discardPile = [];
-        } else {
-          this.deck = buildStartingDeck();
-        }
-      }
-      return this.deck.pop();
-    }
     drawUpToHandSize() {
       while (this.hand.length < HAND_SIZE) {
-        this.hand.push(this.drawFromDeck());
-      }
-      let opCount = this.hand.filter((c) => c.kind === "operator").length;
-      while (opCount < 3) {
-        const idx = this.hand.findIndex((c) => c.kind === "number");
-        if (idx < 0) break;
-        const ops = ["+", "-", "\xD7", "concat"];
-        const hasConcat = this.hand.some((c) => c.operator === "concat");
-        const op = hasConcat ? ops[Math.floor(Math.random() * ops.length)] : "concat";
-        this.hand[idx] = createOperatorCard(op);
-        opCount++;
-      }
-      let numCount = this.hand.filter((c) => c.kind === "number").length;
-      while (numCount < 4) {
-        const idx = this.hand.findIndex((c) => c.kind === "operator");
-        if (idx < 0) break;
-        const pool = [1, 2, 3, 5, 7, 8, 9, 13, 14, 15, 25, 37];
-        this.hand[idx] = createNumberCard(pool[Math.floor(Math.random() * pool.length)]);
-        numCount++;
+        this.hand.push(createRandomNumberCard());
       }
     }
     selectCardIndex(idx) {
@@ -5272,47 +5267,76 @@
       const card = this.hand[idx];
       this.toggleCard(card.id);
     }
+    getSelectedNumberIds() {
+      return this.formulaCards.filter((c) => c.kind === "number").map((c) => c.id);
+    }
     toggleCard(cardId) {
       if (this.phase !== "playing") return;
-      const existingIdx = this.selectedIds.indexOf(cardId);
+      const existingIdx = this.formulaCards.findIndex((c) => c.kind === "number" && c.id === cardId);
       if (existingIdx >= 0) {
-        this.selectedIds.splice(existingIdx, 1);
+        this.formulaCards.splice(existingIdx, 1);
         audio.play("tap", 0.9);
+        this.renderSelectionAndHand();
+        return;
+      }
+      const card = this.hand.find((c) => c.id === cardId);
+      if (!card) return;
+      const last = this.formulaCards[this.formulaCards.length - 1];
+      if (last && last.kind === "number") {
+        audio.play("error");
+        this.el.previewMod.textContent = "\u8BF7\u5148\u70B9\u51FB\u4E0A\u65B9\u8FD0\u7B97\u7B26 (+ \u2212 \xD7 \xF7 \u2016)\uFF0C\u518D\u9009\u62E9\u4E0B\u4E00\u4E2A\u6570\u5B57";
+        return;
+      }
+      if (this.getSelectedNumberIds().length >= MAX_SELECT) {
+        audio.play("error");
+        return;
+      }
+      this.formulaCards.push(card);
+      audio.play("tap", 1.05 + this.formulaCards.length * 0.04);
+      this.renderSelectionAndHand();
+    }
+    addOperator(op) {
+      if (this.phase !== "playing") return;
+      if (this.formulaCards.length === 0) {
+        audio.play("error");
+        this.el.previewMod.textContent = "\u8BF7\u5148\u70B9\u9009\u4E00\u4E2A\u6570\u5B57\uFF0C\u518D\u52A0\u5165\u8FD0\u7B97\u7B26";
+        return;
+      }
+      const last = this.formulaCards[this.formulaCards.length - 1];
+      const opCard = createOperatorCard(op);
+      if (last.kind === "operator") {
+        this.formulaCards[this.formulaCards.length - 1] = opCard;
+        audio.play("tap", 1);
       } else {
-        if (this.selectedIds.length >= MAX_SELECT) {
-          audio.play("error");
-          return;
-        }
-        this.selectedIds.push(cardId);
-        audio.play("tap", 1.05 + this.selectedIds.length * 0.05);
+        this.formulaCards.push(opCard);
+        audio.play("tap", 1.1);
       }
       this.renderSelectionAndHand();
     }
+    removeFormulaItem(index) {
+      if (this.phase !== "playing") return;
+      if (index < 0 || index >= this.formulaCards.length) return;
+      this.formulaCards.splice(index, 1);
+      audio.play("tap", 0.9);
+      this.renderSelectionAndHand();
+    }
     clearSelection() {
-      if (this.phase !== "playing" || this.selectedIds.length === 0) return;
-      this.selectedIds = [];
+      if (this.phase !== "playing" || this.formulaCards.length === 0) return;
+      this.formulaCards = [];
       audio.play("erase");
       this.renderSelectionAndHand();
     }
     discardSelected() {
       if (this.phase !== "playing") return;
-      if (this.discardsLeft <= 0 || this.selectedIds.length === 0) {
+      const selectedIds = this.getSelectedNumberIds();
+      if (this.discardsLeft <= 0 || selectedIds.length === 0) {
         audio.play("error");
         return;
       }
       this.discardsLeft--;
-      const selectedSet = new Set(this.selectedIds);
-      const kept = [];
-      for (const c of this.hand) {
-        if (selectedSet.has(c.id)) {
-          this.discardPile.push(c);
-        } else {
-          kept.push(c);
-        }
-      }
-      this.hand = kept;
-      this.selectedIds = [];
-      this.drawUpToHandSize();
+      const selectedSet = new Set(selectedIds);
+      this.hand = this.hand.map((c) => selectedSet.has(c.id) ? createRandomNumberCard() : c);
+      this.formulaCards = [];
       audio.play("erase");
       const rect = this.el.handCards.getBoundingClientRect();
       this.fx.spawnChalkBurst(rect.left + rect.width / 2, rect.top + 30, "#fb7185", 16, 130);
@@ -5351,14 +5375,9 @@
       } else {
         this.combo = 0;
       }
-      const selectedSet = new Set(this.selectedIds);
-      const remaining = [];
-      for (const c of this.hand) {
-        if (selectedSet.has(c.id)) this.discardPile.push(c);
-        else remaining.push(c);
-      }
-      this.hand = remaining;
-      this.selectedIds = [];
+      const usedIds = new Set(this.getSelectedNumberIds());
+      this.hand = this.hand.filter((c) => !usedIds.has(c.id));
+      this.formulaCards = [];
       this.el.scannerIdle.style.display = "none";
       this.el.scannerPills.innerHTML = "";
       this.el.scannerTotal.textContent = "";
@@ -5652,8 +5671,7 @@
     `;
     }
     getSelectedCards() {
-      const map = new Map(this.hand.map((c) => [c.id, c]));
-      return this.selectedIds.map((id) => map.get(id)).filter((c) => Boolean(c));
+      return this.formulaCards;
     }
     resetScannerIdle() {
       this.el.scannerIdle.style.display = "block";
@@ -5810,28 +5828,29 @@
     }
     renderCounters() {
       this.el.playsChip.textContent = `\u51FA\u724C: ${this.playsLeft}`;
-      this.el.discardsChip.textContent = `\u5F03\u724C: ${this.discardsLeft}`;
-      this.el.deckChip.textContent = `\u724C\u5E93: ${this.deck.length}`;
+      this.el.discardsChip.textContent = `\u91CD\u968F: ${this.discardsLeft}`;
+      this.el.deckChip.textContent = `\u968F\u673A\u6C60: 1~99`;
     }
     renderSelectionAndHand() {
       const selected = this.getSelectedCards();
       const evalRes = evaluateSelection(selected);
-      this.el.selectionCount.textContent = `\u5DF2\u9009 ${selected.length}/${MAX_SELECT} \u5F20`;
-      this.el.selectionCount.classList.toggle("full", selected.length >= MAX_SELECT);
+      const usedNumCount = this.getSelectedNumberIds().length;
+      this.el.selectionCount.textContent = `\u5DF2\u7528 ${usedNumCount}/${MAX_SELECT} \u6570\u5B57`;
+      this.el.selectionCount.classList.toggle("full", usedNumCount >= MAX_SELECT);
       this.el.formulaSlots.innerHTML = "";
       if (selected.length === 0) {
         const ph = document.createElement("div");
         ph.className = "formula-placeholder";
-        ph.textContent = "\u70B9\u51FB\u4E0B\u65B9\u624B\u724C\u7EC4\u6210\u7B97\u5F0F\u2026";
+        ph.textContent = "\u70B9\u9009\u4E0B\u65B9\u6570\u5B57\u4E0E\u8FD0\u7B97\u7B26\u7EC4\u6210\u7B97\u5F0F\u2026";
         this.el.formulaSlots.appendChild(ph);
       } else {
-        selected.forEach((card) => {
+        selected.forEach((card, idx) => {
           const chip = document.createElement("button");
           chip.type = "button";
           chip.className = card.kind === "operator" ? "formula-chip op" : "formula-chip";
           chip.textContent = card.label;
           chip.title = "\u70B9\u51FB\u79FB\u51FA\u7B97\u5F0F";
-          chip.addEventListener("click", () => this.toggleCard(card.id));
+          chip.addEventListener("click", () => this.removeFormulaItem(idx));
           this.el.formulaSlots.appendChild(chip);
         });
       }
@@ -5915,7 +5934,7 @@
         }
       } else {
         this.el.previewMod.textContent = evalRes.errorHint;
-        this.el.previewCalc.textContent = selected.length === 0 ? "\u70B9\u9009\u6570\u5B57\u4E0E\u8FD0\u7B97\u7B26\uFF08\u6700\u591A 5 \u5F20\uFF09\uFF0C\u53EF\u70B9\u51FB\u300C\u8BA1\u7B97\u89C4\u5219\u300D\u67E5\u770B\u5B8C\u6574\u8BF4\u660E\u4E66" : "\u5B8C\u6210\u6709\u6548\u7B97\u5F0F\u540E\uFF0C\u6B64\u5904\u5C06\u5C55\u5F00\u57FA\u7840\u5206\u4E0E\u500D\u7387\u516C\u5F0F\uFF08\u603B\u4F24\u5BB3\u51FA\u724C\u540E\u7ED3\u7B97\uFF09";
+        this.el.previewCalc.textContent = selected.length === 0 ? "\u70B9\u9009\u4E0B\u65B9 1~99 \u6570\u5B57\u4E0E\u5E38\u9A7B\u8FD0\u7B97\u7B26\uFF08+ \u2212 \xD7 \xF7 \u2016\uFF09\u7EC4\u6210\u7B97\u5F0F" : "\u5B8C\u6210\u6709\u6548\u7B97\u5F0F\u540E\uFF0C\u6B64\u5904\u5C06\u5C55\u5F00\u57FA\u7840\u5206\u4E0E\u500D\u7387\u516C\u5F0F\uFF08\u603B\u4F24\u5BB3\u51FA\u724C\u540E\u7ED3\u7B97\uFF09";
       }
       this.renderEnemyDefenses(previewBd);
       this.renderButtons(evalRes.valid);
@@ -5924,14 +5943,20 @@
     renderButtons(isEvalValid) {
       const valid = isEvalValid !== void 0 ? isEvalValid : evaluateSelection(this.getSelectedCards()).valid;
       const isPlaying = this.phase === "playing";
-      this.el.btnClear.disabled = !isPlaying || this.selectedIds.length === 0;
-      this.el.btnDiscard.disabled = !isPlaying || this.selectedIds.length === 0 || this.discardsLeft <= 0;
+      const selectedNumCount = this.getSelectedNumberIds().length;
+      this.el.btnClear.disabled = !isPlaying || this.formulaCards.length === 0;
+      this.el.btnDiscard.disabled = !isPlaying || selectedNumCount === 0 || this.discardsLeft <= 0;
       this.el.btnPlay.disabled = !isPlaying || !valid || this.playsLeft <= 0;
+      const opButtons = this.el.operatorBar.querySelectorAll(".op-btn");
+      opButtons.forEach((btn) => {
+        btn.disabled = !isPlaying;
+      });
     }
     renderHand() {
       this.el.handCards.innerHTML = "";
+      const selectedNumIds = this.getSelectedNumberIds();
       this.hand.forEach((card, index) => {
-        const selOrder = this.selectedIds.indexOf(card.id);
+        const selOrder = selectedNumIds.indexOf(card.id);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "play-card";
@@ -6086,11 +6111,11 @@
             enemyDefenses: (self.enemy.defenses ?? []).map((d) => d.type),
             player: {
               handCount: self.hand.length,
-              selectedCount: self.selectedIds.length,
+              selectedCount: self.getSelectedNumberIds().length,
               craftedValue: evalRes.valid ? evalRes.value : null,
               moduleCount: self.modules.length,
               discardsLeft: self.discardsLeft,
-              deckCount: self.deck.length
+              deckCount: 99
             }
           };
         },

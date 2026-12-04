@@ -1,5 +1,5 @@
 export type CardKind = 'number' | 'operator';
-export type OperatorType = '+' | '-' | '×' | 'concat';
+export type OperatorType = '+' | '-' | '×' | '÷' | 'concat';
 
 export interface Card {
   id: string;

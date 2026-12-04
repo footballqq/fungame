@@ -772,7 +772,7 @@ export function evaluateSelection(cards: Card[]): EvalResult {
       expression: '',
       usedConcat: false,
       concatCount: 0,
-      errorHint: '请点选 1 至 5 张手牌组成算式',
+      errorHint: '请点选数字牌与运算符组成算式',
     };
   }
 
@@ -821,13 +821,13 @@ export function evaluateSelection(cards: Card[]): EvalResult {
         expression: rawExpr,
         usedConcat: false,
         concatCount: 0,
-        errorHint: '数字牌之间必须放入运算符（+、−、× 或 拼接‖）',
+        errorHint: '数字之间必须放入运算符（+、−、×、÷ 或 拼接‖）',
       };
     }
   }
 
   // Step 1: Collapse ONLY explicit 'concat' operators into multi-digit numbers
-  type Token = { type: 'num'; val: number } | { type: 'op'; op: '+' | '-' | '×' };
+  type Token = { type: 'num'; val: number } | { type: 'op'; op: '+' | '-' | '×' | '÷' };
   const tokens: Token[] = [];
   let currentDigitStr = '';
   let usedConcat = false;
@@ -860,12 +860,12 @@ export function evaluateSelection(cards: Card[]): EvalResult {
     tokens.push({ type: 'num', val: Number(currentDigitStr) });
   }
 
-  // Step 2: Evaluate '×'
+  // Step 2: Evaluate '×' and '÷' left-to-right
   const addTokens: Token[] = [];
   let idx = 0;
   while (idx < tokens.length) {
     const tok = tokens[idx];
-    if (tok.type === 'op' && tok.op === '×') {
+    if (tok.type === 'op' && (tok.op === '×' || tok.op === '÷')) {
       const prev = addTokens.pop();
       const next = tokens[idx + 1];
       if (!prev || prev.type !== 'num' || !next || next.type !== 'num') {
@@ -875,10 +875,34 @@ export function evaluateSelection(cards: Card[]): EvalResult {
           expression: rawExpr,
           usedConcat,
           concatCount,
-          errorHint: '乘法算式格式无效',
+          errorHint: tok.op === '÷' ? '除法算式格式无效' : '乘法算式格式无效',
         };
       }
-      addTokens.push({ type: 'num', val: prev.val * next.val });
+      if (tok.op === '÷') {
+        if (next.val === 0) {
+          return {
+            valid: false,
+            value: null,
+            expression: rawExpr,
+            usedConcat,
+            concatCount,
+            errorHint: '除数不能为 0',
+          };
+        }
+        if (prev.val % next.val !== 0) {
+          return {
+            valid: false,
+            value: null,
+            expression: rawExpr,
+            usedConcat,
+            concatCount,
+            errorHint: `${prev.val} ÷ ${next.val} 无法整除`,
+          };
+        }
+        addTokens.push({ type: 'num', val: Math.trunc(prev.val / next.val) });
+      } else {
+        addTokens.push({ type: 'num', val: prev.val * next.val });
+      }
       idx += 2;
     } else {
       addTokens.push(tok);

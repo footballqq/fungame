@@ -100,7 +100,7 @@ function isValidSavedProgress(data: unknown): data is SavedRunProgress {
   if (!data || typeof data !== 'object') return false;
   const p = data as Partial<SavedRunProgress>;
   return (
-    p.version === 1 &&
+    p.version === 2 &&
     (p.phase === 'playing' || p.phase === 'shop') &&
     typeof p.round === 'number' &&
     Number.isFinite(p.round) &&
@@ -109,8 +109,6 @@ function isValidSavedProgress(data: unknown): data is SavedRunProgress {
     typeof p.coins === 'number' &&
     typeof p.enemyHp === 'number' &&
     Boolean(p.enemy && typeof p.enemy === 'object' && typeof p.enemy.maxHp === 'number') &&
-    Array.isArray(p.deck) &&
-    Array.isArray(p.discardPile) &&
     Array.isArray(p.hand) &&
     Array.isArray(p.modules)
   );

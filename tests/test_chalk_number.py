@@ -35,6 +35,8 @@ def test_chalk_number_offline_and_mobile_ready():
     assert "viewport-fit=cover" in html, "应配置 viewport-fit=cover 适配刘海屏"
     assert 'href="../../index.html"' in html, "应提供返回主页的快捷入口"
     assert 'id="btn-continue"' in html, "应提供继续进度的标题按钮"
+    assert 'id="operator-bar"' in html, "应提供常驻运算符栏"
+    assert 'data-op="÷"' in html, "常驻运算符栏应包含除法"
 
     with open(GAME_CSS, "r", encoding="utf-8") as f:
         css = f.read()
@@ -90,7 +92,7 @@ const plat = require(process.argv[1]);
   if (empty !== null) throw new Error('expected null initially');
 
   const sample = {
-    version: 1,
+    version: 2,
     savedAt: Date.now(),
     phase: 'playing',
     round: 3,
@@ -117,7 +119,7 @@ const plat = require(process.argv[1]);
     throw new Error('loaded progress mismatch');
   }
 
-  store.set('cc_run_progress', '{"version":1,"round":0}');
+  store.set('cc_run_progress', '{"version":2,"round":0}');
   const invalid = await plat.loadRunProgress();
   if (invalid !== null) throw new Error('expected invalid progress to return null');
 
@@ -133,6 +135,82 @@ const plat = require(process.argv[1]);
         check=False,
     )
     assert run_res.returncode == 0, f"LocalStorage 进度测试失败: {run_res.stderr}"
+    assert "OK" in run_res.stdout
+
+
+def test_chalk_number_division_and_random_hand(tmp_path):
+    """使用 Node.js 校验 5 张 1~99 随机数字生成、除法整除与运算符优先级"""
+    nt_ts = os.path.join(GAME_DIR, "src", "numberTheory.ts")
+    data_ts = os.path.join(GAME_DIR, "src", "data.ts")
+    nt_cjs = tmp_path / "nt.cjs"
+    data_cjs = tmp_path / "data.cjs"
+    for src, out in [(nt_ts, nt_cjs), (data_ts, data_cjs)]:
+        res = subprocess.run(
+            [
+                "npx",
+                "--no-install",
+                "esbuild",
+                src,
+                "--bundle",
+                f"--outfile={out}",
+                "--platform=node",
+                "--format=cjs",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+            shell=True,
+        )
+        assert res.returncode == 0, f"{src} 编译失败: {res.stderr}"
+
+    script = r"""
+const nt = require(process.argv[1]);
+const data = require(process.argv[2]);
+
+for (let i = 0; i < 20; i++) {
+  const hand = data.drawRandomHand(5);
+  if (hand.length !== 5) throw new Error('expected 5 cards');
+  for (const c of hand) {
+    if (c.kind !== 'number' || c.value < 1 || c.value > 99) {
+      throw new Error('card out of 1~99 range: ' + c.value);
+    }
+  }
+}
+
+const okDiv = nt.evaluateSelection([
+  data.createNumberCard(72),
+  data.createOperatorCard('÷'),
+  data.createNumberCard(2),
+  data.createOperatorCard('+'),
+  data.createNumberCard(1),
+]);
+if (!okDiv.valid || okDiv.value !== 37) throw new Error('expected 72 ÷ 2 + 1 = 37');
+
+const badDiv = nt.evaluateSelection([
+  data.createNumberCard(10),
+  data.createOperatorCard('÷'),
+  data.createNumberCard(3),
+]);
+if (badDiv.valid) throw new Error('expected non-integer division to be invalid');
+
+const concatThenDiv = nt.evaluateSelection([
+  data.createNumberCard(1),
+  data.createOperatorCard('concat'),
+  data.createNumberCard(4),
+  data.createOperatorCard('÷'),
+  data.createNumberCard(2),
+]);
+if (!concatThenDiv.valid || concatThenDiv.value !== 7) throw new Error('expected 1‖4 ÷ 2 = 7');
+
+console.log('OK');
+"""
+    run_res = subprocess.run(
+        ["node", "-e", script, str(nt_cjs), str(data_cjs)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert run_res.returncode == 0, f"新规则逻辑校验失败: {run_res.stderr}"
     assert "OK" in run_res.stdout
 
 

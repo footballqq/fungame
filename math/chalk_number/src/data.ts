@@ -596,14 +596,26 @@ function nextId(): string {
 }
 
 export function createNumberCard(value: number): Card {
-  const isSpecial = value >= 10;
   return {
     id: nextId(),
     kind: 'number',
     value,
     label: String(value),
-    subLabel: isSpecial ? '复合数' : '数字',
+    subLabel: value >= 10 ? '两位数' : '个位数',
   };
+}
+
+export function createRandomNumberCard(): Card {
+  const value = Math.floor(Math.random() * 99) + 1;
+  return createNumberCard(value);
+}
+
+export function drawRandomHand(count = 5): Card[] {
+  const hand: Card[] = [];
+  for (let i = 0; i < count; i++) {
+    hand.push(createRandomNumberCard());
+  }
+  return hand;
 }
 
 export function createOperatorCard(op: OperatorType): Card {
@@ -611,12 +623,14 @@ export function createOperatorCard(op: OperatorType): Card {
     '+': '+',
     '-': '−',
     '×': '×',
+    '÷': '÷',
     concat: '拼接',
   };
   const subs: Record<OperatorType, string> = {
     '+': '加法',
     '-': '减法',
     '×': '乘法',
+    '÷': '整除',
     concat: '炼金拼接',
   };
   return {

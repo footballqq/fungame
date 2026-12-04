@@ -879,15 +879,65 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  gap: 10px;
+  padding: 4px 2px 2px;
+  min-height: 98px;
+}
+
+.operator-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 6px 2px 2px;
-  min-height: 112px;
+}
+
+.op-btn {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 800;
+  min-width: 56px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(103, 232, 249, 0.58);
+  background: rgba(18, 36, 40, 0.94);
+  color: var(--chalk-cyan);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.op-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--chalk-white);
+  background: rgba(25, 52, 58, 0.96);
+}
+
+.op-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.op-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.op-btn.op-concat {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  border-color: rgba(253, 224, 104, 0.58);
+  color: var(--chalk-yellow);
+  background: rgba(34, 32, 18, 0.92);
 }
 
 .play-card {
   position: relative;
-  width: clamp(68px, 10.5vw, 94px);
-  height: 108px;
+  width: clamp(78px, 12vw, 108px);
+  height: 94px;
   border-radius: 12px;
   background: var(--slate-card);
   border: 2px solid rgba(243, 241, 230, 0.48);
@@ -1543,19 +1593,37 @@ body {
     font-size: 14px;
   }
 
-  /* 4x2 touch grid for 8 cards on portrait phones — zero horizontal clipping */
+  /* 5-column touch grid for 5 number cards + 5-column operator bar on portrait phones */
+  .operator-bar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .op-btn {
+    min-width: 0;
+    width: 100%;
+    min-height: 38px;
+    padding: 4px 2px;
+    font-size: 17px;
+  }
+
+  .op-btn.op-concat {
+    font-size: 12px;
+  }
+
   .hand-cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 6px;
-    padding: 4px 0 0;
+    padding: 2px 0 0;
     min-height: 0;
     overflow-x: visible;
   }
 
   .play-card {
     width: 100%;
-    height: 68px;
+    height: 74px;
     gap: 2px;
     border-radius: 10px;
   }
@@ -1730,18 +1798,33 @@ body {
     font-size: 11px;
   }
 
+  .operator-bar {
+    gap: 6px;
+  }
+
+  .op-btn {
+    min-height: 30px;
+    min-width: 44px;
+    padding: 2px 10px;
+    font-size: 15px;
+  }
+
+  .op-btn.op-concat {
+    font-size: 12px;
+  }
+
   .hand-cards {
     display: flex;
     justify-content: center;
     overflow-x: auto;
-    min-height: 70px;
-    padding: 4px 2px 2px;
+    min-height: 64px;
+    padding: 2px 2px 0;
     gap: 6px;
   }
 
   .play-card {
-    width: clamp(60px, 9vw, 76px);
-    height: 68px;
+    width: clamp(68px, 11vw, 88px);
+    height: 62px;
     gap: 2px;
   }
 

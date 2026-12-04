@@ -2,11 +2,10 @@ import { audio } from './audio';
 import { ChalkCanvas } from './chalkCanvas';
 import { computeAttackBreakdown, getOverclockBonus } from './combat';
 import {
-  buildStartingDeck,
   createEnemyForRound,
-  createNumberCard,
   createOperatorCard,
-  getNextRotatingDefense,
+  createRandomNumberCard,
+  drawRandomHand,
   MODULES_CATALOG,
   rotateEnemyDefense,
   shuffleArray,
@@ -28,10 +27,11 @@ import {
   GamePhase,
   GameStateSnapshot,
   ModuleDef,
+  OperatorType,
   PropertyCategory,
 } from './types';
 
-const HAND_SIZE = 8;
+const HAND_SIZE = 5;
 const MAX_SELECT = 5;
 const MAX_MODULES = 5;
 const BASE_PLAYS = 4;
@@ -62,7 +62,7 @@ class ChalkboardCipherGame {
   private deck: Card[] = [];
   private discardPile: Card[] = [];
   private hand: Card[] = [];
-  private selectedIds: string[] = [];
+  private formulaCards: Card[] = [];
 
   private playsLeft = BASE_PLAYS;
   private discardsLeft = BASE_DISCARDS;
@@ -119,6 +119,7 @@ class ChalkboardCipherGame {
     playsChip: document.getElementById('plays-chip')!,
     discardsChip: document.getElementById('discards-chip')!,
     deckChip: document.getElementById('deck-chip')!,
+    operatorBar: document.getElementById('operator-bar')!,
     handCards: document.getElementById('hand-cards')!,
     btnClear: document.getElementById('btn-clear') as HTMLButtonElement,
     btnDiscard: document.getElementById('btn-discard') as HTMLButtonElement,
@@ -194,9 +195,8 @@ class ChalkboardCipherGame {
     this.round = 1;
     this.enemy = createEnemyForRound(1);
     this.enemyHp = this.enemy.maxHp;
-    this.deck = buildStartingDeck();
-    this.hand = [];
-    this.drawUpToHandSize();
+    this.deck = [];
+    this.hand = drawRandomHand(HAND_SIZE);
     this.renderAll();
   }
 
@@ -285,6 +285,13 @@ class ChalkboardCipherGame {
     this.el.btnDiscard.addEventListener('click', () => this.discardSelected());
     this.el.btnPlay.addEventListener('click', () => this.playSelected());
 
+    this.el.operatorBar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.op-btn') as HTMLElement | null;
+      if (!btn) return;
+      const op = btn.dataset.op as OperatorType | undefined;
+      if (op) this.addOperator(op);
+    });
+
     this.el.btnShopOverclock.addEventListener('click', () => this.buyOverclock());
     this.el.btnShopReroll.addEventListener('click', () => this.rerollShop());
     this.el.btnShopNext.addEventListener('click', () => this.advanceToNextRound());
@@ -331,13 +338,33 @@ class ChalkboardCipherGame {
       }
       if (this.phase !== 'playing') return;
 
-      if (e.key >= '1' && e.key <= '8') {
+      if (e.key >= '1' && e.key <= '5') {
         const idx = Number(e.key) - 1;
         this.selectCardIndex(idx);
+      } else if (e.key === '+') {
+        e.preventDefault();
+        this.addOperator('+');
+      } else if (e.key === '-') {
+        e.preventDefault();
+        this.addOperator('-');
+      } else if (e.key === '*') {
+        e.preventDefault();
+        this.addOperator('×');
+      } else if (e.key === '/') {
+        e.preventDefault();
+        this.addOperator('÷');
+      } else if (e.key === '|') {
+        e.preventDefault();
+        this.addOperator('concat');
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         this.playSelected();
-      } else if (e.key === 'Backspace' || e.key.toLowerCase() === 'd') {
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        if (this.formulaCards.length > 0) {
+          this.removeFormulaItem(this.formulaCards.length - 1);
+        }
+      } else if (e.key.toLowerCase() === 'd') {
         e.preventDefault();
         this.discardSelected();
       } else if (e.key === 'Escape' || e.key.toLowerCase() === 'c') {
@@ -365,7 +392,7 @@ class ChalkboardCipherGame {
     this.overclockLevel = 0;
     this.bestSingleHit = 0;
     this.modules = [];
-    this.selectedIds = [];
+    this.formulaCards = [];
     this.activeBreakdown = null;
     this.pendingRoundClear = false;
     this.pendingDefeat = false;
@@ -385,10 +412,10 @@ class ChalkboardCipherGame {
     this.playsLeft = BASE_PLAYS + extraBuffer;
     this.discardsLeft = BASE_DISCARDS + extraBuffer;
 
-    this.deck = buildStartingDeck();
+    this.deck = [];
     this.discardPile = [];
     this.hand = [];
-    this.selectedIds = [];
+    this.formulaCards = [];
     this.activeBreakdown = null;
     this.phase = 'playing';
 
@@ -401,7 +428,7 @@ class ChalkboardCipherGame {
   private persistProgress(): void {
     if (this.phase !== 'playing' && this.phase !== 'shop') return;
     const progress: SavedRunProgress = {
-      version: 1,
+      version: 2,
       savedAt: Date.now(),
       phase: this.phase,
       round: this.round,
@@ -450,7 +477,7 @@ class ChalkboardCipherGame {
     this.discardsLeft = saved.discardsLeft;
     this.modules = saved.modules;
     this.shopOffers = Array.isArray(saved.shopOffers) ? saved.shopOffers : [];
-    this.selectedIds = [];
+    this.formulaCards = [];
     this.activeBreakdown = null;
     this.pendingRoundClear = false;
     this.pendingDefeat = false;
@@ -469,41 +496,9 @@ class ChalkboardCipherGame {
     }
   }
 
-  private drawFromDeck(): Card {
-    if (this.deck.length === 0) {
-      if (this.discardPile.length > 0) {
-        this.deck = shuffleArray(this.discardPile);
-        this.discardPile = [];
-      } else {
-        this.deck = buildStartingDeck();
-      }
-    }
-    return this.deck.pop()!;
-  }
-
   private drawUpToHandSize(): void {
     while (this.hand.length < HAND_SIZE) {
-      this.hand.push(this.drawFromDeck());
-    }
-
-    // Guarantee at least 3 operators (including at least 1 concat) and 4 numbers so hands are always craftable
-    let opCount = this.hand.filter((c) => c.kind === 'operator').length;
-    while (opCount < 3) {
-      const idx = this.hand.findIndex((c) => c.kind === 'number');
-      if (idx < 0) break;
-      const ops = ['+', '-', '×', 'concat'] as const;
-      const hasConcat = this.hand.some((c) => c.operator === 'concat');
-      const op = hasConcat ? ops[Math.floor(Math.random() * ops.length)] : 'concat';
-      this.hand[idx] = createOperatorCard(op);
-      opCount++;
-    }
-    let numCount = this.hand.filter((c) => c.kind === 'number').length;
-    while (numCount < 4) {
-      const idx = this.hand.findIndex((c) => c.kind === 'operator');
-      if (idx < 0) break;
-      const pool = [1, 2, 3, 5, 7, 8, 9, 13, 14, 15, 25, 37];
-      this.hand[idx] = createNumberCard(pool[Math.floor(Math.random() * pool.length)]);
-      numCount++;
+      this.hand.push(createRandomNumberCard());
     }
   }
 
@@ -514,49 +509,82 @@ class ChalkboardCipherGame {
     this.toggleCard(card.id);
   }
 
+  private getSelectedNumberIds(): string[] {
+    return this.formulaCards.filter((c) => c.kind === 'number').map((c) => c.id);
+  }
+
   private toggleCard(cardId: string): void {
     if (this.phase !== 'playing') return;
-    const existingIdx = this.selectedIds.indexOf(cardId);
+    const existingIdx = this.formulaCards.findIndex((c) => c.kind === 'number' && c.id === cardId);
     if (existingIdx >= 0) {
-      this.selectedIds.splice(existingIdx, 1);
+      this.formulaCards.splice(existingIdx, 1);
       audio.play('tap', 0.9);
+      this.renderSelectionAndHand();
+      return;
+    }
+
+    const card = this.hand.find((c) => c.id === cardId);
+    if (!card) return;
+    const last = this.formulaCards[this.formulaCards.length - 1];
+    if (last && last.kind === 'number') {
+      audio.play('error');
+      this.el.previewMod.textContent = '请先点击上方运算符 (+ − × ÷ ‖)，再选择下一个数字';
+      return;
+    }
+    if (this.getSelectedNumberIds().length >= MAX_SELECT) {
+      audio.play('error');
+      return;
+    }
+    this.formulaCards.push(card);
+    audio.play('tap', 1.05 + this.formulaCards.length * 0.04);
+    this.renderSelectionAndHand();
+  }
+
+  public addOperator(op: OperatorType): void {
+    if (this.phase !== 'playing') return;
+    if (this.formulaCards.length === 0) {
+      audio.play('error');
+      this.el.previewMod.textContent = '请先点选一个数字，再加入运算符';
+      return;
+    }
+    const last = this.formulaCards[this.formulaCards.length - 1];
+    const opCard = createOperatorCard(op);
+    if (last.kind === 'operator') {
+      this.formulaCards[this.formulaCards.length - 1] = opCard;
+      audio.play('tap', 1.0);
     } else {
-      if (this.selectedIds.length >= MAX_SELECT) {
-        audio.play('error');
-        return;
-      }
-      this.selectedIds.push(cardId);
-      audio.play('tap', 1.05 + this.selectedIds.length * 0.05);
+      this.formulaCards.push(opCard);
+      audio.play('tap', 1.1);
     }
     this.renderSelectionAndHand();
   }
 
+  private removeFormulaItem(index: number): void {
+    if (this.phase !== 'playing') return;
+    if (index < 0 || index >= this.formulaCards.length) return;
+    this.formulaCards.splice(index, 1);
+    audio.play('tap', 0.9);
+    this.renderSelectionAndHand();
+  }
+
   private clearSelection(): void {
-    if (this.phase !== 'playing' || this.selectedIds.length === 0) return;
-    this.selectedIds = [];
+    if (this.phase !== 'playing' || this.formulaCards.length === 0) return;
+    this.formulaCards = [];
     audio.play('erase');
     this.renderSelectionAndHand();
   }
 
   public discardSelected(): void {
     if (this.phase !== 'playing') return;
-    if (this.discardsLeft <= 0 || this.selectedIds.length === 0) {
+    const selectedIds = this.getSelectedNumberIds();
+    if (this.discardsLeft <= 0 || selectedIds.length === 0) {
       audio.play('error');
       return;
     }
     this.discardsLeft--;
-    const selectedSet = new Set(this.selectedIds);
-    const kept: Card[] = [];
-    for (const c of this.hand) {
-      if (selectedSet.has(c.id)) {
-        this.discardPile.push(c);
-      } else {
-        kept.push(c);
-      }
-    }
-    this.hand = kept;
-    this.selectedIds = [];
-    this.drawUpToHandSize();
+    const selectedSet = new Set(selectedIds);
+    this.hand = this.hand.map((c) => (selectedSet.has(c.id) ? createRandomNumberCard() : c));
+    this.formulaCards = [];
     audio.play('erase');
 
     const rect = this.el.handCards.getBoundingClientRect();
@@ -602,15 +630,10 @@ class ChalkboardCipherGame {
       this.combo = 0;
     }
 
-    // Move played cards to discard and refill hand after resolving
-    const selectedSet = new Set(this.selectedIds);
-    const remaining: Card[] = [];
-    for (const c of this.hand) {
-      if (selectedSet.has(c.id)) this.discardPile.push(c);
-      else remaining.push(c);
-    }
-    this.hand = remaining;
-    this.selectedIds = [];
+    // Consume used number cards and refill with new 1~99 random numbers after resolving
+    const usedIds = new Set(this.getSelectedNumberIds());
+    this.hand = this.hand.filter((c) => !usedIds.has(c.id));
+    this.formulaCards = [];
 
     // Clear scanner UI to prepare sequential popups
     this.el.scannerIdle.style.display = 'none';
@@ -955,8 +978,7 @@ class ChalkboardCipherGame {
   }
 
   private getSelectedCards(): Card[] {
-    const map = new Map(this.hand.map((c) => [c.id, c]));
-    return this.selectedIds.map((id) => map.get(id)).filter((c): c is Card => Boolean(c));
+    return this.formulaCards;
   }
 
   private resetScannerIdle(): void {
@@ -1154,32 +1176,33 @@ class ChalkboardCipherGame {
 
   private renderCounters(): void {
     this.el.playsChip.textContent = `出牌: ${this.playsLeft}`;
-    this.el.discardsChip.textContent = `弃牌: ${this.discardsLeft}`;
-    this.el.deckChip.textContent = `牌库: ${this.deck.length}`;
+    this.el.discardsChip.textContent = `重随: ${this.discardsLeft}`;
+    this.el.deckChip.textContent = `随机池: 1~99`;
   }
 
   private renderSelectionAndHand(): void {
     const selected = this.getSelectedCards();
     const evalRes = evaluateSelection(selected);
+    const usedNumCount = this.getSelectedNumberIds().length;
 
-    this.el.selectionCount.textContent = `已选 ${selected.length}/${MAX_SELECT} 张`;
-    this.el.selectionCount.classList.toggle('full', selected.length >= MAX_SELECT);
+    this.el.selectionCount.textContent = `已用 ${usedNumCount}/${MAX_SELECT} 数字`;
+    this.el.selectionCount.classList.toggle('full', usedNumCount >= MAX_SELECT);
 
     // Formula slots
     this.el.formulaSlots.innerHTML = '';
     if (selected.length === 0) {
       const ph = document.createElement('div');
       ph.className = 'formula-placeholder';
-      ph.textContent = '点击下方手牌组成算式…';
+      ph.textContent = '点选下方数字与运算符组成算式…';
       this.el.formulaSlots.appendChild(ph);
     } else {
-      selected.forEach((card) => {
+      selected.forEach((card, idx) => {
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = card.kind === 'operator' ? 'formula-chip op' : 'formula-chip';
         chip.textContent = card.label;
         chip.title = '点击移出算式';
-        chip.addEventListener('click', () => this.toggleCard(card.id));
+        chip.addEventListener('click', () => this.removeFormulaItem(idx));
         this.el.formulaSlots.appendChild(chip);
       });
     }
@@ -1280,7 +1303,7 @@ class ChalkboardCipherGame {
       this.el.previewMod.textContent = evalRes.errorHint;
       this.el.previewCalc.textContent =
         selected.length === 0
-          ? '点选数字与运算符（最多 5 张），可点击「计算规则」查看完整说明书'
+          ? '点选下方 1~99 数字与常驻运算符（+ − × ÷ ‖）组成算式'
           : '完成有效算式后，此处将展开基础分与倍率公式（总伤害出牌后结算）';
     }
 
@@ -1293,16 +1316,23 @@ class ChalkboardCipherGame {
     const valid =
       isEvalValid !== undefined ? isEvalValid : evaluateSelection(this.getSelectedCards()).valid;
     const isPlaying = this.phase === 'playing';
-    this.el.btnClear.disabled = !isPlaying || this.selectedIds.length === 0;
+    const selectedNumCount = this.getSelectedNumberIds().length;
+    this.el.btnClear.disabled = !isPlaying || this.formulaCards.length === 0;
     this.el.btnDiscard.disabled =
-      !isPlaying || this.selectedIds.length === 0 || this.discardsLeft <= 0;
+      !isPlaying || selectedNumCount === 0 || this.discardsLeft <= 0;
     this.el.btnPlay.disabled = !isPlaying || !valid || this.playsLeft <= 0;
+
+    const opButtons = this.el.operatorBar.querySelectorAll('.op-btn');
+    opButtons.forEach((btn) => {
+      (btn as HTMLButtonElement).disabled = !isPlaying;
+    });
   }
 
   private renderHand(): void {
     this.el.handCards.innerHTML = '';
+    const selectedNumIds = this.getSelectedNumberIds();
     this.hand.forEach((card, index) => {
-      const selOrder = this.selectedIds.indexOf(card.id);
+      const selOrder = selectedNumIds.indexOf(card.id);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'play-card';
@@ -1485,11 +1515,11 @@ class ChalkboardCipherGame {
           enemyDefenses: (self.enemy.defenses ?? []).map((d) => d.type),
           player: {
             handCount: self.hand.length,
-            selectedCount: self.selectedIds.length,
+            selectedCount: self.getSelectedNumberIds().length,
             craftedValue: evalRes.valid ? evalRes.value : null,
             moduleCount: self.modules.length,
             discardsLeft: self.discardsLeft,
-            deckCount: self.deck.length,
+            deckCount: 99,
           },
         };
       },
