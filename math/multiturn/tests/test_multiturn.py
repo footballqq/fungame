@@ -73,8 +73,8 @@ const Engine = require(path.join(dir, 'engine.js'));
 if (LESSONS.length !== 7) throw new Error('应有 7 大核心招式微课，当前: ' + LESSONS.length);
 const lessonIds = new Set(LESSONS.map(l => l.id));
 for (const ls of LESSONS) {
-  if (!ls.mantra || !ls.parentScript || !ls.thinkingCompare || ls.steps.length < 3) {
-    throw new Error('微课内容不完整: ' + ls.id);
+  if (!ls.storyProblem || !ls.storyProblem.text || !ls.modelingIdea || !ls.mantra || !ls.parentScript || !ls.thinkingCompare || ls.steps.length < 3) {
+    throw new Error('微课内容不完整（需包含具体例题引入、抽象建模思路、口诀与分步演示）: ' + ls.id);
   }
 }
 if (!CHEAT_SHEET.decisionTree || CHEAT_SHEET.decisionTree.length < 5) {

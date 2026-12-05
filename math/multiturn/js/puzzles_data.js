@@ -364,7 +364,18 @@
       answer: '1.5',
       unit: '千米/分',
       answerType: 'number',
-      sim: { S: 18, v1: 0.5, v2: 1.5, mode: 'same', maxTime: 24, unitDist: '千米', unitTime: '分钟', name1: '车队(追击段)', name2: '摩托车', divisions: 6 },
+      piecewiseSim: {
+        title: '通信员骑摩托两次追自行车队（真实中途掉头轨迹）',
+        S: 18, maxTime: 36, unitDist: '千米', unitTime: '分', startLabel: '起点0', endLabel: '18km', initialTime: 18,
+        runner1: { name: '自行车队', waypoints: [{ t: 0, pos: 0 }, { t: 12, pos: 6 }, { t: 18, pos: 9 }, { t: 36, pos: 18 }] },
+        runner2: { name: '通信员摩托', waypoints: [{ t: 0, pos: 0 }, { t: 12, pos: 0 }, { t: 18, pos: 9 }, { t: 24, pos: 0 }, { t: 36, pos: 18 }] },
+        milestones: [
+          { t: 12, pos: 6, short: '摩托出发', label: 't=12分 摩托出发', explain: '自行车队已提前出发 12 分钟走了 6 千米，通信员此时才从起点出发！', color: '#d97706' },
+          { t: 18, pos: 9, short: '9km追1掉头', label: '⭐ t=18分 9km处追上掉头', explain: '摩托车在 9km 处第 1 次追上车队后立刻掉头返回起点！', color: '#7c3aed' },
+          { t: 24, pos: 0, short: '回起点再追', label: 't=24分 摩托回起点', explain: '摩托车返回起点 0 后立刻再次掉头追赶车队！', color: '#2563eb' },
+          { t: 36, pos: 18, short: '18km追2', label: 't=36分 18km处再追上', explain: '从第 1 次到第 2 次追上：车队走 9km，摩托走 9+18=27km → 摩托是车队 3 倍速！', color: '#16a34a' }
+        ]
+      },
       hints: [
         '先看“第 1 次追上”到“第 2 次追上”这段时间！自行车队从 9km 走到 18km，走了几千米？',
         '同一段时间内，摩托车从 9km 返回 0km，再去 18km，一共走了 9 + 18 = 27 千米！',
@@ -386,8 +397,18 @@
       answer: '4',
       unit: '分钟',
       answerType: 'number',
-      sim: { S: 4000, v1: 60, v2: 260, mode: 'opposite', maxTime: 22, unitDist: '米', unitTime: '分钟', name1: '萱萱', name2: '表哥', divisions: 8 },
-      verifyBySim: { eventType: 'chase', index: 1, field: 't', expected: 20 },
+      piecewiseSim: {
+        title: '表哥骑车接萱萱（折返追上 + 合体变速同骑）',
+        S: 4000, maxTime: 36, unitDist: '米', unitTime: '分', startLabel: '萱萱家', endLabel: '表哥家', clockBaseMin: 440, initialTime: 20,
+        runner1: { name: '萱萱', waypoints: [{ t: 0, pos: 0 }, { t: 20, pos: 1200 }, { t: 36, pos: 4000 }] },
+        runner2: { name: '表哥', waypoints: [{ t: 0, pos: 4000 }, { t: 15.38, pos: 0 }, { t: 20, pos: 1200 }, { t: 36, pos: 4000 }] },
+        milestones: [
+          { t: 0, pos: 0, short: '7:20出发', label: '7:20 同时出发', explain: '萱萱步行 60 米/分，表哥骑车 260 米/分。', color: '#2563eb' },
+          { t: 15.38, pos: 0, short: '到萱萱家', label: '表哥到萱萱家折返', explain: '表哥到达萱萱家发现她已走，立刻折返去追！', color: '#d97706' },
+          { t: 20, pos: 1200, short: '7:40追上', label: '⭐ 7:40 在1200m追上合体', explain: '4000÷(260−60)=20 分追上，随后改以 175 米/分合体骑回！', color: '#7c3aed' },
+          { t: 36, pos: 4000, short: '7:56到家', label: '7:56 到表哥家(差4分)', explain: '余下 2800÷175=16 分，7:56 到达，离 8 点差 4 分钟！', color: '#16a34a' }
+        ]
+      },
       hints: [
         '表哥先到萱萱家再折返追上她，两人同时从两端出发，表哥追上萱萱时路程差恰好是两家距离 4000 米！',
         '先算追及时间：4000 ÷ (260 − 60) = 20 分钟。此时萱萱走了多少米？离表哥家还有多少米？',
@@ -410,7 +431,7 @@
       acceptAnswers: ['7:45', '7点45分', '7时45分', '07:45'],
       unit: '',
       answerType: 'time',
-      sim: { S: 60, v1: 1, v2: 5, mode: 'opposite', maxTime: 20, unitDist: '千米', unitTime: '分钟', name1: '工程师', name2: '单位车', divisions: 6 },
+      pickupSim: { savedMin: 30, oneWayMin: 30, baseHour: 7, baseMin: 30, initialTime: 15 },
       hints: [
         '汽车每天从单位出发的时间是一样的，今天比平时早回单位 30 分钟，说明汽车在路上往返少开了 30 分钟。',
         '汽车少开的是“相遇点 ↔ 工程师家”这一段的来回！',
@@ -432,7 +453,18 @@
       answer: '10',
       unit: '小时',
       answerType: 'number',
-      sim: { S: 12, v1: 2, v2: 1, mode: 'opposite', maxTime: 12, unitDist: '份', unitTime: '小时', name1: '快车(无停参考)', name2: '慢车(无停参考)', divisions: 6 },
+      piecewiseSim: {
+        title: '快慢车中途各自停留（柳卡图水平横线 = 原地停留！）',
+        S: 12, maxTime: 14, unitDist: '份', unitTime: '小时', startLabel: '甲地(0)', endLabel: '乙地(12)', initialTime: 14,
+        runner1: { name: '快车(2份/时)', waypoints: [{ t: 0, pos: 0 }, { t: 4, pos: 8 }, { t: 6, pos: 12 }, { t: 8.5, pos: 12 }, { t: 14, pos: 1 }] },
+        runner2: { name: '慢车(1份/时)', waypoints: [{ t: 0, pos: 12 }, { t: 4, pos: 8 }, { t: 12, pos: 0 }, { t: 13, pos: 0 }, { t: 14, pos: 1 }] },
+        milestones: [
+          { t: 4, pos: 8, short: '4h迎1', label: 't=4h 第1次相遇', explain: '两车在距甲地 8 份处第 1 次相遇。', color: '#16a34a' },
+          { t: 6, pos: 12, short: '快停2.5h', label: 't=6~8.5h 快车在乙停2.5h', explain: '看蓝线在顶部变成水平横线！快车到乙地休息 2.5 小时后才返程。', color: '#2563eb' },
+          { t: 12, pos: 0, short: '慢停1h', label: 't=12~13h 慢车在甲停1h', explain: '看红线在底部变成水平横线！慢车到甲地休息 1 小时，13h 才返程。', color: '#d97706' },
+          { t: 14, pos: 1, short: '14h迎2', label: '⭐ t=14h 第2次相遇(间隔10h)', explain: '13h 慢车返程时快车已走到 3 份处，再过 1 小时在 t=14h 相遇！14 − 4 = 10 小时！', color: '#7c3aed' }
+        ]
+      },
       hints: [
         '把甲乙全程设为 12 份！慢车 12 小时走完全程 → 慢车 1 份/时；4 小时相遇 → 速度和 3 份/时 → 快车 2 份/时。',
         '算两车各自几小时开始返程：快车 6 小时到乙 + 停 2.5 小时 = 8.5 小时返程；慢车 12 小时到甲 + 停 1 小时 = 13 小时返程。',
@@ -455,7 +487,22 @@
       acceptAnswers: ['8:20', '8点20分', '8时20分', '08:20'],
       unit: '',
       answerType: 'time',
-      sim: { S: 30, v1: 1, v2: 7, mode: 'opposite', maxTime: 30, unitDist: '份', unitTime: '分钟', name1: '步行', name2: '汽车', divisions: 6 },
+      piecewiseSim: {
+        title: '王经理中途下车步行（第1天虚线 vs 第2天实线）',
+        S: 30, maxTime: 90, unitDist: '份', unitTime: '分', startLabel: 'A家', endLabel: 'D公司', clockBaseMin: 450, initialTime: 50,
+        runner1: { name: '第2天王经理', waypoints: [{ t: 0, pos: 0 }, { t: 25, pos: 25 }, { t: 60, pos: 30 }] },
+        runner2: { name: '第2天司机', waypoints: [{ t: 0, pos: 0 }, { t: 25, pos: 25 }, { t: 50, pos: 0 }] },
+        ghosts: [
+          { name: '第1天司机(7:50掉头→8:10回)', color: '#94a3b8', waypoints: [{ t: 0, pos: 0 }, { t: 20, pos: 20 }, { t: 40, pos: 0 }] },
+          { name: '第1天王经理(7:50下车→9:00到)', color: '#93c5fd', waypoints: [{ t: 0, pos: 0 }, { t: 20, pos: 20 }, { t: 90, pos: 30 }] }
+        ],
+        milestones: [
+          { t: 20, pos: 20, short: '第1天7:50下车', label: '第1天 7:50 B点下车', explain: '司机 8:10 到家(往返40分→单程20分)，王经理剩10分车程走70分到9:00 → 车速=7倍步速！', color: '#64748b' },
+          { t: 25, pos: 25, short: '第2天7:55下车', label: '⭐ 第2天 7:55 C点下车', explain: '第 2 天多坐了 5 分钟车（单程开 25 分钟），司机立刻在 C 点掉头回家！', color: '#d97706' },
+          { t: 50, pos: 0, short: '8:20司机到家', label: '⭐ 8:20 司机回到家！', explain: '司机往返 25×2 = 50 分钟 → 7:30 + 50 分 = 8:20 回到王经理家！', color: '#16a34a' },
+          { t: 60, pos: 30, short: '8:30到公司', label: '8:30 王经理到公司', explain: '余下 5 分车程步行需 5×7 = 35 分钟，7:55 + 35 分 = 8:30 准时到达！', color: '#2563eb' }
+        ]
+      },
       hints: [
         '平时开车单程 30 分钟（往返 60 分钟，8:30 司机到家）。第 1 天司机 7:30 出发 8:10 到家，共开 40 分钟 → 单程 20 分钟 → 王经理 7:50 下车！',
         '从下车点到公司，开车只需 10 分钟（7:50 到 8:00），步行却用了 70 分钟（7:50 到 9:00）→ 车速是步行速度的 7 倍！',

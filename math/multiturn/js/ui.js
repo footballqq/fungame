@@ -201,12 +201,26 @@
       + '    <div><span class="tag tag-blue">' + esc(lesson.badge) + '</span> <span class="tag tag-purple">' + esc(lesson.category) + '</span></div>'
       + '    <button class="btn ' + (isDone ? 'btn-success' : 'btn-primary') + ' btn-sm" data-act="markLessonDone">' + (isDone ? '✅ 已学会本招' : '✓ 标记已学会') + '</button>'
       + '  </div>'
-      + '  <h2 style="margin:8px 0 4px;font-size:21px;">' + esc(lesson.title) + '</h2>'
-      + '  <p style="margin:0;color:var(--ink-secondary);font-size:14px;">' + esc(lesson.summary) + '</p>'
-      + '  <div class="mantra-box">💡 记忆口诀：' + esc(lesson.mantra) + '</div>'
+      + '  <h2 style="margin:8px 0 10px;font-size:21px;">' + esc(lesson.title) + '</h2>'
+      + (lesson.storyProblem ? (
+          '  <div class="lesson-story-box">'
+        + '    <div class="lesson-stage-tag stage-story">① ' + esc(lesson.storyProblem.scene || '先看一个具体问题') + '</div>'
+        + '    <p class="lesson-story-text">' + esc(lesson.storyProblem.text) + '</p>'
+        + '  </div>'
+      ) : '')
+      + (lesson.modelingIdea ? (
+          '  <div class="lesson-model-box">'
+        + '    <div class="lesson-stage-tag stage-model">② 怎么把这个问题抽象出来？（画图与建模思路）</div>'
+        + '    <p class="lesson-model-text">' + esc(lesson.modelingIdea) + '</p>'
+        + '  </div>'
+      ) : '')
+      + '  <div class="lesson-stage-tag stage-demo" style="margin-top:14px;">③ 动手看图：把上面的问题“演”出来</div>'
       + '  <div class="step-tabs">' + stepTabsHtml + '</div>'
       + '  <p style="margin:6px 0 8px;font-size:14px;font-weight:600;color:var(--brand-blue-dark);">▶ ' + esc(step.desc) + '</p>'
       + '  <div id="lessonSimMount"></div>'
+      + '  <div class="lesson-stage-tag stage-summary" style="margin-top:16px;">④ 看懂图了！提炼结论口诀 & 多视角对比</div>'
+      + '  <p style="margin:6px 0;color:var(--ink-secondary);font-size:14px;"><b>核心结论：</b>' + esc(lesson.summary) + '</p>'
+      + '  <div class="mantra-box">💡 记忆口诀：' + esc(lesson.mantra) + '</div>'
       + '  <div class="compare-grid">'
       + '    <div class="compare-box compare-olympiad"><h4>🥋 小奥算术/画图思维</h4>' + esc(lesson.thinkingCompare.olympiad) + '</div>'
       + '    <div class="compare-box compare-equation"><h4>🧮 方程 / 直观思维对比</h4>' + esc(lesson.thinkingCompare.equation) + '\n\n<b>📌 选法建议：</b>' + esc(lesson.thinkingCompare.verdict) + '</div>'
@@ -488,7 +502,9 @@
       var sp = ls.steps[Math.max(0, Math.min(ls.steps.length - 1, appState.lessonStep))];
       var mount = document.getElementById('lessonSimMount');
       if (mount && sp) {
-        if (sp.busSim) SimView.mountBusSim(mount, sp.busSim);
+        if (sp.pickupSim) SimView.mountPickupSim(mount, sp.pickupSim);
+        else if (sp.piecewiseSim) SimView.mountPiecewiseSim(mount, sp.piecewiseSim);
+        else if (sp.busSim) SimView.mountBusSim(mount, sp.busSim);
         else if (sp.sim) SimView.mountShuttle(mount, sp.sim);
       }
     } else if (appState.page === 'lab') {
@@ -501,7 +517,9 @@
       var p = getPuzzle(appState.puzzleId);
       var pMount = document.getElementById('practiceSimMount');
       if (pMount && p) {
-        if (p.busSim) SimView.mountBusSim(pMount, p.busSim);
+        if (p.pickupSim) SimView.mountPickupSim(pMount, p.pickupSim);
+        else if (p.piecewiseSim) SimView.mountPiecewiseSim(pMount, p.piecewiseSim);
+        else if (p.busSim) SimView.mountBusSim(pMount, p.busSim);
         else if (p.sim) SimView.mountShuttle(pMount, Object.assign({ compact: true }, p.sim));
       }
     }
@@ -565,6 +583,82 @@
       document.getElementById('btnSoundToggle').textContent = on ? '🔊' : '🔇';
       showToast(on ? '音效已开启' : '音效已静音', 'info');
     };
+
+    // 全屏沉浸模式控制（支持原生 Fullscreen API + 网页沉浸降级 + 顶栏悬停滑出）
+    var btnFs = document.getElementById('btnFullscreen');
+    var btnExitFsFloat = document.getElementById('btnExitFullscreenFloat');
+    var fsHoverZone = document.getElementById('fsHoverZone');
+    var topNavEl = document.querySelector('.top-nav');
+    var fsPeekTimer = null;
+
+    function applyFullscreenUI(active) {
+      document.body.classList.toggle('is-fullscreen', !!active);
+      if (!active) document.body.classList.remove('fs-nav-peek');
+      if (btnFs) btnFs.textContent = active ? '✕ 退出全屏' : '⛶ 全屏';
+      if (btnExitFsFloat) btnExitFsFloat.classList.toggle('hidden', !active);
+    }
+
+    function enterFullscreen() {
+      applyFullscreenUI(true);
+      var el = document.documentElement;
+      if (el && el.requestFullscreen && !document.fullscreenElement) {
+        el.requestFullscreen().catch(function () {
+          // 若浏览器限制全屏权限，保留网页内沉浸模式
+        });
+      }
+      showToast('已进入全屏模式：鼠标移到屏幕顶部可呼出导航栏', 'info');
+    }
+
+    function exitFullscreen() {
+      applyFullscreenUI(false);
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+    }
+
+    if (btnFs) {
+      btnFs.onclick = function () {
+        if (document.body.classList.contains('is-fullscreen')) exitFullscreen();
+        else enterFullscreen();
+      };
+    }
+    if (btnExitFsFloat) {
+      btnExitFsFloat.onclick = exitFullscreen;
+    }
+
+    document.addEventListener('fullscreenchange', function () {
+      if (!document.fullscreenElement && document.body.classList.contains('is-fullscreen')) {
+        applyFullscreenUI(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('is-fullscreen')) {
+        exitFullscreen();
+      }
+    });
+
+    function showPeekNav() {
+      if (!document.body.classList.contains('is-fullscreen')) return;
+      if (fsPeekTimer) { clearTimeout(fsPeekTimer); fsPeekTimer = null; }
+      document.body.classList.add('fs-nav-peek');
+    }
+
+    function scheduleHidePeekNav() {
+      if (!document.body.classList.contains('is-fullscreen')) return;
+      if (fsPeekTimer) clearTimeout(fsPeekTimer);
+      fsPeekTimer = setTimeout(function () {
+        document.body.classList.remove('fs-nav-peek');
+      }, 280);
+    }
+
+    if (fsHoverZone) {
+      fsHoverZone.addEventListener('mouseenter', showPeekNav);
+    }
+    if (topNavEl) {
+      topNavEl.addEventListener('mouseenter', showPeekNav);
+      topNavEl.addEventListener('mouseleave', scheduleHidePeekNav);
+    }
 
     // 主内容区事件委托
     var main = document.getElementById('mainContent');

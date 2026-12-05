@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>多次往返行程小大师 · 互动教学课件</title>
-  <link rel="stylesheet" href="css/style.css?v=20261130">
-  <link rel="stylesheet" href="css/sim.css?v=20261130">
-  <link rel="stylesheet" href="css/modal.css?v=20261130">
+  <link rel="stylesheet" href="css/style.css?v=20261205_5">
+  <link rel="stylesheet" href="css/sim.css?v=20261205_5">
+  <link rel="stylesheet" href="css/modal.css?v=20261205_5">
 </head>
 <body>
   <div class="app-shell">
+    <!-- 全屏模式顶部悬停感应区 -->
+    <div class="fs-hover-zone" id="fsHoverZone" aria-hidden="true"></div>
+
     <!-- 顶部导航栏 -->
     <header class="top-nav">
       <div class="nav-brand" id="btnBrandHome" role="button" tabindex="0">
@@ -33,9 +36,13 @@
         <button class="action-pill pill-gold" id="btnCheatSheet" title="打开速查卡与小奥/方程思维对照">📖 速查卡</button>
         <button class="action-pill pill-toggle" id="btnParentMode" title="开启后每题显示家长 10 秒陪讲话术">👨‍👩‍👧 家长模式：<span id="parentModeLabel">关</span></button>
         <button class="action-pill" id="btnTopReset" title="清空本地保存的全部学习进度与错题本">🗑️ 清空进度</button>
+        <button class="action-pill" id="btnFullscreen" title="进入/退出全屏沉浸模式（顶栏自动隐藏，鼠标移到顶部显示）">⛶ 全屏</button>
         <button class="action-pill pill-icon" id="btnSoundToggle" title="音效开关">🔊</button>
       </div>
     </header>
+
+    <!-- 全屏常驻浮动退出按钮 -->
+    <button class="fs-exit-float hidden" id="btnExitFullscreenFloat" title="退出全屏（或按 Esc）">✕ 退出全屏</button>
 
     <!-- 主内容区 -->
     <main class="main-container" id="mainContent"></main>
@@ -79,13 +86,13 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <!-- 脚本模块加载 -->
-  <script src="js/audio.js?v=20261130"></script>
-  <script src="js/sim_math.js?v=20261130"></script>
-  <script src="js/sim_view.js?v=20261130"></script>
-  <script src="js/lessons_data.js?v=20261130"></script>
-  <script src="js/puzzles_data.js?v=20261130"></script>
-  <script src="js/exams_data.js?v=20261130"></script>
-  <script src="js/engine.js?v=20261130"></script>
-  <script src="js/ui.js?v=20261130"></script>
+  <script src="js/audio.js?v=20261205_5"></script>
+  <script src="js/sim_math.js?v=20261205_5"></script>
+  <script src="js/sim_view.js?v=20261205_5"></script>
+  <script src="js/lessons_data.js?v=20261205_5"></script>
+  <script src="js/puzzles_data.js?v=20261205_5"></script>
+  <script src="js/exams_data.js?v=20261205_5"></script>
+  <script src="js/engine.js?v=20261205_5"></script>
+  <script src="js/ui.js?v=20261205_5"></script>
 </body>
 </html>
