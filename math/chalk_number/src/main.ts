@@ -6,6 +6,7 @@ import {
   createOperatorCard,
   createRandomNumberCard,
   drawRandomHand,
+  getNextRotatingDefense,
   MODULES_CATALOG,
   rotateEnemyDefense,
   shuffleArray,

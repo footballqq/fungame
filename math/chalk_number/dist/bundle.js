@@ -4362,6 +4362,11 @@
     syncEnemyDefenses(enemy);
     return enemy.defenseCycle[enemy.defenseCycleIndex];
   }
+  function getNextRotatingDefense(enemy) {
+    if (!enemy.defenseCycle || enemy.defenseCycle.length <= 1) return null;
+    const nextIdx = ((enemy.defenseCycleIndex ?? 0) + 1) % enemy.defenseCycle.length;
+    return enemy.defenseCycle[nextIdx];
+  }
   var ENEMY_ROUNDS = [
     {
       round: 1,

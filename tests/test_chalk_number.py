@@ -53,6 +53,7 @@ def test_chalk_number_offline_and_mobile_ready():
     assert "alert(" not in bundle and "confirm(" not in bundle, "禁止使用原生 alert/confirm"
     assert "run_progress" in bundle, "bundle.js 应包含 LocalStorage 进度存储键名"
     assert "localStorage" in bundle, "bundle.js 应包含 localStorage 读写逻辑"
+    assert "function getNextRotatingDefense(" in bundle, "bundle.js 必须包含 getNextRotatingDefense 定义"
 
 
 def test_chalk_number_localstorage_progress_roundtrip(tmp_path):
