@@ -155,7 +155,7 @@
       + '    <p>融合课堂笔记与高思导引四年级第 19 讲（拓展篇 + 超越篇）：实时跑道动画 + S-T 时空折线图（柳卡图）同步联动，彻底看懂“一三五”“二四六”、多解反求、端点重合去重与发车间隔！</p>'
       + '  </div>'
       + '  <div style="display:flex;gap:10px;flex-wrap:wrap;">'
-      + '    <button class="btn btn-gold" data-nav="lessons">🎓 开始学 7 大招式</button>'
+      + '    <button class="btn btn-gold" data-nav="lessons">🎓 开始学 ' + LESSONS.length + ' 大招式</button>'
       + '    <button class="btn btn-secondary" data-nav="lab">🧪 打开往返实验室</button>'
       + '  </div>'
       + '</section>'
@@ -165,7 +165,7 @@
       + '  <div class="stat-card"><div class="stat-label">累计获得星星</div><div class="stat-value">⭐ ' + totalStars + '</div></div>'
       + '  <div class="stat-card"><div class="stat-label">待攻克错题</div><div class="stat-value" style="color:var(--brand-coral);">' + st.wrongPuzzles.length + ' 题</div></div>'
       + '</section>'
-      + '<h3 style="margin:0 0 12px;font-size:17px;">🗺️ 7 大核心知识点学习路线图</h3>'
+      + '<h3 style="margin:0 0 12px;font-size:17px;">🗺️ ' + LESSONS.length + ' 大核心知识点学习路线图</h3>'
       + '<div class="roadmap-grid">' + cardsHtml + '</div>';
   }
 
@@ -189,7 +189,9 @@
       return '<button class="step-tab ' + (idx === stepIdx ? 'active' : '') + '" data-lesson-step="' + idx + '">' + esc(sp.title) + '</button>';
     }).join('');
 
-    var relPuzzles = PUZZLES.filter(function (p) { return p.lessonId === lesson.id; });
+    var relPuzzles = lesson.featuredPuzzleIds
+      ? lesson.featuredPuzzleIds.map(function (pid) { return getPuzzle(pid); }).filter(Boolean)
+      : PUZZLES.filter(function (p) { return p.lessonId === lesson.id; });
     var relBtnHtml = relPuzzles.map(function (p) {
       return '<button class="btn btn-secondary btn-sm" data-goto-puzzle="' + p.id + '">🧩 ' + esc(p.id) + ' ' + esc(p.title) + '</button>';
     }).join('');

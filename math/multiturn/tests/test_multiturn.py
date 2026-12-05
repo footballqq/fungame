@@ -69,8 +69,8 @@ const { PUZZLES } = require(path.join(dir, 'puzzles_data.js'));
 const { EXAMS } = require(path.join(dir, 'exams_data.js'));
 const Engine = require(path.join(dir, 'engine.js'));
 
-// 1. 校验 7 大核心招式微课与速查卡完整性
-if (LESSONS.length !== 7) throw new Error('应有 7 大核心招式微课，当前: ' + LESSONS.length);
+// 1. 校验 10 节微课（含 L0 柳卡图实战指南 + L1~L9 核心招式）与速查卡完整性
+if (LESSONS.length !== 10) throw new Error('应有 10 节微课，当前: ' + LESSONS.length);
 const lessonIds = new Set(LESSONS.map(l => l.id));
 for (const ls of LESSONS) {
   if (!ls.storyProblem || !ls.storyProblem.text || !ls.modelingIdea || !ls.mantra || !ls.parentScript || !ls.thinkingCompare || ls.steps.length < 3) {
@@ -81,8 +81,8 @@ if (!CHEAT_SHEET.decisionTree || CHEAT_SHEET.decisionTree.length < 5) {
   throw new Error('速查卡决策树不完整');
 }
 
-// 2. 校验 22 道真题完整性与数学引擎交叉验算
-if (PUZZLES.length !== 22) throw new Error('应有 22 道精选真题，当前: ' + PUZZLES.length);
+// 2. 校验 30 道真题完整性与数学引擎交叉验算
+if (PUZZLES.length !== 30) throw new Error('应有 30 道精选真题，当前: ' + PUZZLES.length);
 const puzzleMap = {};
 for (const p of PUZZLES) {
   puzzleMap[p.id] = p;
@@ -123,6 +123,21 @@ for (const p of PUZZLES) {
     } else if (v.custom === 'P11_dist3_4') {
       const d = Math.abs(res.events[2].distFromA - res.events[3].distFromA);
       if (Math.abs(d - 100) > 1e-2) throw new Error('P11 第3与4次间距验算失败: ' + d);
+    } else if (v.custom === 'P23_mid1_mid2') {
+      const meets = res.events.filter(e => e.isMeet);
+      const d1 = Math.abs(meets[0].distFromA - 50);
+      const d2 = Math.abs(meets[1].distFromA - 50);
+      if (Math.abs(d1 - 5) > 1e-2 || Math.abs(d2 - 15) > 1e-2) throw new Error('P23 中点偏移验算失败: ' + d1 + ', ' + d2);
+    } else if (v.custom === 'P24_midDist') {
+      const meets = res.events.filter(e => e.isMeet);
+      const d2 = Math.abs(meets[1].distFromA - 65);
+      if (Math.abs(d2 - 5) > 1e-2) throw new Error('P24 同地中点偏移验算失败: ' + d2);
+    } else if (v.custom === 'P25_midChase') {
+      const m1 = res.events.find(e => e.isMeet);
+      const c1 = res.events.find(e => e.isChase);
+      if (Math.abs((m1.distFromA - 600) - 200) > 1e-2 || Math.abs((600 - c1.distFromA) - 600) > 1e-2) {
+        throw new Error('P25 迎面/追及双偏移验算失败');
+      }
     }
   }
 }
