@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2010盏电灯拉线开关问题 · 周期30缩放可视化</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Inter 字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+
+        /* 灯泡亮起时的暖黄色光晕 */
+        .bulb-card-on {
+            background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.22) 0%, rgba(30, 41, 59, 0.85) 75%);
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.16), inset 0 1px 0 rgba(254, 243, 199, 0.2);
+        }
+
+        /* 灯泡熄灭时的暗灰状态 */
+        .bulb-card-off {
+            background: rgba(15, 23, 42, 0.75);
+            border-color: rgba(51, 65, 85, 0.65);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 灯泡图标发光滤镜 */
+        .bulb-svg-on {
+            filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.85));
+            color: #fbbf24;
+        }
+
+        .bulb-svg-off {
+            color: #475569;
+        }
+
+        /* 高亮筛选时未命中的卡片变暗 */
+        .bulb-dimmed {
+            opacity: 0.22;
+            transform: scale(0.96);
+        }
+
+        /* 互补配对高亮脉冲边框 */
+        .bulb-pair-active {
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.85), 0 0 20px rgba(56, 189, 248, 0.45) !important;
+            transform: translateY(-2px) scale(1.03);
+            z-index: 10;
+        }
+
+        /* 余数截断区域样式 */
+        .bulb-remainder-included {
+            position: relative;
+        }
+        .bulb-remainder-excluded {
+            border-style: dashed !important;
+        }
+
+        /* 切换拉线时的轻微弹跳动画 */
+        @keyframes pullPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(0.92); }
+            100% { transform: scale(1); }
+        }
+        .animate-pull {
+            animation: pullPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* 自定义滑块样式 */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 9999px;
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #e0f2fe;
+            margin-top: -7px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200 pb-12">
+
+    <!-- 顶部导航与核心结论区 -->
+    <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shadow-lg shadow-amber-500/10">
+                    <!-- 灯泡 Logo SVG -->
+                    <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2a7 7 0 0 0-4.95 11.95c.65.65 1.15 1.48 1.35 2.41L8.5 17h7l.1-.64c.2-.93.7-1.76 1.35-2.41A7 7 0 0 0 12 2zm-2.5 17a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1h-5v1z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">2010盏电灯拉线开关问题</h1>
+                    <p class="text-xs sm:text-sm text-slate-400">同余周期缩放法：缩放到周期 <span class="text-amber-400 font-semibold">30</span>，再放大回 <span class="text-sky-400 font-semibold">2010</span></p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-medium">
+                <span class="px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                    LCM(2, 3, 5) = <strong class="text-amber-400">30</strong>
+                </span>
+                <span class="px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                    2010 = 30 × <strong class="text-sky-400">67</strong>
+                </span>
+                <span class="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300">
+                    最终亮灯：<strong class="text-amber-400">1005 盏</strong>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+        <!-- 题目简述与核心解题公式卡片 -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-center">
+                <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">原题回顾</div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    <strong class="text-white">2010</strong> 盏初始<strong class="text-amber-400">全亮</strong>的电灯，编号为 1, 2, …, 2010。依次将编号为 <strong class="text-cyan-400">2 的倍数</strong>、<strong class="text-violet-400">3 的倍数</strong>、<strong class="text-rose-400">5 的倍数</strong> 的电灯拉线各拉一下，求拉完后亮着的灯数。
+                </p>
+            </div>
+            <div class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3.5 text-center">
+                    <div class="text-xs text-slate-400 mb-1">1. 寻找最小周期</div>
+                    <div class="text-base font-bold text-white">LCM(2, 3, 5) = <span class="text-amber-400">30</span></div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">每 30 盏灯状态完全重复</div>
+                </div>
+                <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3.5 text-center">
+                    <div class="text-xs text-slate-400 mb-1">2. 单周期亮灯数</div>
+                    <div class="text-base font-bold text-white">8 + 7 = <span class="text-amber-400">15 盏</span></div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">拉 0 次(8) + 拉 2 次(7)</div>
+                </div>
+                <div class="bg-slate-950/70 border border-amber-500/30 rounded-xl p-3.5 text-center">
+                    <div class="text-xs text-amber-300/80 mb-1">3. 整周期放大回 2010</div>
+                    <div class="text-base font-bold text-white">15 × 67 = <span class="text-amber-400">1005 盏</span></div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">2010 ÷ 30 = 67 (无余数)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主视觉区：交互式 30 盏灯周期模拟器 -->
+        <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+            <!-- 控制栏：拉线开关 + 演示控制 -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <span>周期 30 交互模拟器</span>
+                        <span id="current-block-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                            第 1 组 (1 ~ 30)
+                        </span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">可按任意顺序点击下方开关（拉线满足交换律/异或运算），观察每盏灯的亮灭与被拉次数</p>
+                </div>
+
+                <!-- 开关按钮组 -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button id="btn-m2" onclick="toggleFactor(2)" class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 flex items-center gap-2 cursor-pointer">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                        <span>拉 2 的倍数</span>
+                    </button>
+                    <button id="btn-m3" onclick="toggleFactor(3)" class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 flex items-center gap-2 cursor-pointer">
+                        <span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span>
+                        <span>拉 3 的倍数</span>
+                    </button>
+                    <button id="btn-m5" onclick="toggleFactor(5)" class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 flex items-center gap-2 cursor-pointer">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                        <span>拉 5 的倍数</span>
+                    </button>
+
+                    <div class="h-6 w-px bg-slate-700 hidden sm:block mx-1"></div>
+
+                    <button id="btn-demo" onclick="runAutoDemo()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all shadow-lg shadow-amber-500/20 flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                        <span>逐步自动演示</span>
+                    </button>
+                    <button onclick="resetAll()" class="px-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer">
+                        重置全亮
+                    </button>
+                </div>
+            </div>
+
+            <!-- 高亮筛选器与互补配对栏 -->
+            <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2" id="filter-bar">
+                    <span class="text-xs text-slate-400 mr-1">高亮筛选：</span>
+                    <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">全部显示</button>
+                    <button data-filter="pull0" onclick="setFilter('pull0')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">亮着：拉 0 次 (<span id="f-cnt-0">8</span>)</button>
+                    <button data-filter="pull2" onclick="setFilter('pull2')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">亮着：拉 2 次 (<span id="f-cnt-2">7</span>)</button>
+                    <button data-filter="pull1" onclick="setFilter('pull1')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">灭着：拉 1 次 (<span id="f-cnt-1">14</span>)</button>
+                    <button data-filter="pull3" onclick="setFilter('pull3')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">灭着：拉 3 次 (<span id="f-cnt-3">1</span>)</button>
+                </div>
+
+                <!-- k 与 k+15 互补配对开关 -->
+                <button id="btn-pair-mode" onclick="togglePairMode()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                    <span>k 与 k+15 互补配对视角</span>
+                </button>
+            </div>
+
+            <!-- 互补配对提示条（开启时显示） -->
+            <div id="pair-info-banner" class="hidden mb-4 px-4 py-3 rounded-xl bg-sky-500/10 border border-sky-500/30 text-xs sm:text-sm text-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div id="pair-info-text">
+                    💡 <strong>互补对称规律：</strong>点击或悬停任意灯泡 <code class="text-sky-300 font-bold">k</code>，系统将同时高亮 <code class="text-sky-300 font-bold">k+15</code>。因为 15 是 3 和 5 的倍数但不是 2 的倍数，所以两者对 3、5 的整除性完全相同，但奇偶性相反——<strong>只要拉了 2 的倍数，它们必定一亮一灭！</strong>
+                </div>
+            </div>
+
+            <!-- 余数截断提示条（当 N 有余数时显示） -->
+            <div id="remainder-banner" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex items-center justify-between gap-2">
+                <span id="remainder-banner-text"></span>
+            </div>
+
+            <!-- 10列 × 3行 灯泡网格 -->
+            <div id="bulb-grid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-2.5 sm:gap-3">
+                <!-- 由 JS 动态渲染 30 盏灯 -->
+            </div>
+        </section>
+
+        <!-- 下半区：周期放大与边界验证 + 实时数据统计面板 -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- 左侧：周期放大与边界验证区 -->
+            <div class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-6">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white">周期放大与边界验证（30 → 2010）</h2>
+                    <p class="text-xs text-slate-400 mt-1">拖动下方周期块滑块，观察编号从 1~30 平移至 1981~2010 时，亮灭格局如何保持纹丝不动</p>
+                </div>
+
+                <!-- 周期块滑块 -->
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-slate-300 font-medium">当前查看周期组：</span>
+                        <span id="slider-label" class="font-bold text-sky-400">第 1 组（编号 1 ~ 30）</span>
+                    </div>
+                    <input type="range" id="period-slider" min="1" max="67" value="1" class="w-full">
+                    <div class="flex justify-between text-[11px] text-slate-500">
+                        <span>第 1 组 (1~30)</span>
+                        <span>第 34 组 (991~1020)</span>
+                        <span id="slider-max-label">第 67 组 (1981~2010)</span>
+                    </div>
+                </div>
+
+                <!-- 自定义总灯数 N 验证 -->
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <label for="input-n" class="text-sm font-semibold text-white block">自定义总灯数 N</label>
+                            <span class="text-xs text-slate-400">测试有余数时的边界处理（如输入 2015）</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="input-n" value="2010" min="1" max="100000"
+                                class="w-28 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold text-center focus:outline-none focus:border-sky-400">
+                            <div class="flex gap-1.5">
+                                <button onclick="setCustomN(2010)" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">2010</button>
+                                <button onclick="setCustomN(2015)" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">2015</button>
+                                <button onclick="setCustomN(100)" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">100</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分解计算结果 -->
+                    <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-slate-800/80 text-center">
+                        <div class="bg-slate-900/90 rounded-lg p-2.5 border border-slate-800">
+                            <div class="text-[11px] text-slate-400">完整周期数 (商 q)</div>
+                            <div id="calc-q" class="text-lg font-bold text-sky-400 mt-0.5">67</div>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-lg p-2.5 border border-slate-800">
+                            <div class="text-[11px] text-slate-400">剩余灯数 (余数 r)</div>
+                            <div id="calc-r" class="text-lg font-bold text-amber-400 mt-0.5">0</div>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-lg p-2.5 border border-slate-800">
+                            <div class="text-[11px] text-slate-400">余数周期内亮灯</div>
+                            <div id="calc-r-on" class="text-lg font-bold text-emerald-400 mt-0.5">0</div>
+                        </div>
+                    </div>
+
+                    <div id="calc-formula-box" class="text-xs sm:text-sm bg-slate-900/90 border border-slate-800 rounded-lg px-3.5 py-2.5 text-slate-300 leading-relaxed">
+                        <!-- 由 JS 动态更新 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：实时数据统计面板 -->
+            <div class="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white">实时数据统计面板</h2>
+                    <p class="text-xs text-slate-400 mt-1">随上方开关状态实时更新单周期与全局统计</p>
+                </div>
+
+                <!-- 亮灭比例大数字 -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4">
+                        <div class="text-xs text-amber-300/90 font-medium">单周期亮灯 (30盏中)</div>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <span id="stat-period-on" class="text-3xl font-extrabold text-amber-400">15</span>
+                            <span class="text-xs text-amber-300/70">盏</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+                        <div class="text-xs text-slate-400 font-medium">单周期灭灯 (30盏中)</div>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <span id="stat-period-off" class="text-3xl font-extrabold text-slate-300">15</span>
+                            <span class="text-xs text-slate-500">盏</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 拉动次数分布柱状条 -->
+                <div class="space-y-2.5">
+                    <div class="text-xs font-semibold text-slate-300">单周期内按拉动次数分布</div>
+                    
+                    <div class="space-y-2 text-xs">
+                        <!-- 0次 -->
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-20 text-amber-300 shrink-0">拉 0 次 (亮)</span>
+                            <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="bar-0" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 26.6%"></div>
+                            </div>
+                            <span id="bar-txt-0" class="w-8 text-right font-mono text-slate-300">8</span>
+                        </div>
+                        <!-- 2次 -->
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-20 text-amber-400 shrink-0">拉 2 次 (亮)</span>
+                            <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="bar-2" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 23.3%"></div>
+                            </div>
+                            <span id="bar-txt-2" class="w-8 text-right font-mono text-slate-300">7</span>
+                        </div>
+                        <!-- 1次 -->
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-20 text-slate-400 shrink-0">拉 1 次 (灭)</span>
+                            <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="bar-1" class="h-full bg-slate-500 rounded-full transition-all duration-300" style="width: 46.6%"></div>
+                            </div>
+                            <span id="bar-txt-1" class="w-8 text-right font-mono text-slate-400">14</span>
+                        </div>
+                        <!-- 3次 -->
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-20 text-slate-500 shrink-0">拉 3 次 (灭)</span>
+                            <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="bar-3" class="h-full bg-slate-600 rounded-full transition-all duration-300" style="width: 3.3%"></div>
+                            </div>
+                            <span id="bar-txt-3" class="w-8 text-right font-mono text-slate-400">1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 放大到 N 后的实时总亮灯数 -->
+                <div class="bg-gradient-to-r from-sky-500/15 via-amber-500/15 to-amber-500/10 border border-amber-500/35 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs text-slate-300">放大至 <strong id="stat-n-label" class="text-white">2010</strong> 盏灯后的实时亮灯总数</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">当前开关状态下的精确结果</div>
+                    </div>
+                    <div class="text-right">
+                        <span id="stat-total-on" class="text-3xl font-extrabold text-amber-400 tracking-tight">1005</span>
+                        <span class="text-xs text-amber-300 ml-1">盏</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // ================= 核心应用状态 =================
+        const state = {
+            // 默认初始展示完整解题后的状态（2、3、5 均已拉动）
+            pulled: { 2: true, 3: true, 5: true },
+            filter: 'all',          // 'all' | 'pull0' | 'pull1' | 'pull2' | 'pull3'
+            pairMode: false,        // 是否开启 k 与 k+15 互补配对视角
+            selectedPairK: null,    // 当前高亮配对的基准位置 (1..15)
+            periodBlock: 1,         // 当前查看的周期组 p (1..maxBlock)
+            totalN: 2010,           // 自定义总灯数 N
+            demoTimer: null         // 自动演示定时器
+        };
+
+        // ================= 工具函数 =================
+        // 计算单个位置 pos (1..30) 在当前开关状态下的拉动情况
+        function getBulbInfo(pos) {
+            const factors = [];
+            if (state.pulled[2] && pos % 2 === 0) factors.push(2);
+            if (state.pulled[3] && pos % 3 === 0) factors.push(3);
+            if (state.pulled[5] && pos % 5 === 0) factors.push(5);
+            const count = factors.length;
+            const isOn = (count % 2 === 0); // 初始全亮，偶数次亮，奇数次灭
+            return { pos, factors, count, isOn };
+        }
+
+        // ================= 交互控制函数 =================
+        function toggleFactor(f) {
+            stopDemo();
+            state.pulled[f] = !state.pulled[f];
+            renderAll(true, f);
+        }
+
+        function resetAll() {
+            stopDemo();
+            state.pulled = { 2: false, 3: false, 5: false };
+            state.filter = 'all';
+            renderAll(true);
+        }
+
+        function stopDemo() {
+            if (state.demoTimer) {
+                clearTimeout(state.demoTimer);
+                state.demoTimer = null;
+            }
+            const btn = document.getElementById('btn-demo');
+            btn.classList.remove('opacity-75');
+        }
+
+        // 逐步自动演示：重置全亮 -> 拉2 -> 拉3 -> 拉5
+        function runAutoDemo() {
+            stopDemo();
+            state.filter = 'all';
+            state.pulled = { 2: false, 3: false, 5: false };
+            renderAll(true);
+
+            const steps = [2, 3, 5];
+            let idx = 0;
+
+            function nextStep() {
+                if (idx >= steps.length) {
+                    state.demoTimer = null;
+                    return;
+                }
+                const f = steps[idx++];
+                state.pulled[f] = true;
+                renderAll(true, f);
+                state.demoTimer = setTimeout(nextStep, 950);
+            }
+
+            state.demoTimer = setTimeout(nextStep, 600);
+        }
+
+        function setFilter(f) {
+            state.filter = f;
+            renderAll();
+        }
+
+        function togglePairMode() {
+            state.pairMode = !state.pairMode;
+            if (!state.pairMode) {
+                state.selectedPairK = null;
+            } else {
+                state.selectedPairK = 1; // 默认高亮 1 与 16
+            }
+            renderAll();
+        }
+
+        function handleBulbInteract(pos) {
+            if (!state.pairMode) return;
+            state.selectedPairK = pos <= 15 ? pos : pos - 15;
+            renderGrid();
+            updatePairBanner();
+        }
+
+        function setCustomN(val) {
+            const num = Math.max(1, Math.min(100000, parseInt(val, 10) || 1));
+            state.totalN = num;
+            document.getElementById('input-n').value = num;
+
+            const maxBlock = Math.max(1, Math.ceil(num / 30));
+            const slider = document.getElementById('period-slider');
+            slider.max = maxBlock;
+            if (state.periodBlock > maxBlock) {
+                state.periodBlock = maxBlock;
+                slider.value = maxBlock;
+            }
+            renderAll();
+        }
+
+        // ================= 渲染函数 =================
+        function renderControls() {
+            // 渲染 2, 3, 5 按钮激活态
+            const styles = {
+                2: { active: 'bg-cyan-500/20 border-cyan-400 text-cyan-200 shadow-md shadow-cyan-500/15', inactive: 'bg-slate-800/80 border-slate-700 text-slate-400 hover:text-slate-200' },
+                3: { active: 'bg-violet-500/20 border-violet-400 text-violet-200 shadow-md shadow-violet-500/15', inactive: 'bg-slate-800/80 border-slate-700 text-slate-400 hover:text-slate-200' },
+                5: { active: 'bg-rose-500/20 border-rose-400 text-rose-200 shadow-md shadow-rose-500/15', inactive: 'bg-slate-800/80 border-slate-700 text-slate-400 hover:text-slate-200' }
+            };
+
+            [2, 3, 5].forEach(f => {
+                const btn = document.getElementById(`btn-m${f}`);
+                btn.className = `px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-200 flex items-center gap-2 cursor-pointer ${state.pulled[f] ? styles[f].active : styles[f].inactive}`;
+            });
+
+            // 渲染筛选器按钮
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isActive = btn.dataset.filter === state.filter;
+                btn.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
+                    isActive
+                        ? 'bg-amber-500/20 border-amber-400/70 text-amber-200'
+                        : 'bg-slate-800/60 border-slate-700/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                }`;
+            });
+
+            // 渲染配对模式按钮
+            const pairBtn = document.getElementById('btn-pair-mode');
+            pairBtn.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-2 cursor-pointer ${
+                state.pairMode
+                    ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow-md shadow-sky-500/15'
+                    : 'bg-slate-800/60 border-slate-700 text-slate-300 hover:bg-slate-800'
+            }`;
+
+            updatePairBanner();
+        }
+
+        function updatePairBanner() {
+            const banner = document.getElementById('pair-info-banner');
+            const textEl = document.getElementById('pair-info-text');
+            if (!state.pairMode) {
+                banner.classList.add('hidden');
+                return;
+            }
+            banner.classList.remove('hidden');
+
+            if (state.selectedPairK) {
+                const k = state.selectedPairK;
+                const k2 = k + 15;
+                const offset = (state.periodBlock - 1) * 30;
+                const info1 = getBulbInfo(k);
+                const info2 = getBulbInfo(k2);
+                const state1 = info1.isOn ? '<span class="text-amber-400 font-bold">亮</span>' : '<span class="text-slate-400 font-bold">灭</span>';
+                const state2 = info2.isOn ? '<span class="text-amber-400 font-bold">亮</span>' : '<span class="text-slate-400 font-bold">灭</span>';
+
+                textEl.innerHTML = `💡 <strong>当前配对：</strong>第 <code class="text-sky-300 font-bold">${offset + k}</code> 盏（拉 ${info1.count} 次 · ${state1}） 与 第 <code class="text-sky-300 font-bold">${offset + k2}</code> 盏（拉 ${info2.count} 次 · ${state2}）。相差 15 使两者对 3、5 整除性一致而奇偶性相反，拉动 ×2 后必定一亮一灭！`;
+            }
+        }
+
+        function renderGrid(animatePull = false, triggerFactor = null) {
+            const grid = document.getElementById('bulb-grid');
+            const offset = (state.periodBlock - 1) * 30;
+            const r = state.totalN % 30;
+            const maxBlock = Math.max(1, Math.ceil(state.totalN / 30));
+            const isIncompleteLastBlock = (r > 0 && state.periodBlock === maxBlock);
+
+            // 更新余数提示条
+            const remBanner = document.getElementById('remainder-banner');
+            const remText = document.getElementById('remainder-banner-text');
+            if (r > 0) {
+                remBanner.classList.remove('hidden');
+                if (isIncompleteLastBlock) {
+                    remText.innerHTML = `⚠️ 当前为最后一个不完整周期（总灯数 N = ${state.totalN}，余数 r = ${r}）：前 <strong>${r}</strong> 盏计入总数，虚线框内编号大于 ${state.totalN} 的灯不存在。`;
+                } else {
+                    remText.innerHTML = `ℹ️ 当前总灯数 N = ${state.totalN} 存在余数 <strong>r = ${r}</strong>，拖动滑块至第 ${maxBlock} 组可查看截断边界，或留意前 ${r} 盏的亮灭贡献。`;
+                }
+            } else {
+                remBanner.classList.add('hidden');
+            }
+
+            let html = '';
+            for (let pos = 1; pos <= 30; pos++) {
+                const actualNum = offset + pos;
+                const info = getBulbInfo(pos);
+                const exceedsN = actualNum > state.totalN;
+
+                // 筛选器匹配判断
+                let isDimmed = false;
+                if (state.filter !== 'all') {
+                    const targetCount = parseInt(state.filter.replace('pull', ''), 10);
+                    if (info.count !== targetCount) isDimmed = true;
+                }
+
+                // 互补配对高亮判断
+                let isPairActive = false;
+                if (state.pairMode && state.selectedPairK !== null) {
+                    if (pos === state.selectedPairK || pos === state.selectedPairK + 15) {
+                        isPairActive = true;
+                    } else {
+                        isDimmed = true;
+                    }
+                }
+
+                // 触发动画判断
+                const shouldPop = animatePull && (triggerFactor === null || pos % triggerFactor === 0);
+
+                // 因数徽章 HTML
+                const badgeMap = {
+                    2: '<span class="px-1 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">×2</span>',
+                    3: '<span class="px-1 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30">×3</span>',
+                    5: '<span class="px-1 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">×5</span>'
+                };
+                const badgesHtml = info.factors.length > 0
+                    ? info.factors.map(f => badgeMap[f]).join('')
+                    : '<span class="text-[10px] text-slate-600">无拉动</span>';
+
+                // 卡片样式拼接
+                let cardClasses = `relative rounded-xl border p-2.5 flex flex-col items-center justify-between gap-1.5 transition-all duration-200 select-none `;
+                cardClasses += info.isOn ? 'bulb-card-on ' : 'bulb-card-off ';
+                if (isDimmed) cardClasses += 'bulb-dimmed ';
+                if (isPairActive) cardClasses += 'bulb-pair-active ';
+                if (shouldPop) cardClasses += 'animate-pull ';
+                if (exceedsN) cardClasses += 'bulb-remainder-excluded opacity-35 ';
+                if (state.pairMode) cardClasses += 'cursor-pointer ';
+
+                html += `
+                    <div class="${cardClasses}" onclick="handleBulbInteract(${pos})" onmouseenter="if(state.pairMode) handleBulbInteract(${pos})">
+                        <!-- 顶部：编号与拉动次数 -->
+                        <div class="w-full flex items-center justify-between text-[11px]">
+                            <span class="font-bold ${info.isOn ? 'text-amber-100' : 'text-slate-400'}">${actualNum}</span>
+                            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${info.isOn ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'}">${info.count}次</span>
+                        </div>
+
+                        <!-- 中部：灯泡 SVG -->
+                        <div class="my-1">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 transition-all duration-200 ${info.isOn ? 'bulb-svg-on' : 'bulb-svg-off'}" viewBox="0 0 24 24" fill="${info.isOn ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${info.isOn ? '1' : '1.8'}">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a7 7 0 0 0-4.95 11.95c.65.65 1.15 1.48 1.35 2.41L8.5 17h7l.1-.64c.2-.93.7-1.76 1.35-2.41A7 7 0 0 0 12 2z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 19.5h5M10.5 22h3"/>
+                            </svg>
+                        </div>
+
+                        <!-- 底部：因数徽章 -->
+                        <div class="flex flex-wrap items-center justify-center gap-1 min-h-[20px]">
+                            ${badgesHtml}
+                        </div>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
+        }
+
+        function renderStatsAndScaling() {
+            // 统计单周期 30 盏灯的分布
+            const counts = { 0: 0, 1: 0, 2: 0, 3: 0 };
+            let periodOn = 0;
+            const r = state.totalN % 30;
+            const q = Math.floor(state.totalN / 30);
+            let remainderOn = 0;
+
+            for (let pos = 1; pos <= 30; pos++) {
+                const info = getBulbInfo(pos);
+                counts[info.count]++;
+                if (info.isOn) {
+                    periodOn++;
+                    if (pos <= r) remainderOn++;
+                }
+            }
+            const periodOff = 30 - periodOn;
+            const totalOn = q * periodOn + remainderOn;
+
+            // 更新筛选器上的计数
+            document.getElementById('f-cnt-0').textContent = counts[0];
+            document.getElementById('f-cnt-1').textContent = counts[1];
+            document.getElementById('f-cnt-2').textContent = counts[2];
+            document.getElementById('f-cnt-3').textContent = counts[3];
+
+            // 更新右侧统计面板
+            document.getElementById('stat-period-on').textContent = periodOn;
+            document.getElementById('stat-period-off').textContent = periodOff;
+            document.getElementById('stat-n-label').textContent = state.totalN;
+            document.getElementById('stat-total-on').textContent = totalOn;
+
+            [0, 1, 2, 3].forEach(c => {
+                const pct = (counts[c] / 30 * 100).toFixed(1);
+                document.getElementById(`bar-${c}`).style.width = `${pct}%`;
+                document.getElementById(`bar-txt-${c}`).textContent = counts[c];
+            });
+
+            // 更新周期滑块与左侧放大验证区
+            const p = state.periodBlock;
+            const startNum = (p - 1) * 30 + 1;
+            const endNum = p * 30;
+            const maxBlock = Math.max(1, Math.ceil(state.totalN / 30));
+
+            document.getElementById('current-block-badge').textContent = `第 ${p} 组 (${startNum} ~ ${endNum})`;
+            document.getElementById('slider-label').textContent = `第 ${p} 组（编号 ${startNum} ~ ${endNum}）`;
+            document.getElementById('slider-max-label').textContent = `第 ${maxBlock} 组 (${(maxBlock - 1) * 30 + 1}~${maxBlock * 30})`;
+
+            document.getElementById('calc-q').textContent = q;
+            document.getElementById('calc-r').textContent = r;
+            document.getElementById('calc-r-on').textContent = remainderOn;
+
+            const formulaBox = document.getElementById('calc-formula-box');
+            if (r === 0) {
+                formulaBox.innerHTML = `<strong>整周期缩放：</strong>${state.totalN} = 30 × <span class="text-sky-400 font-bold">${q}</span>（无余数）<br>总亮灯数 = 单周期亮灯 <span class="text-amber-400 font-bold">${periodOn}</span> × ${q} = <strong class="text-amber-400 text-base">${totalOn} 盏</strong>`;
+            } else {
+                formulaBox.innerHTML = `<strong>带余数缩放：</strong>${state.totalN} = 30 × <span class="text-sky-400 font-bold">${q}</span> + <span class="text-amber-400 font-bold">${r}</span><br>总亮灯数 = ${periodOn} × ${q} + 前 ${r} 盏中亮灯(${remainderOn}) = <strong class="text-amber-400 text-base">${totalOn} 盏</strong>`;
+            }
+        }
+
+        function renderAll(animatePull = false, triggerFactor = null) {
+            renderControls();
+            renderGrid(animatePull, triggerFactor);
+            renderStatsAndScaling();
+        }
+
+        // ================= 事件监听初始化 =================
+        document.getElementById('period-slider').addEventListener('input', (e) => {
+            state.periodBlock = parseInt(e.target.value, 10);
+            renderGrid();
+            renderStatsAndScaling();
+            updatePairBanner();
+        });
+
+        document.getElementById('input-n').addEventListener('input', (e) => {
+            if (e.target.value === '') return;
+            setCustomN(e.target.value);
+        });
+
+        // 首次加载渲染
+        window.onload = () => {
+            renderAll();
+        };
+    </script>
+</body>
+</html>

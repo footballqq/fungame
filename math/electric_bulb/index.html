@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>电灯拉线开关实验室 · 周期缩放、中国剩余定理与概率期望</title>
+  <link rel="stylesheet" href="css/style.css?v=20261206d">
+  <link rel="stylesheet" href="css/bulbs.css?v=20261206d">
+  <link rel="stylesheet" href="css/lesson.css?v=20261206d">
+</head>
+<body>
+
+  <!-- 顶部吸顶栏 -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a7 7 0 0 0-4.95 11.95c.65.65 1.15 1.48 1.35 2.41L8.5 17h7l.1-.64c.2-.93.7-1.76 1.35-2.41A7 7 0 0 0 12 2zm-2.5 17a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1h-5v1z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">电灯拉线开关实验室</h1>
+          <p class="brand-sub">奥数同余周期缩放 · 任意倍数与自动最小公倍数 · 中国剩余定理与概率期望精讲</p>
+        </div>
+      </div>
+
+      <div class="header-chips">
+        <span class="meta-chip" id="headerLcmChip">周期 LCM = <strong>30</strong></span>
+        <span class="meta-chip sky" id="headerTotalNChip">总灯数 N = <strong>2010</strong></span>
+        <button type="button" id="btnThemeToggle" class="btn btn-sm">🌙 深色观灯</button>
+        <button type="button" id="btnMute" class="btn btn-sm">🔊 音效开</button>
+        <a href="../../index.html" class="btn btn-sm btn-ghost">🏠 返回主页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- 顶部双栏：故事题目 + 开关倍数与自动 LCM 配置器 -->
+    <section class="story-grid" aria-label="题目与实验参数配置">
+      <article class="story-card">
+        <div class="eyebrow">📖 经典奥数题目 · 自主探索</div>
+        <p class="story-text" id="dynamicProblemText">
+          有 <strong class="hl-sky">2010</strong> 盏初始<strong class="hl-amber">全亮</strong>的电灯，编号为 1, 2, …, 2010。现在依次把编号为 <strong class="hl-amber">2、3、5</strong> 的倍数的电灯拉线各拉一下（每拉一下，亮变灭、灭变亮）。
+          <strong>请问：全部拉完后，还有多少盏灯是亮着的？</strong>
+        </p>
+        <div class="callout-box sky" id="exploreTipBox">
+          💡 <strong>探索指南：</strong>先不要急着看答案！试试在下方亲手点拉开关，或者切换成 <strong>3, 5, 7</strong>、<strong>2, 4, 6</strong>、<strong>1, 3, 5</strong> 等不同组合，观察最小公倍数与亮灭比例的奇妙变化。
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="eyebrow">🎛️ 自定义拉线倍数（总灯数自动联动最小公倍数）</div>
+        <div class="config-presets" id="presetList" aria-label="快捷开关组合预设"></div>
+        <div class="custom-factors-row">
+          <input type="text" id="inputFactors" class="custom-input" value="2, 3, 5"
+                 placeholder="输入步长，如 2, 4, 6 或 1, 3, 5" aria-label="自定义开关倍数">
+          <button type="button" id="btnApplyFactors" class="btn btn-sky">应用并自动设为 LCM 盏</button>
+        </div>
+        <div class="lcm-auto-note" id="configStatusNote">
+          支持输入 1~5 个整数（范围 1~24，用逗号或空格分隔）。点击应用后，周期与总灯数将自动调整为它们的最小公倍数！
+        </div>
+      </article>
+    </section>
+
+    <!-- 主交互舞台：单周期灯泡可视化模拟器 -->
+    <section class="panel" aria-label="单周期灯泡交互模拟器">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">
+            <span>💡 单周期交互模拟器</span>
+            <span class="meta-chip sky" id="currentBlockBadge">第 1 组 (1 ~ 30)</span>
+          </h2>
+          <p class="panel-desc" id="stageSubtitle">
+            初始全部亮着！点击下方任意拉线开关（拉线满足交换律，先后顺序不影响最终结果），观察灯泡状态与被拉次数。
+          </p>
+        </div>
+      </div>
+
+      <!-- 动态开关按钮组与演示控制 -->
+      <div class="switch-toolbar">
+        <div class="switch-btn-group" id="factorButtonsWrap"></div>
+        <div class="switch-btn-group">
+          <button type="button" id="btnAutoDemo" class="btn btn-amber">▶ 逐步自动演示</button>
+          <button type="button" id="btnPullAll" class="btn btn-sky">⚡ 一键全拉</button>
+          <button type="button" id="btnResetBulbs" class="btn">🔄 重置全亮</button>
+        </div>
+      </div>
+
+      <!-- 按拉动次数筛选 + 互补配对视角 -->
+      <div class="filter-toolbar">
+        <div class="filter-pills" id="filterBar"></div>
+        <button type="button" id="btnPairMode" class="btn btn-sm">⇄ 互补配对视角</button>
+      </div>
+
+      <!-- 互补配对提示条 -->
+      <div id="pairInfoBanner" class="info-banner sky hidden"></div>
+
+      <!-- 余数截断提示条 -->
+      <div id="remainderBanner" class="info-banner amber hidden"></div>
+
+      <!-- 动态灯泡网格 -->
+      <div id="bulbGrid" class="bulb-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 下半区双栏：周期放大验证 + 实时统计面板 -->
+    <section class="analytics-grid" aria-label="周期缩放验证与统计面板">
+      <!-- 左侧：周期放大与边界验证 -->
+      <article class="panel" style="margin-bottom:0">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">🔭 周期放大与余数边界验证</h2>
+            <p class="panel-desc" id="scalingSubtitle">
+              拖动滑块把视角平移到后面的周期组，验证编号虽变大但亮灭格局纹丝不动；也可修改总灯数 N 测试余数截断。
+            </p>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="n-control-row" style="font-size:13px">
+            <span style="color:var(--ink-soft)">当前查看周期组：</span>
+            <strong id="sliderLabel" class="hl-sky">第 1 组（编号 1 ~ 30）</strong>
+          </div>
+          <input type="range" id="periodSlider" class="period-slider" min="1" max="67" value="1" aria-label="周期组滑块">
+          <div class="slider-ticks">
+            <span id="sliderMinLabel">第 1 组 (1~30)</span>
+            <span id="sliderMidLabel">第 34 组</span>
+            <span id="sliderMaxLabel">第 67 组 (1981~2010)</span>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="n-control-row">
+            <div>
+              <label for="inputTotalN" style="font-size:13.5px;font-weight:700;color:var(--ink-strong);display:block">总灯数 N（默认自动等于最小公倍数）</label>
+              <span style="font-size:12px;color:var(--ink-muted)">可手动改成整倍数或带余数的数（如 2015）检验边界</span>
+            </div>
+            <div class="n-input-group">
+              <input type="number" id="inputTotalN" class="n-number-input" value="2010" min="1" max="1000000">
+              <div id="quickNButtons" class="n-input-group"></div>
+            </div>
+          </div>
+
+          <div class="mini-metrics">
+            <div class="mini-metric-card">
+              <div class="mini-metric-label">完整周期数 (商 q)</div>
+              <div id="calcQ" class="mini-metric-val hl-sky">67</div>
+            </div>
+            <div class="mini-metric-card">
+              <div class="mini-metric-label">剩余灯数 (余数 r)</div>
+              <div id="calcR" class="mini-metric-val hl-amber">0</div>
+            </div>
+            <div class="mini-metric-card">
+              <div class="mini-metric-label">余数区内亮灯</div>
+              <div id="calcROn" class="mini-metric-val hl-emerald">0</div>
+            </div>
+          </div>
+
+          <div id="calcFormulaBox" class="formula-banner"></div>
+        </div>
+      </article>
+
+      <!-- 右侧：实时数据统计面板 -->
+      <article class="panel" style="margin-bottom:0">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">📊 实时数据统计面板</h2>
+            <p class="panel-desc">随当前开关状态与最小公倍数实时更新</p>
+          </div>
+        </div>
+
+        <div class="big-stat-row">
+          <div class="big-stat-card on">
+            <div class="big-stat-label" id="statPeriodOnLabel">单周期亮灯 (30盏中)</div>
+            <div class="big-stat-num"><span id="statPeriodOn">30</span> <span style="font-size:13px;font-weight:600">盏</span></div>
+          </div>
+          <div class="big-stat-card">
+            <div class="big-stat-label" id="statPeriodOffLabel">单周期灭灯 (30盏中)</div>
+            <div class="big-stat-num"><span id="statPeriodOff">0</span> <span style="font-size:13px;font-weight:600;color:var(--ink-muted)">盏</span></div>
+          </div>
+        </div>
+
+        <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:8px">
+          单周期内按被拉次数分布
+        </div>
+        <div id="distBarsWrap" class="dist-bars"></div>
+
+        <div class="total-highlight-box">
+          <div>
+            <div style="font-size:13px;color:var(--ink-soft)">
+              放大至 <strong id="statNLabel" style="color:var(--ink-strong)">2010</strong> 盏灯后的实时亮灯总数
+            </div>
+            <div id="statRatioNote" style="font-size:11.5px;color:var(--ink-muted);margin-top:2px">
+              当前开关状态下的精确统计
+            </div>
+          </div>
+          <div class="total-highlight-num">
+            <span id="statTotalOn">2010</span><span style="font-size:13px;margin-left:3px">盏</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 防剧透互动猜想挑战区 -->
+    <section class="panel" aria-label="自主猜想与闯关验证">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🎯 自主思考 · 四关猜想挑战（防剧透）</h2>
+          <p class="panel-desc">先自己动脑算一算，或者在上方实验台拉一拉开关再填答案；每一关都藏着一个核心数学规律！</p>
+        </div>
+        <span class="meta-chip" id="quizProgressChip">已完成 <strong>0 / 4</strong> 关</span>
+      </div>
+      <div id="quizGrid" class="quiz-grid"></div>
+    </section>
+
+    <!-- 深度数学课堂：把原理讲透 -->
+    <section class="panel" aria-label="深度数学原理课堂">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🎓 深度数学课堂 · 容斥原理、中国剩余定理与概率期望精讲</h2>
+          <p class="panel-desc">点击下方六个专题标签，用生活比喻 + 实时韦恩图 + 交互式余数表，把底层数学彻底讲透</p>
+        </div>
+      </div>
+
+      <div class="lesson-tabs" role="tablist" aria-label="数学原理专题">
+        <button type="button" class="lesson-tab active" data-tab="parity">① 奇偶性与交换律</button>
+        <button type="button" class="lesson-tab" data-tab="lcm">② 最小公倍数与周期缩放</button>
+        <button type="button" class="lesson-tab" data-tab="ie">③ 容斥原理与韦恩图</button>
+        <button type="button" class="lesson-tab" data-tab="crt">④ 中国剩余定理 (CRT) 精讲</button>
+        <button type="button" class="lesson-tab" data-tab="prob">⑤ 概率、期望与 L − D 公式</button>
+        <button type="button" class="lesson-tab" data-tab="compare">⑥ 四大经典组合对比</button>
+      </div>
+
+      <!-- 专题 1：奇偶性与交换律 -->
+      <div class="lesson-pane active" id="pane-parity">
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h3>🔌 1. 拉线开关的“奇偶律”</h3>
+            <p>电灯最初全部是<strong>亮着</strong>的。每拉一次拉线，状态就会翻转一次（亮 → 灭，灭 → 亮）：</p>
+            <ul>
+              <li>拉 <strong>0 次、2 次、4 次…（偶数次）</strong>：翻过去又翻回来，最终依然<strong>亮着</strong>。</li>
+              <li>拉 <strong>1 次、3 次、5 次…（奇数次）</strong>：多翻了最后那一下，最终变成<strong>灭着</strong>。</li>
+            </ul>
+          </div>
+          <div class="concept-card">
+            <h3>🔀 2. 为什么先后顺序完全不重要？（交换律）</h3>
+            <p>先拉 2 的倍数再拉 3 的倍数，和先拉 3 的倍数再拉 2 的倍数，结果完全一样！</p>
+            <p>因为决定一盏灯最后亮不亮的，<strong>只看它一共被拉了几次</strong>（也就是它的编号能被多少个已拉的步长整除）。在数学和计算机里，这叫作<strong>模 2 加法（异或运算）</strong>。</p>
+          </div>
+        </div>
+        <div class="callout-box emerald">
+          ✅ <strong>动手小实验：</strong>把 6 号灯想象成一个小开关。2 和 3 都能整除 6，所以不管先拉 ×2 还是先拉 ×3，6 号灯总共都被拉了 <strong>2 次（偶数次）</strong>，最后一定恢复为<strong>亮着</strong>！
+        </div>
+      </div>
+
+      <!-- 专题 2：最小公倍数与周期缩放 -->
+      <div class="lesson-pane" id="pane-lcm">
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h3>🔄 1. 为什么一定要找最小公倍数（LCM）？</h3>
+            <p>假设我们依次拉 2、3、5 的倍数。对于任意一盏编号为 <strong>k</strong> 的灯，把它往后平移 <strong>30</strong> 盏变成 <strong>k + 30</strong>：</p>
+            <ul>
+              <li>因为 30 同时是 2、3、5 的倍数，所以 <strong>k + 30</strong> 除以 2、3、5 的余数，和 <strong>k</strong> 完全一模一样！</li>
+              <li>也就是说：1~30 盏、31~60 盏、61~90 盏……每 <strong>L = LCM(步长集合)</strong> 盏灯的亮灭图案就像盖印章一样<strong>完全重复</strong>！</li>
+            </ul>
+          </div>
+          <div class="concept-card">
+            <h3>📏 2. 大数问题如何“先缩小、再放大”？</h3>
+            <p>面对 2010 盏灯，直接一盏盏数太慢了，但用周期缩放只需 3 步：</p>
+            <ul>
+              <li><strong>第一步找周期：</strong>LCM(2, 3, 5) = 30。</li>
+              <li><strong>第二步算商和余数：</strong>2010 = 30 × 67 + 0（正好 67 个完整周期）。</li>
+              <li><strong>第三步放大（带余数补齐）：</strong>如果总灯数是 2015，则 2015 = 30 × 67 + 5，只需把 67 个整周期的亮灯数，再加上前 5 盏（1~5 号）里亮着的灯数即可！</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout-box">
+          🌟 <strong>互补配对巧解（不用逐个数！）：</strong>在 2, 3, 5 的 30 盏灯里，把 <strong>k</strong> 和 <strong>k + 15</strong> 两两配成 15 对（1 配 16，2 配 17，…，15 配 30）。因为 15 是 3 和 5 的公倍数却不是 2 的倍数，每对灯对 3、5 的整除性完全相同，但一奇一偶！所以拉动 ×2 后，每对灯<strong>必定一亮一灭</strong>，15 对正好亮 15 盏！
+        </div>
+      </div>
+
+      <!-- 专题 3：容斥原理与韦恩图 -->
+      <div class="lesson-pane" id="pane-ie">
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h3>⭕ 1. 什么是容斥原理（先“容”进来，再“斥”出去）？</h3>
+            <p>打个比方：班里有 15 人喜欢画画，10 人喜欢音乐，其中 5 人<strong>两样都喜欢</strong>。那么至少喜欢一样的有几人？</p>
+            <p>如果直接 15 + 10 = 25，那 5 个两样都喜欢的同学就被<strong>数重了 2 次</strong>！所以要减去重叠部分：<strong>15 + 10 − 5 = 20 人</strong>。</p>
+            <p><strong>容斥原理的口诀：</strong>单圆相加（容），两圆交集相减（斥），三圆交集因为被减过头了再加回来（补）！</p>
+          </div>
+          <div class="concept-card">
+            <h3>💡 2. 电灯拉线里的“奇偶容斥”：不管互不互质都 100% 管用！</h3>
+            <p>在电灯题里，重叠区域不是“要去掉的废料”，而是<strong>被拉了 2 次（重新变亮！）或 3 次（再次变灭！）</strong>的灯：</p>
+            <ul>
+              <li><strong>剥洋葱法：</strong>先数最中间“拉 3 次”的灯，再往外扣出“只拉 2 次”和“只拉 1 次”的灯，最后剩下圈外“拉 0 次”的灯。</li>
+              <li><strong>一步到位公式（3 开关）：</strong>亮灯 = N − (|A|+|B|+|C|) + <strong>2</strong>(|A∩B|+|A∩C|+|B∩C|) − <strong>4</strong>|A∩B∩C|。</li>
+              <li><strong>为什么系数是 −1, +2, −4？</strong>看每类灯被算了几次：拉 0 次算 1 次（亮）；拉 1 次算 1−1=0（灭）；拉 2 次算 1−2+2=1（亮！）；拉 3 次算 1−3+6−4=0（灭！）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ie-layout">
+          <div class="venn-card">
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-strong);margin-bottom:6px" id="vennTitle">
+              ⭕ 当前实验实时韦恩图
+            </div>
+            <div id="vennSvgWrap"></div>
+            <div class="venn-legend" id="vennLegend"></div>
+          </div>
+
+          <div class="ie-steps-card">
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-strong);margin-bottom:6px">
+              🧮 实时容斥分步算式与剥洋葱统计
+            </div>
+            <div id="ieFormulaSummary" style="font-size:13px;color:var(--ink-soft);line-height:1.7"></div>
+            <div id="ieBucketList" class="ie-bucket-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 专题 4：什么是中国剩余定理 (CRT) —— 零基础四步精讲 -->
+      <div class="lesson-pane" id="pane-crt">
+        <div class="crt-step-grid">
+          <div class="crt-step-card">
+            <span class="crt-step-num">第 1 步 · 先懂“互质”</span>
+            <h3>🤝 什么是“互质”？（没有共同小零件）</h3>
+            <p>把两个数拆成乘法小零件：如果它们<strong>除了 1 以外，没有任何共同的因数</strong>（最大公约数 gcd = 1），就叫<strong>互质</strong>。</p>
+            <ul>
+              <li><strong>互质例子：</strong>3 和 5（除了 1 没共同因数）；2、3、5 两两互质；3、5、7 两两互质。</li>
+              <li><strong>不互质例子：</strong><strong>2 和 4</strong> 都有共同零件 2；<strong>4 和 6</strong> 也有共同零件 2（它们都是偶数，天生绑在一起！）。</li>
+            </ul>
+          </div>
+
+          <div class="crt-step-card">
+            <span class="crt-step-num">第 2 步 · 再懂“余数身份证”</span>
+            <h3>🪪 每盏灯都有一张“(余数A, 余数B)”身份证</h3>
+            <p>比如看 3 和 5：任何一盏灯的编号，除以 3 会得到余数 <strong>0, 1, 2</strong> 之一；除以 5 会得到余数 <strong>0, 1, 2, 3, 4</strong> 之一。</p>
+            <p>例如 <strong>7 号灯</strong>：7 ÷ 3 = 2 余 <strong class="hl-sky">1</strong>，7 ÷ 5 = 1 余 <strong class="hl-amber">2</strong>，所以 7 号灯的余数身份证就是 <strong>(1, 2)</strong>！</p>
+            <p>同样，<strong>8 号灯</strong>除以 3 余 2、除以 5 余 3，身份证就是 <strong>(2, 3)</strong>。</p>
+          </div>
+
+          <div class="crt-step-card">
+            <span class="crt-step-num">第 3 步 · CRT 核心真相</span>
+            <h3>🧩 为什么互质时“绝不撞车、绝不留空”？</h3>
+            <p>在 1~15 里共有 15 个数，3 × 5 也有 15 种身份证（15 个坑）。<strong>会不会有两个不同的数拿到同一张身份证？</strong></p>
+            <p>假设两个数除以 3 余数相同、除以 5 余数也相同，那<strong>它们的差</strong>就同时是 3 和 5 的倍数——即 <strong>15 的倍数</strong>！但在 1~15 里，任意两数之差最大才 14，不可能差 15！</p>
+            <p>所以 15 个数<strong>绝不会撞进同一个坑</strong>，15 个萝卜占 15 个坑，<strong>每个坑恰好唯一 1 个数</strong>——这就是<strong>中国剩余定理（孙子定理 / 韩信点兵）</strong>！</p>
+          </div>
+
+          <div class="crt-step-card">
+            <span class="crt-step-num">第 4 步 · 对比不互质与电灯独立性</span>
+            <h3>⚡ 不互质为何留空？这和拉灯有什么关系？</h3>
+            <ul>
+              <li><strong>不互质（如 2 和 4）：</strong>如果一个数“除以 4 余 0”，它一定是偶数，除以 2 <strong>只能余 0、绝不可能余 1</strong>！所以像 <strong>(÷2余1, ÷4余0)</strong> 这种“矛盾身份证”永远是空的！</li>
+              <li><strong>回到电灯：</strong>互质（如 3 和 5）时，表格每格 1 盏灯，<strong>第 0 列（5 的倍数）均匀穿过第 0/1/2 行</strong>，因此在亮灯和灭灯里抓人的比例完全一样（互不干扰 = 独立）；而不互质（2 和 4）时，4 的倍数全挤在 2 的倍数那一行里，比例被彻底打破！</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-box sky">
+          💡 <strong>表格里的“空”对拉灯到底意味着什么？（以 2 和 4 为例，一眼看透！）</strong><br>
+          1. 先拉 ×2 后：第 0 行（偶数 2, 4）全变<strong>灭灯行</strong>，第 1 行（奇数 1, 3）全保持<strong>亮灯行</strong>。<br>
+          2. 再拉 ×4（对应表格第 0 列「÷4 余 0」）：在灭灯行里抓到了 4 号灯（<strong>灭 → 亮，+1</strong>），但亮灯行里那一格是<strong class="hl-rose">空的</strong>（<strong>亮 → 灭，−0</strong>）！<br>
+          3. <strong>结论：</strong>“空”说明这种灯根本不存在——比如在 <strong>2, 4, 6</strong> 里，奇数灯在 ×2、×4、×6 对应的倍数格全是空的，它们像躲进防空洞一样<strong>一把都碰不到、永远亮着</strong>；而偶数灯却被三把开关挤在一起反复翻来翻去！<br>
+          4. <strong>为什么不能用概率连乘公式了？</strong>因为<strong>不两两互质 ⇒ 开关之间不独立（后面那把开关“偏心”，不再按相同比例同时抓亮灯和灭灯）</strong>。此时独立乘法公式失效，必须改用<strong>③ 容斥原理</strong>精确计算！
+        </div>
+
+        <div class="callout-box">
+          📜 <strong>古代“韩信点兵”秒算体验：</strong>如果问你“1~15 中，哪个数<strong>除以 3 余 2，且除以 5 余 3</strong>？”——直接在下方 <strong>3 与 5</strong> 的表格里找到第「÷3 余 2」行、第「÷5 余 3」列，立刻就能点出唯一答案 <strong>8</strong>！
+        </div>
+
+        <!-- 交互式 CRT 余数网格可视化（支持点击任意格子查看验算与矛盾原因） -->
+        <div class="crt-demo-box">
+          <div class="crt-controls">
+            <strong style="color:var(--ink-strong)">🔬 交互余数身份证表（点击任意格子查看验算）：</strong>
+            <button type="button" class="btn btn-sm btn-sky crt-pair-btn" data-a="3" data-b="5">互质：3 与 5 (LCM=15)</button>
+            <button type="button" class="btn btn-sm crt-pair-btn" data-a="2" data-b="3">互质：2 与 3 (LCM=6)</button>
+            <button type="button" class="btn btn-sm crt-pair-btn" data-a="2" data-b="4">非互质：2 与 4 (LCM=4)</button>
+            <button type="button" class="btn btn-sm crt-pair-btn" data-a="4" data-b="6">非互质：4 与 6 (LCM=12)</button>
+          </div>
+          <div id="crtSummaryText" style="font-size:12.5px;color:var(--ink-soft);margin-bottom:10px"></div>
+          <div class="crt-table-wrap" id="crtTableWrap"></div>
+          <div id="crtInspector" class="crt-inspector">
+            👆 试着点击表格里的任意一个格子（无论是绿色的数字格，还是灰色的“空”格），这里会一步步告诉你它的除法验算或为什么这个组合永远不可能出现！
+          </div>
+        </div>
+      </div>
+
+      <!-- 专题 4：概率、期望与 L - D 公式 -->
+      <div class="lesson-pane" id="pane-prob">
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h3>🎲 1. 什么是概率（Probability）？</h3>
+            <p><strong>概率</strong>就是“一件事发生的可能性占全部可能的几分之几”。</p>
+            <p>想象把一个周期里的 <strong>N</strong> 盏灯写上编号放进盲盒，闭眼随机摸出 1 盏：</p>
+            <ul>
+              <li>摸到 <strong>p 的倍数</strong>（会被这次拉线翻转）的概率是 <strong>1 / p</strong>。</li>
+              <li><strong>没摸到 p 的倍数</strong>（保持原状）的概率是 <strong>1 − 1 / p</strong>。</li>
+            </ul>
+            <p>比如拉 5 的倍数时，每 5 盏里有 1 盏被拉到，被拉的概率就是 <strong>1/5（20%）</strong>，没被拉的概率是 <strong>4/5（80%）</strong>。</p>
+          </div>
+          <div class="concept-card">
+            <h3>⚖️ 2. 什么是状态编码与数学期望（Expectation）？</h3>
+            <p>我们给灯发明一个超聪明的记分法：<strong>亮灯记作 +1 分，灭灯记作 −1 分</strong>。</p>
+            <p>这样，把一盏灯“翻转一次”，在数学上就是给它的分数<strong>乘以 −1</strong>；“不翻”就是<strong>乘以 +1</strong>！</p>
+            <p><strong>数学期望 E[Y]</strong> 就是“长期来看的平均得分（加权平均值）”。拉一次 p 的倍数，这盏灯得分乘以的随机因子 Y 的平均值是：</p>
+            <div class="math-formula-card" style="margin:8px 0;padding:10px">
+              <div class="math-formula-main" style="font-size:15px">E[Y] = (+1) × (1 − 1/p) + (−1) × (1/p) = 1 − 2/p = (p − 2) / p</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="math-formula-card">
+          <div class="math-formula-main">
+            亮灭差公式（两两互质时）：L − D = (p<sub>1</sub> − 2) × (p<sub>2</sub> − 2) × … × (p<sub>k</sub> − 2)
+          </div>
+          <div class="math-formula-sub">
+            推导：因为中国剩余定理保证了各次拉线<strong>相互独立</strong>，所以总平均分 (L − D) / N = E[Y<sub>1</sub>] × E[Y<sub>2</sub>] × … × E[Y<sub>k</sub>] = ∏ (1 − 2/p<sub>i</sub>)，两边同乘 N = p<sub>1</sub>p<sub>2</sub>…p<sub>k</sub> 即得！
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🔑 <strong>一眼看穿两个核心秘密：</strong><br>
+          1. <strong>“归零因子”来自 2：</strong>只要拉了 2 的倍数，乘子 (2 − 2) = <strong>0</strong>，瞬间把亮灯和灭灯拉平到 50% : 50%！<br>
+          2. <strong>“锁死比例”来自互质：</strong>后面无论再拉多少个与 2 互质的奇数（如 3、5、7、11…），它们都会在亮灯里和灭灯里按<strong>完全相同的比例</strong>抓人翻转，一进一出刚好抵消，所以“一半亮、一半灭”永远被锁死！<br>
+          3. <strong>一旦不含 2（如 3, 5, 7）：</strong>乘积不再为 0！亮灯一定比灭灯多 (3−2)(5−2)(7−2) = 1 × 3 × 5 = <strong>15 盏</strong>，结合 L + D = 105，立刻算出亮 60 盏、灭 45 盏！
+        </div>
+
+        <div class="callout-box sky">
+          ⚠️ <strong>什么时候能用这个概率连乘公式？什么时候不能？</strong><br>
+          • <strong>两两互质（如 2,3,5 或 3,5,7）：</strong>中国剩余定理保证“余数表一格不空”，各次拉线<strong>相互独立</strong>（知道一盏灯是不是 3 的倍数，完全猜不出它是不是 5 的倍数），此时期望直接相乘，<strong>L − D = ∏(p<sub>i</sub> − 2) 严格成立</strong>！<br>
+          • <strong>不两两互质（如 2,4,6）：</strong>各次拉线<strong>不再独立</strong>（比如知道一盏灯是 4 的倍数，就 100% 确定它也是 2 的倍数！），期望不能直接相乘，<strong>不能套用这个概率公式</strong>，请改用<strong>③ 容斥原理</strong>（容斥原理不管互不互质都 100% 精确）！
+        </div>
+
+        <!-- 动态实时公式代入与逐步演化表 -->
+        <div class="inset-box" style="margin-top:14px">
+          <div style="font-size:14px;font-weight:800;color:var(--ink-strong);margin-bottom:6px">
+            ⚡ 当前实验实时公式验证与逐步演化表
+          </div>
+          <div id="liveExpectationSummary" style="font-size:13px;color:var(--ink-soft);margin-bottom:10px"></div>
+          <div class="evo-table-wrap">
+            <table class="evo-table">
+              <thead>
+                <tr>
+                  <th>步骤</th>
+                  <th>操作</th>
+                  <th>被拉总数</th>
+                  <th>亮 → 灭</th>
+                  <th>灭 → 亮</th>
+                  <th>亮灯净变化</th>
+                  <th>当前亮 : 灭</th>
+                </tr>
+              </thead>
+              <tbody id="liveEvoTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 专题 5：四大经典组合对比总结 -->
+      <div class="lesson-pane" id="pane-compare">
+        <p style="font-size:13.5px;color:var(--ink-soft);margin-top:0">
+          把最经典的四组实验放在同一张表里对比，你就能彻底分清<strong>“含 2”</strong>、<strong>“两两互质”</strong>和<strong>“含 1 全翻”</strong>各自扮演的角色：
+        </p>
+        <div class="evo-table-wrap">
+          <table class="evo-table">
+            <thead>
+              <tr>
+                <th>开关组合</th>
+                <th>最小公倍数 LCM</th>
+                <th>是否两两互质</th>
+                <th>全拉后亮 : 灭</th>
+                <th>亮灭差 L − D</th>
+                <th>背后的数学机制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2, 3, 5</strong>（原题）</td>
+                <td>30（放大至 2010）</td>
+                <td><span class="hl-emerald">是</span></td>
+                <td><strong class="hl-amber">15 : 15</strong>（一半对一半）</td>
+                <td>(2−2)(3−2)(5−2) = <strong>0</strong></td>
+                <td>含 2 归零 + 互质锁死；k 与 k+15 严格互补</td>
+              </tr>
+              <tr>
+                <td><strong>3, 5, 7</strong>（纯奇数）</td>
+                <td>105</td>
+                <td><span class="hl-emerald">是</span></td>
+                <td><strong class="hl-amber">60 : 45</strong>（亮多灭少）</td>
+                <td>(3−2)(5−2)(7−2) = <strong>+15</strong></td>
+                <td>两两互质满足期望连乘，但缺少 2，亮灯多 15 盏</td>
+              </tr>
+              <tr>
+                <td><strong>2, 4, 6</strong>（非互质）</td>
+                <td>12</td>
+                <td><span class="hl-rose">否</span>（均有公因数 2）</td>
+                <td><strong class="hl-amber">9 : 3</strong>（并非一半！）</td>
+                <td><strong>+6</strong>（公式不适用）</td>
+                <td>4 和 6 的倍数全落在偶数里，把大量被 2 灭掉的灯又翻亮了</td>
+              </tr>
+              <tr>
+                <td><strong>1, 3, 5</strong>（含 1 全翻）</td>
+                <td>15</td>
+                <td><span class="hl-emerald">是</span>（1 与任何数互质）</td>
+                <td><strong class="hl-amber">6 : 9</strong>（灭多亮少）</td>
+                <td>(1−2)(3−2)(5−2) = <strong>−3</strong></td>
+                <td>拉 1 相当于乘以 −1（全灯反相），亮灭直接对调！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout-box sky">
+          💡 <strong>容斥原理小补充（以 2, 3, 5 周期 30 为例）：</strong><br>
+          30 盏灯中，2 的倍数有 15 盏，3 的倍数有 10 盏，5 的倍数有 6 盏；两两公倍数（6、10、15 的倍数）分别有 5、3、2 盏；三者公倍数（30 的倍数）有 1 盏。<br>
+          因此：拉 3 次 = 1 盏（30 号）；拉 2 次 = (5−1) + (3−1) + (2−1) = 7 盏；拉 1 次 = 15 + 10 + 6 − 2×7 − 3×1 = 14 盏；拉 0 次 = 30 − 1 − 7 − 14 = 8 盏。亮灯 = 拉 0 次(8) + 拉 2 次(7) = <strong>15 盏</strong>！
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script src="js/math_engine.js?v=20261206d"></script>
+  <script src="js/lesson_data.js?v=20261206d"></script>
+  <script src="js/audio.js?v=20261206d"></script>
+  <script src="js/ui.js?v=20261206d"></script>
+</body>
+</html>

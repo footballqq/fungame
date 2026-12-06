@@ -1,0 +1,413 @@
+/* 防剧透互动猜想挑战区 */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quiz-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.18s ease;
+}
+
+.quiz-card.solved {
+  border-color: var(--emerald-border);
+  background: linear-gradient(160deg, var(--emerald-soft), var(--bg-inset));
+}
+
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quiz-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sky-text-strong);
+  background: var(--sky-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.quiz-status {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.quiz-card.solved .quiz-status {
+  color: var(--emerald);
+}
+
+.quiz-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-strong);
+}
+
+.quiz-prompt {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.quiz-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.quiz-answer-input {
+  width: 96px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--ink-strong);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+.quiz-answer-input:focus {
+  border-color: var(--amber);
+}
+
+.quiz-feedback {
+  font-size: 12.5px;
+  border-radius: 9px;
+  padding: 8px 11px;
+  line-height: 1.6;
+  display: none;
+}
+
+.quiz-feedback.show {
+  display: block;
+}
+
+.quiz-feedback.ok {
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--emerald-text-strong);
+}
+
+.quiz-feedback.err {
+  background: var(--rose-soft);
+  border: 1px solid var(--rose-border);
+  color: var(--rose-text-strong);
+}
+
+.quiz-feedback.hint {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-text-strong);
+}
+
+/* 深度数学课堂标签页 */
+.lesson-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lesson-tab {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.lesson-tab:hover {
+  color: var(--ink-strong);
+  background: var(--bg-btn-hover);
+}
+
+.lesson-tab.active {
+  background: linear-gradient(135deg, var(--sky-soft), var(--amber-soft));
+  border-color: var(--sky);
+  color: var(--ink-strong);
+}
+
+.lesson-pane {
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.lesson-pane.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.concept-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+
+.concept-card h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--amber);
+}
+
+.concept-card p,
+.concept-card li {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 0 0 6px;
+}
+
+.concept-card ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.math-formula-card {
+  margin: 12px 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--amber-soft), var(--bg-inset));
+  border: 1px solid var(--amber-border);
+  text-align: center;
+}
+
+.math-formula-main {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 800;
+  color: var(--amber-text-strong);
+  letter-spacing: 0.02em;
+}
+
+.math-formula-sub {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* 逐步演化表格 */
+.evo-table-wrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.evo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.evo-table th,
+.evo-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.evo-table th {
+  color: var(--sky);
+  font-weight: 700;
+  background: var(--bg-btn);
+}
+
+.evo-table td {
+  color: var(--ink-soft);
+}
+
+.callout-box {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 11px;
+  border-left: 4px solid var(--amber);
+  background: var(--amber-soft);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.callout-box.sky {
+  border-left-color: var(--sky);
+  background: var(--sky-soft);
+}
+
+.callout-box.emerald {
+  border-left-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+/* CRT 深入讲解步骤卡片与点击验算框 */
+.crt-step-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.crt-step-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.crt-step-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--sky);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.crt-step-card h3 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  color: var(--ink-strong);
+}
+
+.crt-step-card p,
+.crt-step-card li {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 6px;
+}
+
+.crt-step-card ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.crt-table td.crt-clickable {
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.crt-table td.crt-clickable:hover {
+  outline: 2px solid var(--sky);
+  outline-offset: -2px;
+}
+
+.crt-table td.crt-cell-selected {
+  background: var(--amber-soft) !important;
+  color: var(--amber-text-strong) !important;
+  outline: 2px solid var(--amber);
+  outline-offset: -2px;
+}
+
+.crt-inspector {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--sky-border);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* 容斥原理韦恩图与分步解析布局 */
+.ie-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.venn-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+
+.venn-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.venn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.ie-steps-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.ie-bucket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ie-bucket-item {
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.ie-bucket-item.is-on {
+  border-left: 3px solid var(--amber);
+}
+
+.ie-bucket-item.is-off {
+  border-left: 3px solid #64748b;
+}
+
+@media (max-width: 820px) {
+  .quiz-grid,
+  .concept-grid,
+  .crt-step-grid,
+  .ie-layout {
+    grid-template-columns: 1fr;
+  }
+}

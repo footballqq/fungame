@@ -370,6 +370,23 @@ def test_ioi_integrated_in_informatics():
     assert parent_sec.get("data-section-category") == "informatics", "必须坐落在信息学竞赛与编程思维专区内"
 
 
+def test_electric_bulb_integrated_in_olympiad():
+    """验证电灯拉线开关实验室成功接入奥数谜题专区且实体文件存在"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    bulb_link = soup.find("a", href="math/electric_bulb/index.html")
+    assert bulb_link is not None, "必须包含电灯拉线开关实验室入口 math/electric_bulb/index.html"
+    bulb_card = bulb_link.find_parent("div", class_="game-card")
+    assert bulb_card is not None
+    assert bulb_card.get("data-category") == "olympiad"
+    parent_sec = bulb_card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "olympiad"
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "math", "electric_bulb", "index.html"))
+
+
+
 
 
 
