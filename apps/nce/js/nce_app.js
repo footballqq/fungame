@@ -23,6 +23,7 @@ import {
   resolveImageUrl,
   resolveAudioUrl,
   getAudioRoot,
+  playWordPronunciation,
   escapeHtml,
   renderRichText,
   shuffleArray,
@@ -287,23 +288,29 @@ async function renderLessonDetail() {
   const nextId = idx < list.length - 1 ? (isBook1 ? list[idx + 1].unit_id : list[idx + 1].id) : null;
   const isDone = Boolean(done[itemId]);
 
-  // Audio reserved interface
+  // Audio player
   const audioMeta = item.audio;
   const audioUrl = resolveAudioUrl(audioMeta);
   const audioSlotHtml = `
     <div class="nce-audio-slot">
       <div>
-        <strong>🎧 课文音频接口</strong>
+        <strong>🎧 课文原声朗读</strong>
         <div class="nce-muted">
           ${audioMeta?.file_name
-            ? `已绑定：<code>${escapeHtml(audioMeta.file_name)}</code> (${formatDuration(audioMeta.duration_seconds) || '未知时长'})`
+            ? `${escapeHtml(audioMeta.file_name)} (${formatDuration(audioMeta.duration_seconds) || '未知时长'})`
             : '暂无音频元数据'}
         </div>
       </div>
-      <div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end;">
         ${audioUrl
-          ? `<audio controls preload="none" src="${escapeHtml(audioUrl)}"></audio>`
-          : `<span class="nce-kp-badge">音频接口已预留 · 待上传资源</span>
+          ? `<button class="btn btn-primary btn-sm" id="nceLessonAudioToggle">▶ 播放课文</button>
+             <select class="nce-select" id="nceAudioRate" style="min-height:34px;padding:4px 8px;" title="语速">
+               <option value="0.8">0.8x</option>
+               <option value="1" selected>1.0x</option>
+               <option value="1.2">1.2x</option>
+             </select>
+             <audio id="nceLessonAudio" controls preload="none" src="${escapeHtml(audioUrl)}"></audio>`
+          : `<span class="nce-kp-badge">音频接口已预留 · 待配置地址</span>
              <button class="btn btn-secondary btn-sm" data-nav="records">配置音频基址</button>`}
       </div>
     </div>
@@ -427,6 +434,7 @@ function renderLessonVocabTab(item, isBook1) {
             <div class="nce-word-head">
               <div>
                 <span class="nce-word-title">${escapeHtml(w.word)}</span>
+                <button class="btn btn-secondary btn-sm" data-speak-word="${escapeHtml(w.word)}" title="点击听发音" style="padding:2px 8px;margin:0 4px;">🔊</button>
                 ${w.ipa_ocr ? `<span class="nce-ipa">${escapeHtml(w.ipa_ocr)}</span>` : ''}
                 ${w.pos ? `<span class="nce-pos">${escapeHtml(w.pos)}</span>` : ''}
               </div>
@@ -562,7 +570,9 @@ function renderInteractiveQuizList(items, type, scopeId) {
       return `
         <div class="nce-kp-card" data-q-card="${scopeId}-${idx}">
           <div style="font-size:1.15em;font-weight:700;margin-bottom:8px;">
-            ${idx + 1}. ${escapeHtml(q.word)} <span class="nce-ipa">${escapeHtml(q.ipa || '')}</span> <span class="nce-pos">${escapeHtml(q.pos || '')}</span>
+            ${idx + 1}. ${escapeHtml(q.word)}
+            <button class="btn btn-secondary btn-sm" data-speak-word="${escapeHtml(q.word)}" title="听发音" style="padding:2px 8px;margin:0 4px;">🔊</button>
+            <span class="nce-ipa">${escapeHtml(q.ipa || '')}</span> <span class="nce-pos">${escapeHtml(q.pos || '')}</span>
           </div>
           ${(q.options || []).map((opt, oi) => `
             <button class="nce-quiz-opt" data-auto-opt data-correct="${oi === q.answer_index ? '1' : '0'}" data-word="${escapeHtml(q.word)}" data-ans="${escapeHtml(q.answer_text || '')}">
@@ -698,7 +708,10 @@ function renderVocabSession() {
           <button class="btn btn-secondary btn-sm" id="vExitSession">结束</button>
         </div>
         <div class="nce-flashcard" id="vFlashcard">
-          <div style="font-size:1.8em;font-weight:700;color:var(--accent);">${escapeHtml(cur.word)}</div>
+          <div style="display:flex;align-items:center;gap:10px;justify-content:center;">
+            <span style="font-size:1.8em;font-weight:700;color:var(--accent);">${escapeHtml(cur.word)}</span>
+            <button class="btn btn-secondary btn-sm" data-speak-word="${escapeHtml(cur.word)}" title="听发音">🔊 发音</button>
+          </div>
           <div class="nce-ipa" style="margin:6px 0;">${escapeHtml(cur.ipa_ocr || '')} <span class="nce-pos">${escapeHtml(cur.pos || '')}</span></div>
           ${sess.flipped
             ? `<div style="margin-top:14px;font-size:1.2em;font-weight:600;">${escapeHtml(cur.meaning_zh || '')}</div>
@@ -721,7 +734,9 @@ function renderVocabSession() {
           <button class="btn btn-secondary btn-sm" id="vExitSession">结束</button>
         </div>
         <div style="font-size:1.5em;font-weight:700;margin-bottom:12px;">
-          ${escapeHtml(cur.word)} <span class="nce-ipa">${escapeHtml(cur.ipa_ocr || '')}</span> <span class="nce-pos">${escapeHtml(cur.pos || '')}</span>
+          ${escapeHtml(cur.word)}
+          <button class="btn btn-secondary btn-sm" data-speak-word="${escapeHtml(cur.word)}" title="听发音" style="margin:0 6px;">🔊 发音</button>
+          <span class="nce-ipa">${escapeHtml(cur.ipa_ocr || '')}</span> <span class="nce-pos">${escapeHtml(cur.pos || '')}</span>
         </div>
         ${cur.options.map((opt, oi) => `
           <button class="nce-quiz-opt ${sess.answered ? (oi === cur.answerIndex ? 'correct' : (oi === sess.pickedIndex ? 'wrong' : '')) : ''}" data-vsess-opt="${oi}" ${sess.answered ? 'disabled' : ''}>
@@ -994,6 +1009,31 @@ function bindPageEvents() {
   document.getElementById('nceBackToList')?.addEventListener('click', () => {
     state.selectedItemId = null;
     render();
+  });
+
+  const lessonAudio = document.getElementById('nceLessonAudio');
+  const lessonAudioToggle = document.getElementById('nceLessonAudioToggle');
+  if (lessonAudio && lessonAudioToggle) {
+    lessonAudioToggle.onclick = () => {
+      if (lessonAudio.paused) {
+        lessonAudio.play().catch(() => {});
+      } else {
+        lessonAudio.pause();
+      }
+    };
+    lessonAudio.onplay = () => { lessonAudioToggle.textContent = '⏸ 暂停课文'; };
+    lessonAudio.onpause = () => { lessonAudioToggle.textContent = '▶ 播放课文'; };
+    lessonAudio.onended = () => { lessonAudioToggle.textContent = '▶ 播放课文'; };
+  }
+  document.getElementById('nceAudioRate')?.addEventListener('change', e => {
+    if (lessonAudio) lessonAudio.playbackRate = Number(e.target.value) || 1;
+  });
+
+  document.querySelectorAll('[data-speak-word]').forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation(); // prevent flipping flashcard when clicking pronunciation button
+      playWordPronunciation(btn.dataset.speakWord, btn);
+    };
   });
 
   document.getElementById('nceMarkDoneBtn')?.addEventListener('click', e => {
