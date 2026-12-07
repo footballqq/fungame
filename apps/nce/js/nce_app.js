@@ -373,8 +373,11 @@ function renderSingleLessonText(lesson) {
     : '';
 
   const imgs = (lesson.images || []).length
-    ? `<div class="nce-img-strip">
-         ${lesson.images.map(p => `<img src="${escapeHtml(resolveImageUrl(p))}" class="nce-lesson-img" loading="lazy" alt="课文插图" data-zoom-img>`) .join('')}
+    ? `<div style="margin-top:14px;">
+         <button class="btn btn-secondary btn-sm" data-toggle-lesson-imgs>🖼️ 显示课文插图 (${lesson.images.length}张)</button>
+         <div class="nce-img-strip" style="display:none;margin-top:10px;">
+           ${lesson.images.map(p => `<img src="${escapeHtml(resolveImageUrl(p))}" class="nce-lesson-img" loading="lazy" alt="课文插图" data-zoom-img>`).join('')}
+         </div>
        </div>`
     : '';
 
@@ -399,8 +402,8 @@ function renderSingleLessonText(lesson) {
   return `
     <div class="nce-chip-row" style="margin-bottom:12px;">${modeBtns}</div>
     ${listenQ}
-    ${imgs}
     ${bodyHtml || '<p class="nce-muted">本课为句型操练课，请查看“单词”与“语法与笔记”标签页。</p>'}
+    ${imgs}
   `;
 }
 
@@ -1033,6 +1036,16 @@ function bindPageEvents() {
     btn.onclick = e => {
       e.stopPropagation(); // prevent flipping flashcard when clicking pronunciation button
       playWordPronunciation(btn.dataset.speakWord, btn);
+    };
+  });
+
+  document.querySelectorAll('[data-toggle-lesson-imgs]').forEach(btn => {
+    btn.onclick = () => {
+      const strip = btn.nextElementSibling;
+      if (!strip) return;
+      const hidden = strip.style.display === 'none';
+      strip.style.display = hidden ? 'flex' : 'none';
+      btn.textContent = btn.textContent.replace(hidden ? '显示' : '隐藏', hidden ? '隐藏' : '显示');
     };
   });
 

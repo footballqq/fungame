@@ -56,7 +56,6 @@ export function resolveAudioUrl(audioMeta) {
   return `${root}/${encodeURI(clean)}`;
 }
 
-const wordAudioCache = {};
 let activeWordAudio = null;
 
 function speakFallback(text) {
@@ -73,53 +72,48 @@ function speakFallback(text) {
   return false;
 }
 
-export async function playWordPronunciation(rawWord, btnEl = null) {
-  const clean = String(rawWord || '')
-    .trim()
-    .replace(/[^a-zA-Z'\- ]/g, ' ')
-    .trim()
-    .split(/\s+/)[0]
-    ?.toLowerCase();
+export function playWordPronunciation(rawWord, btnEl = null) {
+  const clean = String(rawWord || '').trim();
   if (!clean) return;
 
   const origText = btnEl ? btnEl.textContent : '';
   if (btnEl) {
     btnEl.disabled = true;
-    btnEl.textContent = '⏳';
+    btnEl.textContent = '🔊...';
   }
-
-  try {
-    if (!(clean in wordAudioCache)) {
-      let foundUrl = '';
-      try {
-        const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
-        if (resp.ok) {
-          const entries = await resp.json();
-          const phonetics = (Array.isArray(entries) ? entries : []).flatMap(e => e.phonetics || []);
-          const audios = phonetics.map(p => p.audio).filter(Boolean);
-          foundUrl = audios.find(u => /-uk\.mp3/i.test(u)) || audios[0] || '';
-        }
-      } catch {}
-      wordAudioCache[clean] = foundUrl;
-    }
-
-    const url = wordAudioCache[clean];
-    if (url) {
-      if (activeWordAudio) {
-        activeWordAudio.pause();
-      }
-      activeWordAudio = new Audio(url);
-      await activeWordAudio.play();
-    } else {
-      speakFallback(rawWord);
-    }
-  } catch {
-    speakFallback(rawWord);
-  } finally {
+  const restore = () => {
     if (btnEl) {
       btnEl.disabled = false;
       btnEl.textContent = origText || '🔊';
     }
+  };
+
+  try {
+    if (activeWordAudio) {
+      activeWordAudio.pause();
+    }
+    // Direct MP3 URL (British English type=1) without async fetch so mobile Safari/Chrome preserves user gesture
+    const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=1`;
+    activeWordAudio = new Audio(url);
+    activeWordAudio.onended = restore;
+    activeWordAudio.onerror = () => {
+      speakFallback(clean);
+      restore();
+    };
+    const p = activeWordAudio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        setTimeout(restore, 800);
+      }).catch(() => {
+        speakFallback(clean);
+        restore();
+      });
+    } else {
+      setTimeout(restore, 800);
+    }
+  } catch {
+    speakFallback(clean);
+    restore();
   }
 }
 
