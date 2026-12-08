@@ -26,7 +26,7 @@ export function resolveImageUrl(relPath) {
   return root ? `${root}/${clean}` : clean;
 }
 
-// 预留音频接口：优先读取 URL ?audioRoot= -> window.AUDIO_ROOT -> localStorage.nce_settings.audioRoot
+// 音频接口：优先读取 URL ?audioRoot= -> window.AUDIO_ROOT -> localStorage.nce_settings.audioRoot -> Pages 默认 R2
 export function getAudioRoot() {
   try {
     const params = new URLSearchParams(location.search);
@@ -40,6 +40,11 @@ export function getAudioRoot() {
   if (st.audioRoot && String(st.audioRoot).trim()) {
     return String(st.audioRoot).trim().replace(/\/+$/, '');
   }
+  try {
+    if (typeof location !== 'undefined' && location.hostname.endsWith('.pages.dev')) {
+      return 'https://pub-bdfae4d0af3a482494691abe07411e09.r2.dev/audio_nce';
+    }
+  } catch {}
   return '';
 }
 
@@ -49,6 +54,67 @@ export function resolveAudioUrl(audioMeta) {
   if (!root) return '';
   const clean = String(audioMeta.relative_path).replace(/^\/+/, '');
   return `${root}/${encodeURI(clean)}`;
+}
+
+let activeWordAudio = null;
+
+function speakFallback(text) {
+  try {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
+export function playWordPronunciation(rawWord, btnEl = null) {
+  const clean = String(rawWord || '').trim();
+  if (!clean) return;
+
+  const origText = btnEl ? btnEl.textContent : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '🔊...';
+  }
+  const restore = () => {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = origText || '🔊';
+    }
+  };
+
+  try {
+    if (activeWordAudio) {
+      activeWordAudio.pause();
+    }
+    // Direct MP3 URL (British English type=1) without async fetch so mobile Safari/Chrome preserves user gesture
+    const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=1`;
+    activeWordAudio = new Audio(url);
+    activeWordAudio.onended = restore;
+    activeWordAudio.onerror = () => {
+      speakFallback(clean);
+      restore();
+    };
+    const p = activeWordAudio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        setTimeout(restore, 800);
+      }).catch(() => {
+        speakFallback(clean);
+        restore();
+      });
+    } else {
+      setTimeout(restore, 800);
+    }
+  } catch {
+    speakFallback(clean);
+    restore();
+  }
 }
 
 export function escapeHtml(str) {
