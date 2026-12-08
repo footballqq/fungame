@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": {
+      "zh": "《元素塔塔塔 / Periodic Spire》怪物与周期Boss图鉴（含化学弱点、免疫与搞笑台词）",
+      "en": "Monster & Period Boss Bestiary for Periodic Spire (with chemistry weaknesses, immunities, and comedy lines)"
+    }
+  },
+  "monsters": [
+    {
+      "id": "mon_rust_slime",
+      "tier": "normal",
+      "period_floor": 1,
+      "name": {
+        "zh": "生锈铁皮史莱姆",
+        "en": "Rusty Tin-Can Slime"
+      },
+      "hp": 36,
+      "traits": [
+        "metal",
+        "rust_prone"
+      ],
+      "weaknesses": [
+        "acid",
+        "corrosive",
+        "water_reactive",
+        "aluminum_thermite"
+      ],
+      "immunities": [
+        "inert"
+      ],
+      "dialogue": {
+        "zh": "“嘎吱嘎吱……求你别拿盐酸泼我，我刚刷的防锈漆！”",
+        "en": "'*Creak* Please no hydrochloric acid—I just got a fresh coat of primer!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "铁锈飞沫",
+            "en": "Rust Spray"
+          },
+          "effect": {
+            "zh": "造成6点伤害，给玩家1张手牌贴上【生锈】标签（伤害-2）。",
+            "en": "Deal 6 damage and Rust 1 card in hand (-2 Attack)."
+          }
+        },
+        {
+          "name": {
+            "zh": "氧化硬化",
+            "en": "Oxide Shell"
+          },
+          "effect": {
+            "zh": "获得8点金属护甲。",
+            "en": "Gain 8 Metal Armor."
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/mon_rust_slime.jpg"
+    },
+    {
+      "id": "mon_wet_sponge_goblin",
+      "tier": "normal",
+      "period_floor": 1,
+      "name": {
+        "zh": "落汤水精灵（浑身湿透）",
+        "en": "Soggy Lab-Sink Sprite"
+      },
+      "hp": 32,
+      "traits": [
+        "wet",
+        "organic"
+      ],
+      "weaknesses": [
+        "alkali_metal",
+        "water_reactive",
+        "conductive"
+      ],
+      "immunities": [
+        "flammable"
+      ],
+      "dialogue": {
+        "zh": "“我就爱往烧杯里倒水！咦，你手里那块银白色的软金属是钠吗？别扔过来啊！！”",
+        "en": "'I love splashing water everywhere! Wait—is that a chunk of sodium in your hand?! STOP!!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "高压水枪",
+            "en": "Wash-Bottle Jet"
+          },
+          "effect": {
+            "zh": "造成5点伤害，熄灭所有火焰效果。",
+            "en": "Deal 5 damage and extinguish Fire buffs."
+          }
+        },
+        {
+          "name": {
+            "zh": "水漫金山",
+            "en": "Lab Flood"
+          },
+          "effect": {
+            "zh": "自身保持【潮湿】，回复5点HP。",
+            "en": "Stays [Wet] and heals 5 HP."
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/mon_wet_sponge_goblin.jpg"
+    },
+    {
+      "id": "mon_helium_balloon_slacker",
+      "tier": "normal",
+      "period_floor": 2,
+      "name": {
+        "zh": "躺平氦气球怪",
+        "en": "Slacker Helium Balloon"
+      },
+      "hp": 28,
+      "traits": [
+        "flying",
+        "inert"
+      ],
+      "weaknesses": [
+        "strong_oxidizer",
+        "piercing",
+        "heavy_metal"
+      ],
+      "immunities": [
+        "poison",
+        "acid"
+      ],
+      "dialogue": {
+        "zh": "“（尖细唐老鸭嗓）别打我啦，我就是飘着摸鱼，绝对不跟任何人反应~”",
+        "en": "'(Squeaky cartoon voice) Leave me alone! I'm just floating and refusing to react~'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "尖嗓嘲讽",
+            "en": "Squeaky Taunt"
+          },
+          "effect": {
+            "zh": "让玩家笑场（下张牌伤害-2），自身获得10点护盾。",
+            "en": "Makes you giggle (-2 next attack) and gains 10 Shield."
+          }
+        },
+        {
+          "name": {
+            "zh": "高空摸鱼",
+            "en": "Float Away"
+          },
+          "effect": {
+            "zh": "获得50%闪避，直到被重击打落。",
+            "en": "Gains 50% Dodge until grounded."
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/mon_helium_balloon_slacker.jpg"
+    },
+    {
+      "id": "mon_alkali_punk",
+      "tier": "normal",
+      "period_floor": 2,
+      "name": {
+        "zh": "暴躁碱金属小混混",
+        "en": "Hot-Headed Alkali Punk"
+      },
+      "hp": 42,
+      "traits": [
+        "alkali_metal",
+        "explosive"
+      ],
+      "weaknesses": [
+        "water",
+        "halogen",
+        "oxidizer"
+      ],
+      "immunities": [
+        "reducer"
+      ],
+      "dialogue": {
+        "zh": "“别碰我！别朝我吐口水！我脾气一上来连自己都炸！”",
+        "en": "'Don't touch me! Don't even breathe humid air on me—I WILL explode!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "甩电子耳光",
+            "en": "Valence Slap"
+          },
+          "effect": {
+            "zh": "造成9点伤害。",
+            "en": "Deal 9 damage."
+          }
+        },
+        {
+          "name": {
+            "zh": "自爆威胁",
+            "en": "Hydrogen Hiss"
+          },
+          "effect": {
+            "zh": "蓄力1回合；若被水命中则提前炸伤自己15HP！",
+            "en": "Charges up; if hit by Water, detonates on ITSELF for 15 damage!"
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/mon_alkali_punk.jpg"
+    },
+    {
+      "id": "mon_glass_golem",
+      "tier": "normal",
+      "period_floor": 3,
+      "name": {
+        "zh": "烧杯玻璃魔像",
+        "en": "Pyrex Beaker Golem"
+      },
+      "hp": 52,
+      "traits": [
+        "glass",
+        "silicon",
+        "armored"
+      ],
+      "weaknesses": [
+        "hf_acid",
+        "fluorine",
+        "heavy_metal"
+      ],
+      "immunities": [
+        "hcl_acid",
+        "sulfuric_acid",
+        "aqua_regia"
+      ],
+      "dialogue": {
+        "zh": "“哈哈！硫酸盐酸王水随便泼，我是硼硅玻璃做的！……等等，你手里的HF是什么鬼？！”",
+        "en": "'Haha! Sulfuric, hydrochloric, aqua regia—I laugh at them all! ...Wait, is that HF?!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "玻璃渣飞溅",
+            "en": "Shattered Glass"
+          },
+          "effect": {
+            "zh": "造成10点伤害并塞入1张【废玻璃渣】诅咒牌。",
+            "en": "Deal 10 damage and add 1 Broken Glass junk card."
+          }
+        },
+        {
+          "name": {
+            "zh": "防酸镀膜",
+            "en": "Lab-Grade Polish"
+          },
+          "effect": {
+            "zh": "获得12点护甲（免疫除HF外的普通酸）。",
+            "en": "Gain 12 Armor (immune to non-HF acids)."
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/mon_glass_golem.jpg"
+    },
+    {
+      "id": "mon_germ_blob",
+      "tier": "normal",
+      "period_floor": 3,
+      "name": {
+        "zh": "培养皿超级细菌",
+        "en": "Petri-Dish Superbug"
+      },
+      "hp": 48,
+      "traits": [
+        "organic",
+        "germ"
+      ],
+      "weaknesses": [
+        "antimicrobial",
+        "disinfectant",
+        "chlorine",
+        "silver",
+        "copper",
+        "iodine"
+      ],
+      "immunities": [
+        "inert"
+      ],
+      "dialogue": {
+        "zh": "“我已经在冰箱角落的剩饭里进化了三个月！铜银氯碘快退散！”",
+        "en": "'I've evolved in the breakroom fridge for 3 months! Keep that Silver and Bleach away!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "分裂繁殖",
+            "en": "Mitosis"
+          },
+          "effect": {
+            "zh": "回复8HP并强化攻击+2。",
+            "en": "Heal 8 HP and gain +2 Attack."
+          }
+        },
+        {
+          "name": {
+            "zh": "霉菌孢子",
+            "en": "Mold Cloud"
+          },
+          "effect": {
+            "zh": "造成7点伤害并施加2层中毒。",
+            "en": "Deal 7 damage and apply 2 Poison."
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/mon_germ_blob.jpg"
+    },
+    {
+      "id": "mon_greed_gold_mimic",
+      "tier": "elite",
+      "period_floor": 4,
+      "name": {
+        "zh": "黄金宝箱拟态怪",
+        "en": "24K Gold Mimic"
+      },
+      "hp": 88,
+      "traits": [
+        "precious",
+        "noble",
+        "metal"
+      ],
+      "weaknesses": [
+        "aqua_regia",
+        "mercury",
+        "zirconium_bluff"
+      ],
+      "immunities": [
+        "hcl_acid",
+        "oxidizer"
+      ],
+      "dialogue": {
+        "zh": "“普通强酸根本融不动我尊贵的纯金之躯！除非你有王水……或者拿真钻戒来换！”",
+        "en": "'Ordinary acids can't touch my 24K body! Unless you brought Aqua Regia... or a shiny diamond!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "金砖拍脸",
+            "en": "Bullion Bash"
+          },
+          "effect": {
+            "zh": "造成14点伤害并抢走你15金币。",
+            "en": "Deal 14 damage and steal 15 Gold."
+          }
+        },
+        {
+          "name": {
+            "zh": "纯金无敌",
+            "en": "Noble Immunity"
+          },
+          "effect": {
+            "zh": "获得18点纯金护甲（仅王水/汞齐/真伤可破）。",
+            "en": "Gain 18 Noble Armor (broken by Aqua Regia, Mercury, or True Damage)."
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/mon_greed_gold_mimic.jpg"
+    },
+    {
+      "id": "mon_aluminum_knight",
+      "tier": "elite",
+      "period_floor": 4,
+      "name": {
+        "zh": "易拉罐重装骑士",
+        "en": "Soda-Can Aluminum Knight"
+      },
+      "hp": 95,
+      "traits": [
+        "metal",
+        "aluminum",
+        "oxide_armor"
+      ],
+      "weaknesses": [
+        "gallium",
+        "mercury",
+        "strong_base",
+        "hcl_acid"
+      ],
+      "immunities": [
+        "oxygen",
+        "rust"
+      ],
+      "dialogue": {
+        "zh": "“哈哈，氧气越打我，我的致密氧化铝铠甲就越厚！……谁在往我盾牌上滴镓？！”",
+        "en": "'Oxygen only makes my oxide armor thicker! ...Hey, who just dripped Gallium on my shield?!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "拉环斩",
+            "en": "Pull-Tab Slash"
+          },
+          "effect": {
+            "zh": "造成12点伤害两次。",
+            "en": "Deal 6x2 damage."
+          }
+        },
+        {
+          "name": {
+            "zh": "氧化膜加固",
+            "en": "Anodize"
+          },
+          "effect": {
+            "zh": "受到O2伤害时反而+10护盾！",
+            "en": "Gains +10 Shield whenever hit by Oxygen!"
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/mon_aluminum_knight.jpg"
+    },
+    {
+      "id": "boss_safety_inspector",
+      "tier": "boss",
+      "period_floor": 3,
+      "name": {
+        "zh": "第3周期Boss：暴怒实验室安全巡查员",
+        "en": "Period 3 Boss: Furious Lab Safety Inspector"
+      },
+      "hp": 160,
+      "traits": [
+        "human",
+        "strict_rules"
+      ],
+      "weaknesses": [
+        "laughing_gas",
+        "stinky",
+        "noble_gas",
+        "precipitate"
+      ],
+      "immunities": [],
+      "dialogue": {
+        "zh": "“是谁没戴护目镜？！是谁在反应釜里偷偷炸钠块？！全部扣学分、没收实验经费！！”",
+        "en": "'WHO ISN'T WEARING GOGGLES?! WHO DROPPED SODIUM IN THE SINK?! LAB FUNDING REVOKED!!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "安全条例警告",
+            "en": "OSHA Citation"
+          },
+          "effect": {
+            "zh": "造成12点伤害；若玩家上回合触发了【爆炸】，则伤害翻倍为24点！",
+            "en": "Deals 12 damage (DOUBLED to 24 if you triggered an Explosion last turn!)."
+          }
+        },
+        {
+          "name": {
+            "zh": "没收危险品",
+            "en": "Confiscate Reagents"
+          },
+          "effect": {
+            "zh": "临时锁定玩家手牌中费用最高的一张牌1回合。",
+            "en": "Locks your highest-cost card for 1 turn."
+          }
+        },
+        {
+          "name": {
+            "zh": "消防泡沫喷射",
+            "en": "Foam Extinguisher"
+          },
+          "effect": {
+            "zh": "清除玩家所有火焰增益并获得15点护盾。",
+            "en": "Clears Fire buffs and gains 15 Shield."
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/boss_safety_inspector.jpg"
+    },
+    {
+      "id": "boss_fluorine_tyrant",
+      "tier": "boss",
+      "period_floor": 5,
+      "name": {
+        "zh": "第5周期Boss：电子暴君·氟魔王",
+        "en": "Period 5 Boss: Fluorine the Electron Tyrant"
+      },
+      "hp": 220,
+      "traits": [
+        "halogen",
+        "strong_oxidizer",
+        "corrosive"
+      ],
+      "weaknesses": [
+        "inert",
+        "noble_gas_shield",
+        "calcium_precipitate",
+        "cryogenic"
+      ],
+      "immunities": [
+        "oxidizer",
+        "fire"
+      ],
+      "dialogue": {
+        "zh": "“把你们所有的电子都交出来！水？烧掉！砖头？烧掉！连稀有气体都给我过来加班！！”",
+        "en": "'HAND OVER YOUR ELECTRONS! Water? BURN IT! Bricks? BURN THEM! Even Noble Gases must obey!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "强抢电子",
+            "en": "3.98 Electronegativity Steal"
+          },
+          "effect": {
+            "zh": "造成18点穿甲伤害，并偷走玩家1点下回合能量！",
+            "en": "Deals 18 piercing damage and steals 1 Energy next turn!"
+          }
+        },
+        {
+          "name": {
+            "zh": "点水成火",
+            "en": "Ignite Water"
+          },
+          "effect": {
+            "zh": "若玩家本回合使用了水或H，立即引爆造成22点伤害！",
+            "en": "If you played Water or H, ignites it for 22 damage!"
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/boss_fluorine_tyrant.jpg"
+    },
+    {
+      "id": "boss_entropy_reactor",
+      "tier": "boss",
+      "period_floor": 7,
+      "name": {
+        "zh": "第7周期终极Boss：失控临界堆·熵增巨兽",
+        "en": "Period 7 Final Boss: Criticality Meltdown Leviathan"
+      },
+      "hp": 320,
+      "traits": [
+        "radioactive",
+        "nuclear",
+        "boss"
+      ],
+      "weaknesses": [
+        "neutron_absorber",
+        "boron",
+        "cadmium",
+        "gadolinium",
+        "hafnium",
+        "lead_shield"
+      ],
+      "immunities": [
+        "poison",
+        "burn"
+      ],
+      "dialogue": {
+        "zh": "“中子链式反应已失控！没有硼、镉、钆控制棒和铅衣，你们全都要变成夜光手办！！”",
+        "en": "'CHAIN REACTION UNCONTAINED! Without Boron, Cadmium, or Gadolinium control rods, you're toast!!'"
+      },
+      "moves": [
+        {
+          "name": {
+            "zh": "中子洪流（蓄力3回合）",
+            "en": "Meltdown Countdown"
+          },
+          "effect": {
+            "zh": "每回合叠加+5核裂变能量；用【中子吸收体】元素可重置其蓄力！",
+            "en": "Gains +5 Fission Charge per turn; hit with [Neutron Absorber] to reset!"
+          }
+        },
+        {
+          "name": {
+            "zh": "切尔诺贝利射线",
+            "en": "Gamma Surge"
+          },
+          "effect": {
+            "zh": "造成20点辐射伤害（铅/Pb护盾可100%格挡！）。",
+            "en": "Deals 20 Radiation damage (100% blocked by Lead/Pb Shield!)."
+          }
+        }
+      ],
+      "asset_path": "assets/monsters/boss_entropy_reactor.jpg"
+    }
+  ]
+}

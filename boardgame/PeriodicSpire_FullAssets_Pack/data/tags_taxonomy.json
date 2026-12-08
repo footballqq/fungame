@@ -1,0 +1,407 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": {
+      "zh": "《元素塔塔塔 / Periodic Spire》化学与玩法标签体系定义",
+      "en": "Chemistry & Gameplay Tag Taxonomy for Periodic Spire"
+    }
+  },
+  "tag_groups": [
+    {
+      "group_id": "chemical_family",
+      "name": {
+        "zh": "元素家族（分类标签）",
+        "en": "Chemical Family"
+      },
+      "tags": [
+        {
+          "id": "alkali_metal",
+          "zh": "碱金属",
+          "en": "Alkali Metal",
+          "icon": "💥",
+          "effect": {
+            "zh": "极度活泼，遇水触发爆炸连锁；在周期表第1族。",
+            "en": "Hyper-reactive; triggers explosive combos with Water."
+          }
+        },
+        {
+          "id": "alkaline_earth",
+          "zh": "碱土金属",
+          "en": "Alkaline Earth",
+          "icon": "🪨",
+          "effect": {
+            "zh": "攻防兼备，擅长生成沉淀与焰色烟花。",
+            "en": "Balanced attack/shield; excels at precipitates and fireworks."
+          }
+        },
+        {
+          "id": "transition_metal",
+          "zh": "过渡金属",
+          "en": "Transition Metal",
+          "icon": "⚔️",
+          "effect": {
+            "zh": "锻造合金、催化反应、导电与磁性的主力军。",
+            "en": "Core engine for Alloys, Catalysts, Conductivity, and Magnetism."
+          }
+        },
+        {
+          "id": "halogen",
+          "zh": "卤素",
+          "en": "Halogen",
+          "icon": "🧪",
+          "effect": {
+            "zh": "强氧化与强酸制造机，专克金属护甲与生物怪。",
+            "en": "Strong oxidizers & acid makers; melts metal armor and organic foes."
+          }
+        },
+        {
+          "id": "noble_gas",
+          "zh": "稀有气体",
+          "en": "Noble Gas",
+          "icon": "🎈",
+          "effect": {
+            "zh": "天生躺平！提供高额护盾与负面免疫，拒绝大部分反应（除F外）。",
+            "en": "Born slackers! High Shield & debuff immunity; refuses most reactions."
+          }
+        },
+        {
+          "id": "nonmetal",
+          "zh": "非金属",
+          "en": "Nonmetal",
+          "icon": "💨",
+          "effect": {
+            "zh": "构成酸、火药、生命与氧化还原的核心拼图。",
+            "en": "Essential building blocks for acids, explosives, life, and redox."
+          }
+        },
+        {
+          "id": "metalloid",
+          "zh": "类金属",
+          "en": "Metalloid",
+          "icon": "💻",
+          "effect": {
+            "zh": "半导体科技、过牌抽卡与毒药控场的鬼才。",
+            "en": "Semiconductor tech, card draw, and tricky poison/control effects."
+          }
+        },
+        {
+          "id": "post_transition_metal",
+          "zh": "贫金属",
+          "en": "Post-transition Metal",
+          "icon": "🛡️",
+          "effect": {
+            "zh": "低熔点整蛊、防辐射护盾与重金属奇效。",
+            "en": "Low-melting pranks, radiation shields, and quirky heavy-metal effects."
+          }
+        },
+        {
+          "id": "lanthanide",
+          "zh": "镧系稀土",
+          "en": "Lanthanide",
+          "icon": "✨",
+          "effect": {
+            "zh": "激光、荧光、超强磁铁与“稀土共鸣”连击。",
+            "en": "Lasers, fluorescence, super-magnets, and Rare Earth synergy."
+          }
+        },
+        {
+          "id": "actinide",
+          "zh": "锕系核能",
+          "en": "Actinide",
+          "icon": "☢️",
+          "effect": {
+            "zh": "核裂变、核电池与高风险高爆发的辐射流派。",
+            "en": "Nuclear fission, RTG energy batteries, and high-risk radiation bursts."
+          }
+        }
+      ]
+    },
+    {
+      "group_id": "redox_reactivity",
+      "name": {
+        "zh": "氧化还原与反应性",
+        "en": "Redox & Reactivity"
+      },
+      "tags": [
+        {
+          "id": "strong_oxidizer",
+          "zh": "强氧化剂",
+          "en": "Strong Oxidizer",
+          "icon": "🔥",
+          "effect": {
+            "zh": "抢电子狂魔！与还原剂同打触发剧烈氧化还原暴击（伤害×1.8）。",
+            "en": "Electron thief! Combos with Reducers for 1.8x Redox Crit damage."
+          }
+        },
+        {
+          "id": "oxidizer",
+          "zh": "氧化剂",
+          "en": "Oxidizer",
+          "icon": "⚡",
+          "effect": {
+            "zh": "给金属怪挂“生锈/易伤”，助推燃烧反应。",
+            "en": "Applies Rust (Vulnerable) to Metal foes and fuels combustion."
+          }
+        },
+        {
+          "id": "strong_reducer",
+          "zh": "强还原剂",
+          "en": "Strong Reducer",
+          "icon": "🔋",
+          "effect": {
+            "zh": "狂甩电子！克制氧化型怪物，与强氧化剂配对直接炸场。",
+            "en": "Donates electrons wildly! Counters Oxidizer foes and explodes with Strong Oxidizers."
+          }
+        },
+        {
+          "id": "reducer",
+          "zh": "还原剂",
+          "en": "Reducer",
+          "icon": "🔧",
+          "effect": {
+            "zh": "可修复生锈状态，或作为燃烧/置换反应的燃料。",
+            "en": "Cleanses Rust and fuels combustion or displacement reactions."
+          }
+        },
+        {
+          "id": "amphoteric",
+          "zh": "两性/多面手",
+          "en": "Amphoteric",
+          "icon": "🎭",
+          "effect": {
+            "zh": "遇强酸当碱、遇强碱当酸，可灵活补位多种反应配方。",
+            "en": "Acts as acid or base as needed—wildcard flex slot in recipes."
+          }
+        },
+        {
+          "id": "inert",
+          "zh": "化学惰性",
+          "en": "Inert",
+          "icon": "🛋️",
+          "effect": {
+            "zh": "免疫酸碱腐蚀与氧化，稳定提供防御与控场。",
+            "en": "Immune to corrosion & oxidation; reliable defense."
+          }
+        },
+        {
+          "id": "water_reactive",
+          "zh": "遇水剧烈反应",
+          "en": "Water Reactive",
+          "icon": "💦",
+          "effect": {
+            "zh": "遇到潮湿环境、水系怪物或H2O时自动触发额外爆炸或放热！",
+            "en": "Auto-triggers exothermic explosions against Wet foes or with H2O!"
+          }
+        },
+        {
+          "id": "flammable",
+          "zh": "易燃",
+          "en": "Flammable",
+          "icon": "🕯️",
+          "effect": {
+            "zh": "与O2或打火石（Ce）同打附加灼烧并大幅提升伤害。",
+            "en": "Pairs with O2 or Flint (Ce) for Burn and bonus fire damage."
+          }
+        },
+        {
+          "id": "explosive",
+          "zh": "爆炸性",
+          "en": "Explosive",
+          "icon": "💣",
+          "effect": {
+            "zh": "高额AOE溅射伤害，但未装“通风橱”遗物时可能自伤。",
+            "en": "Massive AOE splash damage; may recoil without a Fume Hood relic."
+          }
+        },
+        {
+          "id": "corrosive",
+          "zh": "强腐蚀",
+          "en": "Corrosive",
+          "icon": "🫠",
+          "effect": {
+            "zh": "直接融化敌人护甲，对玻璃/金属怪有特效。",
+            "en": "Melts enemy Armor; bonus effects vs. Glass and Metal foes."
+          }
+        }
+      ]
+    },
+    {
+      "group_id": "stability_hazard",
+      "name": {
+        "zh": "稳定性与危险属性",
+        "en": "Stability & Hazards"
+      },
+      "tags": [
+        {
+          "id": "radioactive",
+          "zh": "放射性",
+          "en": "Radioactive",
+          "icon": "☢️",
+          "effect": {
+            "zh": "无视护甲的辐射伤害，部分短寿命牌在数回合后衰变转化为子核元素！",
+            "en": "Armor-piercing Radiation; short-lived cards decay into daughter elements!"
+          }
+        },
+        {
+          "id": "synthetic",
+          "zh": "人造元素",
+          "en": "Synthetic",
+          "icon": "🧬",
+          "effect": {
+            "zh": "仅在高层实验室/粒子对撞机事件中产出，拥有打破规则的特效。",
+            "en": "Found in high-floor Collider events with rule-breaking effects."
+          }
+        },
+        {
+          "id": "ultra_unstable",
+          "zh": "极不稳定",
+          "en": "Ultra Unstable",
+          "icon": "⏳",
+          "effect": {
+            "zh": "超高爆发但带有“虚无/衰变”词条：不立即打出或打完即消失。",
+            "en": "Massive burst with Ethereal/Exhaust: decays right after play or turn end."
+          }
+        },
+        {
+          "id": "toxic",
+          "zh": "剧毒",
+          "en": "Toxic",
+          "icon": "☠️",
+          "effect": {
+            "zh": "施加持续掉血的中毒层数，克制高血量生物Boss。",
+            "en": "Stacks Poison DOT; shreds high-HP biological Bosses."
+          }
+        },
+        {
+          "id": "stinky",
+          "zh": "恶臭/生化攻击",
+          "en": "Stinky",
+          "icon": "🦨",
+          "effect": {
+            "zh": "搞笑控场！让敌人恶心、虚弱或逃跑。",
+            "en": "Comedy crowd-control! Inflicts Weak, Nausea, or makes minions flee."
+          }
+        },
+        {
+          "id": "heavy_metal",
+          "zh": "重金属",
+          "en": "Heavy Metal",
+          "icon": "🏋️",
+          "effect": {
+            "zh": "高基础重击与防辐射能力，但部分牌较耗能量。",
+            "en": "Heavy impact and radiation resistance, often higher cost."
+          }
+        }
+      ]
+    },
+    {
+      "group_id": "utility_economy",
+      "name": {
+        "zh": "功能、经济与流派标签",
+        "en": "Utility, Economy & Archetypes"
+      },
+      "tags": [
+        {
+          "id": "catalyst",
+          "zh": "催化剂",
+          "en": "Catalyst",
+          "icon": "⚗️",
+          "effect": {
+            "zh": "留在反应釜中不被消耗，让其他反应翻倍或减费！",
+            "en": "Not consumed in reactions; multiplies or discounts other combos!"
+          }
+        },
+        {
+          "id": "precious",
+          "zh": "贵金属/高价",
+          "en": "Precious",
+          "icon": "💎",
+          "effect": {
+            "zh": "黑市高价出售、贿赂怪物或触发“钞能力”流派。",
+            "en": "High resale value, bribes monsters, fuels Pay-to-Win builds."
+          }
+        },
+        {
+          "id": "alloy_core",
+          "zh": "合金核心",
+          "en": "Alloy Core",
+          "icon": "🔨",
+          "effect": {
+            "zh": "金属之间熔合锻造强力永久装备（如不锈钢、青铜、钛合金）。",
+            "en": "Fuses with other metals into durable combat alloys."
+          }
+        },
+        {
+          "id": "magnetic",
+          "zh": "磁性",
+          "en": "Magnetic",
+          "icon": "🧲",
+          "effect": {
+            "zh": "吸走金属怪护甲，或定向检索牌库中的金属牌。",
+            "en": "Strips Metal armor or pulls Metal cards straight from your deck."
+          }
+        },
+        {
+          "id": "semiconductor",
+          "zh": "半导体/科技",
+          "en": "Semiconductor",
+          "icon": "🤖",
+          "effect": {
+            "zh": "提供过牌、算力加成与意图透视。",
+            "en": "Grants Card Draw, energy efficiency, and enemy intent scanning."
+          }
+        },
+        {
+          "id": "luminous",
+          "zh": "发光/焰色",
+          "en": "Luminous",
+          "icon": "🎆",
+          "effect": {
+            "zh": "致盲敌人、破除隐身并触发华丽烟花暴击。",
+            "en": "Blinds foes, reveals stealth, and triggers dazzling firework crits."
+          }
+        },
+        {
+          "id": "precipitate_maker",
+          "zh": "沉淀控场",
+          "en": "Precipitate Maker",
+          "icon": "🧊",
+          "effect": {
+            "zh": "生成不溶性沉淀直接石化、减速或封印敌人技能。",
+            "en": "Forms insoluble precipitates to Petrify or Seal enemies."
+          }
+        },
+        {
+          "id": "neutron_absorber",
+          "zh": "中子吸收体",
+          "en": "Neutron Absorber",
+          "icon": "🛑",
+          "effect": {
+            "zh": "核安全刹车片！克制一切核辐射与裂变型怪物。",
+            "en": "Nuclear brake! Counters all Radioactive and Fission enemies."
+          }
+        },
+        {
+          "id": "slacker",
+          "zh": "躺平摆烂",
+          "en": "Slacker",
+          "icon": "😴",
+          "effect": {
+            "zh": "搞笑特色标签：拒绝加班（拒绝反应），但护盾和保命能力一流。",
+            "en": "Comedy tag: refuses to work (react), yet offers top-tier survival."
+          }
+        },
+        {
+          "id": "meme_element",
+          "zh": "梗王元素",
+          "en": "Meme Element",
+          "icon": "🤡",
+          "effect": {
+            "zh": "自带网络热梗或化学史冷笑话彩蛋，触发爆笑特殊事件！",
+            "en": "Triggers hilarious Easter eggs and meme-powered special events!"
+          }
+        }
+      ]
+    }
+  ]
+}

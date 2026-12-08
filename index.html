@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>趣味数学游戏集 · 互动思维与益智对战平台</title>
-  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/index.css?v=20261208">
 </head>
 <body>
 
@@ -14,10 +14,10 @@
   <header class="hero-header">
     <div class="container">
       <h1>🎮 趣味数学游戏集</h1>
-      <p>通过生动有趣的可视化互动、逻辑推理与双人/人机对弈，启发数学之美与计算思维</p>
+      <p>通过生动有趣的可视化互动、跨学科探究与双人/人机对弈，启发数理思维、人文史地与计算之美</p>
       <div class="hero-stats">
-        <span class="stat-chip">✨ 56 个独立互动程序</span>
-        <span class="stat-chip">📐 6 大探索专区</span>
+        <span class="stat-chip">✨ 59 个独立互动程序</span>
+        <span class="stat-chip">📐 8 大探索专区</span>
         <span class="stat-chip">📱 手机 / 平板 / 4K 全端自适应</span>
       </div>
     </div>
@@ -28,17 +28,19 @@
     <div class="container">
       <div class="search-box-wrapper">
         <span class="search-icon">🔍</span>
-        <input type="text" id="hubSearchInput" class="search-input" placeholder="输入游戏名称、数学概念或关键字搜索（按 / 快速聚焦）..." autocomplete="off">
+        <input type="text" id="hubSearchInput" class="search-input" placeholder="输入游戏名称、学科概念或关键字搜索（按 / 快速聚焦）..." autocomplete="off">
         <button id="btnClearSearch" class="btn-clear-search" title="清空搜索">✕</button>
       </div>
       <div class="category-pills">
-        <button class="pill-btn active" data-category="all">全部项目 <span class="pill-count">56</span></button>
+        <button class="pill-btn active" data-category="all">全部项目 <span class="pill-count">59</span></button>
         <button class="pill-btn" data-category="concepts">📐 数学概念 <span class="pill-count">10</span></button>
         <button class="pill-btn" data-category="olympiad">🧩 奥数谜题 <span class="pill-count">14</span></button>
         <button class="pill-btn" data-category="informatics">💻 信息学竞赛 <span class="pill-count">3</span></button>
-        <button class="pill-btn" data-category="boardgame">♟️ 棋盘对弈 <span class="pill-count">14</span></button>
+        <button class="pill-btn" data-category="science">⚗️ 理化科学 <span class="pill-count">3</span></button>
+        <button class="pill-btn" data-category="humanities">📜 文史地理 <span class="pill-count">2</span></button>
         <button class="pill-btn" data-category="language">📖 英语词汇 <span class="pill-count">5</span></button>
-        <button class="pill-btn" data-category="life">🌍 生活素养 <span class="pill-count">10</span></button>
+        <button class="pill-btn" data-category="boardgame">♟️ 棋盘对弈 <span class="pill-count">14</span></button>
+        <button class="pill-btn" data-category="life">🌍 生活素养 <span class="pill-count">8</span></button>
       </div>
     </div>
   </nav>
@@ -238,7 +240,95 @@
       </div>
     </section>
 
-    <!-- 专区四：策略棋盘与人机对弈 -->
+    <!-- 专区四：理化科学与跨学科实验 -->
+    <section class="category-section" data-section-category="science" id="sec-science">
+      <div class="section-header">
+        <div class="section-title">⚗️ 理化科学与跨学科实验</div>
+        <div class="section-desc">元素周期表反应釜爬塔、科学大师自走棋论战与核反应堆物理仿真</div>
+      </div>
+      <div class="games-grid">
+        <div class="game-card" data-category="science" data-keywords="元素塔塔塔 元素周期表 化学 理化 反应釜 氧化还原 肉鸽 爬塔 卡牌 118元素 periodic spire chemistry">
+          <div class="card-top"><h3>元素塔塔塔 (Periodic Spire)</h3><span class="badge badge-science">化学肉鸽</span></div>
+          <p>118 种化学元素全收录的化学爬塔卡牌！在反应釜中触发经典与爆笑化学反应、克制怪物弱点与提纯升级，内置中英双语元素图鉴、30 个反应配方与实验室遗物。</p>
+          <div class="card-actions">
+            <a href="boardgame/PeriodicSpire_FullAssets_Pack/PeriodicSpire.html" class="btn-action btn-primary">⚗️ 开启爬塔</a>
+            <a href="boardgame/PeriodicSpire_FullAssets_Pack/README.md" class="btn-action btn-secondary">📖 策划与图鉴</a>
+          </div>
+        </div>
+        <div class="game-card" data-category="science" data-keywords="真理酒馆 自走棋 物理 化学 理化 数学 生物 经济学 哲学 科学家 定理 算符 卡牌 博弈 tavern of truths tavernoftruth">
+          <div class="card-top"><h3>真理酒馆 (Tavern of Truths)</h3><span class="badge badge-science">科学自走棋</span></div>
+          <p>群星闪耀的科学哲学自走棋！招募数学、物理、化学、生物、经济学与哲学大师，运用绝对值护盾、二阶导数、卷积顺劈与定理三连，在学术论战中击败审稿人 AI。</p>
+          <div class="card-actions">
+            <a href="boardgame/tavernoftruth/index.html" class="btn-action btn-primary">🏛️ 推开酒馆大门</a>
+          </div>
+        </div>
+        <div class="game-card" data-category="science" data-keywords="切尔诺贝利 核电站 反应堆 物理 理化 核物理 模拟 chernobyl">
+          <div class="card-top"><h3>切尔诺贝利模拟器</h3><span class="badge badge-science">核物理仿真</span></div>
+          <p>核反应堆物理平衡与突发工况排险仿真模拟，体验控制棒、水冷循环与功率热力学平衡。</p>
+          <div class="card-actions"><a href="Chernobyl/index.html" class="btn-action btn-primary">开始体验</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专区五：文史地理与人文百科 -->
+    <section class="category-section" data-section-category="humanities" id="sec-humanities">
+      <div class="section-header">
+        <div class="section-title">📜 文史地理与人文百科</div>
+        <div class="section-desc">正史实录文言互动、帝王实录批注与行政区划世界地理认知</div>
+      </div>
+      <div class="games-grid">
+        <div class="game-card" data-category="humanities" data-keywords="秉笔直书 模拟史官 史记 汉书 后汉书 三国志 旧唐书 新唐书 宋史 历史 文史 文言文 正史 古文 帝王实录 shiguan history">
+          <div class="card-top"><h3>秉笔直书：模拟史官</h3><span class="badge badge-humanities">正史文言</span></div>
+          <p>取材《史记》《汉书》《三国志》等七部中国正史 500 篇帝王实录！配 32 张国风水彩插画、170+ 难词精注、一键白话对照与六维史官官阶成长体系。</p>
+          <div class="card-actions">
+            <a href="boardgame/history/shiguan_simulator/shiguan_simulator.html" class="btn-action btn-primary">📜 开始修史</a>
+            <a href="boardgame/history/shiguan_simulator/README.md" class="btn-action btn-secondary">说明文档</a>
+          </div>
+        </div>
+        <div class="game-card" data-category="humanities" data-keywords="地图 大作战 地理 文史 史地 中国地理 世界地理 常识 map">
+          <div class="card-top"><h3>地图大作战</h3><span class="badge badge-humanities">地理常识</span></div>
+          <p>趣味地理交互认知大作战，在地图交互中学习行政区划、地形轮廓与世界地理知识。</p>
+          <div class="card-actions"><a href="map-game/index.html" class="btn-action btn-primary">开始体验</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专区六：英语与双语词汇 -->
+    <section class="category-section" data-section-category="language" id="sec-language">
+      <div class="section-header">
+        <div class="section-title">📖 英语与双语词汇</div>
+        <div class="section-desc">分级阅读单词拼写、学科数学常用英语词汇自测与趣味互动</div>
+      </div>
+      <div class="games-grid">
+        <div class="game-card" data-category="language" data-keywords="单词 拼写 英语 词汇 互动 words">
+          <div class="card-top"><h3>单词拼写游戏</h3><span class="badge badge-lang">拼写训练</span></div>
+          <p>交互式趣味单词拼写，涵盖丰富的基础与进阶词库，在拼字消除中强化自然拼读记忆。</p>
+          <div class="card-actions"><a href="words.html" class="btn-action btn-primary">开始拼写</a></div>
+        </div>
+        <div class="game-card" data-category="language" data-keywords="raz aa 单词 测试 分级阅读 kid_quiz">
+          <div class="card-top"><h3>RAZ AA 单词测试</h3><span class="badge badge-lang">启蒙分级</span></div>
+          <p>经典 RAZ AA 级别分级阅读核心高频词汇测试，图文结合，巩固英语起步认读。</p>
+          <div class="card-actions"><a href="kid_quiz.html" class="btn-action btn-primary">开始测试</a></div>
+        </div>
+        <div class="game-card" data-category="language" data-keywords="raz aa-g 分级阅读 词汇 扩展 kid_quiz2">
+          <div class="card-top"><h3>RAZ AA-G 词汇挑战</h3><span class="badge badge-lang">进阶进阶</span></div>
+          <p>覆盖 RAZ AA 到 G 级别的拓展分级词汇大题库，逐步进阶检验孩子自主阅读词汇储备。</p>
+          <div class="card-actions"><a href="kid_quiz2.html" class="btn-action btn-primary">开始测试</a></div>
+        </div>
+        <div class="game-card" data-category="language" data-keywords="数学英语 词汇 几何 术语 练习 mathenglish">
+          <div class="card-top"><h3>数学英语学习</h3><span class="badge badge-lang">双语学科</span></div>
+          <p>小学与初中数学高频英语术语词汇学习平台，涵盖几何形体、四则运算与代数专有词汇。</p>
+          <div class="card-actions"><a href="mathenglish2.html" class="btn-action btn-primary">开始挑战</a></div>
+        </div>
+        <div class="game-card" data-category="language" data-keywords="新概念英语 英语 课程 单词 语法 课文 nce new concept english">
+          <div class="card-top"><h3>新概念英语学习系统</h3><span class="badge badge-lang">系统课程</span></div>
+          <p>新概念英语一站式互动学习平台：涵盖课文精学、单词特训、语法专项、积分打卡与学习记录追踪。</p>
+          <div class="card-actions"><a href="https://circlecal.pages.dev/apps/nce/" class="btn-action btn-primary">开始学习</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专区七：策略棋盘与人机对弈 -->
     <section class="category-section" data-section-category="boardgame" id="sec-boardgame">
       <div class="section-header">
         <div class="section-title">♟️ 策略棋盘与人机对弈</div>
@@ -341,42 +431,7 @@
       </div>
     </section>
 
-    <!-- 专区四：英语与双语词汇 -->
-    <section class="category-section" data-section-category="language" id="sec-language">
-      <div class="section-header">
-        <div class="section-title">📖 英语与双语词汇</div>
-        <div class="section-desc">分级阅读单词拼写、学科数学常用英语词汇自测与趣味互动</div>
-      </div>
-      <div class="games-grid">
-        <div class="game-card" data-category="language" data-keywords="单词 拼写 英语 词汇 互动 words">
-          <div class="card-top"><h3>单词拼写游戏</h3><span class="badge badge-lang">拼写训练</span></div>
-          <p>交互式趣味单词拼写，涵盖丰富的基础与进阶词库，在拼字消除中强化自然拼读记忆。</p>
-          <div class="card-actions"><a href="words.html" class="btn-action btn-primary">开始拼写</a></div>
-        </div>
-        <div class="game-card" data-category="language" data-keywords="raz aa 单词 测试 分级阅读 kid_quiz">
-          <div class="card-top"><h3>RAZ AA 单词测试</h3><span class="badge badge-lang">启蒙分级</span></div>
-          <p>经典 RAZ AA 级别分级阅读核心高频词汇测试，图文结合，巩固英语起步认读。</p>
-          <div class="card-actions"><a href="kid_quiz.html" class="btn-action btn-primary">开始测试</a></div>
-        </div>
-        <div class="game-card" data-category="language" data-keywords="raz aa-g 分级阅读 词汇 扩展 kid_quiz2">
-          <div class="card-top"><h3>RAZ AA-G 词汇挑战</h3><span class="badge badge-lang">进阶进阶</span></div>
-          <p>覆盖 RAZ AA 到 G 级别的拓展分级词汇大题库，逐步进阶检验孩子自主阅读词汇储备。</p>
-          <div class="card-actions"><a href="kid_quiz2.html" class="btn-action btn-primary">开始测试</a></div>
-        </div>
-        <div class="game-card" data-category="language" data-keywords="数学英语 词汇 几何 术语 练习 mathenglish">
-          <div class="card-top"><h3>数学英语学习</h3><span class="badge badge-lang">双语学科</span></div>
-          <p>小学与初中数学高频英语术语词汇学习平台，涵盖几何形体、四则运算与代数专有词汇。</p>
-          <div class="card-actions"><a href="mathenglish2.html" class="btn-action btn-primary">开始挑战</a></div>
-        </div>
-        <div class="game-card" data-category="language" data-keywords="新概念英语 英语 课程 单词 语法 课文 nce new concept english">
-          <div class="card-top"><h3>新概念英语学习系统</h3><span class="badge badge-lang">系统课程</span></div>
-          <p>新概念英语一站式互动学习平台：涵盖课文精学、单词特训、语法专项、积分打卡与学习记录追踪。</p>
-          <div class="card-actions"><a href="https://circlecal.pages.dev/apps/nce/" class="btn-action btn-primary">开始学习</a></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 专区五：生活数学与启蒙素养 -->
+    <!-- 专区八：生活数学与启蒙素养 -->
     <section class="category-section" data-section-category="life" id="sec-life">
       <div class="section-header">
         <div class="section-title">🌍 生活数学与启蒙素养</div>
@@ -413,20 +468,10 @@
           <p>IMO 2024/5 网格扫雷博弈：运用最优三次尝试策略，摸清怪物布局并安全抵达终点。</p>
           <div class="card-actions"><a href="snail/index.html" class="btn-action btn-primary">开始体验</a></div>
         </div>
-        <div class="game-card" data-category="life" data-keywords="地图 大作战 地理 常识 map">
-          <div class="card-top"><h3>地图大作战</h3><span class="badge badge-life">综合常识</span></div>
-          <p>趣味地理交互认知大作战，在地图交互中学习行政区划、地形轮廓与世界地理知识。</p>
-          <div class="card-actions"><a href="map-game/index.html" class="btn-action btn-primary">开始体验</a></div>
-        </div>
         <div class="game-card" data-category="life" data-keywords="敲敲桌子 节奏 反应 tap portable">
           <div class="card-top"><h3>敲敲桌子小游戏</h3><span class="badge badge-life">手速节拍</span></div>
           <p>手速与节奏听觉反应互动，轻松趣味的手指节拍小游戏，随时随地开启互动减压。</p>
           <div class="card-actions"><a href="Portable-objection/tap-fun/index.html" class="btn-action btn-primary">开始体验</a></div>
-        </div>
-        <div class="game-card" data-category="life" data-keywords="切尔诺贝利 核电站 反应堆 模拟 chernobyl">
-          <div class="card-top"><h3>切尔诺贝利模拟器</h3><span class="badge badge-life">科学仿真</span></div>
-          <p>核反应堆物理平衡与突发工况排险仿真模拟，体验控制棒、水冷循环与功率热力学平衡。</p>
-          <div class="card-actions"><a href="Chernobyl/index.html" class="btn-action btn-primary">开始体验</a></div>
         </div>
         <div class="game-card" data-category="life" data-keywords="民国教育委员会 民國教育委員會 问答 百科 街机 答题 知识竞答 益智 arcade quiz qa edu">
           <div class="card-top"><h3>民國教育委員會</h3><span class="badge badge-life">街机百科问答</span></div>
@@ -447,11 +492,11 @@
   <!-- 页脚版权与技术标识 -->
   <footer>
     <div class="container">
-      <p>&copy; 2026 趣味数学游戏集 · 让学习与思维更有趣 <span style="opacity: 0.6; font-size: 0.85em;">(Ver: 2026.12.06-hub)</span></p>
+      <p>&copy; 2026 趣味数学游戏集 · 让学习与思维更有趣 <span style="opacity: 0.6; font-size: 0.85em;">(Ver: 2026.12.08-hub)</span></p>
       <p style="margin-top: 6px; font-size: 0.82rem; color: #64748b;">纯前端技术栈 · 零外部网络依赖 · 离线开箱即用</p>
     </div>
   </footer>
 
-  <script src="js/index.js"></script>
+  <script src="js/index.js?v=20261208"></script>
 </body>
 </html>

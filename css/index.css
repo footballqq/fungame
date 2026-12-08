@@ -1,6 +1,6 @@
 /* ==========================================================================
    趣味数学游戏集 - 现代化主页样式表 (css/index.css)
-   支持 5 大分类、实时检索、卡片微标签、底栏对齐与多端自适应
+   支持 8 大分类、实时检索、卡片微标签、底栏对齐与多端自适应
    ========================================================================== */
 
 :root {
@@ -283,6 +283,8 @@ body {
 .badge-lang { background: #f3e8ff; color: #7e22ce; }
 .badge-life { background: #e0e7ff; color: #4338ca; }
 .badge-informatics { background: #cffafe; color: #0e7490; }
+.badge-science { background: #d1fae5; color: #047857; }
+.badge-humanities { background: #ffedd5; color: #c2410c; }
 
 .game-card p {
   font-size: 0.91rem;

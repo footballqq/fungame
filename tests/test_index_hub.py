@@ -24,7 +24,7 @@ def test_files_exist_and_non_empty():
 
 
 def test_index_five_categories_and_pills():
-    """验证包含 5 大认知分类专区和对应的筛选胶囊"""
+    """验证包含 8 大认知分类专区和对应的筛选胶囊"""
     with open(INDEX_HTML, "r", encoding="utf-8") as f:
         html = f.read()
 
@@ -33,13 +33,30 @@ def test_index_five_categories_and_pills():
     # 验证分类胶囊
     pills = soup.find_all("button", class_="pill-btn")
     categories = [p["data-category"] for p in pills if p.has_attr("data-category")]
-    expected_categories = ["all", "concepts", "olympiad", "informatics", "boardgame", "language", "life"]
+    expected_categories = [
+        "all",
+        "concepts",
+        "olympiad",
+        "informatics",
+        "science",
+        "humanities",
+        "language",
+        "boardgame",
+        "life",
+    ]
     assert categories == expected_categories, f"分类胶囊与预期不符: {categories}"
 
-    # 验证六个专区容器
-    for cat in ["concepts", "olympiad", "informatics", "boardgame", "language", "life"]:
+    # 验证八个专区容器
+    for cat in expected_categories[1:]:
         sec = soup.find("section", attrs={"data-section-category": cat})
         assert sec is not None, f"必须存在专区容器: {cat}"
+
+    # 验证“全部项目”胶囊计数与实际卡片总数一致
+    all_pill = soup.find("button", class_="pill-btn", attrs={"data-category": "all"})
+    assert all_pill is not None
+    all_count = int(all_pill.find("span", class_="pill-count").get_text(strip=True))
+    total_cards = len(soup.find_all("div", class_="game-card"))
+    assert all_count == total_cards, f"全部项目胶囊计数 ({all_count}) 与实际卡片总数 ({total_cards}) 不一致"
 
 
 def test_no_duplicate_cards_and_forward_slash_links():
@@ -384,6 +401,49 @@ def test_electric_bulb_integrated_in_olympiad():
     parent_sec = bulb_card.find_parent("section", class_="category-section")
     assert parent_sec is not None and parent_sec.get("data-section-category") == "olympiad"
     assert os.path.isfile(os.path.join(PROJECT_ROOT, "math", "electric_bulb", "index.html"))
+
+
+def test_science_category_and_games():
+    """验证理化科学专区包含元素塔塔塔、真理酒馆与切尔诺贝利模拟器且实体文件齐备"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    expected_entries = [
+        ("boardgame/PeriodicSpire_FullAssets_Pack/PeriodicSpire.html", ("boardgame", "PeriodicSpire_FullAssets_Pack", "PeriodicSpire.html")),
+        ("boardgame/tavernoftruth/index.html", ("boardgame", "tavernoftruth", "index.html")),
+        ("Chernobyl/index.html", ("Chernobyl", "index.html")),
+    ]
+    for href, rel_parts in expected_entries:
+        link = soup.find("a", href=href)
+        assert link is not None, f"理化科学专区缺少入口链接: {href}"
+        card = link.find_parent("div", class_="game-card")
+        assert card is not None and card.get("data-category") == "science", f"{href} 类别必须为 science"
+        parent_sec = card.find_parent("section", class_="category-section")
+        assert parent_sec is not None and parent_sec.get("data-section-category") == "science"
+        assert os.path.isfile(os.path.join(PROJECT_ROOT, *rel_parts)), f"实体文件必须存在: {href}"
+
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "boardgame", "tavernoftruth", "dist", "bundle.js"))
+
+
+def test_humanities_category_and_games():
+    """验证文史地理专区包含秉笔直书：模拟史官与地图大作战且实体文件齐备"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    expected_entries = [
+        ("boardgame/history/shiguan_simulator/shiguan_simulator.html", ("boardgame", "history", "shiguan_simulator", "shiguan_simulator.html")),
+        ("map-game/index.html", ("map-game", "index.html")),
+    ]
+    for href, rel_parts in expected_entries:
+        link = soup.find("a", href=href)
+        assert link is not None, f"文史地理专区缺少入口链接: {href}"
+        card = link.find_parent("div", class_="game-card")
+        assert card is not None and card.get("data-category") == "humanities", f"{href} 类别必须为 humanities"
+        parent_sec = card.find_parent("section", class_="category-section")
+        assert parent_sec is not None and parent_sec.get("data-section-category") == "humanities"
+        assert os.path.isfile(os.path.join(PROJECT_ROOT, *rel_parts)), f"实体文件必须存在: {href}"
 
 
 

@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": {
+      "zh": "《元素塔塔塔 / Periodic Spire》实验室遗物与器材库",
+      "en": "Lab Equipment Relics for Periodic Spire"
+    }
+  },
+  "relics": [
+    {
+      "id": "rel_safety_goggles",
+      "rarity": "starter",
+      "name": {
+        "zh": "祖传防溅护目镜",
+        "en": "Hand-Me-Down Safety Goggles"
+      },
+      "effect": {
+        "zh": "免疫所有【爆炸】和【酸溅】造成的自身反伤，且安全巡查员不会罚款！",
+        "en": "Immune to self-damage from Explosions & Acid splashes; prevents Inspector fines!"
+      },
+      "flavor": {
+        "zh": "“进实验室第一条规矩：帅可以不要，眼睛必须保住！”",
+        "en": "'Lab Rule #1: Fashion is optional, eyeballs are not!'"
+      }
+    },
+    {
+      "id": "rel_bunsen_burner",
+      "rarity": "common",
+      "name": {
+        "zh": "本生灯",
+        "en": "Bunsen Burner"
+      },
+      "effect": {
+        "zh": "每回合首次触发【火焰/灼烧/焰色】反应时，额外造成+6点伤害并自动点燃【易燃】牌。",
+        "en": "First Fire/Flammable/Flame-Test reaction each turn deals +6 bonus damage."
+      },
+      "flavor": {
+        "zh": "“旋转进气口，把温柔黄火调成毁天灭地的蓝色外焰！”",
+        "en": "'Twist the collar from cozy yellow to scorching roaring-blue flame!'"
+      }
+    },
+    {
+      "id": "rel_fume_hood",
+      "rarity": "uncommon",
+      "name": {
+        "zh": "强力通风橱",
+        "en": "Industrial Fume Hood"
+      },
+      "effect": {
+        "zh": "完全免疫敌人的【毒气/恶臭/放射性气体】负面效果，我方毒气反应伤害+4。",
+        "en": "Blocks all enemy Gas/Stinky/Radon debuffs; your Gas combos deal +4 damage."
+      },
+      "flavor": {
+        "zh": "“嗡嗡嗡——只要拉下玻璃门，再臭的硫化氢都伤不到我！”",
+        "en": "'*WHIRRR* Drop the sash and even H2S can't touch your nose!'"
+      }
+    },
+    {
+      "id": "rel_cheat_sheet",
+      "rarity": "common",
+      "name": {
+        "zh": "偷藏的周期表小抄",
+        "en": "Smuggled Periodic Table Cheat Sheet"
+      },
+      "effect": {
+        "zh": "手牌自动高亮显示可触发的【化学反应配方】与怪物化学弱点！",
+        "en": "Auto-highlights valid Reaction Recipes in hand and reveals all monster chemistry weaknesses!"
+      },
+      "flavor": {
+        "zh": "“氢氦锂铍硼，碳氮氧氟氖……考前背熟，打怪不慌！”",
+        "en": "'H, He, Li, Be, B... Memorize it or tape it inside your lab coat!'"
+      }
+    },
+    {
+      "id": "rel_periodic_mug",
+      "rarity": "common",
+      "name": {
+        "zh": "印满公式的保温杯（装枸杞）",
+        "en": "Chemistry-Pun Coffee Mug"
+      },
+      "effect": {
+        "zh": "每场战斗结束额外回复6点HP。",
+        "en": "Heal 6 HP at the end of every combat."
+      },
+      "flavor": {
+        "zh": "“杯身印着：Ba-Co-N（培根）和Co-Fe-Fe（咖啡）。”",
+        "en": "'Reads: Never trust an atom—they make up everything.'"
+      }
+    },
+    {
+      "id": "rel_geiger_counter",
+      "rarity": "uncommon",
+      "name": {
+        "zh": "咔哒咔哒盖革计数器",
+        "en": "Clicking Geiger Counter"
+      },
+      "effect": {
+        "zh": "每当你打出1张【放射性】牌，获得5点护盾并抽1张牌（每回合限2次）。",
+        "en": "Whenever you play a Radioactive card, gain 5 Shield and Draw 1 (up to 2x/turn)."
+      },
+      "flavor": {
+        "zh": "“只要它响得像爆米花机，你就知道伤害稳了！”",
+        "en": "'When it sounds like a popcorn machine, you know your DPS is peaking!'"
+      }
+    },
+    {
+      "id": "rel_centrifuge",
+      "rarity": "rare",
+      "name": {
+        "zh": "超高速离心机",
+        "en": "Ultracentrifuge"
+      },
+      "effect": {
+        "zh": "每回合开始时，可免费弃掉任意张牌并重新抽取等量新元素牌！",
+        "en": "At start of turn, discard any number of cards and redraw that many!"
+      },
+      "flavor": {
+        "zh": "“警告：试管必须对称配平，否则它会像直升机一样起飞！”",
+        "en": "'WARNING: Balance your tubes or it will walk off the table!'"
+      }
+    },
+    {
+      "id": "rel_liquid_nitrogen_dewar",
+      "rarity": "rare",
+      "name": {
+        "zh": "液氮杜瓦瓶",
+        "en": "Liquid Nitrogen Dewar"
+      },
+      "effect": {
+        "zh": "所有【超导】元素永远处于低温激活态（0费），并可每3回合冰冻1名敌人！",
+        "en": "Superconductor cards stay Cryo-activated (0-cost), and Freeze 1 enemy every 3 turns!"
+      },
+      "flavor": {
+        "zh": "“除了做实验，研究生最爱拿它冻香蕉钉钉子和速冻冰淇淋！”",
+        "en": "'Great for superconductors—and instant liquid-nitrogen ice cream!'"
+      }
+    },
+    {
+      "id": "rel_particle_collider",
+      "rarity": "boss",
+      "name": {
+        "zh": "便携式桌面粒子对撞机",
+        "en": "Pocket Particle Collider"
+      },
+      "effect": {
+        "zh": "战斗中可将任意2张元素卡强行核聚变，原子序数相加生成新元素（最高118号Og）！",
+        "en": "Once per combat, fuse ANY 2 elements by adding their atomic numbers (up to #118 Og)!"
+      },
+      "flavor": {
+        "zh": "“比如：把铜(29)和银(47)撞在一起，直接手搓一块锇(76)！”",
+        "en": "'Smash Copper (29) + Silver (47) to hand-craft Osmium (76) on the fly!'"
+      }
+    },
+    {
+      "id": "rel_noble_prize_medal",
+      "rarity": "boss",
+      "name": {
+        "zh": "赫维西的“王水诺贝尔奖章”",
+        "en": "Hevesy's Dissolved Nobel Medal"
+      },
+      "effect": {
+        "zh": "所有商店元素价格打7折，且战斗胜利金币奖励+50%！",
+        "en": "30% discount in all Reagent Shops and +50% Gold from combats!"
+      },
+      "flavor": {
+        "zh": "“瓶子里装的真不是橙汁，是两块纯金诺奖章！”",
+        "en": "'It looks like orange juice, smells like acid, and buys out the whole store!'"
+      }
+    },
+    {
+      "id": "rel_platinum_crucible",
+      "rarity": "rare",
+      "name": {
+        "zh": "纯铂金坩埚",
+        "en": "Pure Platinum Crucible"
+      },
+      "effect": {
+        "zh": "反应釜槽位+1（可同时塞入最多4张元素卡触发超级复合反应）！",
+        "en": "+1 Reaction Flask slot (combine up to 4 elements in a single reaction)!"
+      },
+      "flavor": {
+        "zh": "“导师听说你摔裂了它，血压瞬间飙到了200。”",
+        "en": "'Drop this and your thesis advisor will faint on the spot.'"
+      }
+    },
+    {
+      "id": "rel_ph_paper",
+      "rarity": "common",
+      "name": {
+        "zh": "万能pH试纸盒",
+        "en": "Universal pH Test Strips"
+      },
+      "effect": {
+        "zh": "每当你成功触发【酸碱中和】反应时，回复8点HP并获得+1能量！",
+        "en": "Whenever you trigger an Acid-Base Neutralization, heal 8 HP and gain +1 Energy!"
+      },
+      "flavor": {
+        "zh": "“酸红碱蓝，人生平衡。”",
+        "en": "'Red for acid, blue for base, green for inner peace.'"
+      }
+    }
+  ]
+}

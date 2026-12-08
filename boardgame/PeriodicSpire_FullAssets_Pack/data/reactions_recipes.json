@@ -1,0 +1,725 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": {
+      "zh": "核心化学反应与化合物合成配方库（投入反应釜即可自动匹配触发！）",
+      "en": "Core Chemical Reactions & Compound Synthesis Recipes (drop into Reaction Flask to trigger!)"
+    }
+  },
+  "recipes": [
+    {
+      "id": "rxn_water",
+      "formula": "2H + O -> H2O",
+      "name": {
+        "zh": "生命之源（合成纯水）",
+        "en": "Pure Water Synthesis"
+      },
+      "inputs": {
+        "elements": [
+          "H",
+          "O"
+        ]
+      },
+      "category": "synthesis",
+      "effect": {
+        "zh": "回复6点HP，熄灭我方灼烧，并给目标怪物挂上【潮湿】状态（下一次碱金属/电击伤害×2）！",
+        "en": "Heal 6 HP, extinguish Burn on you, and apply [Wet] to target (2x Alkali/Electric damage)!"
+      },
+      "flavor": {
+        "zh": "“把最易燃的气体和最助燃的气体烧在一起，居然变成了灭火的水？化学真是太不讲武德了！”",
+        "en": "'Burn the most flammable gas with the best oxidizer and you get fire-extinguishing water? Chemistry is trolling us!'"
+      }
+    },
+    {
+      "id": "rxn_sodium_water_boom",
+      "formula": "2Na + 2H2O -> 2NaOH + H2↑ + 💥",
+      "name": {
+        "zh": "中学实验室禁忌：钠块投水！",
+        "en": "High School Lab Forbidden: Sodium Splash!"
+      },
+      "inputs": {
+        "elements": [
+          "Na",
+          "H",
+          "O"
+        ],
+        "or_condition": "Na + [Wet] enemy"
+      },
+      "category": "explosive",
+      "effect": {
+        "zh": "对全体敌人造成22点爆炸伤害，并额外塞入1张0费【氢气(H)】到手牌！（无护目镜自伤2）",
+        "en": "Deal 22 AOE Explosive damage and add a 0-cost Hydrogen (H) to hand! (2 recoil without Goggles)"
+      },
+      "flavor": {
+        "zh": "“老师说只切黄豆大一块，我手抖切了拳头大……校水槽，对不起！”",
+        "en": "'Teacher said cut a pea-sized piece. My hand slipped. Goodbye, lab sink!'"
+      }
+    },
+    {
+      "id": "rxn_caesium_bathtub",
+      "formula": "2Cs + 2H2O -> 2CsOH + H2↑ + 💥💥💥",
+      "name": {
+        "zh": "铯炸浴缸（物理超度）",
+        "en": "Caesium Bathtub Nuke"
+      },
+      "inputs": {
+        "elements": [
+          "Cs",
+          "H",
+          "O"
+        ],
+        "or_condition": "Cs + [Wet] enemy"
+      },
+      "category": "explosive",
+      "effect": {
+        "zh": "对全体敌人造成42点毁灭爆炸伤害，震碎所有敌方护甲！自伤5HP。",
+        "en": "Deal 42 AOE damage and shatter all enemy Armor! 5 self-damage."
+      },
+      "flavor": {
+        "zh": "“《流言终结者》经典名场面：瓷浴缸当场升天！”",
+        "en": "'MythBusters classic: porcelain bathtub instantaneously vaporized!'"
+      }
+    },
+    {
+      "id": "rxn_table_salt",
+      "formula": "2Na + Cl2 -> 2NaCl",
+      "name": {
+        "zh": "以毒攻毒：炒菜食盐",
+        "en": "Double Negative: Table Salt"
+      },
+      "inputs": {
+        "elements": [
+          "Na",
+          "Cl"
+        ]
+      },
+      "category": "comedy_control",
+      "effect": {
+        "zh": "合成食盐！对史莱姆/蛞蝓类软体怪物造成30点脱水秒杀伤害，对普通怪回复5HP并净化中毒。",
+        "en": "Deals 30 dehydration crit vs. Slime/Slug monsters; otherwise heals 5 HP and cleanses Poison."
+      },
+      "flavor": {
+        "zh": "“爆炸金属配致命毒气，负负得正变成炸薯条最佳拍档！”",
+        "en": "'Explosive metal + deadly gas = delicious French fry seasoning!'"
+      }
+    },
+    {
+      "id": "rxn_hcl_acid",
+      "formula": "H + Cl -> HCl",
+      "name": {
+        "zh": "浓盐酸泼脸",
+        "en": "Hydrochloric Acid Splash"
+      },
+      "inputs": {
+        "elements": [
+          "H",
+          "Cl"
+        ]
+      },
+      "category": "acid",
+      "effect": {
+        "zh": "造成14点酸蚀伤害，融化目标全部护甲，并给金属怪附加2层【腐蚀】。",
+        "en": "Deal 14 Acid damage, strip all Armor, and apply 2 Corrosion to Metal foes."
+      },
+      "flavor": {
+        "zh": "“其实你胃里现在就装着这玩意儿，只是浓度没这么离谱。”",
+        "en": "'Your stomach makes this daily—just hopefully not at this molarity.'"
+      }
+    },
+    {
+      "id": "rxn_hf_glass_eater",
+      "formula": "H + F -> HF",
+      "name": {
+        "zh": "绝命毒师同款：氢氟酸",
+        "en": "Breaking Bad Special: Hydrofluoric Acid"
+      },
+      "inputs": {
+        "elements": [
+          "H",
+          "F"
+        ]
+      },
+      "category": "acid",
+      "effect": {
+        "zh": "造成20点真伤（无视一切护盾），对玻璃/硅系/骨骼怪物造成3倍暴击！",
+        "en": "Deal 20 True Damage; 3x CRIT against Glass, Silicon, and Bone monsters!"
+      },
+      "flavor": {
+        "zh": "“温馨提示：绝对不要用陶瓷浴缸装它，请认准聚乙烯塑料桶！”",
+        "en": "'Pro tip: NEVER put this in a ceramic bathtub. Use polyethylene plastic!'"
+      }
+    },
+    {
+      "id": "rxn_sulfuric_acid",
+      "formula": "H + S + O -> H2SO4",
+      "name": {
+        "zh": "工业之母：浓硫酸脱水",
+        "en": "Concentrated Sulfuric Acid Dehydration"
+      },
+      "inputs": {
+        "elements": [
+          "H",
+          "S",
+          "O"
+        ]
+      },
+      "category": "acid",
+      "effect": {
+        "zh": "造成24点强酸+灼烧伤害，将生物怪直接碳化成“黑面包”并眩晕1回合！",
+        "en": "Deal 24 Acid+Burn damage and carbonize Organic foes into black foam (Stun 1 turn)!"
+      },
+      "flavor": {
+        "zh": "“记住了：稀释浓硫酸一定要把酸慢慢倒进水里，倒反了你就上热搜了！”",
+        "en": "'Do like you oughta, add acid to watta—reverse it and you'll go viral!'"
+      }
+    },
+    {
+      "id": "rxn_aqua_regia",
+      "formula": "H + Cl + N + O -> Aqua Regia",
+      "name": {
+        "zh": "王水：连黄金都哭了",
+        "en": "Aqua Regia (Royal Water)"
+      },
+      "inputs": {
+        "elements": [
+          "H",
+          "Cl",
+          "N",
+          "O"
+        ]
+      },
+      "category": "ultimate_acid",
+      "effect": {
+        "zh": "造成36点无视抗性真伤！破除【黄金/铂金/贵族】怪物的无敌护盾并爆出50金币！",
+        "en": "Deal 36 True Damage! Breaks Gold/Platinum/Noble immunity and drops +50 Gold!"
+      },
+      "flavor": {
+        "zh": "“二战时科学家靠它把诺贝尔金奖章藏成了瓶装橙汁！”",
+        "en": "'Good enough to dissolve Nobel gold medals into harmless-looking orange juice!'"
+      }
+    },
+    {
+      "id": "rxn_thermite",
+      "formula": "2Al + Fe2O3 -> Al2O3 + 2Fe + 🔥🔥🔥",
+      "name": {
+        "zh": "铝热焊穿地板！",
+        "en": "Thermite Floor-Melter!"
+      },
+      "inputs": {
+        "elements": [
+          "Al",
+          "Fe",
+          "O"
+        ]
+      },
+      "category": "fire",
+      "effect": {
+        "zh": "2500℃白热熔铁倾泻！造成30点穿透火焰伤害，对钢铁Boss额外造成+15伤害！",
+        "en": "2,500°C molten iron! Deals 30 piercing Fire damage (+15 vs. Steel Bosses)!"
+      },
+      "flavor": {
+        "zh": "“当防盗门锁打不开时，化学家的解决方案总是简单粗暴。”",
+        "en": "'When you lose your keys, chemistry offers a 2,500°C master key.'"
+      }
+    },
+    {
+      "id": "rxn_black_powder",
+      "formula": "K + N + O + S + C -> Black Powder",
+      "name": {
+        "zh": "四大发明：一硝二磺三木炭",
+        "en": "Ancient Gunpowder Blast"
+      },
+      "inputs": {
+        "elements": [
+          "K",
+          "S",
+          "C",
+          "O"
+        ]
+      },
+      "category": "explosive",
+      "effect": {
+        "zh": "对全体敌人造成34点火焰爆炸伤害并附加3层灼烧！",
+        "en": "Deal 34 AOE Fire Explosive damage and apply 3 Burn!"
+      },
+      "flavor": {
+        "zh": "“原本只是想炼长生不老仙丹，结果把炼丹房炸上了天！”",
+        "en": "'Started as an immortality elixir, ended up blowing the roof off the alchemy hut!'"
+      }
+    },
+    {
+      "id": "rxn_tnt_nitro",
+      "formula": "C + H + N + O -> Nitro-Boom",
+      "name": {
+        "zh": "诺贝尔的摇摇乐（硝化甘油）",
+        "en": "Nobel's Shaky Bottle (Nitroglycerin)"
+      },
+      "inputs": {
+        "elements": [
+          "C",
+          "N",
+          "O"
+        ]
+      },
+      "category": "explosive",
+      "effect": {
+        "zh": "造成28点全体爆炸伤害！手牌每多1张N或O伤害再+5。",
+        "en": "Deal 28 AOE Explosive damage (+5 for each extra N or O in hand)."
+      },
+      "flavor": {
+        "zh": "“千万别在手机上剧烈摇晃它——诺贝尔当年为了稳住它发明了硅藻土炸药！”",
+        "en": "'Do NOT shake your phone while holding this card!'"
+      }
+    },
+    {
+      "id": "rxn_h2s_stink_bomb",
+      "formula": "2H + S -> H2S",
+      "name": {
+        "zh": "生化武器：臭鸡蛋云",
+        "en": "Rotten Egg Stink Bomb (H2S)"
+      },
+      "inputs": {
+        "elements": [
+          "H",
+          "S"
+        ]
+      },
+      "category": "comedy_control",
+      "effect": {
+        "zh": "对全体敌人造成8点毒伤，施加3层【虚弱】和【恶心】（敌人50%概率捂鼻子跳过攻击）！",
+        "en": "Deal 8 Poison damage and apply 3 Weak + Nausea (50% chance foes pinch noses and skip turn)!"
+      },
+      "flavor": {
+        "zh": "“谁在实验室吃韭菜盒子了？！快开通风橱！”",
+        "en": "'Who brought rotten eggs to the dungeon?! Turn on the fume hood!'"
+      }
+    },
+    {
+      "id": "rxn_flashbang_mg",
+      "formula": "2Mg + O2 -> 2MgO + ⚡",
+      "name": {
+        "zh": "老式镁粉闪光弹",
+        "en": "Vintage Magnesium Flashbang"
+      },
+      "inputs": {
+        "elements": [
+          "Mg",
+          "O"
+        ]
+      },
+      "category": "light",
+      "effect": {
+        "zh": "造成14点光属性伤害，并【致盲】全体敌人1回合（敌人本回合攻击全部Miss）！",
+        "en": "Deal 14 Light damage and Blind ALL enemies for 1 turn (all attacks miss)!"
+      },
+      "flavor": {
+        "zh": "“来，茄子——啊我的钛合金狗眼！！”",
+        "en": "'Say cheese—MY RETINAS!!'"
+      }
+    },
+    {
+      "id": "rxn_stainless_steel",
+      "formula": "Fe + Cr + Ni -> Stainless Steel",
+      "name": {
+        "zh": "304食品级不锈钢圣甲",
+        "en": "304 Stainless Steel Armor"
+      },
+      "inputs": {
+        "elements": [
+          "Fe",
+          "Cr",
+          "Ni"
+        ]
+      },
+      "category": "alloy",
+      "effect": {
+        "zh": "立刻获得25点护盾，且本场战斗永久免疫【生锈】与普通腐蚀！",
+        "en": "Gain 25 Shield and permanent immunity to Rust and standard Corrosion this combat!"
+      },
+      "flavor": {
+        "zh": "“连外星人看了都忍不住夸一句：好一口304大铁锅！”",
+        "en": "'Certified food-grade 304 steel—monsters can't even scratch your cookware!'"
+      }
+    },
+    {
+      "id": "rxn_bronze_shield",
+      "formula": "Cu + Sn -> Bronze",
+      "name": {
+        "zh": "青铜器时代降临",
+        "en": "Bronze Age Bulwark"
+      },
+      "inputs": {
+        "elements": [
+          "Cu",
+          "Sn"
+        ]
+      },
+      "category": "alloy",
+      "effect": {
+        "zh": "获得16点护盾，反伤5点，并升级手牌中1张随机金属牌。",
+        "en": "Gain 16 Shield, 5 Thorns, and upgrade 1 random Metal card in hand."
+      },
+      "flavor": {
+        "zh": "“人类科技树点亮的第一枚硬核合金！”",
+        "en": "'Humanity's very first overpowered alloy patch!'"
+      }
+    },
+    {
+      "id": "rxn_steel_blade",
+      "formula": "Fe + C -> Carbon Steel",
+      "name": {
+        "zh": "百炼高碳钢剑",
+        "en": "Forged Carbon Steel Blade"
+      },
+      "inputs": {
+        "elements": [
+          "Fe",
+          "C"
+        ]
+      },
+      "category": "alloy",
+      "effect": {
+        "zh": "造成18点物理重击，并保留在手牌中作为可重复打出的1费武器卡！",
+        "en": "Deal 18 heavy damage and retain a reusable 1-cost Steel Blade card!"
+      },
+      "flavor": {
+        "zh": "“给软趴趴的纯铁撒一撮碳，秒变削铁如泥的宝剑！”",
+        "en": "'Sprinkle a pinch of carbon into soft iron and boom—instant legend blade!'"
+      }
+    },
+    {
+      "id": "rxn_voltaic_battery",
+      "formula": "Zn + Cu -> Voltaic Cell",
+      "name": {
+        "zh": "土豆铜锌原电池",
+        "en": "Potato Voltaic Battery"
+      },
+      "inputs": {
+        "elements": [
+          "Zn",
+          "Cu"
+        ]
+      },
+      "category": "energy",
+      "effect": {
+        "zh": "立刻回复+2能量，抽2张牌，并对潮湿敌人造成10点电击伤害！",
+        "en": "Gain +2 Energy, Draw 2 cards, and zap Wet enemies for 10 Electric damage!"
+      },
+      "flavor": {
+        "zh": "“谁说没有插线板就不能充电？给我一颗土豆，我能点亮LED！”",
+        "en": "'No wall outlet in the dungeon? Give me a potato and these two metals!'"
+      }
+    },
+    {
+      "id": "rxn_lithium_ion_overclock",
+      "formula": "Li + Co + O -> LiCoO2 Battery",
+      "name": {
+        "zh": "手机电池超级快充（小心鼓包）",
+        "en": "Li-Ion Turbo Charge (Watch for Swelling)"
+      },
+      "inputs": {
+        "elements": [
+          "Li",
+          "Co",
+          "O"
+        ]
+      },
+      "category": "energy",
+      "effect": {
+        "zh": "立刻获得+3能量并抽2张牌！若本回合再受火焰伤害，则发生电池热失控爆炸（全体20伤，自伤4）。",
+        "en": "Gain +3 Energy and Draw 2! If hit by Fire this turn, triggers Thermal Runaway (20 AOE, 4 recoil)."
+      },
+      "flavor": {
+        "zh": "“120W超级闪充已启动——请问您的手机还烫手吗？”",
+        "en": "'120W HyperCharge engaged—why is my phone getting spicy?!'"
+      }
+    },
+    {
+      "id": "rxn_noble_betrayal",
+      "formula": "Xe + 2F2 -> XeF4",
+      "name": {
+        "zh": "强扭的瓜：逼迫氙气加班！",
+        "en": "Forced Overtime: Xenon Tetrafluoride!"
+      },
+      "inputs": {
+        "elements": [
+          "Xe",
+          "F"
+        ]
+      },
+      "category": "comedy_crit",
+      "effect": {
+        "zh": "打破“稀有气体绝对不反应”的铁律！造成26点无视护甲真伤，并震惊全场敌人（眩晕1回合）！",
+        "en": "Shatters the Noble Gas rule! Deals 26 True Damage and Stuns all enemies in sheer disbelief!"
+      },
+      "flavor": {
+        "zh": "“氙气：我想躺平！氟恶霸：不，你不想！”",
+        "en": "'Xenon: I refuse to work! Fluorine: That wasn't a request!'"
+      }
+    },
+    {
+      "id": "rxn_barium_meal",
+      "formula": "Ba + S + O -> BaSO4↓",
+      "name": {
+        "zh": "白色沉淀封印：硫酸钡",
+        "en": "Insoluble Seal: Barium Sulfate"
+      },
+      "inputs": {
+        "elements": [
+          "Ba",
+          "S",
+          "O"
+        ]
+      },
+      "category": "precipitate",
+      "effect": {
+        "zh": "生成死活不溶的白色沉淀！彻底【石化/封印】目标1回合，并免疫下一次毒伤。",
+        "en": "Forms an ultra-insoluble white precipitate! Seals target for 1 turn and blocks Poison."
+      },
+      "flavor": {
+        "zh": "“连胃酸都拿它没办法的倔强石头！”",
+        "en": "'So stubbornly insoluble even stomach acid gives up on it!'"
+      }
+    },
+    {
+      "id": "rxn_limestone_petrify",
+      "formula": "Ca + C + O -> CaCO3↓",
+      "name": {
+        "zh": "石灰水变浑浊！",
+        "en": "Chalky Limestone Petrify"
+      },
+      "inputs": {
+        "elements": [
+          "Ca",
+          "C",
+          "O"
+        ]
+      },
+      "category": "precipitate",
+      "effect": {
+        "zh": "获得14点大理石护盾，并使敌人减速（攻击力-30%）。",
+        "en": "Gain 14 Marble Shield and Slow target (-30% Attack)."
+      },
+      "flavor": {
+        "zh": "“中学化学必考题：吹一口气，澄清石灰水秒变牛奶！”",
+        "en": "'Every chemistry student's first magic trick: blowing CO2 into clear limewater!'"
+      }
+    },
+    {
+      "id": "rxn_gallium_prank",
+      "formula": "Ga + Al -> Brittle Amalgam",
+      "name": {
+        "zh": "液态金属脆化（铝怪噩梦）",
+        "en": "Liquid Metal Embrittlement"
+      },
+      "inputs": {
+        "elements": [
+          "Ga",
+          "Al"
+        ],
+        "or_condition": "Ga vs Metal enemy"
+      },
+      "category": "comedy_crit",
+      "effect": {
+        "zh": "将目标金属护甲直接变为0，并使其像苏打饼干一样一碰就碎（受到伤害翻倍）！",
+        "en": "Reduces enemy Metal Armor to 0 and makes them brittle (2x damage taken)!"
+      },
+      "flavor": {
+        "zh": "“镓勺搅热茶，镓滴毁铝罐——实验室头号整蛊大师！”",
+        "en": "'Melts in hot tea, turns aluminum cans into dry crackers—lab prank perfection!'"
+      }
+    },
+    {
+      "id": "rxn_super_magnet",
+      "formula": "Nd + Fe + B -> Nd2Fe14B",
+      "name": {
+        "zh": "万磁王降世：钕铁硼磁暴",
+        "en": "Magneto Unleashed: Neodymium Super-Magnet"
+      },
+      "inputs": {
+        "elements": [
+          "Nd",
+          "Fe",
+          "B"
+        ]
+      },
+      "category": "magnet",
+      "effect": {
+        "zh": "吸光全场敌人所有金属护甲并转化为你的护盾，同时造成24点全体磁暴伤害！",
+        "en": "Steals ALL Metal Armor from enemies as your Shield and deals 24 AOE Magnetic damage!"
+      },
+      "flavor": {
+        "zh": "“警告：请把你的信用卡和机械手表藏好！”",
+        "en": "'WARNING: Hide your credit cards and mechanical watches!'"
+      }
+    },
+    {
+      "id": "rxn_semiconductor_chip",
+      "formula": "Si + B + P -> CMOS Chip",
+      "name": {
+        "zh": "手搓纳米芯片（超频抽卡）",
+        "en": "DIY Nanometer CPU (Overclock Draw)"
+      },
+      "inputs": {
+        "elements": [
+          "Si",
+          "B",
+          "P"
+        ]
+      },
+      "category": "tech",
+      "effect": {
+        "zh": "抽4张牌！本回合打出的所有元素卡伤害+3，并透视Boss接下来2回合意图。",
+        "en": "Draw 4 cards! +3 damage to all cards this turn and reveal Boss intents for 2 turns."
+      },
+      "flavor": {
+        "zh": "“用一把沙子加点硼和磷，居然搓出了一块能打游戏的CPU！”",
+        "en": "'Doped a handful of sand with boron and phosphorus—now it runs Doom!'"
+      }
+    },
+    {
+      "id": "rxn_nuclear_fission",
+      "formula": "U-235 + n -> Ba + Kr + 3n + ☢️💥",
+      "name": {
+        "zh": "链式核裂变：艺术就是派大星！",
+        "en": "Chain Nuclear Fission"
+      },
+      "inputs": {
+        "elements": [
+          "U",
+          "Cf"
+        ],
+        "or_condition": "U + Neutron source"
+      },
+      "category": "nuclear",
+      "effect": {
+        "zh": "对全体敌人造成45点无视护甲核裂变伤害！并在你的弃牌堆生成【钡(Ba)】和【氪(Kr)】各1张！",
+        "en": "Deal 45 piercing Nuclear AOE damage! Adds 1 Barium (Ba) and 1 Krypton (Kr) to discard!"
+      },
+      "flavor": {
+        "zh": "“实验室安全巡查员正在以300码的速度赶来现场！”",
+        "en": "'The Lab Safety Inspector is sprinting to your floor at Mach 2!'"
+      }
+    },
+    {
+      "id": "rxn_laughing_gas",
+      "formula": "2N + O -> N2O",
+      "name": {
+        "zh": "笑气罐（一氧化二氮）",
+        "en": "Laughing Gas (N2O)"
+      },
+      "inputs": {
+        "elements": [
+          "N",
+          "N",
+          "O"
+        ]
+      },
+      "category": "comedy_control",
+      "effect": {
+        "zh": "让全体怪物笑到肚子疼！本回合敌人攻击力降低50%，且1名小怪笑晕跳过回合！",
+        "en": "Monsters laugh uncontrollably! Cuts enemy Attack by 50% and Stuns 1 minion!"
+      },
+      "flavor": {
+        "zh": "“19世纪戴维开趴体专吸这玩意儿，牙医后来发现它还能顺便拔牙！”",
+        "en": "'Humphry Davy threw Victorian laughing-gas parties before dentists stole it!'"
+      }
+    },
+    {
+      "id": "rxn_dry_ice_smoke",
+      "formula": "C + 2O -> CO2",
+      "name": {
+        "zh": "干冰舞台烟雾（二氧化碳灭火）",
+        "en": "Dry Ice Stage Fog (CO2 Extinguisher)"
+      },
+      "inputs": {
+        "elements": [
+          "C",
+          "O",
+          "O"
+        ]
+      },
+      "category": "control",
+      "effect": {
+        "zh": "扑灭全场普通火焰，获得12点护盾并使敌人窒息虚弱2回合！（注意：对镁火无效反而加伤！）",
+        "en": "Extinguishes normal Fire, grants 12 Shield & 2 Weak! (Warning: BUFFS Magnesium fire!)"
+      },
+      "flavor": {
+        "zh": "“自带演唱会干冰特效，但千万别拿它喷正在烧的镁条！”",
+        "en": "'Instant rock-concert fog—just never spray it on burning magnesium!'"
+      }
+    },
+    {
+      "id": "rxn_firework_festival",
+      "formula": "Sr + Ba + Cu -> Rainbow Fireworks",
+      "name": {
+        "zh": "春节焰色反应大汇演！",
+        "en": "Flame Test Firework Finale!"
+      },
+      "inputs": {
+        "elements": [
+          "Sr",
+          "Ba",
+          "Cu"
+        ]
+      },
+      "category": "light",
+      "effect": {
+        "zh": "红+绿+蓝三色烟花齐射！造成32点全体火焰+光伤，并致盲全体敌人！",
+        "en": "Crimson + Emerald + Blue firework barrage! Deals 32 AOE Fire/Light damage & Blinds all!"
+      },
+      "flavor": {
+        "zh": "“锶红、钡绿、铜蓝——化学家眼里的浪漫就是电子跃迁！”",
+        "en": "'Strontium red, barium green, copper blue—romance is just electron transitions!'"
+      }
+    },
+    {
+      "id": "rxn_titanium_aerospace",
+      "formula": "Ti + Al + V -> Ti-6Al-4V",
+      "name": {
+        "zh": "航天级钛合金外骨骼",
+        "en": "Aerospace Titanium Exosuit"
+      },
+      "inputs": {
+        "elements": [
+          "Ti",
+          "Al",
+          "V"
+        ]
+      },
+      "category": "alloy",
+      "effect": {
+        "zh": "获得30点护盾！下回合保留未耗尽的护盾，且免疫一切酸蚀与火焰！",
+        "en": "Gain 30 Shield (retains into next turn) and immunity to Acid & Fire!"
+      },
+      "flavor": {
+        "zh": "“战斗机同款装甲，怪物咬一口直接崩掉门牙！”",
+        "en": "'Fighter-jet grade armor—monsters will chip their fangs on this!'"
+      }
+    },
+    {
+      "id": "rxn_catalytic_purify",
+      "formula": "Pt + Rh + Pd -> Triple Catalyst",
+      "name": {
+        "zh": "豪车三元催化大阵",
+        "en": "Luxury Triple-Catalyst Array"
+      },
+      "inputs": {
+        "elements": [
+          "Pt",
+          "Rh",
+          "Pd"
+        ]
+      },
+      "category": "ultimate_buff",
+      "effect": {
+        "zh": "清空你身上所有负面状态，所有手牌本回合触发两次，并额外获得+40金币！",
+        "en": "Cleanses all debuffs, doubles every card played this turn, and grants +40 Gold!"
+      },
+      "flavor": {
+        "zh": "“这三张牌加起来比你的二手车还贵！”",
+        "en": "'These three cards cost more than your entire car!'"
+      }
+    }
+  ]
+}

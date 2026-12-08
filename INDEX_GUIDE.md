@@ -23,17 +23,19 @@ fungame/
 
 ---
 
-## 二、五大科学分类专区（Taxonomy）
+## 二、八大科学分类专区（Taxonomy）
 
-为了防止卡片无序堆叠，全库项目按认知规律划分为 **5 大专属专区**：
+为了防止卡片无序堆叠，全库项目按学科与认知规律划分为 **8 大专属专区**：
 
 | 专区标识 (`data-section-category`) | 专区名称 | 推荐徽章 (`.badge`) | 包含典型范例 |
 | :--- | :--- | :--- | :--- |
 | `concepts` | 📐 **数学概念与直觉可视化** | `.badge-math` | 微积分披萨、同余小学习、因式分解、方程卷子、速算挑战 |
-| `olympiad` | 🧩 **奥数思维与组合极值谜题** | `.badge-olympiad` | 正方形拼图挑战、星芒阵封印、青蛙跳跃、4×4折纸探秘、齿轮谜题、切分三角形 |
-| `informatics` | 💻 **信息学竞赛与编程思维** | `.badge-informatics` | C++ Typing Tutor · 编程盲打、信息学奥赛自主学习系统、2026海淀信奥计算思维特训 |
+| `olympiad` | 🧩 **奥数思维与组合极值谜题** | `.badge-olympiad` | 正方形剪拼大师、星芒阵封印、青蛙跳跃、4×4折纸探秘、齿轮谜题、切分三角形 |
+| `informatics` | 💻 **信息学竞赛与编程思维** | `.badge-informatics` | C++ & 新概念英语双轨盲打、信息学奥赛自主学习系统、2026海淀信奥计算思维特训 |
+| `science` | ⚗️ **理化科学与跨学科实验** | `.badge-science` | 元素塔塔塔 (Periodic Spire)、真理酒馆 (Tavern of Truths)、切尔诺贝利模拟器 |
+| `humanities` | 📜 **文史地理与人文百科** | `.badge-humanities` | 秉笔直书：模拟史官、地图大作战 |
+| `language` | 📖 **英语与双语词汇** | `.badge-lang` | 单词拼写游戏、RAZ 分级阅读测试、数学英语学习、新概念英语学习系统 |
 | `boardgame` | ♟️ **策略棋盘与人机对弈** | `.badge-ai` / `.badge-touch` | Dittle 骰战棋、Quixo 战棋、滑冰棋、奇偶棋子谜题、狐狸和鹅、GIPF 系列 |
-| `language` | 📖 **英语与双语词汇** | `.badge-lang` | 单词拼写游戏、RAZ 分级阅读测试、数学英语学习 |
 | `life` | 🌍 **生活数学与启蒙素养** | `.badge-life` | 烙饼运筹、机车调度、立方配色、数组求和、莫比乌斯带、民国教育委员会 |
 
 ---
@@ -52,8 +54,11 @@ fungame/
 打开根目录 [`index.html`](file:///E:/users/kpan/BaiduSyncdisk/program/aigc/fungame/index.html)，找到对应专区的 `<section>` 标签：
 - 数学概念类：`<section data-section-category="concepts">` 内的 `.games-grid`
 - 奥数谜题类：`<section data-section-category="olympiad">` 内的 `.games-grid`
-- 策略棋类：`<section data-section-category="boardgame">` 内的 `.games-grid`
+- 信息学竞赛类：`<section data-section-category="informatics">` 内的 `.games-grid`
+- 理化科学类：`<section data-section-category="science">` 内的 `.games-grid`
+- 文史地理类：`<section data-section-category="humanities">` 内的 `.games-grid`
 - 语言词汇类：`<section data-section-category="language">` 内的 `.games-grid`
+- 策略棋类：`<section data-section-category="boardgame">` 内的 `.games-grid`
 - 生活素养类：`<section data-section-category="life">` 内的 `.games-grid`
 
 ### 步骤 3：编写游戏卡片 HTML
