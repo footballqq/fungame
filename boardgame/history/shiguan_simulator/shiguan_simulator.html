@@ -83,12 +83,38 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #F1E7CE; }
     ::-webkit-scrollbar-thumb { background: #C8B288; border-radius: 4px; }
+
+    /* v6.1: Dedicated Reading Font Scale (Standard / Large / XL) */
+    :root {
+      --fs-setup: 15.5px;
+      --lh-setup: 1.85;
+      --fs-aux: 13px;
+      --fs-opt: 14.5px;
+      --lh-opt: 1.65;
+    }
+    body[data-font="lg"] {
+      --fs-setup: 18px;
+      --lh-setup: 1.9;
+      --fs-aux: 14.5px;
+      --fs-opt: 16.5px;
+      --lh-opt: 1.7;
+    }
+    body[data-font="xl"] {
+      --fs-setup: 20.5px;
+      --lh-setup: 1.95;
+      --fs-aux: 16px;
+      --fs-opt: 18.5px;
+      --lh-opt: 1.75;
+    }
+    .read-setup { font-size: var(--fs-setup); line-height: var(--lh-setup); }
+    .read-aux { font-size: var(--fs-aux); line-height: 1.7; }
+    .read-opt { font-size: var(--fs-opt); line-height: var(--lh-opt); }
   </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col">
   <!-- Top Navigation Bar (Mobile & Desktop Responsive) -->
   <header class="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur border-b border-[#E3D3B3]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="goHome()">
         <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#B83B2A] text-[#FFFDF7] font-serif-cn font-bold text-base sm:text-lg shadow-sm shrink-0">史</span>
         <div class="truncate">
@@ -106,6 +132,9 @@
         </button>
         <button onclick="openArchiveModal()" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#F3E9D2] hover:bg-[#EADBB8] text-[#4E3B2A] border border-[#DCCAA6] transition" title="500篇藏书阁">
           📚<span class="hidden sm:inline ml-1">藏书</span>
+        </button>
+        <button id="btnFontSize" onclick="cycleFontSize()" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#F3E9D2] hover:bg-[#EADBB8] text-[#4E3B2A] border border-[#DCCAA6] transition" title="切换正文字号（标准/大字/特大）">
+          🔤<span class="hidden sm:inline ml-1" id="fontLabel">标准字</span>
         </button>
         <button id="btnSound" onclick="toggleSound()" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#F3E9D2] hover:bg-[#EADBB8] text-[#4E3B2A] border border-[#DCCAA6] transition" title="开关音效">
           🔊
@@ -131,7 +160,7 @@
   </header>
 
   <!-- Main Container -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-5">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-3 sm:py-4">
 
     <!-- ==================== VIEW 1: LOBBY / START SCREEN ==================== -->
     <section id="viewLobby" class="anim-in space-y-4 sm:space-y-5">
@@ -241,117 +270,128 @@
         </div>
       </div>
 
-      <!-- Top HUD: Progress & 3 Stats -->
-      <div class="scroll-card rounded-2xl p-3.5 sm:p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-            <span id="hudStageBadge" class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-xs font-bold bg-[#2B211A] text-[#FFFDF7]">第 1 / 10 关</span>
-            <span id="hudDynastyBadge" class="px-2 py-0.5 sm:py-1 rounded-full text-xs font-bold bg-[#F3E9D2] text-[#7B4F12] border border-[#DFC99B]">唐朝</span>
-            <span id="hudSourceBadge" class="text-xs font-serif-cn text-[#5C4B3E] font-semibold">《旧唐书》</span>
+      <!-- Top HUD: Compact Single/Two-Row Progress & 3 Stats -->
+      <div class="scroll-card rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <span id="hudStageBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#2B211A] text-[#FFFDF7]">第 1 / 10 关</span>
+              <span id="hudDynastyBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#F3E9D2] text-[#7B4F12] border border-[#DFC99B]">唐朝</span>
+              <span id="hudSourceBadge" class="text-xs font-serif-cn text-[#5C4B3E] font-semibold">《旧唐书》</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-xs font-medium text-[#5C4B3E] lg:hidden">
+              <span>命中：<b id="hudTrueHitsMob" class="text-[#2B7A5B]">0</b></span>
+            </div>
           </div>
-          <div class="flex items-center gap-2.5 text-xs font-medium text-[#5C4B3E]">
+
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 lg:w-[500px] xl:w-[540px] shrink-0">
+            <div id="statBoxTrust" class="bg-[#FFFDF7] rounded-lg px-2.5 py-1.5 border border-[#E6D7B8] transition">
+              <div class="flex items-center justify-between text-[11px] mb-1 gap-1">
+                <span class="font-bold text-[#2B211A] truncate">👑 信任</span>
+                <span class="font-mono font-bold shrink-0"><span id="valTrust">60</span> <span id="deltaTrust" class="text-[10px]"></span></span>
+              </div>
+              <div class="w-full h-1.5 bg-[#EFE6D2] rounded-full overflow-hidden">
+                <div id="barTrust" class="h-full bg-gradient-to-r from-[#C9963B] to-[#E2B55A] rounded-full transition-all duration-500" style="width:60%"></div>
+              </div>
+            </div>
+
+            <div class="bg-[#FFFDF7] rounded-lg px-2.5 py-1.5 border border-[#E6D7B8]">
+              <div class="flex items-center justify-between text-[11px] mb-1 gap-1">
+                <span class="font-bold text-[#2B211A] truncate">⚖️ 耿直</span>
+                <span class="font-mono font-bold shrink-0"><span id="valIntegrity">50</span> <span id="deltaIntegrity" class="text-[10px]"></span></span>
+              </div>
+              <div class="w-full h-1.5 bg-[#EFE6D2] rounded-full overflow-hidden">
+                <div id="barIntegrity" class="h-full bg-gradient-to-r from-[#355C7D] to-[#5684AC] rounded-full transition-all duration-500" style="width:50%"></div>
+              </div>
+            </div>
+
+            <div class="bg-[#FFFDF7] rounded-lg px-2.5 py-1.5 border border-[#E6D7B8]">
+              <div class="flex items-center justify-between text-[11px] mb-1 gap-1">
+                <span class="font-bold text-[#2B211A] truncate">📜 史实</span>
+                <span class="font-mono font-bold shrink-0"><span id="valFidelity">50</span> <span id="deltaFidelity" class="text-[10px]"></span></span>
+              </div>
+              <div class="w-full h-1.5 bg-[#EFE6D2] rounded-full overflow-hidden">
+                <div id="barFidelity" class="h-full bg-gradient-to-r from-[#2B7A5B] to-[#47A47F] rounded-full transition-all duration-500" style="width:50%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-2.5 text-xs font-medium text-[#5C4B3E] shrink-0">
             <span>正史命中：<b id="hudTrueHits" class="text-[#2B7A5B]">0</b></span>
             <span id="hudEndlessScore" class="hidden">连闯：<b class="text-[#B83B2A]">0</b> 关</span>
           </div>
         </div>
-
-        <div class="grid grid-cols-3 gap-2 sm:gap-3">
-          <div id="statBoxTrust" class="bg-[#FFFDF7] rounded-xl p-2 sm:p-2.5 border border-[#E6D7B8] transition">
-            <div class="flex items-center justify-between text-[11px] sm:text-xs mb-1 gap-1">
-              <span class="font-bold text-[#2B211A] truncate">👑 信任</span>
-              <span class="font-mono font-bold shrink-0"><span id="valTrust">60</span><span class="hidden sm:inline">/100</span> <span id="deltaTrust" class="text-[10px] sm:text-[11px]"></span></span>
-            </div>
-            <div class="w-full h-2 sm:h-2.5 bg-[#EFE6D2] rounded-full overflow-hidden">
-              <div id="barTrust" class="h-full bg-gradient-to-r from-[#C9963B] to-[#E2B55A] rounded-full transition-all duration-500" style="width:60%"></div>
-            </div>
-          </div>
-
-          <div class="bg-[#FFFDF7] rounded-xl p-2 sm:p-2.5 border border-[#E6D7B8]">
-            <div class="flex items-center justify-between text-[11px] sm:text-xs mb-1 gap-1">
-              <span class="font-bold text-[#2B211A] truncate">⚖️ 耿直</span>
-              <span class="font-mono font-bold shrink-0"><span id="valIntegrity">50</span><span class="hidden sm:inline">/100</span> <span id="deltaIntegrity" class="text-[10px] sm:text-[11px]"></span></span>
-            </div>
-            <div class="w-full h-2 sm:h-2.5 bg-[#EFE6D2] rounded-full overflow-hidden">
-              <div id="barIntegrity" class="h-full bg-gradient-to-r from-[#355C7D] to-[#5684AC] rounded-full transition-all duration-500" style="width:50%"></div>
-            </div>
-          </div>
-
-          <div class="bg-[#FFFDF7] rounded-xl p-2 sm:p-2.5 border border-[#E6D7B8]">
-            <div class="flex items-center justify-between text-[11px] sm:text-xs mb-1 gap-1">
-              <span class="font-bold text-[#2B211A] truncate">📜 史实</span>
-              <span class="font-mono font-bold shrink-0"><span id="valFidelity">50</span><span class="hidden sm:inline">/100</span> <span id="deltaFidelity" class="text-[10px] sm:text-[11px]"></span></span>
-            </div>
-            <div class="w-full h-2 sm:h-2.5 bg-[#EFE6D2] rounded-full overflow-hidden">
-              <div id="barFidelity" class="h-full bg-gradient-to-r from-[#2B7A5B] to-[#47A47F] rounded-full transition-all duration-500" style="width:50%"></div>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <!-- Main Stage Grid -->
+      <!-- Main Stage Grid: Left (6 cols, generous reading width) + Right (6 cols, sticky on desktop!) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
-        <!-- Left: Scene Illustration & Classical Context -->
-        <div class="lg:col-span-5 scroll-card rounded-2xl overflow-hidden">
-          <div class="relative aspect-[16/10] sm:aspect-[4/3] bg-[#EADBC0]">
-            <img id="sceneImg" alt="历史场景卡通插画" class="w-full h-full object-cover transition-opacity duration-300" />
-            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
-              <span id="sceneTypeTag" class="px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-bold bg-[#2B211A]/85 text-[#FFFDF7] backdrop-blur-sm">朝堂议政</span>
-              <span id="emperorTag" class="px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-bold bg-[#C69236]/95 text-[#FFFDF7] shadow-sm">唐太宗</span>
+        <!-- Left: Compact Scene Banner + Context + Classical Reading -->
+        <div class="lg:col-span-6 scroll-card rounded-2xl overflow-hidden p-3.5 sm:p-4 space-y-3">
+          <!-- Compact Header Banner: Thumbnail + Title + Action Toggles -->
+          <div class="flex items-start gap-3 pb-2.5 border-b border-[#EAE0C9]">
+            <button type="button" onclick="openImgLightbox()" class="relative w-24 sm:w-32 aspect-[4/3] rounded-xl overflow-hidden bg-[#EADBC0] border border-[#DCCAA6] shrink-0 group shadow-sm" title="点击查看大图">
+              <img id="sceneImg" alt="历史场景卡通插画" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-[#2B211A]/75 text-[10px] text-white backdrop-blur-sm">🔍</span>
+            </button>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="sceneTypeTag" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#2B211A] text-[#FFFDF7]">朝堂议政</span>
+                <span id="emperorTag" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#C69236] text-[#FFFDF7]">唐太宗</span>
+              </div>
+              <h2 id="eventTitle" class="font-serif-cn font-bold text-base sm:text-lg text-[#2B211A] leading-snug">事件标题</h2>
+              <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+                <button id="btnGlossaryToggle" onclick="toggleGlossary()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#EBF5F0] hover:bg-[#D9EDE3] text-[#23654B] border border-[#B9DEC9] transition">
+                  💡 难词精注
+                </button>
+                <button id="btnSetupTransToggle" onclick="toggleSetupTrans()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#FFF5DF] hover:bg-[#F7E5BE] text-[#7B4F12] border border-[#E3C685] transition">
+                  🗣️ 白话译文
+                </button>
+                <button onclick="cycleFontSize()" class="px-2 py-1 rounded-lg text-xs font-semibold bg-[#F3E9D2] hover:bg-[#EADBB8] text-[#4E3B2A] border border-[#DCCAA6] transition" title="调节阅读字号">
+                  🔤 <span id="fontLabelInline">标准字</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="p-3.5 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h2 id="eventTitle" class="font-serif-cn font-bold text-base sm:text-lg text-[#2B211A]">事件标题</h2>
-              <div class="flex items-center gap-1.5">
-                <button id="btnGlossaryToggle" onclick="toggleGlossary()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#EBF5F0] hover:bg-[#D9EDE3] text-[#23654B] border border-[#B9DEC9] transition">
-                  💡 难词精注
-                </button>
-                <button id="btnSetupTransToggle" onclick="toggleSetupTrans()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#FFF5DF] hover:bg-[#F7E5BE] text-[#7B4F12] border border-[#E3C685] transition">
-                  🗣️ 白话译文
-                </button>
-              </div>
+          <!-- v6: Historical Context Intro & Character Identity Chips (Spoiler-Free) -->
+          <div id="contextBriefCard" class="bg-[#FAF4E4] border border-[#E2CFA8] rounded-xl overflow-hidden">
+            <button type="button" onclick="toggleContextBrief()" class="w-full px-3 py-1.5 flex items-center justify-between text-left bg-[#F4E9CF]/70 hover:bg-[#EFE1BE]/80 transition">
+              <span class="text-xs font-bold text-[#7B4F12]">📜 朝堂前情 · 人物小笺</span>
+              <span id="contextBriefChevron" class="text-[11px] text-[#8E765E] font-medium">收起 ▴</span>
+            </button>
+            <div id="contextBriefBody" class="px-3 py-2 space-y-2">
+              <p id="eventBgIntro" class="read-aux text-[#4A3A2A]"></p>
+              <div id="peopleChipsWrap" class="hidden flex flex-wrap gap-1.5 pt-1.5 border-t border-[#E8D8B8]"></div>
             </div>
+          </div>
 
-            <!-- v6: Historical Context Intro & Character Identity Chips (Spoiler-Free) -->
-            <div id="contextBriefCard" class="bg-[#FAF4E4] border border-[#E2CFA8] rounded-xl overflow-hidden">
-              <button type="button" onclick="toggleContextBrief()" class="w-full px-3 py-2 flex items-center justify-between text-left bg-[#F4E9CF]/70 hover:bg-[#EFE1BE]/80 transition">
-                <span class="text-[11px] sm:text-xs font-bold text-[#7B4F12]">📜 朝堂前情 · 人物小笺</span>
-                <span id="contextBriefChevron" class="text-[11px] text-[#8E765E] font-medium">收起 ▴</span>
-              </button>
-              <div id="contextBriefBody" class="px-3 py-2.5 space-y-2">
-                <p id="eventBgIntro" class="text-xs sm:text-[13px] leading-relaxed text-[#4A3A2A]"></p>
-                <div id="peopleChipsWrap" class="hidden flex flex-wrap gap-1.5 pt-1 border-t border-[#E8D8B8]"></div>
-              </div>
-            </div>
+          <!-- Core Classical Text -->
+          <div class="bg-[#FFFDF7] border border-[#E6D7B8] rounded-xl p-3 sm:p-4 space-y-1.5">
+            <div class="text-[11px] font-bold text-[#8E765E]">【情景实况 · 史官待笔】</div>
+            <p id="eventSetup" class="font-serif-cn read-setup text-[#2B211A] whitespace-pre-line"></p>
+          </div>
 
-            <div class="bg-[#FFFDF7] border border-[#E6D7B8] rounded-xl p-3 sm:p-3.5 space-y-2">
-              <div class="text-[11px] font-bold text-[#8E765E]">【情景实况 · 史官待笔】</div>
-              <p id="eventSetup" class="font-serif-cn text-[15px] sm:text-base leading-relaxed text-[#2B211A] whitespace-pre-line"></p>
-            </div>
+          <!-- Collapsible Hard-Word Annotations -->
+          <div id="glossaryBox" class="hidden bg-[#F4FAF6] border border-[#C3E2D1] rounded-xl p-3 sm:p-3.5 anim-in">
+            <div class="text-xs font-bold text-[#23654B] mb-2">📖 本关文言难词与典故精注</div>
+            <div id="glossaryList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 read-aux text-[#2B493B]"></div>
+          </div>
 
-            <!-- Collapsible Vernacular Translation of Setup (No Spoilers!) -->
-            <div id="setupTransBox" class="hidden bg-[#FFFBF0] border border-[#E6D09C] rounded-xl p-3 sm:p-3.5 anim-in">
-              <div class="text-xs font-bold text-[#8A5A12] mb-1">🗣️ 前情白话译文（不剧透正史答案）</div>
-              <p id="setupTransText" class="text-xs sm:text-sm leading-relaxed text-[#4F3F2B]"></p>
-            </div>
-
-            <!-- Collapsible Hard-Word Annotations -->
-            <div id="glossaryBox" class="hidden bg-[#F4FAF6] border border-[#C3E2D1] rounded-xl p-3 sm:p-3.5 anim-in">
-              <div class="text-xs font-bold text-[#23654B] mb-2">📖 本关文言难词与典故精注</div>
-              <div id="glossaryList" class="grid grid-cols-1 gap-1.5 text-xs text-[#2B493B]"></div>
-            </div>
+          <!-- Collapsible Vernacular Translation of Setup (No Spoilers!) -->
+          <div id="setupTransBox" class="hidden bg-[#FFFBF0] border border-[#E6D09C] rounded-xl p-3 sm:p-3.5 anim-in">
+            <div class="text-xs font-bold text-[#8A5A12] mb-1">🗣️ 前情白话译文（不剧透正史答案）</div>
+            <p id="setupTransText" class="read-aux text-[#4F3F2B]"></p>
           </div>
         </div>
 
-        <!-- Right: 4 Historian Chronicle Options & Feedback -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="scroll-card rounded-2xl p-3.5 sm:p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-serif-cn font-bold text-sm sm:text-lg text-[#2B211A]">🖋️ 请选出你欲写入国史的文言辞句：</h3>
-              <span class="text-xs text-[#8E765E] hidden sm:inline">快捷键 1-4 作答</span>
+        <!-- Right: Sticky 4 Historian Chronicle Options & Feedback (Never leaves blank void!) -->
+        <div class="lg:col-span-6 lg:sticky lg:top-[64px] lg:max-h-[calc(100dvh-76px)] lg:overflow-y-auto space-y-3.5 pr-0.5">
+          <div class="scroll-card rounded-2xl p-3.5 sm:p-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="font-serif-cn font-bold text-sm sm:text-base text-[#2B211A]">🖋️ 请选出你欲写入国史的文言辞句：</h3>
+              <span class="text-xs text-[#8E765E] hidden sm:inline">快捷键 1-4</span>
             </div>
-            <div id="optionsList" class="space-y-2.5 sm:space-y-3"></div>
+            <div id="optionsList" class="space-y-2.5"></div>
           </div>
 
           <!-- Post-Choice Feedback Panel -->
@@ -369,7 +409,7 @@
               </button>
             </div>
 
-            <p id="fbReaction" class="text-xs sm:text-sm leading-relaxed text-[#3F3126] bg-[#FFFDF7] p-3.5 rounded-xl border border-[#E6D7B8]"></p>
+            <p id="fbReaction" class="read-aux text-[#3F3126] bg-[#FFFDF7] p-3.5 rounded-xl border border-[#E6D7B8]"></p>
 
             <!-- True Historical Record Reveal + Translation Toggle -->
             <div class="bg-[#F4FAF6] border border-[#BDE0CC] rounded-xl p-3.5 space-y-2">
@@ -382,8 +422,8 @@
                   <button onclick="toggleFullOriginal()" class="text-xs underline text-[#2B7A5B] hover:text-[#1D5A42]">完整段落</button>
                 </div>
               </div>
-              <p id="fbTrueRecord" class="font-serif-cn text-sm sm:text-[15px] leading-relaxed text-[#1E3B2E] font-medium"></p>
-              <div id="fbTrueTransBox" class="hidden bg-[#FFFBF0] border border-[#E6D09C] rounded-lg p-2.5 text-xs sm:text-sm text-[#4F3F2B] leading-relaxed">
+              <p id="fbTrueRecord" class="font-serif-cn read-setup text-[#1E3B2E] font-medium"></p>
+              <div id="fbTrueTransBox" class="hidden bg-[#FFFBF0] border border-[#E6D09C] rounded-lg p-2.5 read-aux text-[#4F3F2B]">
                 <span class="font-bold text-[#8A5A12]">【白话参考译文】</span><span id="fbTrueTransText"></span>
               </div>
               <p id="fbFullOriginal" class="hidden font-serif-cn text-xs sm:text-sm leading-relaxed text-[#3B594B] pt-2 border-t border-[#CDE7D8]"></p>
@@ -559,6 +599,17 @@
         <span id="archiveCountLabel" class="text-xs text-[#6B5847] font-medium"></span>
       </div>
       <div id="archiveBody" class="p-3.5 sm:p-4 overflow-y-auto space-y-2.5 flex-1 bg-[#FFFDF7]"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: SCENE IMAGE LIGHTBOX ==================== -->
+  <div id="imgLightboxModal" onclick="closeImgLightbox()" class="hidden fixed inset-0 z-50 bg-[#1D1510]/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="scroll-card rounded-2xl max-w-2xl w-full overflow-hidden">
+      <img id="lightboxImg" alt="场景大图" class="w-full max-h-[70dvh] object-contain bg-[#EADBC0]" />
+      <div class="px-4 py-2.5 bg-[#FFFDF7] flex items-center justify-between gap-2 border-t border-[#E3D3B3]">
+        <span id="lightboxCaption" class="font-serif-cn font-bold text-sm text-[#2B211A]"></span>
+        <button onclick="closeImgLightbox()" class="px-3 py-1 rounded-lg bg-[#2B211A] text-white text-xs font-bold">关闭</button>
+      </div>
     </div>
   </div>
 
@@ -779,7 +830,7 @@
     let saveState = {
       endlessUnlocked: false, tutorialDone: false, runsCompleted: 0, totalRuns: 0,
       totalStagesPlayed: 0, totalTrueHits: 0, bestSimilarity: 0, bestScore: 0,
-      bestEndless: 0, soundOn: true, runs: [],
+      bestEndless: 0, soundOn: true, fontSize: "md", runs: [],
     };
 
     function loadSave() {
@@ -853,6 +904,7 @@
       saveState.soundOn = !saveState.soundOn;
       persistSave();
       updateSoundButton();
+    applyFontSize();
       if (saveState.soundOn) sfxSoft();
     }
 
@@ -860,6 +912,34 @@
       const btn = document.getElementById("btnSound");
       btn.textContent = saveState.soundOn ? "🔊" : "🔇";
       btn.title = saveState.soundOn ? "音效已开启（点击关闭）" : "音效已关闭（点击开启）";
+    }
+
+    const FONT_CYCLE = ["md", "lg", "xl"];
+    const FONT_NAMES = { md: "标准字", lg: "大字号", xl: "特大字" };
+    function applyFontSize() {
+      const fs = FONT_CYCLE.includes(saveState.fontSize) ? saveState.fontSize : "md";
+      document.body.setAttribute("data-font", fs);
+      const lbl1 = document.getElementById("fontLabel");
+      const lbl2 = document.getElementById("fontLabelInline");
+      if (lbl1) lbl1.textContent = FONT_NAMES[fs];
+      if (lbl2) lbl2.textContent = FONT_NAMES[fs];
+    }
+    function cycleFontSize() {
+      const cur = FONT_CYCLE.includes(saveState.fontSize) ? saveState.fontSize : "md";
+      saveState.fontSize = FONT_CYCLE[(FONT_CYCLE.indexOf(cur) + 1) % FONT_CYCLE.length];
+      persistSave();
+      applyFontSize();
+      sfxSoft();
+    }
+    function openImgLightbox() {
+      const src = document.getElementById("sceneImg").src;
+      const cap = `${document.getElementById("sceneTypeTag").textContent} · ${document.getElementById("eventTitle").textContent}`;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = cap;
+      document.getElementById("imgLightboxModal").classList.remove("hidden");
+    }
+    function closeImgLightbox() {
+      document.getElementById("imgLightboxModal").classList.add("hidden");
     }
 
     // ==================== GAME STATE ====================
@@ -1036,6 +1116,8 @@
       document.getElementById("barIntegrity").style.width = `${game.integrity}%`;
       document.getElementById("barFidelity").style.width = `${game.fidelity}%`;
       document.getElementById("hudTrueHits").textContent = game.trueHits;
+      const mobHitEl = document.getElementById("hudTrueHitsMob");
+      if (mobHitEl) mobHitEl.textContent = game.trueHits;
 
       const box = document.getElementById("statBoxTrust");
       const bar = document.getElementById("barTrust");
@@ -1103,7 +1185,7 @@
         if (pChips.length) {
           chipsWrap.classList.remove("hidden");
           chipsWrap.innerHTML = pChips.map(([shortName, fullDesc]) => `
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFFDF7] border border-[#DFC99B] text-[11px] text-[#3F3126]">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFFDF7] border border-[#DFC99B] read-aux text-[#3F3126] text-[12px]">
               <b class="font-serif-cn text-[#9C2E20]">${shortName}</b>
               <span class="text-[#A89272]">→</span>
               <span>${fullDesc}</span>
@@ -1129,7 +1211,7 @@
       document.getElementById("optionsList").innerHTML = game.currentOptions.map((opt, i) => `
         <button id="optBtn_${i}" onclick="chooseOption(${i})" class="option-card w-full min-h-[54px] text-left p-3.5 sm:p-4 rounded-xl bg-[#FFFDF7] border-2 border-[#E3D3B3] flex items-start gap-2.5 sm:gap-3">
           <span class="shrink-0 w-7 h-7 rounded-lg bg-[#F3E9D2] text-[#5C4B3E] font-serif-cn font-bold text-sm flex items-center justify-center border border-[#DCCAA6]">${labels[i]}</span>
-          <span class="font-serif-cn text-[14px] sm:text-[15px] leading-relaxed text-[#2B211A] flex-1">${opt.text}</span>
+          <span class="font-serif-cn read-opt text-[#2B211A] flex-1">${opt.text}</span>
         </button>
       `).join("");
 
@@ -1529,6 +1611,7 @@
     // ==================== BOOT ====================
     loadSave();
     updateSoundButton();
+    applyFontSize();
     updateFullscreenBtn();
     renderLobby();
   </script>
