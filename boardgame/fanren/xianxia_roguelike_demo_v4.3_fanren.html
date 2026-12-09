@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>凡尘问道：暗黑修仙录 · 全十关精灵图完整版 v5.1</title>
+  <title>凡尘问道：暗黑修仙录 · 全十关精灵图完整版 v5.2</title>
   <style>
 :root {
   --bg-dark: #0b0d10;
@@ -1084,10 +1084,10 @@ body.immersive-mode #autosave-indicator {
     <!-- Title Screen Modal -->
     <div class="modal-backdrop open" id="modal-title">
       <div class="modal-panel" style="max-width:760px;text-align:center">
-        <div style="font-size:12px;color:#34d399;letter-spacing:2px;font-weight:700">全 10 关透明精灵图完整版 v5.1</div>
+        <div style="font-size:12px;color:#34d399;letter-spacing:2px;font-weight:700">全 10 关透明精灵图完整版 v5.2</div>
         <h1 style="margin:8px 0 6px;font-size:28px;color:#fde047;letter-spacing:1px">《凡尘问道：暗黑修仙录》</h1>
         <p style="font-size:13px;color:#cbd5e1;line-height:1.6;margin:0 0 14px">
-          v5.1 全面实装<b>全部 10 关真实场景与 40 套透明 4×4 怪物/BOSS 精灵图</b>（从血色禁地、乱星海、虚天殿一路飞升灵界天渊城、广寒界杀到仙界天庭古或今）、<b>暗黑视觉人像装备图标与绿/红大字属性增减对比</b>、<b>8 大主动仙术自由装入 1~4 快捷键</b>，以及<b>坊市定向装备强化</b>！
+          v5.2 全面实装<b>全部 10 关真实场景与 40 套透明 4×4 怪物/BOSS 精灵图</b>（从血色禁地、乱星海、虚天殿一路飞升灵界天渊城、广寒界杀到仙界天庭古或今）、<b>暗黑视觉人像装备图标与绿/红大字属性增减对比</b>、<b>8 大主动仙术自由装入 1~4 快捷键</b>，以及<b>坊市定向装备强化</b>！
         </p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin-bottom:16px">
           <div style="background:rgba(15,23,42,0.85);border:1px solid rgba(212,175,55,0.35);border-radius:10px;padding:10px;font-size:12px;line-height:1.6">
@@ -4232,7 +4232,7 @@ window.XIANXIA_ASSETS = {"backgrounds":{"stage1":"data:image/webp;base64,UklGRt6
   function openModal(id) {
     closeAllModals();
     state.paused = true;
-    document.getElementById(id).classList.add('open');
+    const _mEl = document.getElementById(id); if (!_mEl) return; _mEl.classList.add('open');
     if (id === 'modal-inventory') renderInventoryModal();
     if (id === 'modal-skills') renderSkillsModal();
     if (id === 'modal-shop') renderShopModal();
@@ -5100,7 +5100,7 @@ window.XIANXIA_ASSETS = {"backgrounds":{"stage1":"data:image/webp;base64,UklGRt6
     const closeMobDrawer = () => { if (mobDrawer) mobDrawer.classList.remove('open'); };
     const bindClick = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
 
-    bindClick('mob-btn-bag', () => { closeMobDrawer(); openModal('modal-bag'); });
+    bindClick('mob-btn-bag', () => { closeMobDrawer(); openModal('modal-inventory'); });
     bindClick('mob-btn-skills', () => { closeMobDrawer(); openModal('modal-skills'); });
     bindClick('mob-btn-auto', () => {
       state.autoFire = !state.autoFire;
@@ -5112,7 +5112,7 @@ window.XIANXIA_ASSETS = {"backgrounds":{"stage1":"data:image/webp;base64,UklGRt6
     bindClick('mob-btn-menu', () => { if (mobDrawer) mobDrawer.classList.toggle('open'); });
     bindClick('mob-drawer-close', closeMobDrawer);
 
-    bindClick('mob-m-bag', () => { closeMobDrawer(); openModal('modal-bag'); });
+    bindClick('mob-m-bag', () => { closeMobDrawer(); openModal('modal-inventory'); });
     bindClick('mob-m-skills', () => { closeMobDrawer(); openModal('modal-skills'); });
     bindClick('mob-m-shop', () => { closeMobDrawer(); openModal('modal-shop'); });
     bindClick('mob-m-save', () => { closeMobDrawer(); openModal('modal-save'); });
