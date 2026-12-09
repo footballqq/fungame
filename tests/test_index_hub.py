@@ -446,6 +446,22 @@ def test_humanities_category_and_games():
         assert os.path.isfile(os.path.join(PROJECT_ROOT, *rel_parts)), f"实体文件必须存在: {href}"
 
 
+def test_fanren_xianxia_integrated_in_life():
+    """验证凡尘问道：暗黑修仙录（凡人修仙传主题）成功接入生活素养专区且实体文件存在"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    href = "boardgame/fanren/xianxia_roguelike_demo_v4.3_fanren.html"
+    link = soup.find("a", href=href)
+    assert link is not None, f"生活素养专区缺少凡人修仙传入口链接: {href}"
+    card = link.find_parent("div", class_="game-card")
+    assert card is not None and card.get("data-category") == "life", "凡人修仙传类别必须为 life"
+    parent_sec = card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "life"
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "boardgame", "fanren", "xianxia_roguelike_demo_v4.3_fanren.html"))
+
+
 
 
 
