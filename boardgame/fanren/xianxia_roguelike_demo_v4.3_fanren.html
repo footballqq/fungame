@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>凡尘问道：暗黑修仙录 · 全十关精灵图完整版 v7.0</title>
+  <title>凡尘问道：暗黑修仙录 · 全十关精灵图完整版 v7.3</title>
   <style>
 :root {
   --bg-dark: #0b0d10;
@@ -70,7 +70,6 @@ html, body {
   border: 1px solid var(--border-bronze);
   border-radius: 10px;
   padding: 8px 12px;
-  backdrop-filter: blur(6px);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
 }
 
@@ -453,12 +452,11 @@ html, body {
   position: absolute;
   inset: 0;
   background: rgba(5, 7, 10, 0.84);
-  backdrop-filter: blur(5px);
   display: none;
   align-items: center;
   justify-content: center;
   padding: 12px;
-  z-index: 40;
+  z-index: 75;
 }
 
 .modal-backdrop.open { display: flex; }
@@ -853,7 +851,6 @@ html, body, #game-wrap {
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0,0,0,0.55);
-  backdrop-filter: blur(4px);
 }
 .mob-qbtn.active {
   background: rgba(14, 165, 233, 0.35);
@@ -888,7 +885,6 @@ html, body, #game-wrap {
   padding: 10px;
   z-index: 60;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(8px);
 }
 .mobile-drawer.open { display: block; }
 .mobile-drawer-head {
@@ -1101,6 +1097,37 @@ body.ui-scale-xl .hud-right {
   max-width: 46vw;
 }
 
+/* v7.2 Mobile Tap Responsiveness & Title Modal Polish */
+button, .primary-btn, .secondary-btn, .hud-btn, .mob-qbtn, .mob-menu-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(250, 204, 21, 0.25);
+}
+#toast-container { z-index: 95 !important; }
+@media (max-width: 920px), (hover: none) and (pointer: coarse) {
+  #modal-title .modal-panel {
+    max-height: 88dvh;
+    padding: 14px 12px;
+  }
+  #modal-title h1 {
+    font-size: 22px !important;
+    margin: 4px 0 !important;
+  }
+  #modal-title p {
+    font-size: 12px !important;
+    margin-bottom: 10px !important;
+  }
+  #modal-title .modal-panel > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  #btn-start-game, #btn-continue-save, #btn-title-import {
+    min-height: 44px;
+    padding: 10px 18px !important;
+    font-size: 15px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1288,10 +1315,10 @@ body.ui-scale-xl .hud-right {
     <!-- Title Screen Modal -->
     <div class="modal-backdrop open" id="modal-title">
       <div class="modal-panel" style="max-width:760px;text-align:center">
-        <div style="font-size:12px;color:#34d399;letter-spacing:2px;font-weight:700">全 10 关透明精灵图完整版 v7.0</div>
+        <div style="font-size:12px;color:#34d399;letter-spacing:2px;font-weight:700">全 10 关透明精灵图完整版 v7.3</div>
         <h1 style="margin:8px 0 6px;font-size:28px;color:#fde047;letter-spacing:1px">《凡尘问道：暗黑修仙录》</h1>
         <p style="font-size:13px;color:#cbd5e1;line-height:1.6;margin:0 0 14px">
-          v7.0 全面实装<b>全部 10 关真实场景与 40 套透明 4×4 怪物/BOSS 精灵图</b>（从血色禁地、乱星海、虚天殿一路飞升灵界天渊城、广寒界杀到仙界天庭古或今）、<b>暗黑视觉人像装备图标与绿/红大字属性增减对比</b>、<b>8 大主动仙术自由装入 1~4 快捷键</b>，以及<b>坊市定向装备强化</b>！
+          v7.3 全面实装<b>全部 10 关真实场景与 40 套透明 4×4 怪物/BOSS 精灵图</b>（从血色禁地、乱星海、虚天殿一路飞升灵界天渊城、广寒界杀到仙界天庭古或今）、<b>暗黑视觉人像装备图标与绿/红大字属性增减对比</b>、<b>8 大主动仙术自由装入 1~4 快捷键</b>，以及<b>坊市定向装备强化</b>！
         </p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin-bottom:16px">
           <div style="background:rgba(15,23,42,0.85);border:1px solid rgba(212,175,55,0.35);border-radius:10px;padding:10px;font-size:12px;line-height:1.6">
@@ -2325,30 +2352,59 @@ body.ui-scale-xl .hud-right {
       this.lastHitSfxTs = 0;
     }
 
+    _dataUriToBlobUrl(dataUri) {
+      try {
+        if (typeof dataUri !== 'string' || !dataUri.startsWith('data:')) return dataUri;
+        if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return dataUri;
+        const comma = dataUri.indexOf(',');
+        if (comma < 0) return dataUri;
+        const mimeMatch = dataUri.slice(0, comma).match(/data:([^;]+);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'audio/mpeg';
+        const bin = atob(dataUri.slice(comma + 1));
+        const len = bin.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type: mime }));
+      } catch (_) {
+        return dataUri;
+      }
+    }
+
     _ensureTracks() {
-      if (this.tracks.combat || this.tracks.menu) return;
-      const assets = (typeof window !== 'undefined' && window.XIANXIA_ASSETS) ? window.XIANXIA_ASSETS : {};
-      const bgm = assets.bgm || {};
-      ['menu', 'combat'].forEach((k) => {
-        if (bgm[k]) {
-          const el = new Audio(bgm[k]);
-          el.loop = true;
-          el.preload = 'auto';
-          el.volume = 0;
-          this.tracks[k] = el;
-        }
-      });
+      try {
+        if (this.tracks.combat || this.tracks.menu) return;
+        const assets = (typeof window !== 'undefined' && window.XIANXIA_ASSETS) ? window.XIANXIA_ASSETS : {};
+        const bgm = assets.bgm || {};
+        ['menu', 'combat'].forEach((k) => {
+          if (bgm[k]) {
+            try {
+              const srcUrl = this._dataUriToBlobUrl(bgm[k]);
+              const el = new Audio();
+              el.src = srcUrl;
+              el.loop = true;
+              el.preload = 'auto';
+              el.setAttribute && el.setAttribute('playsinline', '');
+              try { el.volume = 0; } catch (_) {}
+              this.tracks[k] = el;
+            } catch (_) {}
+          }
+        });
+      } catch (_) {}
     }
 
     init() {
-      this._ensureTracks();
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) this.ctx = new AC();
-      } else if (this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
-      }
-      this._syncBgmPlayback();
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        } else if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      } catch (_) {}
+      try {
+        this._ensureTracks();
+        this._syncBgmPlayback();
+      } catch (_) {}
     }
 
     setContext(ctxName) {
@@ -2411,9 +2467,11 @@ body.ui-scale-xl .hud-right {
       const prevEl = prevKey && prevKey !== resolvedKey ? this.tracks[prevKey] : null;
 
       if (nextEl) {
-        nextEl.volume = prevEl ? 0.02 : this.bgmVolume;
-        const p = nextEl.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
+        try { nextEl.volume = prevEl ? 0.02 : this.bgmVolume; } catch (_) {}
+        try {
+          const p = nextEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (_) {}
       }
 
       if (this.fadeTimer) clearInterval(this.fadeTimer);
@@ -2815,22 +2873,34 @@ body.ui-scale-xl .hud-right {
   }
 
   function addFloatText(x, y, text, color, size) {
-    state.floatTexts.push({ x, y, text, color: color || '#fff', size: size || 14, life: 0.85, maxLife: 0.85 });
+    const maxFt = state.touchMode ? 22 : 34;
+    if (state.floatTexts.length >= maxFt) state.floatTexts.shift();
+    state.floatTexts.push({ x, y, text, color: color || '#fff', size: size || 14, life: 0.82, maxLife: 0.82 });
   }
 
   function spawnParticles(x, y, color, count, speed) {
-    for (let i = 0; i < count; i++) {
+    const maxP = state.touchMode ? 75 : 135;
+    const actualCount = state.touchMode ? Math.max(1, Math.ceil(count * 0.55)) : count;
+    for (let i = 0; i < actualCount; i++) {
+      if (state.particles.length >= maxP) state.particles.shift();
       const a = Math.random() * Math.PI * 2;
       const sp = (speed || 90) * (0.4 + Math.random() * 0.8);
       state.particles.push({
         x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-        color, r: 2 + Math.random() * 3, life: 0.35 + Math.random() * 0.3, maxLife: 0.65
+        color, r: 2 + Math.random() * 2.8, life: 0.32 + Math.random() * 0.28, maxLife: 0.60
       });
     }
   }
 
+  let _statsFrameId = -1;
+  let _statsCache = null;
+  let _frameCounter = 0;
+  function invalidateStatsCache() { _statsFrameId = -1; }
   function getStats() {
-    return D.calcDerivedStats(state.attrs, state.equipment, state.skills);
+    if (_statsCache && _statsFrameId === _frameCounter) return _statsCache;
+    _statsCache = D.calcDerivedStats(state.attrs, state.equipment, state.skills);
+    _statsFrameId = _frameCounter;
+    return _statsCache;
   }
 
   function getEquipIconUrl(item) {
@@ -2922,7 +2992,7 @@ body.ui-scale-xl .hud-right {
   }
 
   function applyLoadedSave(saveObj, sourceLabel) {
-    SFX.init();
+    try { SFX.init(); } catch (_) {}
     state.started = true;
     state.paused = false;
     state.gameOver = false;
@@ -3097,7 +3167,7 @@ body.ui-scale-xl .hud-right {
   }
 
   function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, state.touchMode ? 1.35 : 1.75);
     canvas.width = Math.floor(window.innerWidth * dpr);
     canvas.height = Math.floor(window.innerHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -4540,7 +4610,11 @@ body.ui-scale-xl .hud-right {
       }
     }
 
-    updateHUD();
+    state._hudTimer = (state._hudTimer || 0) + dt;
+    if (state._hudTimer >= 0.08) {
+      state._hudTimer = 0;
+      updateHUD();
+    }
   }
 
   function applyPlayerDamage(raw) {
@@ -4574,9 +4648,20 @@ body.ui-scale-xl .hud-right {
     ctx.save();
     ctx.translate(x, y);
     ctx.scale((flipX ? -1 : 1) * (scaleX || 1), scaleY || 1);
-    if (hitFlash) ctx.filter = 'brightness(2.6) contrast(1.25)';
-    else if (glowColor) { ctx.shadowColor = glowColor; ctx.shadowBlur = 14; }
+    if (!hitFlash && glowColor) {
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = glowColor;
+      ctx.beginPath();
+      ctx.ellipse(0, drawSize * 0.24, drawSize * 0.34, drawSize * 0.14, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
     ctx.drawImage(im, col * fw, row * fh, fw, fh, -drawSize / 2, -drawSize * 0.62, drawSize, drawSize);
+    if (hitFlash) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 0.62;
+      ctx.drawImage(im, col * fw, row * fh, fw, fh, -drawSize / 2, -drawSize * 0.62, drawSize, drawSize);
+    }
     ctx.restore();
     return true;
   }
@@ -4652,9 +4737,7 @@ body.ui-scale-xl .hud-right {
       ctx.save();
       ctx.globalAlpha = lb.life / lb.maxLife;
       ctx.strokeStyle = lb.color;
-      ctx.shadowColor = lb.color;
-      ctx.shadowBlur = 12;
-      ctx.lineWidth = 3.5;
+      ctx.lineWidth = 4.2;
       ctx.beginPath();
       ctx.moveTo(lb.x1, lb.y1);
       const midX = (lb.x1 + lb.x2) / 2 + (Math.random() - 0.5) * 26;
@@ -4671,7 +4754,7 @@ body.ui-scale-xl .hud-right {
       ctx.translate(ai.x, ai.y - 12);
       ctx.globalAlpha = Math.min(0.85, ai.life * 1.9);
       // 风雷双翅青紫光翼残影
-      ctx.fillStyle = '#38bdf8'; ctx.shadowColor = '#c084fc'; ctx.shadowBlur = 14;
+      ctx.fillStyle = '#38bdf8';
       ctx.beginPath(); ctx.moveTo(-4, 0); ctx.quadraticCurveTo(-28, -20, -34, -4); ctx.quadraticCurveTo(-20, 8, -4, 4); ctx.fill();
       ctx.beginPath(); ctx.moveTo(4, 0); ctx.quadraticCurveTo(28, -20, 34, -4); ctx.quadraticCurveTo(20, 8, 4, 4); ctx.fill();
       ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
@@ -4801,8 +4884,6 @@ body.ui-scale-xl .hud-right {
           const prog = 1 - Math.max(0, sb.life / sb.maxLife);
           ctx.save();
           ctx.strokeStyle = sb.color;
-          ctx.shadowColor = sb.color;
-          ctx.shadowBlur = 14;
           ctx.globalAlpha = Math.min(1, (sb.life / sb.maxLife) * 1.3);
           ctx.lineWidth = 4.5 * (sb.life / sb.maxLife);
           ctx.beginPath();
@@ -4830,7 +4911,7 @@ body.ui-scale-xl .hud-right {
         const petMoveSpd = Math.hypot(state.petVx || 0, state.petVy || 0);
         const bobY = Math.sin((state.petAnimT || 0) * (petMoveSpd > 40 ? 13 : 5)) * (petMoveSpd > 40 ? 4.5 : 2.5);
         if (state.petSurgeTimer > 0) {
-          ctx.strokeStyle = pMeta.color; ctx.lineWidth = 2.5; ctx.shadowColor = pMeta.color; ctx.shadowBlur = 14;
+          ctx.strokeStyle = pMeta.color; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.arc(petX, petY + bobY, 36, 0, Math.PI * 2); ctx.stroke();
         }
         const psz = state.petSurgeTimer > 0 ? 78 : 66;
@@ -4843,8 +4924,7 @@ body.ui-scale-xl .hud-right {
           ctx.save();
           ctx.translate(petX, petY + bobY);
           if ((state.petFacingX || 1) < 0) ctx.scale(-1, 1);
-          ctx.shadowColor = pMeta.color;
-          ctx.shadowBlur = state.petSurgeTimer > 0 ? 14 : 6;
+          // Fast aura ring instead of expensive shadowBlur
           ctx.drawImage(pSheet, col * fw, row * fh, fw, fh, -psz * 0.5, -psz * 0.54, psz, psz);
           ctx.restore();
         } else if (pImg && pImg.complete && pImg.naturalWidth > 0) {
@@ -4942,8 +5022,8 @@ body.ui-scale-xl .hud-right {
           ctx.setLineDash([10, 8]); ctx.lineWidth = 3; ctx.stroke();
         } else {
           ctx.setLineDash([]);
-          ctx.strokeStyle = bl.color || '#f43f5e'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 18;
-          ctx.lineWidth = 14; ctx.stroke();
+          ctx.strokeStyle = bl.color || '#f43f5e'; ctx.globalAlpha = 0.32; ctx.lineWidth = 24; ctx.stroke();
+          ctx.globalAlpha = 1; ctx.lineWidth = 12; ctx.stroke();
           ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.stroke();
         }
       }
@@ -4966,8 +5046,6 @@ body.ui-scale-xl .hud-right {
         ctx.drawImage(vfxImgs.vfx_fire_crow, -30, -30, 60, 60);
       } else {
         ctx.fillStyle = pr.color;
-        ctx.shadowColor = pr.color;
-        ctx.shadowBlur = 10;
         ctx.beginPath();
         ctx.moveTo(10, 0); ctx.lineTo(-7, -5); ctx.lineTo(-4, 0); ctx.lineTo(-7, 5);
         ctx.closePath(); ctx.fill();
@@ -5096,6 +5174,7 @@ body.ui-scale-xl .hud-right {
   }
 
   function loop(ts) {
+    _frameCounter++;
     const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
     lastTs = ts;
     update(dt);
@@ -5782,7 +5861,7 @@ body.ui-scale-xl .hud-right {
   }
 
   function startNextCycleNGPlus() {
-    SFX.init();
+    try { SFX.init(); } catch (_) {}
     state.ngPlus = (state.ngPlus || 0) + 1;
     state.started = true;
     state.paused = false;
@@ -5813,7 +5892,7 @@ body.ui-scale-xl .hud-right {
   }
 
   function startNewRun() {
-    SFX.init();
+    try { SFX.init(); } catch (_) {}
     state.ngPlus = 0;
     state.autoFire = true;
     state.petX = 0;
@@ -5995,8 +6074,22 @@ body.ui-scale-xl .hud-right {
     document.getElementById('tb-mp').addEventListener('pointerdown', () => useMpPotion());
 
     // HUD & Modals
-    document.getElementById('btn-start-game').addEventListener('click', startNewRun);
-    document.getElementById('btn-continue-save').addEventListener('click', loadFromLocalStorage);
+    function bindReliableTap(id, handler) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let lastFire = 0;
+      const run = (ev) => {
+        const now = Date.now();
+        if (now - lastFire < 400) return;
+        lastFire = now;
+        if (ev && ev.type === 'touchend') ev.preventDefault();
+        handler(ev);
+      };
+      el.addEventListener('click', run);
+      el.addEventListener('touchend', run, { passive: false });
+    }
+    bindReliableTap('btn-start-game', startNewRun);
+    bindReliableTap('btn-continue-save', loadFromLocalStorage);
     document.getElementById('btn-title-import').addEventListener('click', () => openModal('modal-save'));
     document.getElementById('btn-restart-game').addEventListener('click', startNewRun);
     document.getElementById('btn-victory-restart').addEventListener('click', startNextCycleNGPlus);
@@ -6256,7 +6349,10 @@ body.ui-scale-xl .hud-right {
     syncHotbarUI();
   }
 
-  window.onload = function () {
+  let _gameBooted = false;
+  function bootGame() {
+    if (_gameBooted) return;
+    _gameBooted = true;
     resizeCanvas();
     hydrateUtilityIcons();
     bindInputs();
@@ -6268,7 +6364,13 @@ body.ui-scale-xl .hud-right {
     if (rafId) cancelAnimationFrame(rafId);
     lastTs = performance.now();
     rafId = requestAnimationFrame(loop);
-  };
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootGame);
+  } else {
+    bootGame();
+  }
+  window.addEventListener('load', bootGame);
 })();
 
 </script>
