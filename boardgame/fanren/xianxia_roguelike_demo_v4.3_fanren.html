@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>凡尘问道：暗黑修仙录 · 全十关精灵图完整版 v7.3</title>
+  <title>凡尘问道：暗黑修仙录 · 全十关精灵图完整版 v7.4</title>
   <style>
 :root {
   --bg-dark: #0b0d10;
@@ -1102,7 +1102,7 @@ button, .primary-btn, .secondary-btn, .hud-btn, .mob-qbtn, .mob-menu-btn {
   touch-action: manipulation;
   -webkit-tap-highlight-color: rgba(250, 204, 21, 0.25);
 }
-#toast-container { z-index: 95 !important; }
+#toast-box { z-index: 95 !important; }
 @media (max-width: 920px), (hover: none) and (pointer: coarse) {
   #modal-title .modal-panel {
     max-height: 88dvh;
@@ -1315,10 +1315,10 @@ button, .primary-btn, .secondary-btn, .hud-btn, .mob-qbtn, .mob-menu-btn {
     <!-- Title Screen Modal -->
     <div class="modal-backdrop open" id="modal-title">
       <div class="modal-panel" style="max-width:760px;text-align:center">
-        <div style="font-size:12px;color:#34d399;letter-spacing:2px;font-weight:700">全 10 关透明精灵图完整版 v7.3</div>
+        <div style="font-size:12px;color:#34d399;letter-spacing:2px;font-weight:700">全 10 关透明精灵图完整版 v7.4</div>
         <h1 style="margin:8px 0 6px;font-size:28px;color:#fde047;letter-spacing:1px">《凡尘问道：暗黑修仙录》</h1>
         <p style="font-size:13px;color:#cbd5e1;line-height:1.6;margin:0 0 14px">
-          v7.3 全面实装<b>全部 10 关真实场景与 40 套透明 4×4 怪物/BOSS 精灵图</b>（从血色禁地、乱星海、虚天殿一路飞升灵界天渊城、广寒界杀到仙界天庭古或今）、<b>暗黑视觉人像装备图标与绿/红大字属性增减对比</b>、<b>8 大主动仙术自由装入 1~4 快捷键</b>，以及<b>坊市定向装备强化</b>！
+          v7.4 全面实装<b>全部 10 关真实场景与 40 套透明 4×4 怪物/BOSS 精灵图</b>（从血色禁地、乱星海、虚天殿一路飞升灵界天渊城、广寒界杀到仙界天庭古或今）、<b>暗黑视觉人像装备图标与绿/红大字属性增减对比</b>、<b>8 大主动仙术自由装入 1~4 快捷键</b>，以及<b>坊市定向装备强化</b>！
         </p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin-bottom:16px">
           <div style="background:rgba(15,23,42,0.85);border:1px solid rgba(212,175,55,0.35);border-radius:10px;padding:10px;font-size:12px;line-height:1.6">
@@ -5505,33 +5505,73 @@ button, .primary-btn, .secondary-btn, .hud-btn, .mob-qbtn, .mob-menu-btn {
         const tierName = D.SPIRIT_ROOT_TIERS[Math.min(D.SPIRIT_ROOT_TIERS.length - 1, Math.max(0, lv - 1))];
         titleExtra = ` · ${tierName}（本关上限 ${rootStageCap} 阶）`;
       }
-      const rankBadge = ngLocked ? '🔒 二周目解锁' : levelLocked ? `Lv.${lv}/${effMax} · 🔒需Lv.${nextReqLv}` : `Lv.${lv}/${effMax}`;
+      const hitStageCap = (node.id === 'skill_01_spirit_lotus' && lv >= rootStageCap && lv < effMax);
+      const missingPrereqs = (node.prereq || []).filter((pid) => (state.skills[pid] || 0) < 1);
+      const prereqLocked = (!ngLocked && missingPrereqs.length > 0);
+      const prereqNames = missingPrereqs.map((pid) => {
+        const pn = D.SKILL_TREE_NODES.find((x) => x.id === pid);
+        return pn ? pn.name : pid;
+      }).join('、');
+
+      let statusTag = '';
+      let badgeColor = '#cbd5e1';
+      if (ngLocked) {
+        statusTag = '🔒二周目解锁'; badgeColor = '#f43f5e';
+      } else if (lv >= effMax) {
+        statusTag = '✓满级'; badgeColor = '#34d399';
+      } else if (hitStageCap) {
+        statusTag = '🔒通关下关突破'; badgeColor = '#fbbf24';
+      } else if (prereqLocked) {
+        statusTag = `🔒需前置:${prereqNames}`; badgeColor = '#f87171';
+      } else if (levelLocked) {
+        statusTag = `🔒需角色Lv.${nextReqLv}`; badgeColor = '#f87171';
+      } else if (state.skillPoints <= 0) {
+        statusTag = '缺技能点'; badgeColor = '#94a3b8';
+      } else if (canUp) {
+        statusTag = '⬆点此升级'; badgeColor = '#4ade80';
+      }
+      const rankBadge = ngLocked ? statusTag : `Lv.${lv}/${effMax}` + (statusTag ? ` · ${statusTag}` : '');
 
       const topDiv = document.createElement('div');
       topDiv.className = 'skill-node-top';
       topDiv.innerHTML = `
         ${iconUrl ? `<img src="${iconUrl}" alt="${node.name}">` : ''}
         <div style="flex:1;min-width:0">
-          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700">
             <span style="color:#fde047">${node.name}${titleExtra}</span>
-            <span style="color:${ngLocked ? '#f43f5e' : lv >= effMax ? '#34d399' : '#cbd5e1'}">${rankBadge}</span>
+            <span style="color:${badgeColor};font-size:11px">${rankBadge}</span>
           </div>
           <div style="font-size:10px;color:#94a3b8;margin-top:2px">${node.desc}</div>
         </div>
       `;
-      topDiv.addEventListener('click', () => {
+      const onUpgradeClick = () => {
         if (!canUp) {
-          const hitStageCap = (node.id === 'skill_01_spirit_lotus' && lv >= rootStageCap && lv < effMax);
-          toast(ngLocked ? '通关第 10 关进入【二周目】后解锁此终极大招！' : hitStageCap ? `当前第 ${state.stageNum} 关最高突破至第 ${rootStageCap} 阶，通关前往下一关即可继续突破境界！` : levelLocked ? `【${node.name}】升至 Lv.${lv + 1} 需角色修为达到 Lv.${nextReqLv}（当前 Lv.${state.level}）！` : lv >= effMax ? (node.id === 'skill_01_spirit_lotus' && (state.ngPlus || 0) === 0 ? '已达一周目渡劫圆满，进入二周目可继续突破至真仙/道祖！' : '该仙术已达满级！') : state.skillPoints <= 0 ? '道行技能点不足！' : '需先点亮前置仙术！', 'sk_err', 1800);
+          const msg = ngLocked
+            ? '通关第 10 关进入【二周目】后解锁此终极大招！'
+            : lv >= effMax
+              ? (node.id === 'skill_01_spirit_lotus' && (state.ngPlus || 0) === 0 ? '已达一周目渡劫圆满，进入二周目可继续突破至真仙/道祖！' : `【${node.name}】已达满级！`)
+              : hitStageCap
+                ? `当前第 ${state.stageNum} 关最高突破至第 ${rootStageCap} 阶，通关前往下一关即可继续突破境界！`
+                : prereqLocked
+                  ? `需先点亮前置仙术【${prereqNames}】！`
+                  : levelLocked
+                    ? `【${node.name}】升至 Lv.${lv + 1} 需角色修为达到 Lv.${nextReqLv}（当前 Lv.${state.level}）！`
+                    : state.skillPoints <= 0
+                      ? '可用道行技能点为 0！刷怪升级即可获得新技能点。'
+                      : '当前暂不满足升级条件！';
+          toast(msg, 'sk_err_' + node.id, 450);
           return;
         }
         state.skills[node.id] = lv + 1;
         state.skillPoints--;
         SFX.playLevelUp();
         saveToLocalStorage(true, '💾 加点已自动存档');
+        toast(`✨ 【${node.name}】已升至 Lv.${lv + 1}！`, 'sk_up_' + node.id, 300);
         renderSkillsModal();
         updateHUD();
-      });
+      };
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', onUpgradeClick);
       card.appendChild(topDiv);
 
       // Show [装1][装2][装3][装4] if unlocked (lv > 0) OR already equipped in hotbar!
@@ -5707,21 +5747,33 @@ button, .primary-btn, .secondary-btn, .hud-btn, .mob-qbtn, .mob-menu-btn {
       const iconUrl = getEquipIconUrl(item);
       const curEq = state.equipment[item.slot] || null;
       const diffs = D.computeItemStatDiff(item, curEq);
-      const primaryBadge = D.getPrimaryStatBadge(item, curEq);
+      const mainDiff = D.getPreferredStatDiff(item, curEq);
+      const fallbackBadge = D.getPrimaryStatBadge(item);
+      let badgeText = fallbackBadge || '持平';
+      let badgeColor = '#e2e8f0';
+      if (mainDiff && mainDiff.diff > 0) {
+        badgeText = `+${mainDiff.diff}${mainDiff.short}▲`;
+        badgeColor = '#4ade80';
+      } else if (mainDiff && mainDiff.diff < 0) {
+        badgeText = `${mainDiff.diff}${mainDiff.short}▼`;
+        badgeColor = '#f87171';
+      }
       const diffHtml = diffs.map((d) => {
-        const col = d.delta > 0 ? '#4ade80' : d.delta < 0 ? '#f87171' : '#94a3b8';
-        const sign = d.delta > 0 ? `+${d.delta}▲` : d.delta < 0 ? `${d.delta}▼` : '0';
+        const v = Number(d.diff || 0);
+        const col = v > 0 ? '#4ade80' : v < 0 ? '#f87171' : '#94a3b8';
+        const sign = v > 0 ? `+${v}▲` : v < 0 ? `${v}▼` : '持平';
         return `<span style="color:${col};font-weight:700;margin-right:6px">${d.label} ${sign}</span>`;
       }).join('');
       const cmpNote = curEq ? `对比已穿戴【${curEq.name}】` : '当前部位空置（全部为新增）';
       const card = document.createElement('div');
       card.className = 'shop-item-card';
       card.style.borderColor = item.rarityColor;
+      card.style.cursor = 'pointer';
       card.innerHTML = `
         <div style="display:flex;gap:8px;align-items:flex-start">
           <div style="position:relative;flex-shrink:0">
             ${iconUrl ? `<img src="${iconUrl}" style="width:50px;height:50px;border-radius:7px;border:1px solid ${item.rarityColor}">` : ''}
-            ${primaryBadge ? `<div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.88);padding:1px 4px;border-radius:4px;font-size:10px;font-weight:900;white-space:nowrap;color:${primaryBadge.delta > 0 ? '#4ade80' : primaryBadge.delta < 0 ? '#f87171' : '#e2e8f0'}">${primaryBadge.text}</div>` : ''}
+            <div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.9);border:1px solid ${badgeColor}66;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:900;white-space:nowrap;color:${badgeColor}">${badgeText}</div>
           </div>
           <div style="min-width:0;flex:1">
             <div style="font-size:12px;font-weight:800;color:${item.rarityColor}">【${item.rarityName}】${item.name}</div>
@@ -5733,6 +5785,11 @@ button, .primary-btn, .secondary-btn, .hud-btn, .mob-qbtn, .mob-menu-btn {
         </div>
         <button class="primary-btn" style="padding:6px 10px;font-size:12px">购买 (${item.buyPrice} 灵石)</button>
       `;
+      card.addEventListener('click', (ev) => {
+        if (ev.target && ev.target.closest && ev.target.closest('button')) return;
+        const summary = diffs.filter((d) => d.diff !== 0).map((d) => `${d.label}${d.diff > 0 ? '+' + d.diff + '▲' : d.diff + '▼'}`).join(' · ') || '属性与当前装备持平';
+        toast(`【${item.rarityName}】${item.name}：${summary}`, 'shop_cmp', 1800);
+      });
       card.querySelector('button').addEventListener('click', () => {
         if (state.spiritStones < item.buyPrice) { toast('灵石不足！可先在背包出售装备换灵石', 'shop_no_gold', 1500); return; }
         if (state.inventory.length >= 20) { toast('背包已满（20/20）！', 'shop_bag_full', 1500); return; }
