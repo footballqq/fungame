@@ -661,7 +661,127 @@
     }
     .ap-dossier-box p { margin: 4px 0; }
 
-  </style>
+  
+    /* ==================== v7.1: DESKTOP & TABLET FULL RESPONSIVE LAYOUT ==================== */
+    .atlas-ap-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    @media (min-width: 768px) {
+      #app {
+        max-width: 960px;
+        border-radius: 0;
+        box-shadow: 0 0 60px rgba(15, 23, 42, 0.2);
+      }
+      .top-header { padding: 14px 24px; }
+      .brand-icon { width: 44px; height: 44px; font-size: 24px; border-radius: 14px; }
+      .brand-title { font-size: 21px; }
+      .brand-sub { font-size: 12.5px; }
+      .pill { font-size: 14.5px; padding: 6px 14px; }
+      .icon-btn { width: 38px; height: 38px; font-size: 18px; border-radius: 11px; }
+      .view-container { padding: 20px 24px 104px; }
+
+      .hero-banner { padding: 16px 20px; border-radius: 18px; }
+      .hero-banner h3 { font-size: 18px; }
+      .hero-banner p { font-size: 14px; }
+      .rank-banner { padding: 12px 18px; border-radius: 16px; }
+      .rank-title { font-size: 16px; }
+      .rank-sub { font-size: 13px; }
+      .diff-panel { padding: 14px 18px; border-radius: 16px; margin-bottom: 14px; }
+      .diff-panel-hdr { font-size: 15px; margin-bottom: 10px; }
+      .diff-panel-hint { font-size: 13px; padding: 4px 12px; }
+      .diff-btn { padding: 10px 12px; font-size: 14px; border-radius: 12px; }
+      .region-tab { font-size: 14px; padding: 8px 16px; }
+
+      .airport-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .airport-thumb { height: 156px; }
+      .airport-body { padding: 14px 16px; }
+      .airport-name { font-size: 17px; }
+      .airport-en { font-size: 13px; }
+      .mini-tag { font-size: 12px; padding: 4px 10px; }
+      .btn { font-size: 14.5px; padding: 11px 16px; border-radius: 12px; }
+
+      .atlas-tab-btn { font-size: 14.5px; padding: 10px 12px; border-radius: 12px; }
+      .collection-banner { font-size: 15.5px; padding: 12px 18px; border-radius: 14px; margin-bottom: 14px; }
+      .aircraft-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .aircraft-card { padding: 10px; border-radius: 14px; }
+      .aircraft-title { font-size: 14.5px; }
+      .aircraft-maker { font-size: 12px; }
+      .aircraft-specs { font-size: 11.5px; }
+
+      .crew-grid-20 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .crew-card-20 { padding: 10px; border-radius: 14px; }
+      .crew-name { font-size: 13.5px; }
+      .crew-region { font-size: 11.5px; }
+
+      .airline-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .airline-card { padding: 12px 10px; border-radius: 14px; }
+      .airline-logo-box svg { width: 62px; height: 62px; }
+      .airline-name { font-size: 13.5px; }
+      .airline-code { font-size: 11.5px; }
+
+      .atlas-ap-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .atlas-ap-thumb { height: 136px; }
+      .livery-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+      .modal-box { max-width: 520px; padding: 24px 28px; border-radius: 24px; }
+      .modal-title { font-size: 22px; }
+      .modal-sub { font-size: 14.5px; line-height: 1.65; }
+      .ap-dossier-box { font-size: 14px; padding: 14px 16px; }
+      .result-num { font-size: 20px; }
+      .result-lbl { font-size: 12.5px; }
+
+      .bottom-nav {
+        left: 50%; right: auto; bottom: 14px;
+        transform: translateX(-50%);
+        width: min(680px, calc(100% - 48px));
+        border-radius: 20px;
+        padding: 8px 14px;
+        border: 1px solid #cbd5e1;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+      }
+      .nav-btn { font-size: 13.5px; padding: 7px 6px; gap: 4px; }
+      .nav-btn .nav-ico { font-size: 23px; }
+
+      /* Desktop Hover Lift */
+      .airport-card, .aircraft-card, .crew-card-20, .airline-card, .atlas-card {
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .airport-card:hover, .aircraft-card:hover, .crew-card-20:hover, .airline-card:hover, .atlas-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.13);
+      }
+
+      /* Desktop Game HUD larger & crisper */
+      .game-hud { padding: 8px 18px; min-height: 52px; }
+      .hud-btn { width: 38px; height: 38px; font-size: 16px; border-radius: 10px; }
+      .hud-pill, .hud-badge { font-size: 14px; padding: 5px 12px; }
+      #game-view.landscape-mode .game-hud { padding: 7px 18px; min-height: 48px; }
+      #game-view.landscape-mode .hud-btn { width: 36px; height: 36px; font-size: 15px; }
+    }
+
+    @media (min-width: 1120px) {
+      #app { max-width: 1280px; }
+      .top-header { padding: 16px 32px; }
+      .brand-title { font-size: 23px; }
+      .view-container { padding: 24px 32px 110px; }
+      .airport-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .airport-thumb { height: 172px; }
+      .airport-card.secret-carrier-card { grid-column: span 2; }
+      .aircraft-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .crew-grid-20 { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+      .airline-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+      .atlas-ap-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .livery-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .modal-box { max-width: 560px; }
+    }
+
+    @media (min-width: 1440px) {
+      #app { max-width: 1440px; }
+      .airport-grid { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+      .aircraft-grid { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+      .crew-grid-20 { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+      .airline-grid { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    }
+</style>
 </head>
 <body>
 <div id="app">
@@ -1105,12 +1225,106 @@
 
   // ==================== 2. AIRCRAFT LIVERIES ====================
   const LIVERIES = [
-    { id: 'classic', name: '经典晴空蓝', desc: '洁白机身配晴空蓝尾翼，清新耐看', price: 0, body: '#ffffff', wing: '#e2e8f0', accent: '#0284c7', stripe: '#38bdf8', trail: 'rgba(255,255,255,0.65)' },
-    { id: 'panda', name: '国宝熊猫航空', desc: '黑白熊猫配色配翠竹条纹，萌翻塔台', price: 120, body: '#ffffff', wing: '#1e293b', accent: '#16a34a', stripe: '#0f172a', trail: 'rgba(134,239,172,0.65)' },
-    { id: 'golden', name: '皇家金翼号', desc: '香槟金涂装配绯红翼尖，尊贵耀眼', price: 220, body: '#fef08a', wing: '#f59e0b', accent: '#dc2626', stripe: '#b45309', trail: 'rgba(253,224,71,0.75)' },
-    { id: 'sakura', name: '春日樱花涂装', desc: '柔和樱花粉与纯白渐变，浪漫轻盈', price: 300, body: '#fff1f2', wing: '#fbcfe8', accent: '#ec4899', stripe: '#f472b6', trail: 'rgba(249,168,212,0.75)' },
-    { id: 'retro', name: '复古银翼 1958', desc: '拉丝金属银机身与经典赛道红机头', price: 400, body: '#e2e8f0', wing: '#94a3b8', accent: '#ef4444', stripe: '#1e3a8a', trail: 'rgba(226,232,240,0.7)' },
-    { id: 'neon', name: '赛博霓虹夜航', desc: '深邃午夜蓝机身配青紫霓虹航迹', price: 550, body: '#1e1b4b', wing: '#312e81', accent: '#22d3ee', stripe: '#e879f9', trail: 'rgba(34,211,238,0.8)' }
+    { id: 'classic', cat: 'classic', name: '经典晴空蓝', desc: '洁白机身配晴空蓝尾翼，清新耐看', price: 0, body: '#ffffff', wing: '#e2e8f0', accent: '#0284c7', stripe: '#38bdf8', trail: 'rgba(255,255,255,0.65)' },
+    { id: 'panda', cat: 'classic', name: '国宝熊猫航空', desc: '黑白熊猫配色配翠竹条纹，萌翻塔台', price: 120, body: '#ffffff', wing: '#1e293b', accent: '#16a34a', stripe: '#0f172a', trail: 'rgba(134,239,172,0.65)' },
+    { id: 'golden', cat: 'luxury', name: '皇家金翼号', desc: '香槟金涂装配绯红翼尖，尊贵耀眼', price: 220, body: '#fef08a', wing: '#f59e0b', accent: '#dc2626', stripe: '#b45309', trail: 'rgba(253,224,71,0.75)' },
+    { id: 'sakura', cat: 'nature', name: '春日樱花涂装', desc: '柔和樱花粉与纯白渐变，浪漫轻盈', price: 300, body: '#fff1f2', wing: '#fbcfe8', accent: '#ec4899', stripe: '#f472b6', trail: 'rgba(249,168,212,0.75)' },
+    { id: 'retro', cat: 'luxury', name: '复古银翼 1958', desc: '拉丝金属银机身与经典赛道红机头', price: 400, body: '#e2e8f0', wing: '#94a3b8', accent: '#ef4444', stripe: '#1e3a8a', trail: 'rgba(226,232,240,0.7)' },
+    { id: 'neon', cat: 'scifi', name: '赛博霓虹夜航', desc: '深邃午夜蓝机身配青紫霓虹航迹', price: 550, body: '#1e1b4b', wing: '#312e81', accent: '#22d3ee', stripe: '#e879f9', trail: 'rgba(34,211,238,0.8)' },
+    { id: 'qinghua', cat: 'classic', name: '青花瓷韵号', desc: '釉白机身绘钴蓝青花纹，东方雅致', price: 150, body: '#f8fafc', wing: '#dbeafe', accent: '#1d4ed8', stripe: '#1e40af', trail: 'rgba(147,197,253,0.75)' },
+    { id: 'dunhuang', cat: 'classic', name: '敦煌飞天金', desc: '石青配赭红鎏金，再现丝路壁画华彩', price: 240, body: '#fef3c7', wing: '#0f766e', accent: '#c2410c', stripe: '#d97706', trail: 'rgba(251,191,36,0.75)' },
+    { id: 'palace_red', cat: 'classic', name: '故宫朱红号', desc: '宫墙朱红配琉璃明黄，气势恢宏', price: 260, body: '#b91c1c', wing: '#991b1b', accent: '#facc15', stripe: '#fde047', trail: 'rgba(252,165,165,0.75)' },
+    { id: 'jiangnan', cat: 'classic', name: '烟雨江南青', desc: '天青汝窑色配黛瓦灰，温润如玉', price: 180, body: '#ecfdf5', wing: '#a7f3d0', accent: '#047857', stripe: '#334155', trail: 'rgba(167,243,208,0.75)' },
+    { id: 'gesang', cat: 'classic', name: '雪域格桑花', desc: '雪山纯白配高原藏红与金边，圣洁醒目', price: 210, body: '#ffffff', wing: '#e2e8f0', accent: '#9f1239', stripe: '#f59e0b', trail: 'rgba(254,205,211,0.7)' },
+    { id: 'east_sea', cat: 'classic', name: '东海浪花蓝', desc: '海天一色湛蓝配银白腰线，清爽利落', price: 140, body: '#f0f9ff', wing: '#7dd3fc', accent: '#0369a1', stripe: '#0ea5e9', trail: 'rgba(125,211,252,0.75)' },
+    { id: 'british', cat: 'classic', name: '皇家英伦蓝', desc: '深海藏蓝配米字绯红与白金腰线', price: 200, body: '#f8fafc', wing: '#1e3a8a', accent: '#dc2626', stripe: '#1d4ed8', trail: 'rgba(191,219,254,0.75)' },
+    { id: 'paris_chic', cat: 'classic', name: '法式香槟白', desc: '象牙白机身配藏蓝与珊瑚红斜纹', price: 190, body: '#ffffff', wing: '#f1f5f9', accent: '#1e40af', stripe: '#ef4444', trail: 'rgba(226,232,240,0.75)' },
+    { id: 'rhine_gold', cat: 'classic', name: '莱茵黑金翼', desc: '德国经典午夜蓝配明黄仙鹤尾翼', price: 230, body: '#f8fafc', wing: '#0f172a', accent: '#eab308', stripe: '#1e293b', trail: 'rgba(253,224,71,0.7)' },
+    { id: 'nordic_ice', cat: 'classic', name: '北欧极夜蓝', desc: '冰川冷白配深靛蓝引擎与红标', price: 190, body: '#f1f5f9', wing: '#cbd5e1', accent: '#1e3a8a', stripe: '#e11d48', trail: 'rgba(186,230,253,0.75)' },
+    { id: 'swiss_cross', cat: 'classic', name: '瑞士红白翼', desc: '纯白机身配瑞士正红尾翼，精准典雅', price: 180, body: '#ffffff', wing: '#e2e8f0', accent: '#dc2626', stripe: '#ef4444', trail: 'rgba(254,202,202,0.75)' },
+    { id: 'italia', cat: 'classic', name: '意式三色风', desc: '米兰雪白配松石绿机翼与法拉利红腰线', price: 210, body: '#ffffff', wing: '#15803d', accent: '#dc2626', stripe: '#22c55e', trail: 'rgba(187,247,208,0.75)' },
+    { id: 'iberia_sun', cat: 'classic', name: '伊比利亚骄阳', desc: '热情暖黄与西班牙深红双拼涂装', price: 200, body: '#fffbeb', wing: '#fde047', accent: '#b91c1c', stripe: '#ea580c', trail: 'rgba(253,224,71,0.75)' },
+    { id: 'tulip_orange', cat: 'classic', name: '荷兰郁金香橙', desc: '活力郁金香橙配皇家蔚蓝机腹', price: 190, body: '#ffedd5', wing: '#fb923c', accent: '#0284c7', stripe: '#ea580c', trail: 'rgba(253,186,116,0.75)' },
+    { id: 'maple_leaf', cat: 'classic', name: '枫叶红韵号', desc: '冰雪纯白配加拿大红枫尾翼与黑窗框', price: 220, body: '#ffffff', wing: '#1e293b', accent: '#dc2626', stripe: '#b91c1c', trail: 'rgba(252,165,165,0.75)' },
+    { id: 'southern_star', cat: 'classic', name: '南十字蔚蓝', desc: '南半球深青蓝配闪耀金星尾翼', price: 210, body: '#f0fdfa', wing: '#0d9488', accent: '#facc15', stripe: '#0f766e', trail: 'rgba(94,234,212,0.75)' },
+    { id: 'fuji_snow', cat: 'classic', name: '富士云雪号', desc: '鹤羽白配旭日朱红与靛蓝山影', price: 220, body: '#ffffff', wing: '#cbd5e1', accent: '#e11d48', stripe: '#1e3a8a', trail: 'rgba(253,164,175,0.75)' },
+    { id: 'merlion_jade', cat: 'classic', name: '狮城星耀翠', desc: '深邃午夜蓝配新加坡金与翡翠条纹', price: 250, body: '#1e3a8a', wing: '#1e293b', accent: '#f59e0b', stripe: '#10b981', trail: 'rgba(251,191,36,0.75)' },
+    { id: 'desert_gold', cat: 'classic', name: '迪拜黄金沙', desc: '象牙珍珠白配烫金字样与绯红尾翼', price: 260, body: '#fffbeb', wing: '#fef3c7', accent: '#d97706', stripe: '#dc2626', trail: 'rgba(253,230,138,0.75)' },
+    { id: 'bosphorus', cat: 'classic', name: '博斯普鲁斯红', desc: '星月绯红配雪白机身与深灰机翼', price: 200, body: '#ffffff', wing: '#64748b', accent: '#be123c', stripe: '#e11d48', trail: 'rgba(251,113,133,0.75)' },
+    { id: 'aegean', cat: 'classic', name: '爱琴海蓝白', desc: '圣托里尼纯白配地中海钴蓝双条纹', price: 180, body: '#ffffff', wing: '#bfdbfe', accent: '#2563eb', stripe: '#0284c7', trail: 'rgba(147,197,253,0.75)' },
+    { id: 'samba', cat: 'classic', name: '桑巴狂欢绿', desc: '热带雨林翠绿配阳光金黄与天蓝腰线', price: 210, body: '#dcfce7', wing: '#16a34a', accent: '#eab308', stripe: '#0284c7', trail: 'rgba(134,239,172,0.75)' },
+    { id: 'silk_road', cat: 'classic', name: '丝路紫金号', desc: '盛唐葡萄紫配沙漠金边，异域风情', price: 240, body: '#faf5ff', wing: '#7e22ce', accent: '#f59e0b', stripe: '#a855f7', trail: 'rgba(216,180,254,0.75)' },
+    { id: 'summer_mint', cat: 'nature', name: '盛夏薄荷风', desc: '沁凉薄荷绿机身配青柠亮边，夏日清爽', price: 140, body: '#ecfdf5', wing: '#6ee7b7', accent: '#059669', stripe: '#34d399', trail: 'rgba(110,231,183,0.75)' },
+    { id: 'ginkgo', cat: 'nature', name: '金秋银杏叶', desc: '温暖银杏金配枫糖棕尾翼，秋意盎然', price: 160, body: '#fef9c3', wing: '#facc15', accent: '#b45309', stripe: '#d97706', trail: 'rgba(253,224,71,0.75)' },
+    { id: 'glacier', cat: 'nature', name: '凛冬冰川白', desc: '极地冰晶蓝白配色，宛若冰雕展翅', price: 180, body: '#f0f9ff', wing: '#bae6fd', accent: '#0284c7', stripe: '#7dd3fc', trail: 'rgba(186,230,253,0.8)' },
+    { id: 'aurora_green', cat: 'nature', name: '极地绿极光', desc: '深空蓝黑机身配荧光极光绿流光航迹', price: 320, body: '#0f172a', wing: '#1e293b', accent: '#10b981', stripe: '#34d399', trail: 'rgba(52,211,153,0.85)' },
+    { id: 'aurora_violet', cat: 'nature', name: '冰岛紫极光', desc: '暮色紫蓝配青碧极光飘带，如梦似幻', price: 340, body: '#1e1b4b', wing: '#4c1d95', accent: '#a855f7', stripe: '#2dd4bf', trail: 'rgba(192,132,252,0.8)' },
+    { id: 'maldives', cat: 'nature', name: '马尔代夫潟湖', desc: '蒂芙尼蓝与纯白浪花，度假氛围拉满', price: 220, body: '#ecfeff', wing: '#22d3ee', accent: '#0891b2', stripe: '#67e8f9', trail: 'rgba(103,232,249,0.8)' },
+    { id: 'coral_reef', cat: 'nature', name: '大堡礁珊瑚橙', desc: '鲜活珊瑚粉橙配海蓝尾翼，热带生机', price: 200, body: '#fff7ed', wing: '#fdba74', accent: '#f97316', stripe: '#06b6d4', trail: 'rgba(251,146,60,0.75)' },
+    { id: 'sahara_sunset', cat: 'nature', name: '撒哈拉落日', desc: '炽热落日橘红配深紫晚霞机翼', price: 240, body: '#ffedd5', wing: '#f97316', accent: '#9a3412', stripe: '#7c3aed', trail: 'rgba(251,146,60,0.8)' },
+    { id: 'amazon', cat: 'nature', name: '亚马逊雨林', desc: '深邃森绿机身配金刚鹦鹉金红点缀', price: 210, body: '#14532d', wing: '#166534', accent: '#facc15', stripe: '#ef4444', trail: 'rgba(74,222,128,0.75)' },
+    { id: 'alpine_pine', cat: 'nature', name: '阿尔卑斯雪松', desc: '雪山纯白配常青松绿与冰蓝条纹', price: 180, body: '#f8fafc', wing: '#15803d', accent: '#0f766e', stripe: '#38bdf8', trail: 'rgba(134,239,172,0.75)' },
+    { id: 'lavender', cat: 'nature', name: '普罗旺斯薰衣草', desc: '淡雅薰衣草紫配香草白，法式田园浪漫', price: 220, body: '#f5f3ff', wing: '#c4b5fd', accent: '#7c3aed', stripe: '#a78bfa', trail: 'rgba(196,181,253,0.8)' },
+    { id: 'sunflower', cat: 'nature', name: '向日葵暖阳', desc: '明媚向日葵黄配大地棕，充满正能量', price: 170, body: '#fef08a', wing: '#facc15', accent: '#854d0e', stripe: '#ca8a04', trail: 'rgba(254,240,138,0.8)' },
+    { id: 'twilight', cat: 'nature', name: '橘子海晚霞', desc: '温柔蜜橘粉与暮蓝渐变，治愈系夜航', price: 250, body: '#fff1f2', wing: '#fb7185', accent: '#f97316', stripe: '#4f46e5', trail: 'rgba(251,113,133,0.75)' },
+    { id: 'rainbow', cat: 'nature', name: '雨后彩虹翼', desc: '洁白机身配红黄蓝绿绚丽彩虹尾流', price: 360, body: '#ffffff', wing: '#38bdf8', accent: '#f43f5e', stripe: '#facc15', trail: 'rgba(244,114,182,0.85)' },
+    { id: 'bamboo_mist', cat: 'nature', name: '竹林晨雾青', desc: '雅致竹叶青配水墨灰，宁静致远', price: 170, body: '#f0fdf4', wing: '#86efac', accent: '#15803d', stripe: '#475569', trail: 'rgba(134,239,172,0.75)' },
+    { id: 'danxia', cat: 'nature', name: '七彩丹霞焰', desc: '丹霞赭红配砂岩金与苍穹蓝，壮丽磅礴', price: 260, body: '#fef2f2', wing: '#ea580c', accent: '#b91c1c', stripe: '#eab308', trail: 'rgba(251,146,60,0.75)' },
+    { id: 'starlight', cat: 'nature', name: '星河蓝雾号', desc: '深海星云蓝配银白星点，静谧浩瀚', price: 280, body: '#0f172a', wing: '#1d4ed8', accent: '#38bdf8', stripe: '#e0f2fe', trail: 'rgba(125,211,252,0.85)' },
+    { id: 'flamingo', cat: 'nature', name: '热带火烈鸟', desc: '元气火烈鸟玫粉配青柠绿点缀，吸睛十足', price: 230, body: '#fdf2f8', wing: '#f472b6', accent: '#db2777', stripe: '#2dd4bf', trail: 'rgba(244,114,182,0.8)' },
+    { id: 'deep_ocean', cat: 'nature', name: '马里亚纳深蓝', desc: '幽深海沟靛蓝配荧光海浪白边', price: 250, body: '#082f49', wing: '#0369a1', accent: '#38bdf8', stripe: '#0ea5e9', trail: 'rgba(56,189,248,0.8)' },
+    { id: 'strawberry', cat: 'pastel', name: '草莓奶昔粉', desc: '香甜草莓粉配奶油白机翼，甜美可爱', price: 150, body: '#ffe4e6', wing: '#fda4af', accent: '#f43f5e', stripe: '#fb7185', trail: 'rgba(253,164,175,0.8)' },
+    { id: 'matcha', cat: 'pastel', name: '宇治抹茶拿铁', desc: '柔和抹茶绿配奶泡米白，日系小清新', price: 160, body: '#f7fee7', wing: '#bef264', accent: '#4d7c0f', stripe: '#84cc16', trail: 'rgba(190,242,100,0.75)' },
+    { id: 'taro', cat: 'pastel', name: '香芋波波紫', desc: '绵密芋泥淡紫配珍珠深紫尾翼', price: 160, body: '#faf5ff', wing: '#d8b4fe', accent: '#9333ea', stripe: '#c084fc', trail: 'rgba(216,180,254,0.8)' },
+    { id: 'sea_salt', cat: 'pastel', name: '海盐芝士蓝', desc: '治愈马卡龙浅蓝配芝士奶黄条纹', price: 150, body: '#f0f9ff', wing: '#93c5fd', accent: '#f59e0b', stripe: '#60a5fa', trail: 'rgba(147,197,253,0.8)' },
+    { id: 'peach_soda', cat: 'pastel', name: '白桃气泡水', desc: '水蜜桃淡粉橘配气泡雪白，轻盈俏皮', price: 160, body: '#fff7ed', wing: '#fecdd3', accent: '#fb7185', stripe: '#fdba74', trail: 'rgba(254,205,211,0.8)' },
+    { id: 'lemon_fizz', cat: 'pastel', name: '青柠苏打黄', desc: '明亮柠檬奶油黄配薄荷青尾翼', price: 150, body: '#fefce8', wing: '#fde047', accent: '#10b981', stripe: '#eab308', trail: 'rgba(253,224,71,0.8)' },
+    { id: 'caramel', cat: 'pastel', name: '焦糖布丁棕', desc: '丝滑焦糖奶茶色配奶油白，暖心耐看', price: 170, body: '#fef3c7', wing: '#d97706', accent: '#78350f', stripe: '#f59e0b', trail: 'rgba(251,191,36,0.75)' },
+    { id: 'blueberry', cat: 'pastel', name: '蓝莓慕斯蓝', desc: '浆果紫蓝配淡蓝奶油机翼，酸甜清爽', price: 160, body: '#eef2ff', wing: '#a5b4fc', accent: '#4f46e5', stripe: '#6366f1', trail: 'rgba(165,180,252,0.8)' },
+    { id: 'mint_choco', cat: 'pastel', name: '薄荷巧克力', desc: '冰爽薄荷绿配可可深棕，复古甜品风', price: 180, body: '#d1fae5', wing: '#34d399', accent: '#78350f', stripe: '#059669', trail: 'rgba(110,231,183,0.75)' },
+    { id: 'rose_latte', cat: 'pastel', name: '玫瑰拿铁粉', desc: '干燥玫瑰豆沙粉配拿铁奶咖，高级温柔', price: 190, body: '#fff1f2', wing: '#e2e8f0', accent: '#be185d', stripe: '#f472b6', trail: 'rgba(249,168,212,0.75)' },
+    { id: 'almond_cream', cat: 'pastel', name: '奶油杏仁白', desc: '温暖燕麦奶白配浅金褐条纹，极简高级', price: 170, body: '#fffbeb', wing: '#fde68a', accent: '#92400e', stripe: '#d97706', trail: 'rgba(254,243,199,0.8)' },
+    { id: 'cotton_candy', cat: 'pastel', name: '棉花糖粉蓝', desc: '梦幻云朵粉蓝双拼，童话游乐园配色', price: 200, body: '#fdf2f8', wing: '#93c5fd', accent: '#ec4899', stripe: '#38bdf8', trail: 'rgba(244,114,182,0.8)' },
+    { id: 'grape_pop', cat: 'pastel', name: '巨峰葡萄紫', desc: '饱满多汁葡萄紫配冰晶银边', price: 170, body: '#f3e8ff', wing: '#a855f7', accent: '#6b21a8', stripe: '#c084fc', trail: 'rgba(192,132,252,0.8)' },
+    { id: 'mango_ice', cat: 'pastel', name: '杨枝甘露黄', desc: '热带芒果橙黄配椰奶白与西柚红点缀', price: 180, body: '#fef9c3', wing: '#fb923c', accent: '#ea580c', stripe: '#facc15', trail: 'rgba(253,186,116,0.8)' },
+    { id: 'pistachio', cat: 'pastel', name: '开心果脆绿', desc: '法式开心果浅绿配香草白，优雅清新', price: 180, body: '#f0fdf4', wing: '#bbf7d0', accent: '#16a34a', stripe: '#86efac', trail: 'rgba(187,247,208,0.8)' },
+    { id: 'obsidian_rose', cat: 'luxury', name: '黑曜玫瑰金', desc: '哑光曜石黑机身配奢华玫瑰金翼尖', price: 450, body: '#18181b', wing: '#27272a', accent: '#fb7185', stripe: '#fda4af', trail: 'rgba(251,113,133,0.8)' },
+    { id: 'platinum', cat: 'luxury', name: '铂金珍珠白', desc: '高级珍珠云母白配镜面铂金银灰', price: 380, body: '#ffffff', wing: '#cbd5e1', accent: '#64748b', stripe: '#94a3b8', trail: 'rgba(241,245,249,0.85)' },
+    { id: 'mercury', cat: 'luxury', name: '液态水银镜', desc: '全机身亮面金属银配冰蓝高光线条', price: 420, body: '#e2e8f0', wing: '#cbd5e1', accent: '#0ea5e9', stripe: '#475569', trail: 'rgba(226,232,240,0.85)' },
+    { id: 'rosso_corsa', cat: 'luxury', name: '法拉利竞速红', desc: '经典意式赛道红配盾徽明黄条纹', price: 460, body: '#dc2626', wing: '#991b1b', accent: '#facc15', stripe: '#ffffff', trail: 'rgba(248,113,113,0.85)' },
+    { id: 'ice_berry', cat: 'luxury', name: '保时捷冰莓粉', desc: '高定金属冰莓粉配碳纤维深灰翼', price: 480, body: '#fbcfe8', wing: '#334155', accent: '#db2777', stripe: '#f472b6', trail: 'rgba(249,168,212,0.8)' },
+    { id: 'british_green', cat: 'luxury', name: '英国赛车绿', desc: '百年经典墨绿配古铜金与白金腰线', price: 420, body: '#064e3b', wing: '#065f46', accent: '#d97706', stripe: '#fde68a', trail: 'rgba(110,231,183,0.75)' },
+    { id: 'papaya_orange', cat: 'luxury', name: '迈凯伦木瓜橙', desc: '超跑标志性木瓜亮橙配碳黑机翼', price: 450, body: '#f97316', wing: '#1e293b', accent: '#0ea5e9', stripe: '#fb923c', trail: 'rgba(251,146,60,0.85)' },
+    { id: 'bugatti_blue', cat: 'luxury', name: '布加迪皇家蓝', desc: '深邃电光宝蓝配黑曜碳纤双拼', price: 500, body: '#1d4ed8', wing: '#0f172a', accent: '#38bdf8', stripe: '#60a5fa', trail: 'rgba(96,165,250,0.85)' },
+    { id: 'tiffany_gem', cat: 'luxury', name: '蒂芙尼钻蓝', desc: '经典知更鸟蛋蓝配纯白丝带高光', price: 460, body: '#2dd4bf', wing: '#99f6e4', accent: '#ffffff', stripe: '#0d9488', trail: 'rgba(153,246,228,0.85)' },
+    { id: 'burgundy', cat: 'luxury', name: '勃艮第酒红', desc: '醇厚贵族红酒色配香槟金典雅线条', price: 390, body: '#881337', wing: '#4c0519', accent: '#fcd34d', stripe: '#fbbf24', trail: 'rgba(253,164,175,0.75)' },
+    { id: 'emerald_gem', cat: 'luxury', name: '祖母绿宝石', desc: '皇室珠宝祖母绿配白金闪耀尾翼', price: 440, body: '#047857', wing: '#065f46', accent: '#f8fafc', stripe: '#34d399', trail: 'rgba(52,211,153,0.8)' },
+    { id: 'amethyst', cat: 'luxury', name: '紫水晶爵士', desc: '深邃紫晶色配鎏金丝带，高贵神秘', price: 410, body: '#581c87', wing: '#3b0764', accent: '#facc15', stripe: '#c084fc', trail: 'rgba(192,132,252,0.8)' },
+    { id: 'ivory_gold', cat: 'luxury', name: '象牙鎏金号', desc: '复古象牙白配 24K 烫金翼面，宫廷风范', price: 430, body: '#fefce8', wing: '#fef08a', accent: '#b45309', stripe: '#f59e0b', trail: 'rgba(253,224,71,0.8)' },
+    { id: 'bronze_age', cat: 'luxury', name: '青铜古韵翼', desc: '金属古铜褐配暖金拉丝条纹，沉稳厚重', price: 370, body: '#78350f', wing: '#92400e', accent: '#fbbf24', stripe: '#d97706', trail: 'rgba(251,191,36,0.75)' },
+    { id: 'titanium', cat: 'luxury', name: '钛合金原色', desc: '航空级冷灰钛金属机身配电光橙标', price: 440, body: '#94a3b8', wing: '#475569', accent: '#f97316', stripe: '#cbd5e1', trail: 'rgba(203,213,225,0.8)' },
+    { id: 'black_gold', cat: 'luxury', name: '曜石黑金王', desc: '通体尊爵钢琴黑配帝王金镶边，气场全开', price: 580, body: '#09090b', wing: '#18181b', accent: '#f59e0b', stripe: '#fde047', trail: 'rgba(251,191,36,0.85)' },
+    { id: 'midnight_jade', cat: 'luxury', name: '午夜翡翠号', desc: '深蓝黑机身配幽光翡翠绿机翼', price: 420, body: '#0f172a', wing: '#065f46', accent: '#10b981', stripe: '#38bdf8', trail: 'rgba(52,211,153,0.8)' },
+    { id: 'champagne_spark', cat: 'luxury', name: '香槟钻闪号', desc: '柔金香槟色配钻白尾流，晚宴尊享', price: 470, body: '#fef3c7', wing: '#fde68a', accent: '#ffffff', stripe: '#d97706', trail: 'rgba(254,243,199,0.85)' },
+    { id: 'stealth_gray', cat: 'scifi', name: '暗影隐身灰', desc: '五代机低可视度战术哑光灰涂装', price: 360, body: '#475569', wing: '#334155', accent: '#94a3b8', stripe: '#1e293b', trail: 'rgba(148,163,184,0.7)' },
+    { id: 'carrier_navy', cat: 'scifi', name: '沧海航母蓝灰', desc: '深蓝远洋舰载机专用防盐雾涂装', price: 400, body: '#64748b', wing: '#475569', accent: '#38bdf8', stripe: '#f59e0b', trail: 'rgba(125,211,252,0.8)' },
+    { id: 'blue_angels', cat: 'scifi', name: '蓝天使表演队', desc: '经典深海亮蓝配醒目金黄翼尖拉烟', price: 520, body: '#1d4ed8', wing: '#1e3a8a', accent: '#facc15', stripe: '#fde047', trail: 'rgba(253,224,71,0.85)' },
+    { id: 'thunderbirds', cat: 'scifi', name: '雷鸟表演队', desc: '雪白底色配红蓝闪电拉花，特技之王', price: 520, body: '#ffffff', wing: '#f8fafc', accent: '#dc2626', stripe: '#1d4ed8', trail: 'rgba(248,113,113,0.85)' },
+    { id: 'bayi_sword', cat: 'scifi', name: '利剑飞行队', desc: '宝蓝红白利剑涂装，蓝天劲旅风采', price: 540, body: '#1e3a8a', wing: '#ffffff', accent: '#dc2626', stripe: '#38bdf8', trail: 'rgba(56,189,248,0.85)' },
+    { id: 'desert_camo', cat: 'scifi', name: '沙漠数码迷彩', desc: '荒漠沙黄与赭棕战术迷彩涂装', price: 350, body: '#d6d3d1', wing: '#a8a29e', accent: '#92400e', stripe: '#78350f', trail: 'rgba(214,211,209,0.75)' },
+    { id: 'forest_camo', cat: 'scifi', name: '丛林战术迷彩', desc: '橄榄军绿与深褐丛林战术伪装色', price: 350, body: '#3f6212', wing: '#365314', accent: '#65a30d', stripe: '#1a2e05', trail: 'rgba(163,230,53,0.7)' },
+    { id: 'arctic_camo', cat: 'scifi', name: '极地雪原迷彩', desc: '北极雪白配冰灰几何迷彩，极寒特勤', price: 360, body: '#f8fafc', wing: '#94a3b8', accent: '#38bdf8', stripe: '#475569', trail: 'rgba(226,232,240,0.8)' },
+    { id: 'blackbird', cat: 'scifi', name: '黑鸟三倍音速', desc: 'SR-71 经典哑光吸波纯黑配警戒红标', price: 600, body: '#09090b', wing: '#18181b', accent: '#ef4444', stripe: '#dc2626', trail: 'rgba(239,68,68,0.8)' },
+    { id: 'mars_colony', cat: 'scifi', name: '火星殖民橙', desc: '火星探测白橙双拼，星际拓荒先锋', price: 480, body: '#f8fafc', wing: '#ea580c', accent: '#f97316', stripe: '#1e293b', trail: 'rgba(251,146,60,0.85)' },
+    { id: 'nebula_purple', cat: 'scifi', name: '银河星云紫', desc: '深空星云紫红配青蓝光晕尾迹', price: 520, body: '#3b0764', wing: '#581c87', accent: '#e879f9', stripe: '#22d3ee', trail: 'rgba(232,121,249,0.85)' },
+    { id: 'quantum_green', cat: 'scifi', name: '量子激光绿', desc: '黑客帝国碳黑配荧光矩阵激光绿', price: 500, body: '#09090b', wing: '#14532d', accent: '#22c55e', stripe: '#4ade80', trail: 'rgba(74,222,128,0.85)' },
+    { id: 'volcano_lava', cat: 'scifi', name: '熔岩火山红', desc: '黑曜岩灰配炽热岩浆裂纹橙红', price: 490, body: '#1c1917', wing: '#44403c', accent: '#ef4444', stripe: '#f97316', trail: 'rgba(249,115,22,0.85)' },
+    { id: 'volt_blue', cat: 'scifi', name: '电光蓝雷霆', desc: '高压电弧亮蓝配纯白闪电条纹', price: 470, body: '#0284c7', wing: '#0369a1', accent: '#38bdf8', stripe: '#fef08a', trail: 'rgba(56,189,248,0.85)' },
+    { id: 'plasma_pink', cat: 'scifi', name: '等离子霓虹粉', desc: '蒸汽波电音霓虹玫粉配青蓝机翼', price: 490, body: '#831843', wing: '#be185d', accent: '#f472b6', stripe: '#22d3ee', trail: 'rgba(244,114,182,0.85)' },
+    { id: 'mecha_01', cat: 'scifi', name: '初号机紫绿', desc: '机甲迷最爱深紫配荧光绿与警戒橙', price: 560, body: '#581c87', wing: '#3b0764', accent: '#4ade80', stripe: '#f97316', trail: 'rgba(74,222,128,0.85)' },
+    { id: 'mecha_rx', cat: 'scifi', name: '元祖机甲三色', desc: '经典纯白机甲配红蓝黄标志性配色', price: 560, body: '#ffffff', wing: '#2563eb', accent: '#dc2626', stripe: '#facc15', trail: 'rgba(147,197,253,0.85)' },
+    { id: 'starfleet', cat: 'scifi', name: '星际联邦白银', desc: '未来星舰纯白配跃迁引擎幽蓝光带', price: 580, body: '#f8fafc', wing: '#e2e8f0', accent: '#0ea5e9', stripe: '#38bdf8', trail: 'rgba(56,189,248,0.9)' },
+    { id: 'supernova', cat: 'scifi', name: '超新星金焰', desc: '终极收藏！深空墨蓝配超新星烈焰金尾流', price: 680, body: '#0f172a', wing: '#f59e0b', accent: '#fef08a', stripe: '#ef4444', trail: 'rgba(253,224,71,0.9)' }
   ];
 
   // ==================== 2B. 12 REAL AIRCRAFT MODELS ATLAS ====================
@@ -1505,7 +1719,7 @@
     unlockedAirlines: [],
     unlockedAttendants: [],
     selectedDifficulty: 'normal',
-    landscapeMode: false,
+    landscapeMode: (window.innerWidth >= 960 && window.innerWidth > window.innerHeight),
     aircraftHits: {},
     airlineHits: {}
   });
@@ -2081,8 +2295,43 @@
   function renderHangar() {
     updateHeader();
     const grid = document.getElementById('liveryGrid');
+    if (!window._livFilter) window._livFilter = 'all';
+
+    // Insert or update Hangar summary banner & category filter pills above #liveryGrid
+    let bar = document.getElementById('liveryFilterWrap');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'liveryFilterWrap';
+      grid.parentNode.insertBefore(bar, grid);
+    }
+    const ownedN = (save.unlockedLiveries || []).length;
+    const livCats = [
+      { id: 'all', label: `全部 (${LIVERIES.length})` },
+      { id: 'classic', label: '🌤️ 经典航司' },
+      { id: 'nature', label: '🌈 自然极光' },
+      { id: 'pastel', label: '🍬 糖果马卡龙' },
+      { id: 'luxury', label: '🏆 奢华金属' },
+      { id: 'scifi', label: '🚀 军迷科幻' }
+    ];
+    bar.innerHTML = `
+      <div class="collection-banner" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fcd34d;color:#92400e;margin-bottom:10px;">
+        <span>🎨 百款个性涂装机库</span>
+        <span>已拥有 ${ownedN} / ${LIVERIES.length}</span>
+      </div>
+      <div class="region-tabs" style="margin-bottom:12px;">
+        ${livCats.map(c => `<button class="region-tab ${window._livFilter === c.id ? 'active' : ''}" data-liv-cat="${c.id}">${c.label}</button>`).join('')}
+      </div>
+    `;
+    bar.querySelectorAll('[data-liv-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window._livFilter = btn.dataset.livCat;
+        renderHangar();
+      });
+    });
+
+    const filteredLivs = window._livFilter === 'all' ? LIVERIES : LIVERIES.filter(l => l.cat === window._livFilter);
     grid.innerHTML = '';
-    LIVERIES.forEach(liv => {
+    filteredLivs.forEach(liv => {
       const owned = save.unlockedLiveries.includes(liv.id);
       const equipped = save.equippedLivery === liv.id;
       const card = document.createElement('div');
@@ -2304,9 +2553,10 @@
       const unlockedN = save.unlockedAirports.length;
       box.innerHTML = `
         <div class="collection-banner" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#6ee7b7;color:#065f46;">
-          <span>🌍 全球 16 座真实机场图鉴（点击看画卷与历史）</span>
+          <span>🌍 全球 16 座真实机场 + 移动航母图鉴（点击看画卷与历史）</span>
           <span>已解锁 ${unlockedN} / ${AIRPORTS.length}</span>
         </div>
+        <div class="atlas-ap-grid">
         ${AIRPORTS.map(ap => {
           const unlocked = save.unlockedAirports.includes(ap.iata);
           const st = save.airportStats[ap.iata] || { bestLandings: 0, bestScore: 0, stars: 0 };
@@ -2331,6 +2581,7 @@
             </div>
           `;
         }).join('')}
+        </div>
       `;
       box.querySelectorAll('[data-ap-atlas]').forEach(el => {
         el.addEventListener('click', () => {
@@ -4626,7 +4877,7 @@
     if (document.getElementById('view-hangar')?.classList.contains('active')) renderHangar();
     closeModal();
     SFX.star();
-    showToast('🔓 测试模式全解锁完成！17关（含移动航母）+ 100机型 + 100空姐 + 100航司 + 全难度已开启！');
+    showToast('🔓 测试模式全解锁完成！17关（含移动航母）+ 100机型 + 100空姐 + 100航司 + 100涂装已全部开启！');
   }
 
   function openSecretTesterModal() {
@@ -4634,7 +4885,7 @@
       <h3 class="modal-title">🔧 测试员隐藏控制台</h3>
       <p class="modal-sub">你已触发主页「连点标题 5 次」测试暗号！可一键解锁全部关卡、移动航母彩蛋与全图鉴，或恢复初始存档重测解锁流程。</p>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
-        <button class="btn btn-gold" id="btnTestUnlockAll" style="width:100%;font-weight:900;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;">🔓 一键全解锁（17关含航母 + 百机 + 百空姐 + 百航司 + 全难度）</button>
+        <button class="btn btn-gold" id="btnTestUnlockAll" style="width:100%;font-weight:900;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;">🔓 一键全解锁（17关含航母 + 百机 + 百空姐 + 百航司 + 百涂装）</button>
         <button class="btn btn-outline" id="btnTestResetSave" style="width:100%;border-color:#ef4444;color:#dc2626;">🔄 恢复初始存档（重新测试正常进度）</button>
         <button class="btn btn-primary" id="btnTestClose" style="width:100%;">关闭</button>
       </div>
@@ -4671,6 +4922,9 @@
   document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
 
   window.onload = function() {
+    if (typeof save.landscapeMode === 'undefined' && window.innerWidth >= 960 && window.innerWidth > window.innerHeight) {
+      save.landscapeMode = true;
+    }
     updateOrientationButtons();
     renderAirports();
     updateHeader();
