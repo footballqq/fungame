@@ -462,6 +462,22 @@ def test_fanren_xianxia_integrated_in_life():
     assert os.path.isfile(os.path.join(PROJECT_ROOT, "boardgame", "fanren", "xianxia_roguelike_demo_v4.3_fanren.html"))
 
 
+def test_flight_control_integrated_in_life():
+    """验证塔台指挥官 (Sky Control) 成功接入生活素养专区且实体文件存在"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    href = "boardgame/flight/flight_control_mobile_v7.0.html"
+    link = soup.find("a", href=href)
+    assert link is not None, f"生活素养专区缺少塔台指挥官入口链接: {href}"
+    card = link.find_parent("div", class_="game-card")
+    assert card is not None and card.get("data-category") == "life", "塔台指挥官类别必须为 life"
+    parent_sec = card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "life"
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "boardgame", "flight", "flight_control_mobile_v7.0.html"))
+
+
 
 
 
