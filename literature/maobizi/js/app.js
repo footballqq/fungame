@@ -39,7 +39,7 @@
 
   // ---------------------------------------------------------------- 状态
   const state = {
-    theme: 'xuan', mode: 'compose', styleId: 103, over: {}, text: DEFAULT_TEXT, out: 'white',
+    theme: 'xuan', mode: 'write', styleId: 103, over: {}, text: DEFAULT_TEXT, out: 'white',
     write: { grid: 'mi', cell: 0.3 },
     compose: { vertical: true, punct: 'auto', grid: 'none', gap: 0.24, size: 0.18, inkVar: true, sign: DEFAULT_SIGN, seal: true, sealText: '墨趣', paper: 'fit', pSize: 'auto' }
   };
@@ -63,7 +63,7 @@
   }
 
   // 存下的书风与作品存档：与页面状态分开，各存一份列表。读坏了就当没有，不让页面起不来
-  const LS_PRESETS = 'maobizi.presets.v1', LS_WORKS = 'maobizi.works.v1';
+  const LS_PRESETS = 'maobizi.presets.v1', LS_WORKS = 'maobizi.works.v1', LS_WELCOMED = 'maobizi.welcomed.v1';
   function lsGet(key) {
     try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
   }
@@ -1661,6 +1661,19 @@
     const lo = $('#loader');
     lo.classList.add('hide');
     setTimeout(() => lo.remove(), 500);
+    maybeShowWelcome();
+  }
+  function maybeShowWelcome() {
+    if (PRINT_ONLY) return;
+    let welcomed = false;
+    try { welcomed = localStorage.getItem(LS_WELCOMED) === '1'; } catch (e) { welcomed = false; }
+    if (welcomed) return;
+    const wd = $('#welcomeDlg');
+    if (!wd || typeof wd.showModal !== 'function') return;
+    const markWelcomed = () => { try { localStorage.setItem(LS_WELCOMED, '1'); } catch (e) {} };
+    $('#welcomeOk').addEventListener('click', () => { markWelcomed(); wd.close(); });
+    wd.addEventListener('close', markWelcomed, { once: true });
+    wd.showModal();
   }
   boot().catch(e => {
     console.error(e);

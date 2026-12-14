@@ -262,6 +262,18 @@ select.sel:focus { border-color: var(--accent); }
 .dlg h3 { margin: 0 0 10px; font: 400 16px/1 var(--kai); letter-spacing: 3px; color: var(--text); }
 .dlg input[type="text"] { margin-bottom: 14px; }
 .dlg-btns { display: flex; justify-content: flex-end; gap: 8px; }
+.dlg-welcome { width: min(440px, calc(100vw - 32px)); padding: 20px 20px 16px; }
+.welcome-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.welcome-head .seal-mini {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px;
+  background: var(--accent); color: var(--accent-ink);
+  font: 600 20px/1 var(--kai); box-shadow: inset 0 0 0 1.5px var(--accent-ink), inset 0 0 0 3px var(--accent);
+}
+.welcome-head h3 { margin: 0 0 3px; font: 400 18px/1.2 var(--kai); letter-spacing: 2px; }
+.welcome-sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+.welcome-list { margin: 0 0 16px; padding-left: 18px; font-size: 13.5px; line-height: 1.7; color: var(--text); }
+.welcome-list li { margin: 6px 0; }
+.welcome-list b { color: var(--accent); font-weight: 600; }
 
 /* ------------------------------------------------------------ 打印
    屏幕上看不到 #printRoot；打印时只留它，一页一个整张 A4 的画布（纸边距已画在画布里），

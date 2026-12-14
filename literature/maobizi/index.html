@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>毛笔字工坊</title>
-<link rel="stylesheet" href="css/app.css?v=20261214d">
+<link rel="stylesheet" href="css/app.css?v=20261214e">
 </head>
 <body>
 <header class="topbar">
   <div class="brand"><span class="seal-mini">笔</span><h1>毛笔字工坊</h1></div>
   <nav class="seg modes" id="modes" aria-label="模式">
-    <button type="button" data-mode="write" aria-pressed="false">手写</button>
-    <button type="button" data-mode="compose" aria-pressed="true">成篇</button>
+    <button type="button" data-mode="write" aria-pressed="true">手写</button>
+    <button type="button" data-mode="compose" aria-pressed="false">成篇</button>
   </nav>
   <div class="spacer"></div>
   <div class="seg" id="themes" aria-label="纸色">
@@ -155,10 +155,28 @@
     </div>
   </form>
 </dialog>
+<dialog id="welcomeDlg" class="dlg dlg-welcome">
+  <div class="welcome-head">
+    <span class="seal-mini">笔</span>
+    <div>
+      <h3>欢迎来到毛笔字工坊</h3>
+      <p class="welcome-sub">纯前端仿真毛笔书写与诗词成篇排版工具</p>
+    </div>
+  </div>
+  <ul class="welcome-list">
+    <li><b>手写模式（默认）</b>：直接在格中落笔书写，支持鼠标、手指与手写笔，落笔即按所选名家笔法呈墨。</li>
+    <li><b>成篇模式</b>：切至顶部「成篇」，可输入诗文或载入古诗文示例，支持竖排/横排、A4 分页、落款与钤印。</li>
+    <li><b>书风与导出</b>：在「侧栏」挑选历代书家并微调笔法；写好后可导出高清 PNG、矢量 SVG、PDF 或直接打印。</li>
+  </ul>
+  <div class="dlg-btns">
+    <a class="btn doc" href="help.html" target="_blank" rel="noopener">详细说明</a>
+    <button type="button" class="btn primary" id="welcomeOk">开始挥毫</button>
+  </div>
+</dialog>
 <div id="printRoot"></div>
 <style id="pageRule"></style>
 
 <script src="js/brush-engine.js?v=20261213h"></script>
-<script src="js/app.js?v=20261214d"></script>
+<script src="js/app.js?v=20261214e"></script>
 </body>
 </html>

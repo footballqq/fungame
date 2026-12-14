@@ -37,8 +37,18 @@ def test_maobizi_mobile_adaptation_markup_and_css():
         html = f.read()
     soup = BeautifulSoup(html, "html.parser")
 
-    for el_id in ["moreWrap", "btnMore", "morePop", "themesMob", "panelBackdrop", "btnPanelClose"]:
-        assert soup.find(id=el_id) is not None, f"缺少移动端适配元素 #{el_id}"
+    for el_id in ["moreWrap", "btnMore", "morePop", "themesMob", "panelBackdrop", "btnPanelClose", "welcomeDlg", "welcomeOk"]:
+        assert soup.find(id=el_id) is not None, f"缺少移动端适配或欢迎引导元素 #{el_id}"
+
+    write_btn = soup.select_one('#modes button[data-mode="write"]')
+    compose_btn = soup.select_one('#modes button[data-mode="compose"]')
+    assert write_btn is not None and write_btn.get("aria-pressed") == "true", "默认应处于手写模式"
+    assert compose_btn is not None and compose_btn.get("aria-pressed") == "false"
+
+    with open(os.path.join(MAOBIZI_DIR, "js", "app.js"), "r", encoding="utf-8") as f:
+        js_src = f.read()
+    assert "mode: 'write'" in js_src, "app.js 默认模式应为 write"
+    assert "maobizi.welcomed.v1" in js_src, "app.js 应使用 localStorage 记录首次访问引导"
 
     with open(os.path.join(MAOBIZI_DIR, "css", "app.css"), "r", encoding="utf-8") as f:
         css = f.read()
