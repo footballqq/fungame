@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>毛笔字工坊</title>
-<link rel="stylesheet" href="css/app.css?v=20261214e">
+<link rel="stylesheet" href="css/app.css?v=20261214f">
 </head>
 <body>
 <header class="topbar">
@@ -143,7 +143,16 @@
     <canvas id="paper"></canvas>
     <div class="pages" id="pages" hidden></div>
     <div class="missing" id="missing"></div>
-    <div class="loader" id="loader"><span>研墨中</span></div>
+    <div class="busy-overlay" id="busyOverlay" hidden>
+      <div class="busy-card" role="status" aria-live="polite">
+        <span class="busy-spin" aria-hidden="true"></span>
+        <div class="busy-text">
+          <div class="busy-title" id="busyTitle">正在加载字库…</div>
+          <div class="busy-sub" id="busySub">首次切换需下载资源，请稍候</div>
+        </div>
+      </div>
+    </div>
+    <div class="loader" id="loader"><span>研墨中，正在加载字库…</span></div>
   </section>
 </main>
 
@@ -180,6 +189,6 @@
 <style id="pageRule"></style>
 
 <script src="js/brush-engine.js?v=20261214e"></script>
-<script src="js/app.js?v=20261214f"></script>
+<script src="js/app.js?v=20261214g"></script>
 </body>
 </html>

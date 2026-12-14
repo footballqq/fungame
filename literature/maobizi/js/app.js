@@ -78,15 +78,32 @@
   let SAMPLES = { groups: [] };         // data/samples.json：{ groups: [{ name, items: [{ id, name, by, text }] }] }
   const sampleById = id => SAMPLES.groups.flatMap(g => g.items).find(x => x.id === id);
   const STROKES = {};                    // 字 → 笔画数组
+  let busyTasks = 0;
+  function showBusy(title, sub) {
+    busyTasks++;
+    const ov = $('#busyOverlay');
+    if (!ov) return;
+    $('#busyTitle').textContent = title;
+    $('#busySub').textContent = sub || '';
+    ov.hidden = false;
+  }
+  function hideBusy() {
+    busyTasks = Math.max(0, busyTasks - 1);
+    const ov = $('#busyOverlay');
+    if (ov && busyTasks === 0) ov.hidden = true;
+  }
+
   let tier2 = 'idle';                    // 次常用字笔形：idle | loading | done | failed
   function needTier2() {
     if (tier2 !== 'idle') return;
     tier2 = 'loading';
-    fetch('data/strokes-2.json').then(r => r.json()).then(j => {
+    showBusy('正在加载补充字库…', '当前篇目含次常用字，首次需下载约 18 MB 笔形数据');
+    fetch('data/strokes-2.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
       Object.assign(STROKES, j.strokes);
       tier2 = 'done';
+      hideBusy();
       redraw(true);
-    }).catch(() => { tier2 = 'failed'; });
+    }).catch(() => { tier2 = 'failed'; hideBusy(); toast('补充字库加载失败', 2400); });
   }
 
   // 底本：楷书笔形之外，可切换由开源毛笔字体提取的「中线 + 半宽」骨架（懒加载，读不到整底回退楷书）
@@ -102,16 +119,21 @@
     const b = BASES[base];
     if (!b || !b.file) return;
     if (fontState[base] === 'done') return;
-    if (fontState[base] === 'loading') { toast(`正在加载「${b.name}」字库，请稍候…`, 3000); return; }
+    if (fontState[base] === 'loading') {
+      showBusy(`正在下载「${b.name}」字库…`, '首次切换需加载约 18 MB 笔形数据，请稍候');
+      return;
+    }
     fontState[base] = 'loading';
-    toast(`正在下载「${b.name}」字库（约 18MB），请稍候…`, 6000);
+    showBusy(`正在下载「${b.name}」字库…`, '首次切换需加载约 18 MB 笔形数据，请稍候');
     fetch(b.file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
       FONTSTROKES[base] = j.strokes || {};
       fontState[base] = 'done';
+      hideBusy();
       redraw(true);
       if (state.base === base) toast(`已切换为「${b.name}」底本`);
     }).catch(() => {
       fontState[base] = 'failed';
+      hideBusy();
       if (state.base === base) toast(`「${b.name}」字库加载失败，暂用楷书底本`, 2600);
     });
   }

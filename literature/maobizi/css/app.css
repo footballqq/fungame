@@ -236,6 +236,24 @@ select.sel:focus { border-color: var(--accent); }
 .loader.hide { opacity: 0; }
 .loader span { animation: ink 1.6s ease-in-out infinite; }
 @keyframes ink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.busy-overlay {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: 16px; pointer-events: none; z-index: 15;
+  background: rgba(24, 16, 8, 0.14);
+}
+.busy-card {
+  display: flex; align-items: center; gap: 14px;
+  max-width: min(360px, calc(100vw - 36px)); padding: 14px 20px; border-radius: 12px;
+  background: var(--panel2); border: 1.5px solid var(--accent); box-shadow: var(--shadow);
+}
+.busy-spin {
+  flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 2.5px solid var(--line); border-top-color: var(--accent);
+  animation: spin .85s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.busy-title { font: 600 16px/1.35 var(--kai); letter-spacing: 1.5px; color: var(--text); }
+.busy-sub { margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 .missing {
   position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
   max-width: 80%; padding: 5px 12px; border-radius: 999px;
