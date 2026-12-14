@@ -38,7 +38,10 @@
 - **`js/app.js`**：新增 `LS_WELCOMED = 'maobizi.welcomed.v1'`，在 `boot()` 末尾调用 `maybeShowWelcome()`，仅在首次访问时弹出说明并在确认/关闭后写入 `localStorage`。
 
 ### 6. 其他小调整
-- **`js/app.js`**：字库加载失败提示改为 `字库加载失败：请通过本地 HTTP 服务器打开`（不依赖 `start.bat`）。
+- **`js/app.js`**：
+  - 字库加载失败提示改为 `字库加载失败：请通过本地 HTTP 服务器打开`（不依赖 `start.bat`）。
+  - `ensureBase()` 切换行草/草书/毛笔楷（约 18MB）时增加下载中与完成/失败的 `toast` 提示。
+  - `layoutBook()` 取消过早的 `partsOf(true)` 全页均分，改为优先排满每页（仅在末页少于 3 行时从上一页微调 1–2 行），避免长文首末留出大段空行。
 
 ---
 

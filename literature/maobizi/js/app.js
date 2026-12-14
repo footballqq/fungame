@@ -100,13 +100,20 @@
   const fontState = {};                  // 底本 → idle | loading | done | failed
   function ensureBase(base) {
     const b = BASES[base];
-    if (!b || !b.file || fontState[base]) return;
+    if (!b || !b.file) return;
+    if (fontState[base] === 'done') return;
+    if (fontState[base] === 'loading') { toast(`正在加载「${b.name}」字库，请稍候…`, 3000); return; }
     fontState[base] = 'loading';
+    toast(`正在下载「${b.name}」字库（约 18MB），请稍候…`, 6000);
     fetch(b.file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
       FONTSTROKES[base] = j.strokes || {};
       fontState[base] = 'done';
       redraw(true);
-    }).catch(() => { fontState[base] = 'failed'; });
+      if (state.base === base) toast(`已切换为「${b.name}」底本`);
+    }).catch(() => {
+      fontState[base] = 'failed';
+      if (state.base === base) toast(`「${b.name}」字库加载失败，暂用楷书底本`, 2600);
+    });
   }
   if (!BASES[state.base]) state.base = 'kai';
 
@@ -825,7 +832,13 @@
       return parts;
     };
     let parts = partsOf(false);
-    if (parts.length > 1 && parts[parts.length - 1].take < rows * 0.4) parts = partsOf(true);        // 末页太空：各页均分
+    if (parts.length > 1) {
+      const prev = parts[parts.length - 2], lastPart = parts[parts.length - 1];
+      if (lastPart.take > 0 && lastPart.take < 3 && prev.take > 4) {
+        const move = Math.min(3 - lastPart.take, prev.take - 4, capLast - lastPart.take);
+        if (move > 0) { prev.take -= move; lastPart.from -= move; lastPart.take += move; }
+      }
+    }
     if (extent(parts[parts.length - 1].take) + reserve > avail + 0.5) parts.push({ from: N, take: 0 });              // 落款实在放不下：另起一页
     const out = parts.map(({ from, take }) => {
       const main = { cells: [], lines: [], span: extent(take), across: 0, size };
@@ -1671,11 +1684,11 @@
     changed();
   }
   let toastTimer = 0;
-  function toast(msg) {
+  function toast(msg, ms = 1600) {
     const el = $('#toast');
     el.textContent = msg; el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms);
   }
 
   // ---------------------------------------------------------------- 书写
