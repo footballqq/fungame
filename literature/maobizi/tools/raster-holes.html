@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>笔迹缺墨栅格检查</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; color: #222; background: #f4ecd8; }
+  pre { white-space: pre-wrap; background: #fff; padding: 8px; border: 1px solid #ccc; max-width: 900px; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<h3>笔迹缺墨栅格检查（手写笔画、多笔相叠、成篇文字 + 牵丝）</h3>
+<pre id="out">运行中…</pre>
+<script src="../js/brush-engine.js"></script>
+<script>
+/**
+ * 以「参照」量「实际」，找出笔迹里不该有的露白（3 倍放大栅格，nonzero 填充）。
+ *   参照 = 一笔应有的墨迹：沿中线逐段拼出的简单图元之并。每段一片（该段两侧的轮廓点围成），
+ *          两端按圆头惯例封口（方笔补到截笔线）。图元按笔形约定取点：直行一点，外侧尖角或斜切，
+ *          内侧圆弧——但它不依赖任何一条自相交的大环，所以出图那条环若因绕向、次序、翻卷而出错，
+ *          在这里一比就现形。笔宽沿线段线性过渡，与出图同一口径。
+ *   实际 = ribbonParts 的轮廓 + 补片，交给引擎的 Scene 按应用出图的方式落墨（同组进同一条路径，nonzero 填充）。
+ *   缺墨 = 参照内部（离参照边界至少 1 像素）里实际没填实的像素，按透明度计。
+ * 起笔帽错序、急弯翻卷、两笔绕向相抵，都会在这里现形；外侧尖角多出的墨不算。
+ * 页面里另存修复前的 ribbon 作对照，同批用例给出「修复前 / 修复后」。
+ *
+ * 打开本页即运行（分批跑，不卡界面），标题 PASS / FAIL；命令行跑法见 tools/raster-check.mjs。
+ * 地址参数 n 为每种「风格 × 路形」的随机例数，默认 40。
+ */
+(async function () {
+  const BE = window.BrushEngine;
+  const outEl = document.getElementById('out');
+  const N = Math.max(1, Math.min(400, +((new URLSearchParams(location.search)).get('n') || 40)));
+  const Z = 3, S = 180, W = S * Z;
+  let seed = 12345;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const P = arr => arr.map(([x, y], i) => ({ x, y, t: i * 16, p: 0.5 }));
+  const tick = () => new Promise(res => { const ch = new MessageChannel(); ch.port1.onmessage = () => res(); ch.port2.postMessage(0); });
+  const gen = {
+    zigzag() { const k = 3 + (rnd() * 4 | 0), a = []; let x = 30, y = 30; for (let i = 0; i < k; i++) { a.push([x, y]); x += 18 + rnd() * 30; y = 30 + rnd() * 130; } return a; },
+    scribble() { const k = 5 + (rnd() * 6 | 0), a = []; let x = 60 + rnd() * 60, y = 60 + rnd() * 60; for (let i = 0; i < k; i++) { a.push([x, y]); const an = rnd() * 6.283, d = 8 + rnd() * 34; x = Math.min(175, Math.max(15, x + Math.cos(an) * d)); y = Math.min(175, Math.max(15, y + Math.sin(an) * d)); } return a; },
+    loop() { const r = 4 + rnd() * 24, cx = 95, cy = 95, k = 9 + (rnd() * 5 | 0), a = []; const ph = rnd() * 6.283; for (let i = 0; i <= k; i++) { const t = ph + i / k * 6.283; a.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r]); } return a; },
+    hook() { const a = []; const x0 = 40 + rnd() * 40, y0 = 30; for (let i = 0; i < 4; i++) a.push([x0 + i * 22, y0 + i * 22]); const e = a[a.length - 1], an = Math.PI * (0.6 + rnd() * 0.35); a.push([e[0] + Math.cos(an) * 18, e[1] + Math.sin(an) * 18]); return a; },
+    dup() { const a = []; for (let i = 0; i < 6; i++) { const p = [30 + i * 25, 90 + (i % 2) * 40]; a.push(p, p, p); } return a; },
+    straight() { return [[30, 100], [60, 100], [110, 100], [150, 100]]; }
+  };
+  const styles = [['默认', {}], ['最粗', { futosa: 48, yokuyou: 100 }], ['最细', { futosa: 4 }], ['方笔', { futosa: 30, koudo: 1, nando: 0 }], ['瘦金', { futosa: 8, soukinka: 1 }]];
+  const styleOf = sn => BE.norm(Object.fromEntries(styles.filter(s => s[0] === sn).map(s => s[1])));
+  const cross = [
+    [[40, 100], [70, 100], [110, 99], [150, 100]], [[100, 150], [100, 120], [99, 70], [100, 40]],
+    [[30, 40], [60, 70], [100, 100]], [[150, 140], [120, 120], [100, 100], [95, 95]],
+    [[90, 40], [90, 70], [90, 100], [90, 124], [76, 144], [58, 168]], [[94, 90], [110, 110], [130, 135], [148, 152]]
+  ];
+
+  /** 对照：修复前的轮廓生成（起笔帽错序、内侧翻卷、朝向随行笔方向）。只用于回归对比，勿用于出图。 */
+  function legacyRibbon(st, prm) {
+    const n = st.length;
+    if (n < 2) return null;
+    const lx = new Float64Array(n), ly = new Float64Array(n), rx = new Float64Array(n), ry = new Float64Array(n);
+    const hard = prm.koudo && !prm.nando;
+    for (let i = 0; i < n; i++) {
+      const a = st[Math.max(0, i - 1)], b = st[Math.min(n - 1, i + 1)];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      let wl = st[i].wl, wr = st[i].wr;
+      if (i > 0 && i < n - 1) {
+        const d1x = st[i].x - st[i - 1].x, d1y = st[i].y - st[i - 1].y, d2x = st[i + 1].x - st[i].x, d2y = st[i + 1].y - st[i].y;
+        const l1 = Math.hypot(d1x, d1y) || 1, l2 = Math.hypot(d2x, d2y) || 1;
+        const sinT = Math.abs(d1x * d2y - d1y * d2x) / (l1 * l2);
+        if (sinT > 0.02) {
+          const r = 0.5 * (l1 + l2) / (2 * Math.asin(Math.min(1, sinT)));
+          if (d1x * d2y - d1y * d2x > 0) wr = Math.min(wr, 0.9 * r); else wl = Math.min(wl, 0.9 * r);
+        }
+      }
+      const nx = dy, ny = -dx;
+      lx[i] = st[i].x + nx * wl; ly[i] = st[i].y + ny * wl;
+      rx[i] = st[i].x - nx * wr; ry[i] = st[i].y - ny * wr;
+    }
+    const out = [];
+    const cap = (i, atEnd) => {
+      const w0 = st[i].wl + st[i].wr;
+      if (w0 < 0.3) return;
+      const a = st[Math.max(0, i - 1)], b = st[Math.min(n - 1, i + 1)];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      const nx = dy, ny = -dx, bx = atEnd ? dx : -dx, by = atEnd ? dy : -dy;
+      if (hard) {
+        const h = 0.28 * w0;
+        out.push(st[i].x + nx * st[i].wl + bx * h, st[i].y + ny * st[i].wl + by * h);
+        out.push(st[i].x - nx * st[i].wr + bx * h, st[i].y - ny * st[i].wr + by * h);
+      } else {
+        for (let k = 1; k < 8; k++) {
+          const t = k / 8, phi = Math.PI * t, r = st[i].wl + (st[i].wr - st[i].wl) * t, c = Math.cos(phi), sn = Math.sin(phi);
+          out.push(st[i].x + r * (nx * c + bx * sn), st[i].y + r * (ny * c + by * sn));
+        }
+      }
+    };
+    cap(0, false);
+    for (let i = 0; i < n; i++) out.push(lx[i], ly[i]);
+    cap(n - 1, true);
+    for (let i = n - 1; i >= 0; i--) out.push(rx[i], ry[i]);
+    return Float64Array.from(out);
+  }
+
+  // ---------------------------------------------------------------- 栅格（坐标一律用笔画坐标，缩放交给 path）
+  const newCtx = () => { const cv = document.createElement('canvas'); cv.width = cv.height = W; return cv.getContext('2d', { willReadFrequently: true }); };
+  const g = newCtx(), rg = newCtx();      // 实际、参照
+  const THEME = { paper: '#ffffff', ink: '#000000' };
+  const path = (ctx, polys, size) => {
+    const k = W / size;
+    ctx.beginPath();
+    for (const p of polys) { ctx.moveTo(p[0] * k, p[1] * k); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i] * k, p[i + 1] * k); ctx.closePath(); }
+  };
+  /** 实际落墨：与应用同一套 Scene（同组进同一条路径，nonzero 填充）。坐标放大后按 1 倍出图，即得放大后的栅格 */
+  function paintScene(polys, size) {
+    const k = W / size, sc = new BE.Scene(THEME);
+    for (const p of polys) {
+      const q = new Float64Array(p.length);
+      for (let i = 0; i < p.length; i++) q[i] = p[i] * k;
+      sc.addPoly(q);
+    }
+    g.clearRect(0, 0, W, W);
+    sc.paint(g, W, W, { dpr: 1, noPaper: true, texture: false });
+  }
+
+  const MITER = 2.2;
+  /**
+   * 一笔应有的墨迹，拆成简单图元：每段一片，两端封口。
+   * lft[i]、rgt[i] 为采样 i 处左、右侧的轮廓点（沿行笔方向的左法线 = (dy, -dx)）。
+   */
+  function idealPieces(st, hard) {
+    const q = [];
+    for (const p of st) {
+      if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+      const l = q[q.length - 1];
+      if (!l || Math.hypot(p.x - l.x, p.y - l.y) > 1e-4) q.push({ x: p.x, y: p.y, wl: Number.isFinite(p.wl) ? p.wl : 0, wr: Number.isFinite(p.wr) ? p.wr : 0 });
+    }
+    const n = q.length;
+    if (n < 2) return [];
+    const ux = new Float64Array(n - 1), uy = new Float64Array(n - 1);
+    for (let i = 0; i < n - 1; i++) { const dx = q[i + 1].x - q[i].x, dy = q[i + 1].y - q[i].y, L = Math.hypot(dx, dy); ux[i] = dx / L; uy[i] = dy / L; }
+    const lft = [], rgt = [];
+    for (let i = 0; i < n; i++) {
+      const a = Math.max(0, i - 1), b = Math.min(n - 2, i), n1x = uy[a], n1y = -ux[a], n2x = uy[b], n2y = -ux[b];
+      const cross = ux[a] * uy[b] - uy[a] * ux[b], dot = ux[a] * ux[b] + uy[a] * uy[b];
+      const wl = q[i].wl, wr = q[i].wr, X = q[i].x, Y = q[i].y, theta = Math.atan2(Math.abs(cross), dot);
+      let sl, sr;
+      if (theta < 0.02) {
+        let vx = n1x + n2x, vy = n1y + n2y; const vl = Math.hypot(vx, vy) || 1;
+        sl = sr = [[vx / vl, vy / vl]];
+      } else {
+        const sg = cross > 0 ? 1 : -1;
+        const seq = (inner, w) => {
+          if (inner) {
+            const out = [], K = Math.max(1, Math.ceil(theta / Math.min(Math.PI / 10, Math.max(Math.PI / 48, 2.2 / w))));
+            for (let k = 1; k <= K; k++) { const phi = sg * theta * k / K, c = Math.cos(phi), s = Math.sin(phi); out.push([n1x * c - n1y * s, n1x * s + n1y * c]); }
+            return out;
+          }
+          if (dot < -0.97 || (1 + dot) * MITER * MITER < 2) return [[n1x, n1y], [n2x, n2y]];
+          const k = 1 / (1 + dot);
+          return [[(n1x + n2x) * k, (n1y + n2y) * k]];
+        };
+        sl = seq(sg < 0, wl); sr = seq(sg > 0, wr);
+      }
+      lft.push(sl.map(v => [X + v[0] * wl, Y + v[1] * wl]));
+      rgt.push(sr.map(v => [X - v[0] * wr, Y - v[1] * wr]));
+    }
+    const flat = a => a.flat();
+    const rev = a => a.slice().reverse().flat();
+    const pieces = [];
+    for (let i = 0; i < n - 1; i++) pieces.push(flat([lft[i], lft[i+1]]).concat(rev([rgt[i+1]]), rev([rgt[i]])));
+    const cap = (i, atEnd) => {                   // 起端自右（−n·wr）绕后至左（+n·wl），末端自左绕前至右；n 为行笔方向的左法线
+      const p = q[i], s = atEnd ? n - 2 : 0, fx = ux[s], fy = uy[s], nx = fy, ny = -fx, sg = atEnd ? 1 : -1;
+      if (p.wl + p.wr < 0.3) return;
+      if (hard) {
+        const h = 0.28 * (p.wl + p.wr), L = lft[i][0], R = rgt[i][0], ox = sg * fx * h, oy = sg * fy * h;
+        pieces.push([L[0], L[1], L[0] + ox, L[1] + oy, R[0] + ox, R[1] + oy, R[0], R[1]]);
+        return;
+      }
+      const d = [];
+      for (let k = 0; k <= 48; k++) {
+        const t = k / 48, r = atEnd ? p.wl + (p.wr - p.wl) * t : p.wr + (p.wl - p.wr) * t, c = Math.cos(Math.PI * t), s2 = Math.sin(Math.PI * t);
+        d.push(p.x + sg * r * (nx * c + fx * s2), p.y + sg * r * (ny * c + fy * s2));
+      }
+      pieces.push(d);
+    };
+    cap(0, false); cap(n - 1, true);
+    return pieces;
+  }
+  /**
+   * 参照：各笔应有墨迹之并。strokes 的每一笔拆成图元，fixed 为原样保留的多边形（如楷书轮廓）。
+   * 图元不多（一笔百来个点），整例放进一条路径即可。
+   */
+  function reference(strokes, fixed, hard, size) {
+    rg.clearRect(0, 0, W, W);
+    rg.fillStyle = '#000';
+    const pieces = [];
+    for (const st of strokes) pieces.push(...idealPieces(st, hard));
+    if (fixed && fixed.length) { path(rg, fixed, size); rg.fill('nonzero'); }
+    if (pieces.length) { path(rg, pieces, size); rg.fill('nonzero'); }
+    return rg.getImageData(0, 0, W, W).data;
+  }
+  /** 参照内部：自身及八邻域都实心的像素（离参照边界至少 1 像素） */
+  function interior(ref) {
+    const idx = [];
+    for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      if (ref[i * 4 + 3] < 250) continue;
+      let ok = true;
+      for (let dy = -1; dy <= 1 && ok; dy++) for (let dx = -1; dx <= 1; dx++) if (ref[(i + dy * W + dx) * 4 + 3] < 250) { ok = false; break; }
+      if (ok) idx.push(i);
+    }
+    return idx;
+  }
+  /** 缺墨量：参照内部里实际没填实的像素（按透明度计）及其个数、范围 */
+  function missing(polys, inner, size) {
+    paintScene(polys, size || S);
+    const a = g.getImageData(0, 0, W, W).data;
+    let miss = 0, n = 0, x0 = W, y0 = W, x1 = 0, y1 = 0;
+    for (const i of inner) { const al = a[i * 4 + 3]; if (al < 250) { miss += (255 - al) / 255; n++; const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    return [Math.round(miss * 10) / 10, n, n ? [x0, y0, x1, y1] : null];
+  }
+  window.__rh = { reference, interior, missing, paintScene, idealPieces, W, S, Z };   // 供命令行或控制台复查个别用例
+
+  // ---------------------------------------------------------------- 用例
+  const out = { n: N, zoom: Z, cases: 0, after: {}, before: {}, total: { after: 0, before: 0 }, max: { after: 0, before: 0 }, ms: {}, worst: [], sheet: '' };
+  const bump = (bag, key, v) => { bag[key] = Math.round(((bag[key] || 0) + v) * 10) / 10; };
+  const record = (key, m, m0, w) => {
+    out.cases++;
+    bump(out.after, key, m[0]); bump(out.before, key, m0);
+    out.max.after = Math.max(out.max.after, m[0]); out.max.before = Math.max(out.max.before, m0);
+    if (m[0] > 0) out.worst.push(Object.assign({ key, missing: m[0], px: m[1], box: m[2] }, w));
+  };
+  let count = 0;
+  const total = N * styles.length * Object.keys(gen).length + styles.length * 2;
+  const progress = () => { count++; if (count % 12) return Promise.resolve(); outEl.textContent = `运行中 ${Math.min(99, Math.round(count / total * 100))}%`; return tick(); };
+
+  let t0 = performance.now();
+  // 1) 手写笔画：五种风格 × 六种路形
+  for (const [sn, sp] of styles) for (const kind of Object.keys(gen)) for (let it = 0; it < N; it++) {
+    const prm = BE.norm(sp), pts = P(gen[kind]()), sd = (rnd() * 1e9) | 0, hard = prm.koudo && !prm.nando;
+    const st = BE.handStroke(pts, prm, 200, sd, false), rs = BE.ribbonParts(st, prm), old = rs && legacyRibbon(st, prm);
+    if (rs) {
+      const inner = interior(reference([st], null, hard, S));
+      record(sn + ' ' + kind, missing([rs.poly, ...rs.discs], inner), old ? missing([old], inner)[0] : 0,
+        { group: '手写', sn, seed: sd, pts: pts.map(p => [p.x, p.y]) });
+    }
+    await progress();
+  }
+  out.ms['手写笔画'] = Math.round(performance.now() - t0);
+  // 2) 多笔相叠：行笔方向相反的交叉、笔头相接
+  t0 = performance.now();
+  for (const [sn, sp] of styles) {
+    const prm = BE.norm(sp), hard = prm.koudo && !prm.nando, polys = [], olds = [], sts = [];
+    for (const p of cross) {
+      const st = BE.handStroke(P(p), prm, 200, 11, false), rs = BE.ribbonParts(st, prm);
+      sts.push(st); polys.push(rs.poly, ...rs.discs); olds.push(legacyRibbon(st, prm));
+    }
+    const inner = interior(reference(sts, null, hard, S));
+    record(sn + ' 多笔相叠', missing(polys, inner), missing(olds, inner)[0], { group: '多笔相叠', sn });
+    await progress();
+  }
+  out.ms['多笔相叠'] = Math.round(performance.now() - t0);
+  // 3) 成篇文字：楷书轮廓 + 牵丝。楷书轮廓不在被测之列，两边原样保留，只量牵丝
+  t0 = performance.now();
+  outEl.textContent = '运行中 载入字库…';
+  await tick();
+  const data = await (await fetch('../data/strokes-1.json')).json();
+  const REF = 200, chars = '白日依山尽黄河入海流欲穷千里目更上一层楼永和九年岁在癸丑暮春之初'.split('');
+  for (const [sn, sp] of styles) {
+    const prm = BE.norm(Object.assign({ renmen: 60 }, sp)), glyphPolys = [], links = [];
+    chars.forEach(ch => {
+      const rec = data.strokes[ch]; if (!rec) return;
+      const sg = BE.styleGlyph(BE.prepareGlyph(rec), prm, REF, REF / 2, REF / 2, BE.hashSeed(ch.codePointAt(0), 7));
+      for (const p of sg.polys) glyphPolys.push(Float64Array.from(p));
+      const rnd2 = BE.mulberry32(BE.hashSeed(ch.codePointAt(0), 11));
+      sg.strokes.forEach((st, k) => {
+        if (k) { const l = BE.linkStroke(sg.strokes[k - 1][sg.strokes[k - 1].length - 1], st[0], prm, REF, rnd2); if (l) links.push(l); }
+      });
+    });
+    for (let i = 0; i < 40; i++) {                    // 牵丝弧线：各式弯度
+      const ax = 20 + rnd() * 80, ay = 150 + rnd() * 20, bx = 100 + rnd() * 80, by = 150 + rnd() * 20;
+      const l = BE.linkStroke({ x: ax, y: ay }, { x: bx, y: by }, BE.norm({ renmen: 100, kuzushi: 4, futosa: 40 }), REF, BE.mulberry32(i));
+      if (l) links.push(l);
+    }
+    if (!links.length) continue;
+    const inner = interior(reference(links, glyphPolys, false, REF));
+    const lp = links.map(BE.linkPoly).filter(Boolean);
+    record(sn + ' 文字+牵丝', missing(glyphPolys.concat(lp), inner, REF),
+      missing(glyphPolys.concat(links.map(l => legacyRibbon(l, { koudo: 0, nando: 0 }))), inner, REF)[0], { group: '文字+牵丝', sn });
+    await progress();
+  }
+  out.ms['文字+牵丝'] = Math.round(performance.now() - t0);
+
+  // ---------------------------------------------------------------- 汇总；缺墨最多的几例画出来：局部放大，露白处标红
+  out.total.after = Math.round(Object.values(out.after).reduce((x, y) => x + y, 0) * 10) / 10;
+  out.total.before = Math.round(Object.values(out.before).reduce((x, y) => x + y, 0) * 10) / 10;
+  out.worst.sort((p, q) => q.missing - p.missing);
+  const T2 = 360, sheet = document.createElement('canvas'); sheet.width = T2 * 3; sheet.height = T2 * 2;
+  const sg = sheet.getContext('2d');
+  sg.fillStyle = '#f4ecd8'; sg.fillRect(0, 0, sheet.width, sheet.height);
+  sg.font = '14px system-ui, sans-serif';
+  let drawn = 0;
+  for (const zc of out.worst) {                     // 缺墨最多的几例画出来：局部放大，露白处标红
+    if (zc.group === '文字+牵丝' || drawn >= 6) continue;
+    const prm = styleOf(zc.sn), hard = prm.koudo && !prm.nando;
+    const sts = zc.group === '手写' ? [BE.handStroke(P(zc.pts), prm, 200, zc.seed, false)] : cross.map(p => BE.handStroke(P(p), prm, 200, 11, false));
+    const polys = [];
+    for (const st of sts) { const rs = BE.ribbonParts(st, prm); if (rs) polys.push(rs.poly, ...rs.discs); }
+    if (!polys.length) continue;
+    const ref = reference(sts, null, hard, S), inner = interior(ref);
+    paintScene(polys, S);
+    const a = g.getImageData(0, 0, W, W).data, img = sg.createImageData(W, W);
+    let x0 = W, y0 = W, x1 = 0, y1 = 0;
+    for (let p = 0; p < W * W; p++) { const ink = a[p * 4 + 3] >= 250; img.data[p * 4] = img.data[p * 4 + 1] = img.data[p * 4 + 2] = ink ? 34 : 244; img.data[p * 4 + 3] = ink ? 255 : 0; }
+    for (const p of inner) if (a[p * 4 + 3] < 250) {
+      const x = p % W, y = (p / W) | 0;
+      img.data[p * 4] = 214; img.data[p * 4 + 1] = 40; img.data[p * 4 + 2] = 40; img.data[p * 4 + 3] = 255;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    const i = drawn++;
+    const box = x1 < x0 ? zc.box : [x0, y0, x1, y1];      // 露白范围（栅格坐标）；亚像素的细缝复跑未必复现，取景按当时记下的范围
+    zc.box = box ? box.map(v => Math.round(v / Z * 10) / 10) : null;
+    const t = document.createElement('canvas'); t.width = t.height = W; t.getContext('2d').putImageData(img, 0, 0);
+    const side = Math.min(W, Math.max(box ? box[2] - box[0] + 1 : 0, box ? box[3] - box[1] + 1 : 0, 16) + 24), cx = box ? (box[0] + box[2]) / 2 : W / 2, cy = box ? (box[1] + box[3]) / 2 : W / 2;   // 露白处的范围，留边
+    const sx = Math.max(0, Math.min(W - side, cx - side / 2)), sy = Math.max(0, Math.min(W - side, cy - side / 2));
+    const ox = (i % 3) * T2, oy = Math.floor(i / 3) * T2;
+    sg.drawImage(t, sx, sy, side, side, ox, oy, T2, T2);
+    sg.drawImage(t, ox + T2 - 82, oy + 6, 76, 76);                    // 右上角小图：整笔与放大范围
+    sg.strokeStyle = '#c9a'; sg.lineWidth = 1.5; sg.strokeRect(ox + T2 - 82, oy + 6, 76, 76);
+    sg.strokeStyle = '#246'; sg.lineWidth = 1.5; sg.strokeRect(ox + T2 - 82 + sx / W * 76, oy + 6 + sy / W * 76, side / W * 76, side / W * 76);
+    const label = `${zc.sn} ${zc.key.split(' ')[1]} 缺墨 ${zc.missing} 像素，放大 ${Math.round(T2 / side * 10) / 10} 倍`;
+    sg.fillStyle = '#f4ecd8'; sg.fillRect(ox + 4, oy + 4, sg.measureText(label).width + 8, 20);
+    sg.fillStyle = '#222'; sg.fillText(label, ox + 8, oy + 18);
+  }
+  out.worst = out.worst.slice(0, 12).map(z => { delete z.pts; return z; });
+  out.sheet = sheet.toDataURL('image/png');
+  document.body.appendChild(sheet);
+  outEl.textContent = JSON.stringify(out);
+  document.title = out.total.after > out.cases ? 'FAIL 笔迹缺墨栅格检查' : 'PASS 笔迹缺墨栅格检查';   // 容差：平均每例不到 1 像素（3 倍放大）
+})().catch(e => { outEl.textContent = 'ERR ' + (e && e.stack || e); document.title = 'ERR'; });
+</script>
+</body>
+</html>

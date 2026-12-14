@@ -1,0 +1,573 @@
+{
+  "$comment": "由 src/tools/decode_styles.py 从 style_def.dat 解码；书体名 Big5、参数名 Shift-JIS。params 为沿 := 继承链展开后的完整参数。",
+  "source": "style_def.dat",
+  "version": 114,
+  "paramAliases": {
+    "崩し": "kuzushi",
+    "太さ": "futosa",
+    "筆脈": "fudemmyaku",
+    "連綿": "renmen",
+    "抑揚": "yokuyou",
+    "掠れ": "kasure",
+    "流れ": "nagare",
+    "軽み": "karumi",
+    "軟度": "nando",
+    "硬度": "koudo",
+    "草書化": "soukoka",
+    "痩金化": "soukinka",
+    "ヒゲ付け": "hige",
+    "輪郭モード": "rinkakuMode",
+    "輪郭スムーズ": "rinkakuSmooth",
+    "傾斜": "keisha",
+    "左傾斜": "tiltLeft",
+    "右上げ": "liftRight",
+    "転折保持": "tensetsuKeep",
+    "崩し：小屈曲強化": "kuzushiSmallBend",
+    "崩し：短線弱化": "kuzushiShortWeak",
+    "崩し：端部保持": "kuzushiEndKeep",
+    "崩し：かな": "kuzushiKana",
+    "連綿：斜行強化": "renmenDiagonal",
+    "軽み：草書時強化": "karumiCursive",
+    "輪郭：端部ソフト化": "rinkakuEndSoft"
+  },
+  "menu": [
+    [
+      100,
+      101,
+      106,
+      107,
+      108
+    ],
+    [
+      103,
+      109,
+      111,
+      112,
+      113,
+      110,
+      114,
+      115
+    ],
+    [
+      102,
+      104,
+      105
+    ]
+  ],
+  "styles": [
+    {
+      "id": 100,
+      "raw": "行書•標準",
+      "inherits": null,
+      "own": {
+        "kuzushi": 3,
+        "futosa": 12
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 3,
+        "futosa": 12
+      },
+      "chain": [
+        "行書•標準"
+      ],
+      "inheritsId": null,
+      "name": "行书·标准",
+      "era": "",
+      "motto": "端稳流通"
+    },
+    {
+      "id": 101,
+      "raw": "行書•細字",
+      "inherits": "行書•標準",
+      "own": {
+        "futosa": 8
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 3,
+        "futosa": 8
+      },
+      "chain": [
+        "行書•細字",
+        "行書•標準"
+      ],
+      "inheritsId": 100,
+      "name": "行书·细字",
+      "era": "",
+      "motto": "清瘦疏朗"
+    },
+    {
+      "id": 102,
+      "raw": "最澄",
+      "inherits": null,
+      "own": {
+        "kuzushi": 2,
+        "fudemmyaku": 5,
+        "renmen": 10,
+        "futosa": 12,
+        "yokuyou": 70,
+        "rinkakuMode": 3
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 2,
+        "fudemmyaku": 5,
+        "renmen": 10,
+        "futosa": 12,
+        "yokuyou": 70,
+        "rinkakuMode": 3
+      },
+      "chain": [
+        "最澄"
+      ],
+      "inheritsId": null,
+      "name": "最澄",
+      "era": "日本·平安",
+      "motto": "清澄温雅"
+    },
+    {
+      "id": 103,
+      "raw": "王羲之",
+      "inherits": "行書•標準",
+      "own": {
+        "kuzushi": 2,
+        "fudemmyaku": 8,
+        "futosa": 15,
+        "yokuyou": 70,
+        "rinkakuMode": 2,
+        "hige": 0,
+        "tiltLeft": 1
+      },
+      "commented": {
+        "rinkakuEndSoft": 1
+      },
+      "params": {
+        "kuzushi": 2,
+        "futosa": 15,
+        "fudemmyaku": 8,
+        "yokuyou": 70,
+        "rinkakuMode": 2,
+        "hige": 0,
+        "tiltLeft": 1
+      },
+      "chain": [
+        "王羲之",
+        "行書•標準"
+      ],
+      "inheritsId": 100,
+      "name": "王羲之",
+      "era": "东晋",
+      "motto": "遒媚劲健"
+    },
+    {
+      "id": 104,
+      "raw": "道風",
+      "inherits": null,
+      "own": {
+        "kuzushi": 3,
+        "fudemmyaku": 5,
+        "renmen": 12,
+        "futosa": 22,
+        "yokuyou": 80,
+        "rinkakuMode": 2,
+        "tensetsuKeep": 0
+      },
+      "commented": {
+        "rinkakuEndSoft": 1
+      },
+      "params": {
+        "kuzushi": 3,
+        "fudemmyaku": 5,
+        "renmen": 12,
+        "futosa": 22,
+        "yokuyou": 80,
+        "rinkakuMode": 2,
+        "tensetsuKeep": 0
+      },
+      "chain": [
+        "道風"
+      ],
+      "inheritsId": null,
+      "name": "小野道风",
+      "era": "日本·平安",
+      "motto": "丰润雄逸",
+      "note": "原文件作「道風」，界面用全名。"
+    },
+    {
+      "id": 105,
+      "raw": "良寬",
+      "inherits": null,
+      "own": {
+        "kuzushi": 1,
+        "fudemmyaku": 3,
+        "karumi": 5,
+        "renmen": 8,
+        "futosa": 8,
+        "yokuyou": 60,
+        "kuzushiSmallBend": 0,
+        "renmenDiagonal": 0,
+        "hige": 0
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 1,
+        "fudemmyaku": 3,
+        "karumi": 5,
+        "renmen": 8,
+        "futosa": 8,
+        "yokuyou": 60,
+        "kuzushiSmallBend": 0,
+        "renmenDiagonal": 0,
+        "hige": 0
+      },
+      "chain": [
+        "良寬"
+      ],
+      "inheritsId": null,
+      "name": "良宽",
+      "era": "日本·江户",
+      "motto": "圆润天真"
+    },
+    {
+      "id": 106,
+      "raw": "草書",
+      "inherits": null,
+      "own": {
+        "kuzushi": 12,
+        "fudemmyaku": 12,
+        "futosa": 15,
+        "soukoka": 1
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 12,
+        "fudemmyaku": 12,
+        "futosa": 15,
+        "soukoka": 1
+      },
+      "chain": [
+        "草書"
+      ],
+      "inheritsId": null,
+      "name": "草书",
+      "era": "",
+      "motto": "放纵连绵"
+    },
+    {
+      "id": 107,
+      "raw": "假名",
+      "inherits": null,
+      "own": {
+        "kuzushi": 2,
+        "fudemmyaku": 10,
+        "futosa": 12,
+        "yokuyou": 70,
+        "koudo": 1,
+        "kuzushiSmallBend": 0,
+        "karumiCursive": 0,
+        "kuzushiKana": 1
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 2,
+        "fudemmyaku": 10,
+        "futosa": 12,
+        "yokuyou": 70,
+        "koudo": 1,
+        "kuzushiSmallBend": 0,
+        "karumiCursive": 0,
+        "kuzushiKana": 1
+      },
+      "chain": [
+        "假名"
+      ],
+      "inheritsId": null,
+      "name": "假名",
+      "era": "",
+      "motto": "假名笔意"
+    },
+    {
+      "id": 108,
+      "raw": "假名連綿",
+      "inherits": "假名",
+      "own": {
+        "kuzushi": 5,
+        "fudemmyaku": 12,
+        "karumi": 0,
+        "renmen": 30,
+        "futosa": 10,
+        "koudo": 0,
+        "nando": 1,
+        "soukoka": 1,
+        "tensetsuKeep": 0
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 5,
+        "fudemmyaku": 12,
+        "futosa": 10,
+        "yokuyou": 70,
+        "koudo": 0,
+        "kuzushiSmallBend": 0,
+        "karumiCursive": 0,
+        "kuzushiKana": 1,
+        "karumi": 0,
+        "renmen": 30,
+        "nando": 1,
+        "soukoka": 1,
+        "tensetsuKeep": 0
+      },
+      "chain": [
+        "假名連綿",
+        "假名"
+      ],
+      "inheritsId": 107,
+      "name": "假名连绵",
+      "era": "",
+      "motto": "连绵摇曳"
+    },
+    {
+      "id": 109,
+      "raw": "懷素",
+      "inherits": "假名連綿",
+      "own": {
+        "kuzushi": 5,
+        "fudemmyaku": 15,
+        "karumi": 0,
+        "renmen": 12,
+        "futosa": 15,
+        "yokuyou": 70,
+        "tiltLeft": 1
+      },
+      "commented": {
+        "kuzushiShortWeak": 0,
+        "karumiCursive": 1,
+        "kuzushiKana": 0
+      },
+      "params": {
+        "kuzushi": 5,
+        "fudemmyaku": 15,
+        "futosa": 15,
+        "yokuyou": 70,
+        "koudo": 0,
+        "kuzushiSmallBend": 0,
+        "karumiCursive": 0,
+        "kuzushiKana": 1,
+        "karumi": 0,
+        "renmen": 12,
+        "nando": 1,
+        "soukoka": 1,
+        "tensetsuKeep": 0,
+        "tiltLeft": 1
+      },
+      "chain": [
+        "懷素",
+        "假名連綿",
+        "假名"
+      ],
+      "inheritsId": 108,
+      "name": "怀素",
+      "era": "唐",
+      "motto": "狂放疾驰"
+    },
+    {
+      "id": 110,
+      "raw": "連綿草",
+      "inherits": "假名連綿",
+      "own": {
+        "kuzushi": 5,
+        "fudemmyaku": 8,
+        "karumi": 0,
+        "renmen": 40,
+        "futosa": 18,
+        "yokuyou": 70,
+        "rinkakuMode": 2
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 5,
+        "fudemmyaku": 8,
+        "futosa": 18,
+        "yokuyou": 70,
+        "koudo": 0,
+        "kuzushiSmallBend": 0,
+        "karumiCursive": 0,
+        "kuzushiKana": 1,
+        "karumi": 0,
+        "renmen": 40,
+        "nando": 1,
+        "soukoka": 1,
+        "tensetsuKeep": 0,
+        "rinkakuMode": 2
+      },
+      "chain": [
+        "連綿草",
+        "假名連綿",
+        "假名"
+      ],
+      "inheritsId": 108,
+      "name": "连绵草",
+      "era": "",
+      "motto": "绵延不断"
+    },
+    {
+      "id": 111,
+      "raw": "蘇軾",
+      "inherits": null,
+      "own": {
+        "kuzushi": 2,
+        "fudemmyaku": 2,
+        "futosa": 15,
+        "yokuyou": 50,
+        "keisha": 2,
+        "tiltLeft": 1
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 2,
+        "fudemmyaku": 2,
+        "futosa": 15,
+        "yokuyou": 50,
+        "keisha": 2,
+        "tiltLeft": 1
+      },
+      "chain": [
+        "蘇軾"
+      ],
+      "inheritsId": null,
+      "name": "苏轼",
+      "era": "北宋",
+      "motto": "丰腴扁阔"
+    },
+    {
+      "id": 112,
+      "raw": "黃庭堅",
+      "inherits": null,
+      "own": {
+        "kuzushi": 2,
+        "fudemmyaku": 2,
+        "futosa": 18,
+        "keisha": 1,
+        "tiltLeft": 1
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 2,
+        "fudemmyaku": 2,
+        "futosa": 18,
+        "keisha": 1,
+        "tiltLeft": 1
+      },
+      "chain": [
+        "黃庭堅"
+      ],
+      "inheritsId": null,
+      "name": "黄庭坚",
+      "era": "北宋",
+      "motto": "瘦劲舒展"
+    },
+    {
+      "id": 113,
+      "raw": "徽宗",
+      "inherits": null,
+      "own": {
+        "kuzushi": 3,
+        "fudemmyaku": 3,
+        "futosa": 12,
+        "yokuyou": 70,
+        "soukinka": 1
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 3,
+        "fudemmyaku": 3,
+        "futosa": 12,
+        "yokuyou": 70,
+        "soukinka": 1
+      },
+      "chain": [
+        "徽宗"
+      ],
+      "inheritsId": null,
+      "name": "宋徽宗",
+      "era": "北宋",
+      "motto": "瘦金清劲"
+    },
+    {
+      "id": 114,
+      "raw": "八大山人",
+      "inherits": null,
+      "own": {
+        "kuzushi": 1,
+        "fudemmyaku": 10,
+        "renmen": 10,
+        "futosa": 7,
+        "yokuyou": 0,
+        "soukoka": 1,
+        "hige": 0,
+        "liftRight": 0,
+        "kuzushiShortWeak": 0,
+        "kuzushiEndKeep": 1,
+        "rinkakuEndSoft": 1
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 1,
+        "fudemmyaku": 10,
+        "renmen": 10,
+        "futosa": 7,
+        "yokuyou": 0,
+        "soukoka": 1,
+        "hige": 0,
+        "liftRight": 0,
+        "kuzushiShortWeak": 0,
+        "kuzushiEndKeep": 1,
+        "rinkakuEndSoft": 1
+      },
+      "chain": [
+        "八大山人"
+      ],
+      "inheritsId": null,
+      "name": "八大山人",
+      "era": "清",
+      "motto": "简冷奇逸"
+    },
+    {
+      "id": 115,
+      "raw": "劉庸",
+      "inherits": null,
+      "own": {
+        "kuzushi": 5,
+        "fudemmyaku": 10,
+        "karumi": 2,
+        "renmen": 8,
+        "futosa": 18,
+        "yokuyou": 70,
+        "rinkakuMode": 1,
+        "rinkakuSmooth": 10,
+        "rinkakuEndSoft": 1
+      },
+      "commented": {},
+      "params": {
+        "kuzushi": 5,
+        "fudemmyaku": 10,
+        "karumi": 2,
+        "renmen": 8,
+        "futosa": 18,
+        "yokuyou": 70,
+        "rinkakuMode": 1,
+        "rinkakuSmooth": 10,
+        "rinkakuEndSoft": 1
+      },
+      "chain": [
+        "劉庸"
+      ],
+      "inheritsId": null,
+      "name": "刘墉",
+      "era": "清",
+      "motto": "浓墨丰腴",
+      "note": "原文件书作「劉庸」，当为刘墉之误，界面从通行写法。"
+    }
+  ]
+}

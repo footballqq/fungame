@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="xuan">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>毛笔字工坊</title>
+<link rel="stylesheet" href="css/app.css?v=20261214d">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="seal-mini">笔</span><h1>毛笔字工坊</h1></div>
+  <nav class="seg modes" id="modes" aria-label="模式">
+    <button type="button" data-mode="write" aria-pressed="false">手写</button>
+    <button type="button" data-mode="compose" aria-pressed="true">成篇</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="seg" id="themes" aria-label="纸色">
+    <button type="button" data-v="xuan" aria-pressed="true" title="米色宣纸">宣纸</button>
+    <button type="button" data-v="ye" aria-pressed="false" title="暗色纸面">夜墨</button>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" id="btnUndo" title="撤销上一笔（Ctrl+Z）">撤销</button>
+    <button type="button" class="btn" id="btnClear">清空笔画</button>
+    <button type="button" class="btn primary" id="btnPng" title="导出 PNG 图片">存图</button>
+    <button type="button" class="btn" id="btnSvg" title="导出矢量 SVG">矢量</button>
+    <button type="button" class="btn" id="btnPdf" title="排好的各页 A4 直接存成一个 PDF 文件，不经打印窗口">PDF</button>
+    <button type="button" class="btn" id="btnPrint" title="按 A4 逐页排好送去打印（打印窗口里可另存为 PDF）">打印</button>
+    <button type="button" class="btn" id="btnPanel" title="收起 / 展开侧栏">侧栏</button>
+    <div class="more-wrap" id="moreWrap">
+      <button type="button" class="btn" id="btnMore" aria-haspopup="menu" aria-expanded="false" title="更多操作与文档">菜单 ▾</button>
+      <div class="more-pop" id="morePop" role="menu" hidden>
+        <div class="more-row">
+          <span class="more-lbl">纸色</span>
+          <div class="seg small" id="themesMob" aria-label="纸色">
+            <button type="button" data-v="xuan" aria-pressed="true">宣纸</button>
+            <button type="button" data-v="ye" aria-pressed="false">夜墨</button>
+          </div>
+        </div>
+        <div class="more-sep"></div>
+        <button type="button" class="more-item" role="menuitem" data-trigger="btnClear">清空笔画</button>
+        <button type="button" class="more-item primary" role="menuitem" data-trigger="btnPng">存图 (PNG)</button>
+        <button type="button" class="more-item" role="menuitem" data-trigger="btnSvg">导出矢量 (SVG)</button>
+        <button type="button" class="more-item" role="menuitem" data-trigger="btnPdf">导出 PDF</button>
+        <button type="button" class="more-item" role="menuitem" data-trigger="btnPrint">打印 (A4)</button>
+        <div class="more-sep"></div>
+        <a class="more-item" role="menuitem" href="help.html" target="_blank" rel="noopener">使用说明 ↗</a>
+        <a class="more-item" role="menuitem" href="report.html" target="_blank" rel="noopener">数学原理 ↗</a>
+      </div>
+    </div>
+  </div>
+  <nav class="docs" aria-label="说明文档">
+    <a class="btn doc" href="help.html" target="_blank" rel="noopener" title="详细的使用说明（新窗口打开）">说明</a>
+    <a class="btn doc" href="report.html" target="_blank" rel="noopener" title="如何用数学描述书法大师（新窗口打开）">原理</a>
+  </nav>
+</header>
+
+<main class="app">
+  <aside class="panel" id="panel">
+    <div class="panel-mob-head">
+      <span class="panel-mob-title">工坊设置</span>
+      <button type="button" class="btn primary" id="btnPanelClose">完成</button>
+    </div>
+    <section class="sec">
+      <h2>书家</h2>
+      <div id="styleList"></div>
+      <div class="combo-row"><span class="lbl">我的书风</span>
+        <div class="combo" id="comboPreset"><input type="text" placeholder="输入名字过滤，点选即换" aria-label="我存的书风"></div>
+      </div>
+      <p class="mut-note" id="presetEmpty">笔法调好后，点「笔法」标题右侧的「存为书风」，存成自己的书风。</p>
+      <p class="style-note" id="styleNote"></p>
+    </section>
+
+    <section class="sec">
+      <h2>笔法 <span class="h2btns"><button type="button" class="link" id="btnPreset" title="把当前书家的笔法调整起名存成自己的书风">存为书风</button><button type="button" class="link" id="btnReset" title="清除对当前书家的手动微调">还原</button></span></h2>
+      <div id="sliders"></div>
+      <details class="more">
+        <summary>笔意</summary>
+        <div class="chips" id="toggles"></div>
+      </details>
+    </section>
+
+    <section class="sec" id="secCompose">
+      <h2>成篇</h2>
+      <label class="field"><textarea id="textInput" rows="5" spellcheck="false" placeholder="输入诗文，换行即分段&#10;例如：白日依山尽，黄河入海流。"></textarea></label>
+      <div class="row"><span class="lbl">排式</span>
+        <div class="seg small" id="segDir"><button type="button" data-v="1">竖排</button><button type="button" data-v="0">横排</button></div>
+      </div>
+      <div class="row"><span class="lbl">纸张</span>
+        <div class="seg small" id="segPaper"><button type="button" data-v="fit" title="纸面随窗口大小">随窗口</button><button type="button" data-v="a4p">A4 竖</button><button type="button" data-v="a4l">A4 横</button></div>
+      </div>
+      <div class="row" id="rowPitch" hidden><span class="lbl">字径</span>
+        <div class="seg small" id="segPitch"><button type="button" data-v="auto" title="短篇排满一页；长文取一页或三页以内放得下的最大字径">自动</button><button type="button" data-v="l">大</button><button type="button" data-v="m">中</button><button type="button" data-v="s">小</button><button type="button" data-v="xs">特小</button></div>
+      </div>
+      <div class="row"><span class="lbl">格线</span>
+        <div class="seg small" id="segGridC"><button type="button" data-v="none">无</button><button type="button" data-v="rule" title="只画栏线，不画横线">界栏</button><button type="button" data-v="fang">方格</button><button type="button" data-v="mi">米字格</button></div>
+      </div>
+      <div id="composeSliders"></div>
+      <div class="row"><span class="lbl">标点</span>
+        <div class="seg small" id="segPunct" title="自动：六十字以内的诗词收起句读，一句一行；更长的篇目全部显示"><button type="button" data-v="auto">自动</button><button type="button" data-v="on">显示</button><button type="button" data-v="off">不显示</button></div>
+      </div>
+      <label class="check"><input type="checkbox" id="ckInk"> 墨韵<span class="sub">字字浓淡微异</span></label>
+      <label class="field"><input type="text" id="signInput" maxlength="40" placeholder="落款（可留空）"></label>
+      <label class="check"><input type="checkbox" id="ckSeal"> 钤印<input type="text" id="sealText" maxlength="4" value="墨趣"></label>
+      <p class="style-note" id="pageNote"></p>
+      <div class="row"><span class="lbl">示例</span>
+        <select id="selSample" class="sel" aria-label="载入示例"></select>
+      </div>
+      <button type="button" class="btn" id="btnSaveCompose" style="width:100%" title="把诗文、落款、钤印连同当前的书家、纸色等设置起名存下，以后从「存档」下拉里调出重写">保存成篇…</button>
+      <div class="combo-row"><span class="lbl">存档</span>
+        <div class="combo" id="comboCompose"><input type="text" placeholder="输入名字过滤，点选调出" aria-label="成篇存档"></div>
+      </div>
+      <p class="mut-note">存档连同书家与各项设置一起收进，存在当前浏览器里；手写的存档不在这里。</p>
+    </section>
+
+    <section class="sec" id="secWrite" hidden>
+      <h2>手写</h2>
+      <div class="row"><span class="lbl">格线</span>
+        <div class="seg small" id="segGridW"><button type="button" data-v="mi">米字格</button><button type="button" data-v="fang">方格</button><button type="button" data-v="none">无</button></div>
+      </div>
+      <div id="writeSliders"></div>
+      <button type="button" class="btn" id="btnSample" style="width:100%;margin-top:8px">写一个「永」字示例</button>
+      <button type="button" class="btn" id="btnSaveWrite" style="width:100%;margin-top:8px" title="把写下的每一笔连同书家笔法、格子等设置起名存下，以后从「存档」下拉里调出重写">保存手书…</button>
+      <div class="combo-row"><span class="lbl">存档</span>
+        <div class="combo" id="comboWrite"><input type="text" placeholder="输入名字过滤，点选调出" aria-label="手写存档"></div>
+      </div>
+      <p class="mut-note">存档连同书家笔法一起收进，存在当前浏览器里；成篇的存档不在这里。</p>
+      <p class="style-note">落笔即成字，选定书家后直接以该家笔法呈现。</p>
+    </section>
+
+    <section class="sec">
+      <h2>存图与打印</h2>
+      <div class="row"><span class="lbl">底色</span>
+        <div class="seg small" id="segOut" title="存图、矢量、PDF、打印用的纸色。白纸：纯白底，不带纸纹；同纸面：与屏幕上的纸色一致"><button type="button" data-v="white">白纸</button><button type="button" data-v="paper">同纸面</button></div>
+      </div>
+    </section>
+  </aside>
+  <div class="panel-backdrop" id="panelBackdrop" aria-hidden="true"></div>
+
+  <section class="stage" id="stage">
+    <canvas id="paper"></canvas>
+    <div class="pages" id="pages" hidden></div>
+    <div class="missing" id="missing"></div>
+    <div class="loader" id="loader"><span>研墨中</span></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg" class="dlg">
+  <form method="dialog">
+    <h3 id="dlgTitle"></h3>
+    <input type="text" id="dlgInput" maxlength="24" autocomplete="off">
+    <div class="dlg-btns">
+      <button type="button" class="btn" id="dlgCancel">取消</button>
+      <button type="submit" class="btn primary" id="dlgOk" value="ok">保存</button>
+    </div>
+  </form>
+</dialog>
+<div id="printRoot"></div>
+<style id="pageRule"></style>
+
+<script src="js/brush-engine.js?v=20261213h"></script>
+<script src="js/app.js?v=20261214d"></script>
+</body>
+</html>
