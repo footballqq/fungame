@@ -89,6 +89,27 @@
     }).catch(() => { tier2 = 'failed'; });
   }
 
+  // 底本：楷书笔形之外，可切换由开源毛笔字体提取的「中线 + 半宽」骨架（懒加载，读不到整底回退楷书）
+  const BASES = {
+    kai: { name: '楷书' },
+    xing: { name: '行草', file: 'data/strokes-xing.json', font: 'Zhi Mang Xing' },
+    cao: { name: '草书', file: 'data/strokes-cao.json', font: 'Liu Jian Mao Cao' },
+    mkai: { name: '毛笔楷', file: 'data/strokes-mkai.json', font: 'Ma Shan Zheng' }
+  };
+  const FONTSTROKES = {};                // 底本 → { 字: [每笔的 base85 字符串] }
+  const fontState = {};                  // 底本 → idle | loading | done | failed
+  function ensureBase(base) {
+    const b = BASES[base];
+    if (!b || !b.file || fontState[base]) return;
+    fontState[base] = 'loading';
+    fetch(b.file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+      FONTSTROKES[base] = j.strokes || {};
+      fontState[base] = 'done';
+      redraw(true);
+    }).catch(() => { fontState[base] = 'failed'; });
+  }
+  if (!BASES[state.base]) state.base = 'kai';
+
   function styleOf(id) { return STYLES.styles.find(s => s.id === id) || STYLES.styles[0]; }
   const PARAM_KEYS = Object.keys(BE.DEFAULTS);
   function effParams() {
@@ -96,6 +117,78 @@
     return BE.norm(Object.assign({}, s.params, state.over[state.styleId] || {}));
   }
   const styleKeyOf = prm => PARAM_KEYS.map(k => prm[k]).join(',');
+
+  // ---------------------------------------------------------------- 底本笔形
+  // 底本数据：每笔一个 base85 字符串（5 字符一点：x:10bit、y:10bit、半宽×2:8bit），坐标与楷书同帧
+  const B85 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.!?:#$%&()*+-<=>@^_{}|~';
+  const B85I = new Int16Array(128).fill(-1);
+  for (let i = 0; i < 85; i++) B85I[B85.charCodeAt(i)] = i;
+  function decodeStroke(s) {
+    const out = new Array(s.length / 5 | 0);
+    for (let k = 0; k < out.length; k++) {
+      // 编码时串首是最低位（v%85）：从串尾做 Horner，v 最大 85^5-1 ≈ 4.4e9，超出 32 位，不能用 >> 位运算
+      let v = 0;
+      for (let j = 4; j >= 0; j--) { const c = B85I[s.charCodeAt(k * 5 + j)]; v = v * 85 + (c < 0 ? 0 : c); }
+      out[k] = { x: Math.floor(v / 262144) % 1024, y: Math.floor(v / 256) % 1024, w: (v % 256) / 2 };
+    }
+    return out;
+  }
+  const fontGEOM = new Map();            // 底本|字 → 与风格无关的几何描述（中线 + 左右墨宽，无轮廓绑定）
+  function fontGeomOf(base, ch) {
+    const k = base + '|' + ch;
+    let g = fontGEOM.get(k);
+    if (!g) {
+      g = {
+        strokes: FONTSTROKES[base][ch].map(s => {
+          const c = decodeStroke(s);
+          return { c: c.map(p => ({ x: p.x, y: 900 - p.y })), wl: c.map(p => p.w), wr: c.map(p => p.w), o: [] };   // 楷书帧 y 向上 → 纸面帧 y 向下（上缘 900 同 parseOutline）；无轮廓绑定：styleGlyph 只出笔墨中线
+        })
+      };
+      if (fontGEOM.size > 1500) fontGEOM.delete(fontGEOM.keys().next().value);
+      fontGEOM.set(k, g);
+    }
+    return g;
+  }
+  const glyphCacheF = new Map();         // 底本|字|风格 → REF 字号下的笔墨
+  const areaSign = p => { let a = 0; for (let i = 0; i < p.length; i += 2) { const j = (i + 2) % p.length; a += p[i] * p[j + 1] - p[j] * p[i + 1]; } return a > 0 ? 1 : -1; };
+  /** 字体底本的字：styleGlyph 照常施加书家笔墨（洒脱、草书化、斜切、肥瘦、抑扬……），轮廓由带宽度中线现画 */
+  function fontGlyphData(ch, prm, key) {
+    const base = state.base;
+    if (!FONTSTROKES[base] || !FONTSTROKES[base][ch]) return glyphData(ch, prm, key);   // 字缺或底未就绪：回退楷书底
+    const ck = base + '|' + ch + '|' + key;
+    let g = glyphCacheF.get(ck);
+    if (g) { glyphCacheF.delete(ck); glyphCacheF.set(ck, g); return g; }
+    const r = BE.styleGlyph(fontGeomOf(base, ch), prm, REF, 0, 0, BE.hashSeed(ch.codePointAt(0), 7));
+    const rnd = BE.mulberry32(BE.hashSeed(ch.codePointAt(0), 11)), kasure = (prm.kasure || 0) / 100;
+    const rp = { koudo: prm.koudo, nando: prm.nando };
+    g = { polys: [], lines: [], dry: [], start: null, end: null };
+    const tmpLines = [], tmpDry = [];
+    r.strokes.forEach((st, k) => {
+      if (k) {
+        const prev = r.strokes[k - 1];
+        const l = BE.linkStroke(prev[prev.length - 1], st[0], prm, REF, rnd);
+        if (l) g.polys.push(BE.linkPoly(l));
+      }
+      const parts = BE.ribbonParts(st, rp);
+      if (parts) {
+        const sgn = areaSign(parts.poly);
+        g.polys.push(parts.poly);
+        for (const d of parts.discs) { if (areaSign(d) !== sgn) d.reverse(); g.polys.push(d); }   // 补片与笔画同向，nonzero 才不互抵成洞
+      }
+      for (const w of BE.whiskers(st, prm, REF, rnd)) tmpLines.push({ pts: [{ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 }], w: w.w, a: 0.8 });
+      for (const d of BE.dryTrails(st, kasure, REF, rnd)) tmpDry.push(d);
+    });
+    const first = r.strokes[0], last = r.strokes[r.strokes.length - 1];
+    if (first && last) { g.start = first[0]; g.end = last[last.length - 1]; }
+    const at = g.polys.length;                    // 散锋与飞白挂在该字全部笔形之后穿插绘制
+    for (const l of tmpLines) g.lines.push({ pts: l.pts, w: l.w, a: l.a, at });
+    for (const d of tmpDry) g.dry.push({ pts: d.pts, w: d.w, a: d.a, at });
+    if (glyphCacheF.size > 2400) glyphCacheF.delete(glyphCacheF.keys().next().value);
+    glyphCacheF.set(ck, g);
+    return g;
+  }
+  /** 当前底本取字的笔墨：楷书走轮廓绑定，字体底走中线现画 */
+  const glyphFor = (ch, prm, key) => (state.base === 'kai' ? glyphData : fontGlyphData)(ch, prm, key);
 
   // ---------------------------------------------------------------- 视图
   /**
@@ -229,15 +322,16 @@
     return g;
   }
 
-  /** 把缓存的字按字号缩放、略作大小欹正之变后落到纸上；返回首笔起、末笔收的位置 */
-  function addGlyph(scene, g, size, cx, cy, grp, jit) {
+  /** 把缓存的字按字号缩放、略作大小欹正之变后落到纸上；返回首笔起、末笔收的位置。
+   *  solo：字体底的中线现画笔形逐条独立填充（自交路径合并 nonzero 会把缠绕的环绕数抵消成洞） */
+  function addGlyph(scene, g, size, cx, cy, grp, jit, solo) {
     let k = size / REF, cos = 1, sin = 0, dx = cx, dy = cy;
     if (jit) { k *= jit.s; cos = jit.cos; sin = jit.sin; dx += jit.x * size; dy += jit.y * size; }
     const a = cos, b = sin;             // x、y 已乘 k，此处只作旋转
     for (const p of g.polys) {
       const q = new Float64Array(p.length);
       for (let i = 0; i < p.length; i += 2) { const x = p[i] * k, y = p[i + 1] * k; q[i] = a * x - b * y + dx; q[i + 1] = b * x + a * y + dy; }
-      scene.addPoly(q, grp);
+      scene.addPoly(q, grp, 0, 0, solo);
     }
     const T = p => { const x = p.x * k, y = p.y * k; return { x: a * x - b * y + dx, y: b * x + a * y + dy }; };
     for (const l of g.lines) scene.addLine(l.pts.map(T), l.w * k, l.a);
@@ -371,7 +465,7 @@
   /**
    * 分行：每行至多 per 格。各句都放得下则整句成行（一句一列，短句可并）；
    * 有长句时在近行尾的句读处断开；全无句读则各行字数均衡。
-   * flow（稿纸式）：排满一行再换，近行尾有句读则在那里断。
+   * flow（稿纸式）：排满一行再换；行尾末一两个字恰是句读，则在那里断（再早断就留出一截空格）。
    * oneClause：句读不显示时为真——一句一行，不并句，并了就分不出句界。
    */
   function planLines(toks, per, flow, oneClause) {
@@ -382,7 +476,7 @@
     if (flow) {
       for (let i = 0; i < n;) {
         let take = n - i <= per ? n - i : per;
-        if (n - i > per) for (let j = i + Math.floor(per * 0.72); j < i + per; j++) if (cells[j].stop) take = j + 1 - i;
+        if (n - i > per) for (let j = Math.max(i, i + per - 2); j < i + per; j++) if (cells[j].stop) take = j + 1 - i;
         out.push(take); i += take;
       }
       return kinsoku(fixOrphan(out, cells, per), cells, per);
@@ -399,7 +493,7 @@
     while (i < n) {
       if (n - i <= per) { out.push(n - i); break; }
       let cut = 0;
-      for (let j = i + Math.floor(per * 0.6); j < i + per; j++) if (cells[j].stop) cut = j + 1 - i;
+      for (let j = Math.max(i, i + per - 2); j < i + per; j++) if (cells[j].stop) cut = j + 1 - i;
       if (!cut) cut = per;
       out.push(cut); i += cut;
     }
@@ -640,7 +734,7 @@
       }
       const seed = BE.hashSeed(c.si, t.ch.codePointAt(0), 5);
       const tone = state.compose.inkVar ? 0.84 + 0.16 * rndTone() : 1;   // 墨韵：字字浓淡微异
-      const pl = addGlyph(scene, glyphData(t.ch, prm, key), c.size, c.cx, c.cy, tone < 0.995 ? scene.group(tone) : null, jitterOf(prm, seed));
+      const pl = addGlyph(scene, glyphFor(t.ch, prm, key), c.size, c.cx, c.cy, tone < 0.995 ? scene.group(tone) : null, jitterOf(prm, seed), state.base !== 'kai');
       if (prev && prev.line === c.line) {                        // 字间牵丝（连绵诸体方见）
         const l = BE.linkStroke(prev.end, pl.start, prm, c.size, BE.mulberry32(seed ^ 0x5bd1e995));
         if (l) scene.addPoly(BE.linkPoly(l));
@@ -830,7 +924,7 @@
       if (ch === '/') {
         const st = BE.handStroke([{ x: x + w / 2 + 0.13 * s, y: cy - s * 0.5 }, { x: x + w / 2 - 0.13 * s, y: cy + s * 0.5 }], prm, s * 0.9, 20261212, false);
         scene.addStroke(st, prm);
-      } else if (STROKES[ch]) addGlyph(scene, glyphData(ch, prm, key), s, x + w / 2, cy, grp, null);
+      } else if (STROKES[ch]) addGlyph(scene, glyphFor(ch, prm, key), s, x + w / 2, cy, grp, null, state.base !== 'kai');
       else d.texts.push({ ch, x: x + w / 2, y: cy, size: s * 0.9, a: 0.72 });
       x += w;
     }
@@ -840,7 +934,7 @@
     const s = clamp(size * 0.36, 10, 15), pitch = s * 1.3, cs = [...text], cy = PAGE.top * 0.52, grp = scene.group(0.6);
     cs.forEach((ch, i) => {
       const x = W - PAGE.side - (cs.length - 1 - i) * pitch;
-      if (STROKES[ch]) addGlyph(scene, glyphData(ch, prm, key), s, x, cy, grp, null);
+      if (STROKES[ch]) addGlyph(scene, glyphFor(ch, prm, key), s, x, cy, grp, null, state.base !== 'kai');
       else d.texts.push({ ch, x, y: cy, size: s * 0.9, a: 0.6 });
     });
   }
@@ -1362,7 +1456,7 @@
   function snapshotWork(kind) {
     return {
       v: 1, id: newId(), kind, name: '', ts: Date.now(),
-      theme: state.theme, styleId: state.styleId, over: snap(state.over),
+      theme: state.theme, base: state.base, styleId: state.styleId, over: snap(state.over),
       text: String(state.text),
       write: snap(state.write), compose: snap(state.compose),
       strokes: cleanStrokes(kind === 'write' ? inkWrite : inkCompose)
@@ -1387,6 +1481,7 @@
   function loadWork(w) {
     try {
       if (THEMES[w.theme] && w.theme !== 'white') { state.theme = w.theme; document.documentElement.dataset.theme = w.theme; }
+      if (BASES[w.base]) { state.base = w.base; ensureBase(w.base); }
       state.over = snap(w.over || {});
       if (STYLES && STYLES.styles.some(s => s.id === w.styleId)) state.styleId = w.styleId;
       if (w.write) Object.assign(state.write, w.write);
@@ -1460,6 +1555,7 @@
     segSyncs.push(bindSeg('#segPitch', () => state.compose.pSize, v => { state.compose.pSize = v; changed(); }));
     segSyncs.push(bindSeg('#segGridC', () => state.compose.grid, v => { state.compose.grid = v; changed(); }));
     segSyncs.push(bindSeg('#segGridW', () => state.write.grid, v => { state.write.grid = v; changed(); }));
+    segSyncs.push(bindSeg('#segBase', () => state.base, v => { state.base = v; ensureBase(v); changed(); }));
     segSyncs.push(bindSeg('#themes', () => state.theme, v => setTheme(v)));
     segSyncs.push(bindSeg('#themesMob', () => state.theme, v => setTheme(v)));
     $$('#modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
@@ -1633,6 +1729,7 @@
     if (window.innerWidth <= 900) $('#panel').classList.add('hidden');
     buildPanel(); bindControls(); bindPointer();
     refreshPresets(); refreshWorks();
+    ensureBase(state.base);
     for (const b of $$('#modes button')) b.setAttribute('aria-pressed', b.dataset.mode === state.mode ? 'true' : 'false');
     $('#secCompose').hidden = state.mode !== 'compose';
     $('#secWrite').hidden = state.mode !== 'write';
@@ -1657,7 +1754,8 @@
     buildStyleList();
     syncStyle();
     redraw(true);
-    if (PRINT_ONLY) window.__maobizi = { state, printAll, exportPDF, getBook, flush, pageNote, changed, punctMode, outTheme, sheets: () => sheets };   // 供自动校验驱动
+    if (PRINT_ONLY) window.__maobizi = { state, printAll, exportPDF, getBook, flush, pageNote, changed, punctMode, outTheme, sheets: () => sheets, glyphFor, effParams, styleKeyOf,   // 供自动校验驱动
+      glyphProbe: ch => { const prm = effParams(); const g = glyphFor(ch, prm, styleKeyOf(prm)); const xs = []; let pts = 0; for (const p of g.polys) for (let i = 0; i < p.length; i += 2) { xs.push(p[i]); pts++; } return { polys: g.polys.length, polyPts: pts, lines: g.lines.length, dry: g.dry.length, xmin: xs.length ? Math.min(...xs).toFixed(1) : null, xmax: xs.length ? Math.max(...xs).toFixed(1) : null, start: g.start ? [g.start.x.toFixed(1), g.start.y.toFixed(1)].join(',') : null }; } };
     const lo = $('#loader');
     lo.classList.add('hide');
     setTimeout(() => lo.remove(), 500);

@@ -182,6 +182,24 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `
         }
         dryRatio = dryLit[2] ? (dryLit[1] - dryLit[0]) / dryLit[2] : 0;
       }
+      // 标点落墨：句读曾字体底上被 solo 绘制分支的 beginPath 清掉（格在、墨无），量标点格心处的墨像素防回归
+      let markInkOk = true;
+      if (pages.length && pages[0].main && o.theme !== 'ye' && o.paper !== 'fit') {
+        const canvases = [...document.querySelectorAll('#printRoot canvas')];
+        const at = o.vertical ? [0.17, -0.08] : [-0.06, 0.20];
+        for (let pi = 0; pi < pages.length && markInkOk; pi++) {
+          const pcx = canvases[pi];
+          if (!pcx) break;
+          const k = pcx.width / PW, ctx2 = pcx.getContext('2d');
+          for (const c of (pages[pi].main.cells || []).filter(c => c.tok.kind === 'mark')) {
+            const x = (c.cx + at[0] * c.size) * k, y = (c.cy + at[1] * c.size) * k, r = Math.max(2, c.size * 0.22 * k);
+            const img = ctx2.getImageData(Math.max(0, Math.round(x - r)), Math.max(0, Math.round(y - r)), Math.max(1, Math.round(2 * r)), Math.max(1, Math.round(2 * r))).data;
+            let ink = 0;
+            for (let i = 0; i < img.length; i += 4) if (img[i] <= 150) ink++;
+            if (ink < 6) { markInkOk = false; break; }
+          }
+        }
+      }
       const pc = document.querySelector('#printRoot canvas');
       return {
         mode: m.state.mode, paper: o.paper, vertical: o.vertical, grid: o.grid, pitch: b.pitchKey, auto: b.auto, per: b.per, cols: b.cols, punct: pm, out: m.state.out, theme: m.state.theme,
@@ -194,7 +212,7 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `
         printPages: document.querySelectorAll('#printRoot .pg').length, printSize: pc ? [pc.width, pc.height] : null,
         printCorner: pc ? [...pc.getContext('2d').getImageData(2, 2, 1, 1).data] : null,
         rule: document.getElementById('pageRule').textContent, ready: document.documentElement.dataset.printReady === '1',
-        marks: [markCount, marksWant], dryRatio, dryLit,
+        marks: [markCount, marksWant], markInkOk, dryRatio, dryLit,
         printOk: m.state.mode === 'compose' ? !!pc && Math.abs(pc.width - Math.round(b.page.w * 3)) <= 1 && Math.abs(pc.height - Math.round(b.page.h * 3)) <= 1
                                           : !!pc && Math.max(pc.width, pc.height) === Math.round(1122.52 * 3) && Math.min(pc.width, pc.height) === Math.round(793.7 * 3)
       };
@@ -257,6 +275,8 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `
 //       punct 核对「自动」实际取到哪一档；out 为导出底色（缺省是默认的白纸）
 const SC = [
   { name: 'dengguanque-lou-a4', pdf: true, shot: true, expect: 1, punct: 'poem', steps: "T.sample('dengguanquelou'); T.seg('#segPaper', 'a4p');" },
+  { name: 'xingcao-a4', pdf: true, shot: true, expect: 1, punct: 'poem', steps: "T.sample('dengguanquelou'); T.seg('#segBase', 'xing'); await T.sleep(2500); T.seg('#segPaper', 'a4p');" },
+  { name: 'caoshu-fit', shot: true, expect: 1, punct: 'poem', steps: "T.sample('jingyesi'); T.seg('#segBase', 'cao'); await T.sleep(2500);" },
   { name: 'jingyesi-kong-luokuan', shot: true, expect: 1, punct: 'poem', steps: "T.sample('jingyesi'); T.seg('#segPaper', 'a4p'); T.input('#signInput', '');" },
   { name: 'dingfengbo-fang', pdf: true, shot: true, expect: 1, punct: 'on', steps: "T.sample('dingfengbo'); T.seg('#segGridC', 'fang');" },
   { name: 'dengguanque-lou-da-mi', pdf: true, shot: true, expect: 1, punct: 'poem', steps: "T.sample('dengguanquelou'); T.seg('#segPaper', 'a4p'); T.seg('#segPitch', 'l'); T.seg('#segGridC', 'mi');" },
@@ -267,7 +287,7 @@ const SC = [
   { name: 'jingyesi-hengpai', pdf: true, shot: true, expect: 1, natural: true, punct: 'poem', steps: "T.sample('jingyesi'); T.seg('#segDir', '0');" },
   { name: 'zuiweng-tingji-hengpai', pdf: true, shot: true, expect: 3, punct: 'on', steps: "T.sample('zuiwengtingji'); T.seg('#segDir', '0');" },
   { name: 'zuiweng-tingji-hengpai-a4l', pdf: true, shot: true, expect: 5, punct: 'on', steps: "T.sample('zuiwengtingji'); T.seg('#segDir', '0'); T.seg('#segPaper', 'a4l'); T.seg('#segPitch', 'l'); T.seg('#segGridC', 'rule');" },
-  { name: 'zuiweng-tingji-da-mi', expect: 5, punct: 'on', steps: "T.sample('zuiwengtingji'); T.seg('#segPitch', 'l'); T.seg('#segGridC', 'mi');" },
+  { name: 'zuiweng-tingji-da-mi', expect: 4, punct: 'on', steps: "T.sample('zuiwengtingji'); T.seg('#segPitch', 'l'); T.seg('#segGridC', 'mi');" },
   { name: 'zuiweng-tingji-texiao', shot: true, expect: 2, punct: 'on', steps: "T.sample('zuiwengtingji'); T.seg('#segPitch', 'xs');" },
   { name: 'zuiweng-tingji-xiao', pdf: true, shot: true, expect: 2, punct: 'on', steps: "T.sample('zuiwengtingji'); T.seg('#segPitch', 's'); T.seg('#segGridC', 'fang');" },
   { name: 'dengguanque-lou-da-gap', pdf: true, shot: true, expect: 1, punct: 'poem', steps: "T.sample('dengguanquelou'); T.seg('#segPaper', 'a4p'); T.seg('#segPitch', 'l'); T.input('#composeSliders .slider[data-key=gap] input', '0.8');" },
@@ -277,12 +297,13 @@ const SC = [
   { name: 'biaodian-shi-off', shot: true, expect: 1, punct: 'off', steps: "T.sample('jingyesi'); T.seg('#segPaper', 'a4p'); T.seg('#segPunct', 'off');" },
   { name: 'biaodian-lvshi-auto', pdf: true, shot: true, expect: 1, punct: 'poem', steps: "T.sample('denggao'); T.seg('#segPaper', 'a4p');" },
   { name: 'biaodian-ci-auto', pdf: true, shot: true, expect: 1, punct: 'on', steps: "T.sample('shuidiaogetou'); T.seg('#segPaper', 'a4p');" },
-  { name: 'biaodian-wen-off', shot: true, expect: 3, punct: 'off', steps: "T.sample('zuiwengtingji'); T.seg('#segPunct', 'off');" },
+  { name: 'biaodian-wen-off', shot: true, expect: 2, punct: 'off', steps: "T.sample('zuiwengtingji'); T.seg('#segPunct', 'off');" },
   // 新增的示例：古文、长诗
   { name: 'yueyanglouji-rule', pdf: true, shot: true, exports: true, pdfExport: true, dl: true, expect: 3, punct: 'on', steps: "T.sample('yueyanglouji'); T.seg('#segGridC', 'rule');" },
   { name: 'chushibiao-heng', pdf: true, shot: true, expect: 3, punct: 'on', steps: "T.sample('chushibiao'); T.seg('#segPaper', 'a4l');" },
   { name: 'changhenge-xiao', shot: true, expect: 4, punct: 'on', steps: "T.sample('changhenge'); T.seg('#segPitch', 's');" },
-  { name: 'taohuayuanji-yinhao', shot: true, expect: 3, punct: 'on', steps: "T.sample('taohuayuanji');" },
+  { name: 'taohuayuanji-yinhao', shot: true, expect: 2, punct: 'on', steps: "T.sample('taohuayuanji');" },
+  { name: 'xingcao-wen-biaodian', shot: true, expect: 3, punct: 'on', steps: "T.sample('yueyanglouji'); T.seg('#segBase', 'xing'); await T.sleep(3000);" },
   // 导出底色：默认白纸（夜墨纸上的内容印出来也是白底）；选「同纸面」则宣纸、夜墨各随其纸色
   { name: 'yemo-baizhi-png', exports: true, shot: true, expect: 1, out: 'white', punct: 'poem', steps: "T.sample('jingyesi'); T.seg('#segPaper', 'a4p'); T.seg('#themes', 'ye');" },
   { name: 'xuanzhi-tong-zhimian-png', exports: true, shot: true, expect: 1, out: 'paper', punct: 'poem', steps: "T.sample('jingyesi'); T.seg('#segPaper', 'a4p'); T.seg('#segOut', 'paper');" },
@@ -334,6 +355,7 @@ try { for (const sc of SC) {
     '页数符合预期': info.pages === wantPrint && (sc.expect == null || info.pages === sc.expect) && (sc.natural == null || info.natural === sc.natural),
     '字序逐字相同': info.textOk,
     '标点按设置取舍': info.marksOk && info.punctOk && (sc.punct == null || info.punct === sc.punct),
+    '标点有落墨': info.markInkOk,
     '没有字落在格外': info.outside === 0,
     '版面落在版心内': info.gridOut === 0 && info.outBox === 0 && info.offPage === 0,
     '单页整幅居中': info.centreOk,

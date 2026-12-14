@@ -24,7 +24,11 @@ def test_maobizi_clean_copy_no_git():
         os.path.join("data", "styles.json"),
         os.path.join("data", "strokes-1.json"),
         os.path.join("data", "strokes-2.json"),
+        os.path.join("data", "strokes-xing.json"),
+        os.path.join("data", "strokes-cao.json"),
+        os.path.join("data", "strokes-mkai.json"),
         os.path.join("data", "samples.json"),
+        "UPSTREAM_CUSTOMIZATIONS.md",
     ]
     for rel in required_files:
         path = os.path.join(MAOBIZI_DIR, rel)
@@ -37,7 +41,7 @@ def test_maobizi_mobile_adaptation_markup_and_css():
         html = f.read()
     soup = BeautifulSoup(html, "html.parser")
 
-    for el_id in ["moreWrap", "btnMore", "morePop", "themesMob", "panelBackdrop", "btnPanelClose", "welcomeDlg", "welcomeOk"]:
+    for el_id in ["moreWrap", "btnMore", "morePop", "themesMob", "panelBackdrop", "btnPanelClose", "welcomeDlg", "welcomeOk", "segBase"]:
         assert soup.find(id=el_id) is not None, f"缺少移动端适配或欢迎引导元素 #{el_id}"
 
     write_btn = soup.select_one('#modes button[data-mode="write"]')

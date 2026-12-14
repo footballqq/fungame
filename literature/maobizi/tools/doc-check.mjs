@@ -138,7 +138,7 @@ async function checkPage(file, width) {
       images: [...document.images].filter(i => !i.naturalWidth).map(i => i.getAttribute('src')),
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       figs: figs.map(f => ({ name: f.dataset.fig, ready: f.dataset.ready === '1', note: (f.querySelector('.fig-note') || {}).textContent || '', ink: f.querySelector('canvas') ? ink(f.querySelector('canvas')) : -1, w: f.querySelector('canvas') ? f.querySelector('canvas').width : 0, h: f.querySelector('canvas') ? f.querySelector('canvas').height : 0, live: live(f) })),
-      files: [...new Set((txt.match(/[A-Za-z0-9_-]+\\.(?:mjs|md|bat|py|css|html|txt|json|js)\\b/g) || []))],
+      files: [...new Set((txt.match(/[A-Za-z0-9_.-]+\\.(?:mjs|md|bat|py|css|html|txt|json|js)\\b/g) || []))],
       height: Math.round(document.documentElement.scrollHeight)
     };
   })()`);

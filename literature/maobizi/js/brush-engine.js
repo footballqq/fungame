@@ -580,8 +580,8 @@
     this.groups.push(g);
     return g;
   };
-  /** dx/dy 非零时生成平移副本（缓存的多边形可反复落在不同位置） */
-  Scene.prototype.addPoly = function (p, g, dx, dy) {
+  /** dx/dy 非零时生成平移副本（缓存的多边形可反复落在不同位置）；solo 多边形逐条独立填充（自交笔形用） */
+  Scene.prototype.addPoly = function (p, g, dx, dy, solo) {
     let q = p;
     if (dx || dy) {
       q = new Float64Array(p.length);
@@ -594,16 +594,18 @@
       }
       g.used = true;
     }
-    this.polys.push({ p: q, g: g || null });
+    this.polys.push({ p: q, g: g || null, solo: !!solo });
   };
+  const areaSign = p => { let a = 0; for (let i = 0; i < p.length; i += 2) { const j = (i + 2) % p.length; a += p[i] * p[j + 1] - p[j] * p[i + 1]; } return a > 0 ? 1 : -1; };
   Scene.prototype.addLine = function (pts, w, a) { if (pts && pts.length > 1) this.lines.push({ pts, w, a: a == null ? 1 : a, at: this.polys.length }); };
   Scene.prototype.addDry = function (pts, w, a) { if (pts && pts.length > 1) this.dry.push({ pts, w, a, at: this.polys.length }); };
-  /** 一笔（中线 + 左右笔宽）落墨：轮廓连同急弯处的补片 */
+  /** 一笔（中线 + 左右笔宽）落墨：轮廓连同急弯处的补片。补片与轮廓同向：nonzero 填充下反向的补片会把重叠的墨抵消成洞 */
   Scene.prototype.addStroke = function (st, prm) {
     const r = ribbonParts(st, prm);
     if (!r) return;
+    const sgn = areaSign(r.poly);
     this.addPoly(r.poly);
-    for (const d of r.discs) this.addPoly(d);
+    for (const d of r.discs) { if (areaSign(d) !== sgn) d.reverse(); this.addPoly(d); }
   };
   Scene.prototype.clear = function () { this.polys.length = 0; this.lines.length = 0; this.dry.length = 0; this.groups.length = 0; };
   Scene.prototype.isEmpty = function () { return !this.polys.length && !this.lines.length; };
@@ -658,7 +660,7 @@
       o.setTransform(dpr, 0, 0, dpr, 0, 0);
       o.clearRect(0, 0, W, H);
       const P = this.polys, LN = this.lines, DR = this.dry;
-      let li = 0, di = 0, curG = null, has = false;
+      let li = 0, di = 0, curG = null, soloG = null, has = false;
       // 按落笔顺序绘制；淡墨组画完即在其所占范围内减淡，不波及后来之墨
       const erase = g => {
         if (!g) return;
@@ -677,7 +679,7 @@
           const d = !l && di < DR.length && DR[di].at <= i ? DR[di] : null;
           if (!l && !d) break;
           const it = l || d, pts = it.pts;
-          flush(); erase(curG); curG = null;
+          flush(); if (curG) { erase(curG); curG = null; } if (soloG) { erase(soloG); soloG = null; }
           o.lineCap = 'round'; o.lineJoin = 'round';
           o.strokeStyle = l ? th.ink : th.paper;                    // 擦痕以纸色画出：枯笔露白，只落在自己这一笔上，不伤后落之墨
           o.globalAlpha = it.a; o.lineWidth = it.w;
@@ -691,14 +693,28 @@
         if (i >= P.length) break;
         const it = P[i];
         const g = it.g && it.g.tone < 1 ? it.g : null;
-        if (g !== curG) { flush(); erase(curG); curG = g; o.beginPath(); }
+        if (it.solo) {                                              // 自交的笔形（字体底的中线现画）逐条独立填充：与同组
+          flush();                                                  // 合并中的多边形（句读、牵丝）先落墨：下面的 beginPath 会把当前路径清掉
+          if (curG) { erase(curG); curG = null; }                   // 其它多边形合并 nonzero 会把往复缠绕的环绕数抵消成洞
+          if (soloG && soloG !== g) { erase(soloG); soloG = null; }
+          const p = it.p;
+          o.beginPath();          o.moveTo(p[0], p[1]);
+          for (let k = 2; k < p.length; k += 2) o.lineTo(p[k], p[k + 1]);
+          o.closePath();
+          o.fill('nonzero');
+          if (g) soloG = g;                                         // 所属淡墨组的减淡挂到组切换时再做
+          continue;
+        }
+        if (g !== curG) { flush(); erase(curG); if (soloG) { erase(soloG); soloG = null; } curG = g; o.beginPath(); }
         const p = it.p;
         o.moveTo(p[0], p[1]);
         for (let k = 2; k < p.length; k += 2) o.lineTo(p[k], p[k + 1]);
         o.closePath();
         has = true;
       }
-      flush(); erase(curG);
+      flush();
+      if (curG) erase(curG);
+      if (soloG) erase(soloG);
       o.beginPath();
       if (opt.texture !== false) {
         o.globalCompositeOperation = 'source-atop';                // 墨粒只落在墨内
