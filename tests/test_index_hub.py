@@ -513,6 +513,21 @@ def test_cubiccube_integrated_in_life():
     assert os.path.isfile(os.path.join(PROJECT_ROOT, "boardgame", "cubiccube", "cubic.html"))
 
 
+def test_middle_math_integrated_in_concepts():
+    """验证中学数学自主学习系统入口指向线上地址并位于数学概念专区"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    href = "https://circlecal.pages.dev/apps/middle-math/"
+    link = soup.find("a", href=href)
+    assert link is not None, f"必须包含中学数学自主学习系统入口: {href}"
+    card = link.find_parent("div", class_="game-card")
+    assert card is not None and card.get("data-category") == "concepts", "中学数学自主学习系统类别必须为 concepts"
+    parent_sec = card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "concepts"
+
+
 
 
 
