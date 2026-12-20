@@ -478,6 +478,41 @@ def test_flight_control_integrated_in_life():
     assert os.path.isfile(os.path.join(PROJECT_ROOT, "boardgame", "flight", "flight_control_mobile_v7.0.html"))
 
 
+def test_que1_integrated_in_olympiad():
+    """验证排列组合小大师成功接入奥数谜题专区且入口与解法手册均存在"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    href = "math/que1/index.html"
+    link = soup.find("a", href=href)
+    assert link is not None, f"奥数谜题专区缺少排列组合小大师入口链接: {href}"
+    card = link.find_parent("div", class_="game-card")
+    assert card is not None and card.get("data-category") == "olympiad", "排列组合小大师类别必须为 olympiad"
+    parent_sec = card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "olympiad"
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "math", "que1", "index.html"))
+    doc_href = "math/que1/Docs/01_排列组合初步核心知识点与多视角解法手册.md"
+    assert doc_href in [a["href"] for a in card.find_all("a")], "必须包含解法手册直达按键"
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "math", "que1", "Docs", "01_排列组合初步核心知识点与多视角解法手册.md"))
+
+
+def test_cubiccube_integrated_in_life():
+    """验证二阶魔方 3D 互动学院成功接入生活素养专区且实体文件存在"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    href = "boardgame/cubiccube/cubic.html"
+    link = soup.find("a", href=href)
+    assert link is not None, f"生活素养专区缺少二阶魔方 3D 互动学院入口链接: {href}"
+    card = link.find_parent("div", class_="game-card")
+    assert card is not None and card.get("data-category") == "life", "二阶魔方 3D 互动学院类别必须为 life"
+    parent_sec = card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "life"
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "boardgame", "cubiccube", "cubic.html"))
+
+
 
 
 

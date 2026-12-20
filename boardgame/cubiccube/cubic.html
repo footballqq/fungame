@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>二阶魔方 3D 互动学院 · 给叮当的专属教学</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      --bg-page: linear-gradient(180deg, #f7f2e8 0%, #f2eadc 55%, #ece2cf 100%);
+      --text-main: #292524;
+      --header-bg: rgba(250, 246, 238, 0.94);
+      --header-border: rgba(214, 203, 184, 0.9);
+      --glass-bg: rgba(252, 249, 242, 0.92);
+      --glass-border: rgba(214, 203, 184, 0.85);
+      --stage-bg: radial-gradient(circle at 50% 42%, #fcf9f2 0%, #efe6d5 62%, #e2d5be 100%);
+    }
+    body.dark-theme {
+      --bg-page: #0b1120;
+      --text-main: #f1f5f9;
+      --header-bg: rgba(2, 6, 23, 0.92);
+      --header-border: rgba(30, 41, 59, 0.9);
+      --glass-bg: rgba(18, 27, 46, 0.88);
+      --glass-border: rgba(71, 85, 105, 0.45);
+      --stage-bg: radial-gradient(circle at 50% 45%, #1d2d4e 0%, #0f172a 68%, #090e1a 100%);
+    }
+    html {
+      font-size: clamp(16px, 1.12vw, 19px);
+    }
+    @media (max-width: 768px) {
+      html { font-size: 16px; }
+    }
+    body {
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Larger, child-friendly readable typography across screens */
+    .text-xs { font-size: 0.9rem !important; line-height: 1.45 !important; }
+    .text-sm { font-size: 1.02rem !important; line-height: 1.55 !important; }
+    .text-\[11px\] { font-size: 0.84rem !important; line-height: 1.35 !important; }
+    .text-\[10px\] { font-size: 0.78rem !important; line-height: 1.3 !important; }
+    /* Pseudo-fullscreen fallback for iPad Safari / embedded previews */
+    body.pseudo-fs { position: fixed; inset: 0; width: 100vw; height: 100vh; overflow-y: auto; z-index: 9999; }
+    .stage-expanded {
+      position: fixed !important;
+      inset: 12px !important;
+      z-index: 60 !important;
+      height: calc(100vh - 24px) !important;
+      border-radius: 20px !important;
+    }
+    .app-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+    }
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+    body.dark-theme .glass {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .stage-bg {
+      background: var(--stage-bg);
+    }
+    /* Light-theme readability overrides for utility classes */
+    body:not(.dark-theme) .text-white { color: #0f172a !important; }
+    body:not(.dark-theme) .text-slate-100 { color: #1e293b !important; }
+    body:not(.dark-theme) .text-slate-200 { color: #334155 !important; }
+    body:not(.dark-theme) .text-slate-300 { color: #475569 !important; }
+    body:not(.dark-theme) .text-slate-400 { color: #64748b !important; }
+    body:not(.dark-theme) .bg-slate-900\/80,
+    body:not(.dark-theme) .bg-slate-900\/60,
+    body:not(.dark-theme) .bg-slate-900\/50,
+    body:not(.dark-theme) .bg-slate-950\/80,
+    body:not(.dark-theme) .bg-slate-950\/75,
+    body:not(.dark-theme) .bg-slate-950\/70,
+    body:not(.dark-theme) .bg-slate-950\/60 {
+      background-color: rgba(245, 239, 228, 0.92) !important;
+    }
+    body:not(.dark-theme) .bg-slate-800,
+    body:not(.dark-theme) .bg-slate-800\/90,
+    body:not(.dark-theme) .bg-slate-800\/80 {
+      background-color: #e7decb !important;
+    }
+    body:not(.dark-theme) .hover\:bg-slate-700:hover,
+    body:not(.dark-theme) .hover\:bg-slate-800:hover,
+    body:not(.dark-theme) .hover\:bg-slate-800\/80:hover {
+      background-color: #d9cdb6 !important;
+    }
+    body:not(.dark-theme) .border-slate-800,
+    body:not(.dark-theme) .border-slate-700,
+    body:not(.dark-theme) .border-slate-700\/80,
+    body:not(.dark-theme) .border-slate-700\/70,
+    body:not(.dark-theme) .border-slate-700\/60 {
+      border-color: rgba(208, 196, 175, 0.9) !important;
+    }
+    body:not(.dark-theme) .text-amber-300,
+    body:not(.dark-theme) .text-amber-200 { color: #b45309 !important; }
+    body:not(.dark-theme) .text-amber-100\/90 { color: #78350f !important; }
+    body:not(.dark-theme) .text-sky-300,
+    body:not(.dark-theme) .text-sky-400 { color: #0369a1 !important; }
+    body:not(.dark-theme) .text-emerald-300,
+    body:not(.dark-theme) .text-emerald-200 { color: #047857 !important; }
+    body:not(.dark-theme) .text-yellow-300 { color: #a16207 !important; }
+    body:not(.dark-theme) .bg-indigo-600 { color: #ffffff !important; }
+    body:not(.dark-theme) .bg-indigo-600 .text-white,
+    body:not(.dark-theme) .bg-indigo-600 { color: #ffffff !important; }
+    body:not(.dark-theme) .bg-rose-500 { color: #ffffff !important; }
+    body:not(.dark-theme) .text-rose-300 { color: #be123c !important; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.45); border-radius: 999px; }
+    #three-container canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; cursor: grab; }
+    #three-container canvas:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="app-header sticky top-0 z-30 backdrop-blur px-4 py-2.5">
+    <div class="w-full max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg shadow-amber-500/20">2×</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">二阶魔方 3D 互动学院</h1>
+          <p class="text-[11px] text-slate-400">零基础入门 · 姥爷三步法 · 小鱼公式 · 奥特加色先法</p>
+        </div>
+      </div>
+
+      <!-- Module Tabs -->
+      <nav id="module-tabs" class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin py-0.5">
+        <button data-mod="0" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">0. 零基础入门</button>
+        <button data-mod="1" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">1. 姥爷三步法</button>
+        <button data-mod="2" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">2. 小鱼公式</button>
+        <button data-mod="3" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">3. 奥特加色先法</button>
+        <button data-mod="4" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">4. 趣味闯关测验</button>
+      </nav>
+
+      <!-- Star Progress, Theme & Audio Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div id="star-hud" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-400/60 bg-amber-400/15 text-amber-300 flex items-center gap-1.5" title="完成课程即可收集星星，进度自动保存">
+          <span>⭐</span><span id="total-stars-label">0 / 87</span>
+          <span class="hidden sm:inline text-[11px] opacity-80">·</span>
+          <span id="rank-label" class="hidden sm:inline text-[11px]">魔方萌新</span>
+        </div>
+        <button id="btn-theme-toggle" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition" title="切换浅色/深色背景">
+          🌙 深色
+        </button>
+        <button id="btn-fullscreen" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition" title="进入或退出全屏">
+          ⛶ 全屏
+        </button>
+        <button id="btn-speech-toggle" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition flex items-center gap-1">
+          <span id="speech-icon">🔊</span><span id="speech-label">语音朗读：开</span>
+        </button>
+        <button id="btn-read-lesson" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-500/40 bg-sky-500/15 text-sky-300 hover:bg-sky-500/25 transition">
+          朗读本课讲解
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Workspace -->
+  <main class="flex-1 w-full max-w-[1920px] mx-auto px-3 py-3 sm:px-5 sm:py-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- Left Column: Lesson Selector (lg: 3 cols) -->
+    <aside class="order-3 lg:order-1 lg:col-span-3 glass rounded-2xl p-3.5 flex flex-col max-h-[380px] lg:max-h-[calc(100vh-88px)]">
+      <div class="px-1 pb-2.5 border-b border-slate-700/60 space-y-2">
+        <div class="flex items-center justify-between">
+          <span id="sidebar-mod-title" class="text-sm font-bold text-slate-100">课程目录</span>
+          <span id="sidebar-progress" class="text-xs text-slate-400">1 / 3</span>
+        </div>
+        <div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+            <span>总通关进度</span>
+            <span id="overall-pct-label">0% (0/21课)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div id="lesson-list" class="mt-2 space-y-1.5 overflow-y-auto scrollbar-thin pr-1 flex-1"></div>
+      <div class="mt-3 pt-2.5 border-t border-slate-700/60 space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <button id="btn-prev-lesson" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">← 上一课</button>
+          <button id="btn-next-lesson" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">下一课 →</button>
+        </div>
+        <button id="btn-clear-progress" class="w-full py-1 rounded-lg text-[11px] text-slate-400 hover:text-rose-400 transition">🗑️ 重置学习进度与星星</button>
+      </div>
+    </aside>
+
+    <!-- Center Column: Interactive 3D Stage & Playback Controls (lg: 5 cols) -->
+    <section class="order-1 lg:order-2 lg:col-span-5 flex flex-col gap-3 lg:h-[calc(100vh-88px)]">
+      <!-- 3D Viewport Card -->
+      <div id="stage-card" class="relative rounded-2xl overflow-hidden border border-slate-700/70 stage-bg shadow-2xl h-[46vh] min-h-[320px] sm:h-[50vh] lg:h-auto lg:flex-1">
+        <div id="three-container" class="w-full h-full"></div>
+
+        <!-- Top-Left Drag Hint & Active Move Banner -->
+        <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-950/75 border border-slate-700/70 text-xs text-slate-300 backdrop-blur">
+            🖱️ 鼠标/手指拖动魔方，360° 各个方向随便看
+          </div>
+          <div class="pointer-events-auto flex items-center gap-2">
+            <div id="live-move-badge" class="hidden px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/30">
+              右顺 (R)
+            </div>
+            <button id="btn-expand-stage" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 hover:bg-slate-800 border border-slate-700/70 text-xs font-semibold text-slate-200 backdrop-blur transition" title="放大或还原 3D 魔方视窗">⛶ 放大魔方</button>
+          </div>
+        </div>
+
+        <!-- Bottom Camera Presets -->
+        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap items-center gap-1">
+            <button data-cam="default" class="cam-btn px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">默认前右</button>
+            <button data-cam="top" class="cam-btn px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">俯视顶面</button>
+            <button data-cam="bottom" class="cam-btn px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">仰视底面</button>
+            <button data-cam="back" class="cam-btn px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">看背面</button>
+            <button data-cam="left" class="cam-btn px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-medium text-slate-200 transition">看左侧</button>
+          </div>
+          <div class="px-2 py-1 rounded-lg bg-slate-950/75 text-[11px] text-amber-300 border border-slate-700/70">
+            前=面向自己 · 上=黄 · 下=白
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback & Step Control Bar -->
+      <div class="glass rounded-2xl p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="btn-reset" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition" title="回到本课起始状态">⏮ 重置起点</button>
+            <button id="btn-step-back" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition">◀ 上一步</button>
+            <button id="btn-step-fwd" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-xs sm:text-sm font-extrabold text-slate-950 shadow-md shadow-amber-500/20 transition">▶ 下一步</button>
+            <button id="btn-play" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs sm:text-sm font-bold text-slate-950 transition">⏯ 连续演示</button>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-slate-400">速度</span>
+            <select id="speed-select" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-slate-100 text-xs focus:outline-none">
+              <option value="0.55">慢速 (适合初学)</option>
+              <option value="1.0" selected>正常速度</option>
+              <option value="1.7">快速演示</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Interactive Manual Turn Pad (always available so Dingdang can experiment!) -->
+        <div class="pt-2.5 border-t border-slate-700/60">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-300">🖐️ 自己动手试转（点击任意按钮立即转动魔方）：</span>
+            <div class="flex gap-1.5">
+              <button id="btn-scramble" class="px-2 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-[11px] font-semibold border border-rose-500/30 transition">随机打乱</button>
+              <button id="btn-solve-instant" class="px-2 py-1 rounded-md bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-[11px] font-semibold border border-sky-500/30 transition">一键复原</button>
+            </div>
+          </div>
+          <div id="manual-pad" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Step-by-Step Guided Lesson Panel (lg: 4 cols) -->
+    <section class="order-2 lg:order-3 lg:col-span-4 glass rounded-2xl p-4 flex flex-col gap-3.5 max-h-none lg:max-h-[calc(100vh-88px)] overflow-y-auto scrollbar-thin">
+      <!-- Lesson Header -->
+      <div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span id="lesson-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">零基础入门</span>
+          <span id="step-counter" class="text-xs text-slate-400 font-medium">进度：0 / 0 步</span>
+        </div>
+        <h2 id="lesson-title" class="text-lg sm:text-xl font-extrabold text-white leading-snug">认识二阶魔方</h2>
+      </div>
+
+      <!-- Physical Cube Encouragement Banner -->
+      <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/35 px-3 py-2 flex items-center gap-2">
+        <span class="text-base">✋</span>
+        <p class="text-xs text-emerald-300 font-semibold leading-snug">请拿出你手里的真实二阶魔方！先照着 3D 魔方摆好起始状态，再跟着一步步转动！</p>
+      </div>
+
+      <!-- Starting State Card -->
+      <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3">
+        <div class="text-xs font-bold text-amber-300 mb-1">🎯 起始状态怎么摆？</div>
+        <p id="lesson-start-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+      </div>
+
+      <!-- Concept / Explanation -->
+      <div class="rounded-xl bg-slate-900/60 border border-slate-800 p-3">
+        <div class="text-xs font-bold text-sky-300 mb-1">📖 本课讲解</div>
+        <p id="lesson-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
+      </div>
+
+      <!-- Formula Step-by-Step Interactive Chips -->
+      <div id="formula-section" class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-emerald-300">🧩 本课公式（点“下一步”逐格执行）</span>
+          <span id="formula-notation" class="text-[11px] font-mono text-slate-400"></span>
+        </div>
+        <div id="formula-chips" class="flex flex-wrap gap-1.5"></div>
+        <!-- Live Current Step Explanation -->
+        <div id="current-step-box" class="mt-2.5 p-2.5 rounded-lg bg-slate-950/80 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+          点击下方「▶ 下一步」开始一步步跟着转！
+        </div>
+      </div>
+
+      <!-- Interactive Quiz Card (shown for Quiz lessons) -->
+      <div id="quiz-card" class="hidden rounded-xl bg-slate-900/80 border border-indigo-400/50 p-3 space-y-2.5">
+        <div class="text-xs font-bold text-sky-300">🎯 动手观察 3D 魔方，选出正确答案：</div>
+        <p id="quiz-question" class="text-xs sm:text-sm font-bold text-white leading-relaxed"></p>
+        <div id="quiz-options" class="space-y-1.5"></div>
+        <div id="quiz-feedback" class="hidden p-2.5 rounded-lg text-xs leading-relaxed"></div>
+      </div>
+
+      <!-- Claim Star Button for Observation Lessons -->
+      <div id="claim-star-box" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-3 flex items-center justify-between gap-2">
+        <span class="text-xs text-emerald-300 font-semibold">看懂这一课后，点击领取 3 颗通关星星！</span>
+        <button id="btn-claim-star" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition">⭐ 我学会啦！</button>
+      </div>
+
+      <!-- 2D Visual Mini-Diagram -->
+      <div id="diagram-card" class="hidden rounded-xl bg-slate-900/80 border border-slate-700/70 p-3">
+        <div id="diagram-title" class="text-xs font-bold text-yellow-300 mb-2">顶面俯视图</div>
+        <div id="diagram-body" class="flex items-center gap-4"></div>
+      </div>
+
+      <!-- Tip Callout -->
+      <div class="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3">
+        <div class="text-xs font-bold text-amber-300 mb-0.5">💡 给叮当的小贴士</div>
+        <p id="lesson-tip" class="text-xs text-amber-100/90 leading-relaxed"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Star Celebration Toast -->
+  <div id="star-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-sm shadow-2xl border-2 border-amber-200 flex items-center gap-2 transition">
+    <span id="star-toast-text">🎉 太棒了！获得 ⭐⭐⭐ 3 颗星星！</span>
+  </div>
+
+  <!-- In-page Reset Progress Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="glass rounded-2xl p-5 max-w-sm w-full space-y-4">
+      <h3 class="text-base font-extrabold text-white">确定要重置进度吗？</h3>
+      <p class="text-xs text-slate-300 leading-relaxed">这会清空已收集的所有星星和通关记录，让叮当从第 1 课重新开始闯关。</p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-cancel-reset" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">取消</button>
+        <button id="btn-confirm-reset" class="px-3.5 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-xs font-bold text-white">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    // =========================================================================
+    // 1. MOVE DEFINITIONS & MATHEMATICAL 2x2 ENGINE
+    // =========================================================================
+    // Axes: +X Right, -X Left, +Y Up, -Y Down, +Z Front, -Z Back
+    const MOVE_INFO = {
+      "R":  { axis: 'x', layer:  1, deg:  -90, cn: "右顺",   wca: "R",  say: "右顺，右边往上转",     tip: "右手握住右面，顺时针向上转 90°（把前面右下角推上去）" },
+      "R'": { axis: 'x', layer:  1, deg:   90, cn: "右逆",   wca: "R'", say: "右逆，右边往下转",     tip: "右手握住右面，逆时针向下转 90°（把前面右上角拉下来）" },
+      "R2": { axis: 'x', layer:  1, deg: -180, cn: "右顺顺", wca: "R2", say: "右顺顺，右边转两下",   tip: "右面连续旋转两下 180°" },
+      "L'": { axis: 'x', layer: -1, deg:  -90, cn: "左手上", wca: "L'", say: "左手往上转",           tip: "姥爷口诀里的「左顺」= 左手往上转（与右顺左右对称，国际记法 L'）" },
+      "L":  { axis: 'x', layer: -1, deg:   90, cn: "左手下", wca: "L",  say: "左手往下转",           tip: "姥爷口诀里的「左逆」= 左手往下转（与右逆左右对称，国际记法 L）" },
+      "U":  { axis: 'y', layer:  1, deg:  -90, cn: "上顺",   wca: "U",  say: "上顺，顶层往左拨",     tip: "右手食指把顶层顺时针往左拨 90°" },
+      "U'": { axis: 'y', layer:  1, deg:   90, cn: "上逆",   wca: "U'", say: "上逆，顶层往右拨",     tip: "左手食指把顶层逆时针往右拨 90°" },
+      "U2": { axis: 'y', layer:  1, deg: -180, cn: "上顺顺", wca: "U2", say: "上顺顺，顶层转两下",   tip: "顶层连续旋转两下 180°" },
+      "D":  { axis: 'y', layer: -1, deg:   90, cn: "下顺",   wca: "D",  say: "下顺，底层往右拨",     tip: "从底面看顺时针，即底层往右转 90°" },
+      "D'": { axis: 'y', layer: -1, deg:  -90, cn: "下逆",   wca: "D'", say: "下逆，底层往左拨",     tip: "从底面看逆时针，即底层往左转 90°" },
+      "D2": { axis: 'y', layer: -1, deg:  180, cn: "下顺顺", wca: "D2", say: "下顺顺，底层转两下",   tip: "底层连续旋转两下 180°" },
+      "F":  { axis: 'z', layer:  1, deg:  -90, cn: "前顺",   wca: "F",  say: "前顺，前面顺时针转",   tip: "正对自己的前面顺时针旋转 90°" },
+      "F'": { axis: 'z', layer:  1, deg:   90, cn: "前逆",   wca: "F'", say: "前逆，前面逆时针转",   tip: "正对自己的前面逆时针旋转 90°" },
+      "F2": { axis: 'z', layer:  1, deg: -180, cn: "前顺顺", wca: "F2", say: "前顺顺，前面转两下",   tip: "前面连续旋转两下 180°" },
+      "B2": { axis: 'z', layer: -1, deg:  180, cn: "后顺顺", wca: "B2", say: "后顺顺，背面转两下",   tip: "背面连续旋转两下 180°" },
+      "x'": { axis: 'x', layer:  0, deg:   90, cn: "黄面朝前", wca: "x'", say: "整体翻面，黄色朝前", tip: "整个魔方往前倾翻 90°，让黄色顶面朝向自己" },
+      "y":  { axis: 'y', layer:  0, deg:  -90, cn: "整体左转", wca: "y",  say: "整体向左转",         tip: "整个魔方水平转动 90°，把刚做好的右下角变成新的左下角" },
+    };
+
+    function invertMove(m) {
+      if (m.endsWith("'")) return m.slice(0, -1);
+      if (m.endsWith("2")) return m;
+      return m + "'";
+    }
+    function invertSeq(seq) {
+      return [...seq].reverse().map(invertMove);
+    }
+
+    // =========================================================================
+    // 2. CURRICULUM DATA (4 Modules, 18 Interactive Guided Lessons)
+    // =========================================================================
+    const MODULES = [
+      { id: 0, name: "0. 零基础入门", badge: "零基础入门", color: "sky" },
+      { id: 1, name: "1. 姥爷三步法", badge: "姥爷三步法", color: "emerald" },
+      { id: 2, name: "2. 小鱼公式",   badge: "纯右手小鱼", color: "amber" },
+      { id: 3, name: "3. 奥特加色先法", badge: "奥特加提速", color: "purple" },
+      { id: 4, name: "4. 趣味闯关测验", badge: "互动闯关题", color: "rose" },
+    ];
+
+    const LESSONS = [
+      // ---------------- MODULE 0: ZERO-BASIS INTRO ----------------
+      {
+        id: "m0_1", mod: 0, title: "第 1 课：认识二阶魔方",
+        startDesc: "这是一个已经还原好的标准二阶魔方。用鼠标或手指拖动左边的 3D 魔方，上下左右转一圈看看 6 个面的颜色！",
+        desc: "二阶魔方一共有 8 个角块、6 种颜色，没有中心块和棱块。\n记住标准配色的「对面规律」：\n• 白色 ⇄ 黄色（我们在教学里通常把白色放底面，黄色放顶面）\n• 红色 ⇄ 橙色\n• 蓝色 ⇄ 绿色\n只要摆好一个角块（比如蓝红白：白朝下、红朝前、蓝朝左），另外 5 个面的颜色位置就全部确定了！",
+        setup: [],
+        moves: [],
+        tip: "试试点画面下方的「俯视顶面」「仰视底面」「看背面」按钮，快速检查魔方的每一面！",
+        diagram: { type: "colors" }
+      },
+      {
+        id: "m0_1b", mod: 0, title: "第 2 课：握法与「时钟顺逆」秘诀",
+        startDesc: "拿起你手里的真实二阶魔方：左手大拇指按前面左下角、中指无名指托背面，右手轻松握住右层。",
+        desc: "很多小朋友一开始分不清「顺时针」和「逆时针」，记住这个超级简单的「小闹钟法」：\n• 把你想转的那一面正对着眼睛，想象上面画了一个小闹钟。\n• 顺着时钟指针走的方向，就是「顺」；反着走就是「逆」！\n• 拨动顶层（上顺 U）时，不用整只手去拧，用右手食指轻轻一拨就转过去了！",
+        setup: [],
+        moves: ["U", "U'", "R", "R'"],
+        tip: "现在就拿真魔方练 5 下右手食指拨「上顺」，感受顺滑的手感！",
+        diagram: null
+      },
+      {
+        id: "m0_2", mod: 0, title: "第 3 课：方向口诀大闯关",
+        startDesc: "从还原状态开始，跟着点击「▶ 下一步」，看清每一个方向口诀到底是怎么转的。",
+        desc: "所有公式都由几个基本转动组成：\n• 右顺 (R)：右边顺时针往上转；右逆 (R')：右边往下转\n• 上顺 (U)：顶层顺时针往左拨；上逆 (U')：顶层往右拨\n• 顺顺 (2)：连续转两下（180°）\n• 特别注意：在姥爷的第二步口诀里，「左顺」是指左手往上转（和右顺对称，国际记法是 L'），「左逆」是指左手往下转（L）！",
+        setup: [],
+        moves: ["R", "R'", "U", "U'", "U2", "L'", "L", "F", "F'"],
+        tip: "点完「下一步」后，也可以用下方「自己动手试转」面板自己点按钮体会手感！",
+        diagram: null
+      },
+      {
+        id: "m0_3", mod: 0, title: "第 4 课：自由练习实验室",
+        startDesc: "你可以随时点击「随机打乱」，然后自己用下方按钮自由转动魔方，或者点击「一键复原」。",
+        desc: "在正式学公式前，先熟悉一下 3D 魔方的操作：\n1. 拖动魔方：360° 无死角观察任意一面。\n2. 点击「自己动手试转」里的按钮：练习 R / U / F / D / L 转动。\n3. 准备好了就点「下一课 →」，开始学习姥爷超巧妙的三步法！",
+        setup: [],
+        moves: ["R", "U", "R'", "U'"],
+        tip: "这 4 步「右顺、上顺、右逆、上逆」有个外号叫「上勾下回」，连续做 6 遍魔方会神奇地自动复原！",
+        diagram: null
+      },
+
+      // ---------------- MODULE 1: GRANDPA'S 3-STEP METHOD ----------------
+      {
+        id: "m1_1", mod: 1, title: "第一步 · 选基础块与顺序",
+        startDesc: "找到「蓝红白」角块，放在魔方的【左下角】：白色朝下、红色面向自己、蓝色在左边。",
+        desc: "姥爷第一步的目标是把底面 4 个白色角块全部归位，同时第一层的侧面颜色也对齐。\n按顺时针顺序依次放这 4 块：\n1. 蓝红白（基础块，放左下角）\n2. 红绿白\n3. 绿橙白（悄悄纠正姥爷笔记的小笔误：原文写成了绿红白）\n4. 橙蓝白\n每放好一块，就把整个魔方水平左转（y），让刚放好的块变成新的左下角！",
+        setup: [],
+        moves: ["y", "y", "y", "y"],
+        tip: "黄金口诀：做好的基础块放左下角，正要放的新角块转到右上角！",
+        diagram: { type: "step1_order" }
+      },
+      {
+        id: "m1_2", mod: 1, title: "第一步 · 情况(1) 白色向右",
+        startDesc: "「蓝红白」在左下角；目标块「红绿白」在右上角，且白色贴纸正朝向【右面】。",
+        desc: "这是最简单、最爽的一种情况！\n口诀只有 3 步：右顺 → 上顺 → 右逆（R U R'）。\n你可以把这 3 步想象成：把右下角升上去接住白块，再把它放回底面！",
+        setup: invertSeq(["R", "U", "R'"]),
+        moves: ["R", "U", "R'"],
+        tip: "点「▶ 下一步」一步一步看红绿白角块是怎么精准落进右下角的！",
+        diagram: null
+      },
+      {
+        id: "m1_3", mod: 1, title: "第一步 · 情况(2) 白色向前",
+        startDesc: "「蓝红白」在左下角；目标块「红绿白」在右上角，且白色贴纸正【面向自己（前面）】。",
+        desc: "白色面向自己时，不能直接升起右边，要先用顶层把它往左“藏”一下！\n口诀共 4 步：上顺 → 右顺 → 上逆 → 右逆（U R U' R'）。",
+        setup: invertSeq(["U", "R", "U'", "R'"]),
+        moves: ["U", "R", "U'", "R'"],
+        tip: "记住画面：先往左藏起来（上顺），再升右边接上来（右顺、上逆），最后放回去（右逆）！",
+        diagram: null
+      },
+      {
+        id: "m1_4", mod: 1, title: "第一步 · 情况(3) 白色向上",
+        startDesc: "「蓝红白」在左下角；目标块「红绿白」在右上角，且白色贴纸正【朝向正上方】。",
+        desc: "白色朝天的时候需要 7 步：右顺、上顺顺、右逆、上逆、右顺、上顺、右逆（R U2 R' U' R U R'）。\n别怕长，拆成两段秒懂：\n• 前 4 步（R U2 R' U'）：把朝上的白色翻到右边；\n• 后 3 步（R U R'）：直接接上情况 (1) 归位！",
+        setup: invertSeq(["R", "U2", "R'", "U'", "R", "U", "R'"]),
+        moves: ["R", "U2", "R'", "U'", "R", "U", "R'"],
+        tip: "单步执行到第 4 步时停一下，你会发现它真的变成了「情况 (1) 白色向右」！",
+        diagram: null
+      },
+      {
+        id: "m1_5", mod: 1, title: "第一步 · 底层卡住弹出法",
+        startDesc: "目标白色角块已经卡在【右下角】，但白色没有朝下（颜色歪了）。",
+        desc: "把卡住的角块放到右下角，做一遍 4 步电梯公式：\n右顺 → 上顺 → 右逆 → 上逆（R U R' U'）。\n它会立刻被“弹”到右上角，接下来按情况 (1)(2)(3) 放回去就行了！",
+        setup: ["R", "U", "R'", "U'", "R", "U", "R'", "U'"],
+        moves: ["R", "U", "R'", "U'"],
+        tip: "如果目标块卡在底层其他位置，先转动整个魔方让它来到右下角，再弹出！",
+        diagram: null
+      },
+      {
+        id: "m1_6", mod: 1, title: "第二步 · 黄顶公式(1) 前黄在右",
+        startDesc: "白色底面已完成。顶面只有【1 个黄色】放在左前方，且正对自己的黄色在【右方】。",
+        desc: "姥爷第二步的公式(1) 是经典的对称翻角公式（Niklas）：\n右上 → 上逆 → 左上 → 上顺 → 右下 → 上逆 → 左下\n（国际记法：R U' L' U R' U' L）。\n做完一遍，顶面立刻全部变成黄色！",
+        setup: invertSeq(["R", "U'", "L'", "U", "R'", "U'", "L"]),
+        moves: ["R", "U'", "L'", "U", "R'", "U'", "L"],
+        tip: "切记：姥爷笔记里的「左顺」就是左手往上转（L'），「左逆」就是左手往下转（L）！",
+        diagram: { type: "yellow_top", title: "顶面俯视图（1 黄在左前，前黄在右）", top: ["ULF"], sides: { URF: "F", URB: "R", ULB: "B" }, note: "前黄在右 → 用公式 (1) 一次全黄！" }
+      },
+      {
+        id: "m1_7", mod: 1, title: "第二步 · 黄顶公式(2) 前黄在左",
+        startDesc: "白色底面已完成。顶面只有【1 个黄色】放在右前方，且正对自己的黄色在【左方】。",
+        desc: "公式(2) 正好是公式(1) 的左右镜子版：\n左上 → 上顺 → 右上 → 上逆 → 左下 → 上顺 → 右下\n（国际记法：L' U R U' L U R'）。\n做完一遍，顶面同样瞬间全黄！",
+        setup: invertSeq(["L'", "U", "R", "U'", "L", "U", "R'"]),
+        moves: ["L'", "U", "R", "U'", "L", "U", "R'"],
+        tip: "先判断顶面 1 个黄时，正对自己的黄在右边还是左边：在右用(1)，在左用(2)！",
+        diagram: { type: "yellow_top", title: "顶面俯视图（1 黄在右前，前黄在左）", top: ["URF"], sides: { ULF: "F", ULB: "L", URB: "B" }, note: "前黄在左 → 用公式 (2) 一次全黄！" }
+      },
+      {
+        id: "m1_8", mod: 1, title: "第二步 · 2黄/0黄怎么变1黄",
+        startDesc: "顶面出现 2 个黄色（或 0 个黄色且侧面有 2 个黄色同面）：按规则让侧面黄色朝向【左面】。",
+        desc: "姥爷给出了超清晰的摆放规则：\n• 顶面有 2 个黄块：把侧面黄块转到左前方并朝向左面 → 做公式 (1)。\n• 顶面有 0 个黄块且侧面有 2 个黄同面：让这 2 个黄朝向左面 → 做公式 (1)。\n最多做 1~2 遍，就一定会变成「顶面只有 1 个黄」的决胜局面！",
+        setup: ["R", "U'", "L'", "U", "R'", "U'", "L", "U", "R", "U'", "L'", "U", "R'", "U'", "L"].map(invertMove).reverse(),
+        moves: ["R", "U'", "L'", "U", "R'", "U'", "L"],
+        tip: "这一课先做完一遍公式 (1)，你会看到顶面变成了标准的 1 个黄块局面！",
+        diagram: { type: "yellow_top", title: "2 黄/0 黄通用秘诀：让左侧出现黄色", top: ["URB", "URF"], sides: { ULF: "L", ULB: "L" }, note: "摆好后做公式 (1)，就能变成单黄顶！" }
+      },
+      {
+        id: "m1_9", mod: 1, title: "第三步 · 黄面朝前9步终极还原",
+        startDesc: "把做好的【黄色面朝向自己（前面）】，白色面朝后；如果已经有一个颜色完全相同的侧面，把它转到【最下面朝下】！",
+        desc: "这是姥爷整套方法的终极大招（9 步角块归位公式）：\n右顺、上逆、右顺、下顺顺、右逆、上顺、右顺、下顺顺、右顺顺\n（国际记法：R U' R D2 R' U R D2 R2）。\n• 如果一开始没有同色面：先随便做一遍变出同色面。\n• 再把同色面朝下、黄色朝前，做最后一遍，对齐上下层就全部还原！",
+        setup: ["x'", ...invertSeq(["R", "U'", "R", "D2", "R'", "U", "R", "D2", "R2"])],
+        moves: ["R", "U'", "R", "D2", "R'", "U", "R", "D2", "R2"],
+        tip: "拖动魔方看看底面（朝下那一面），原本已经是一对同色，做完 9 步后六面全部对齐！",
+        diagram: null
+      },
+
+      // ---------------- MODULE 2: SUNE & ANTI-SUNE ----------------
+      {
+        id: "m2_1", mod: 2, title: "顺小鱼 (Sune) · 纯右手神技",
+        startDesc: "顶面只有 1 个黄色在【左前方】，右前方黄色正对自己（和姥爷公式 1 的图案完全一样！）。",
+        desc: "为什么高手都爱用小鱼公式？因为它全程只用右手转 R 和 U，速度比双手交替快一倍！\n口诀：右顺、上顺、右逆、上顺、右顺、上顺顺、右逆\n（R U R' U R U2 R'）。",
+        setup: invertSeq(["R", "U", "R'", "U", "R", "U2", "R'"]),
+        moves: ["R", "U", "R'", "U", "R", "U2", "R'"],
+        tip: "三阶魔方也天天用这个公式，练熟了以后学三阶直接起飞！",
+        diagram: { type: "yellow_top", title: "顺小鱼俯视图（鱼头在左前）", top: ["ULF"], sides: { URF: "F", URB: "R", ULB: "B" }, note: "纯右手 R U R' U R U2 R'，7 步全黄！" }
+      },
+      {
+        id: "m2_2", mod: 2, title: "逆小鱼 (Anti-Sune) · 顺小鱼倒放",
+        startDesc: "顶面只有 1 个黄色在【右后方】，左前方黄色正对自己。",
+        desc: "逆小鱼同样全程只用右手，正好是顺小鱼的倒放版：\n口诀：右顺、上顺顺、右逆、上逆、右顺、上逆、右逆\n（R U2 R' U' R U' R'）。",
+        setup: invertSeq(["R", "U2", "R'", "U'", "R", "U'", "R'"]),
+        moves: ["R", "U2", "R'", "U'", "R", "U'", "R'"],
+        tip: "对比记：顺小鱼是先 U 再 U2；逆小鱼是先 U2 再 U'！",
+        diagram: { type: "yellow_top", title: "逆小鱼俯视图（鱼头在右后）", top: ["URB"], sides: { ULF: "F", URF: "R", ULB: "L" }, note: "纯右手 R U2 R' U' R U' R'，7 步全黄！" }
+      },
+      {
+        id: "m2_3", mod: 2, title: "6步宝藏公式「上勾下回」",
+        startDesc: "顶面右边有 2 个黄色，左边有 2 个黄色朝向左面（像一对小车灯）。",
+        desc: "超级好记的 6 步宝藏公式：\n前顺 +（右顺、上顺、右逆、上逆）+ 前逆\n（F R U R' U' F'）。\n中间四步就是经典的「上勾下回」，一秒就能背下来！",
+        setup: invertSeq(["F", "R", "U", "R'", "U'", "F'"]),
+        moves: ["F", "R", "U", "R'", "U'", "F'"],
+        tip: "学会顺小鱼 + 逆小鱼 + 这个 6 步公式，顶面全黄轻松只要 1~2 秒！",
+        diagram: { type: "yellow_top", title: "双车灯黄顶俯视图", top: ["URB", "URF"], sides: { ULB: "L", ULF: "L" }, note: "F + (上勾下回) + F'，6 步直接全黄！" }
+      },
+
+      // ---------------- MODULE 3: ORTEGA METHOD ----------------
+      {
+        id: "m3_0", mod: 3, title: "过渡课：从姥爷方法升级到奥特加",
+        startDesc: "观察魔方：姥爷方法已经让你能 100% 还原魔方了！这节课讲清楚为什么奥特加能快一倍。",
+        desc: "对比一下两种思路：\n1. 姥爷三步法（层先法）：拼底面白色时必须同时对齐 4 个侧面颜色，要找特定角块，比较花时间。\n2. 奥特加色先法（Ortega）：第一步「只拼白面、不管侧面」，第二步「小鱼拼黄顶」，第三步「数上下两层各有几个同色对，用一个公式同时归位上下两层」！\n只要你已经会了小鱼公式，再多背 3~5 个超短公式就能直接起飞！",
+        setup: [],
+        moves: [],
+        tip: "学完这节过渡课后点「⭐ 我学会啦！」领 3 颗星，马上进入极速拼白面！",
+        diagram: null
+      },
+      {
+        id: "m3_1", mod: 3, title: "奥特加第1步：极速拼白面",
+        startDesc: "不用管底面四个角块的侧面颜色对不对！只要最快把 4 个白色贴纸拼到底面就行。",
+        desc: "这就是奥特加色先法（Ortega）比普通层先法快一倍的秘密：\n• 普通层先法：拼白面时必须同时对齐 4 个侧面（慢）。\n• 奥特加色先法：只管拼出白色底面，3~5 步搞定！哪怕底层侧面花花绿绿也没关系，第三步 PBL 一把全归位！",
+        setup: ["R2", "U'", "B2", "U2", "R2", "U'", "R2", ...invertSeq(["R'", "U", "R", "U", "R'"])],
+        moves: ["R'", "U", "R", "U", "R'"],
+        tip: "点完 5 步后，拖起魔方看看底面：白色已齐，侧面虽然乱，但马上用 PBL 一把解决！",
+        diagram: null
+      },
+      {
+        id: "m3_2", mod: 3, title: "PBL 1 · 三步绝杀（上下无同色对）",
+        startDesc: "白底和黄顶都已完成。观察上层和下层的四个侧面：【一个同色对（小车灯）都没有】！",
+        desc: "奥特加最爽、最震撼的公式——只需要转 3 下！\n口诀：右顺顺 → 前顺顺 → 右顺顺（R2 F2 R2）。\n不用挑方向，任意拿着转 3 下，上下两层同时瞬间对齐！",
+        setup: invertSeq(["R2", "F2", "R2"]),
+        moves: ["R2", "F2", "R2"],
+        tip: "拖动魔方四周检查一下：上下两层原本没有任何同色对，3 步直接全部复原！",
+        diagram: { type: "pbl", top: "0 个同色对", bot: "0 个同色对", hold: "任意方向 → 直接 R2 F2 R2！" }
+      },
+      {
+        id: "m3_3", mod: 3, title: "PBL 2 · 双车灯（上下各1个同色对）",
+        startDesc: "上层有 1 个同色对，下层也有 1 个同色对。把上下两个同色对都转到【正前方】面向自己！",
+        desc: "双车灯 7 步公式：\n右顺顺、上逆、后顺顺、上顺顺、右顺顺、上逆、右顺顺\n（R2 U' B2 U2 R2 U' R2）。",
+        setup: invertSeq(["R2", "U'", "B2", "U2", "R2", "U'", "R2"]),
+        moves: ["R2", "U'", "B2", "U2", "R2", "U'", "R2"],
+        tip: "注意前面上下两层都有一对同色块（红色/蓝色车灯），做完 7 步直接完美还原！",
+        diagram: { type: "pbl", top: "1 个同色对（放前面）", bot: "1 个同色对（放前面）", hold: "上下同色对都朝正前方！" }
+      },
+      {
+        id: "m3_4", mod: 3, title: "PBL 3 · 单车灯（上1同色对，下无）",
+        startDesc: "只有一层有 1 个同色对，另一层没有。把唯一的同色对放到【上层正前方】（如果在下层，就把魔方上下翻过来）。",
+        desc: "单车灯 7 步对称公式：\n右顺、上逆、右顺、前顺顺、右逆、上顺、右逆\n（R U' R F2 R' U R'）。",
+        setup: invertSeq(["R", "U'", "R", "F2", "R'", "U", "R'"]),
+        moves: ["R", "U'", "R", "F2", "R'", "U", "R'"],
+        tip: "超好记的对称结构：(右顺 上逆 右顺) + 前顺顺 + (右逆 上顺 右逆)！",
+        diagram: { type: "pbl", top: "1 个同色对（放前面）", bot: "0 个同色对", hold: "唯一同色对放上层正前方！" }
+      },
+      {
+        id: "m3_5", mod: 3, title: "PBL 4 · 底层已满+上1车灯（T字公式）",
+        startDesc: "底层 4 个侧面已经完全对齐；上层只有 1 个同色对，把它转到【左边】！",
+        desc: "这里可以直接用姥爷的 9 步公式，或者学一个二阶三阶通用的经典「T 字公式」：\n(R U R' U') (R' F R2) (U' R' U') (R U R' F')。\n全是超顺手的右手动作，练熟只要 1 秒多！",
+        setup: invertSeq(["R", "U", "R'", "U'", "R'", "F", "R2", "U'", "R'", "U'", "R", "U", "R'", "F'"]),
+        moves: ["R", "U", "R'", "U'", "R'", "F", "R2", "U'", "R'", "U'", "R", "U", "R'", "F'"],
+        tip: "先把魔方往左拖一下，确认上层唯一的同色对在左边，再一步步看 T 字公式的流畅节奏！",
+        diagram: { type: "pbl", top: "1 个同色对（放左边）", bot: "底层 4 面已全对齐", hold: "上层同色对朝左 → T 字公式！" }
+      },
+      {
+        id: "m3_6", mod: 3, title: "PBL 5 · 底层已满+上无车灯（对角换）",
+        startDesc: "底层 4 个侧面已完全对齐；上层一个同色对都没有（斜对角交换）。任意方向都可以！",
+        desc: "奥特加最后一种情况——11 步超短对角换公式：\nR U' R' U' F2 U' R U R' D R2。\n学会这 5 个 PBL 公式，任何打乱的二阶魔方都能一步到位冲进 5~10 秒！",
+        setup: invertSeq(["R", "U'", "R'", "U'", "F2", "U'", "R", "U", "R'", "D", "R2"]),
+        moves: ["R", "U'", "R'", "U'", "F2", "U'", "R", "U", "R'", "D", "R2"],
+        tip: "恭喜叮当！到这里你已经解锁了从零基础到世界高手奥特加色先法的全部秘籍！",
+        diagram: { type: "pbl", top: "0 个同色对（对角换）", bot: "底层 4 面已全对齐", hold: "任意方向 → 11 步短公式！" }
+      },
+
+      // ---------------- MODULE 4: INTERACTIVE 3D QUIZZES ----------------
+      {
+        id: "q_1", mod: 4, title: "闯关题 1：底面白色向右怎么转？",
+        startDesc: "拖动 3D 魔方看看右上角的「红绿白」角块，白色贴纸正朝向右面！",
+        desc: "这是姥爷第一步里最经典的情况。先在心里想一想，再选出正确的口诀！答对后可以点「▶ 下一步」看 3D 验证！",
+        setup: invertSeq(["R", "U", "R'"]),
+        moves: ["R", "U", "R'"],
+        tip: "也可以拿起手里的真魔方摆出同样状态，试转一下验证你的答案！",
+        diagram: null,
+        quiz: {
+          question: "右上角目标块的白色贴纸朝向右面，应该用哪句口诀把它放进右下角？",
+          options: [
+            { text: "A. 右顺、上顺、右逆 (R U R')", correct: true },
+            { text: "B. 上顺、右顺、上逆、右逆 (U R U' R')", correct: false },
+            { text: "C. 右顺顺、前顺顺、右顺顺 (R2 F2 R2)", correct: false }
+          ],
+          explain: "答对啦！白色向右直接用 3 步「右顺、上顺、右逆 (R U R')」，快点下方「连续演示」看它精准落位！"
+        }
+      },
+      {
+        id: "q_2", mod: 4, title: "闯关题 2：姥爷笔记小侦探",
+        startDesc: "底面以「蓝红白」为基础块（白朝下、红朝前、蓝朝左），顺时针放完「红绿白」后，第三块是谁？",
+        desc: "考考你的颜色空间感！用鼠标把 3D 魔方转到背面看看绿色旁边是什么颜色。",
+        setup: [],
+        moves: [],
+        tip: "记住对面规律：红对橙、蓝对绿，所以绿色的后面一定是橙色！",
+        diagram: { type: "colors" },
+        quiz: {
+          question: "摆好「蓝红白」和「红绿白」之后，第三个白色底角块应该是哪一块？",
+          options: [
+            { text: "A. 绿红白", correct: false },
+            { text: "B. 绿橙白", correct: true },
+            { text: "C. 蓝黄红", correct: false }
+          ],
+          explain: "太聪明了！因为红绿白已经用过了，绿色旁边紧挨着橙色，所以第三块是「绿橙白」！"
+        }
+      },
+      {
+        id: "q_3", mod: 4, title: "闯关题 3：辨认顺小鱼还是逆小鱼？",
+        startDesc: "仔细看 3D 魔方的顶面和前面：顶面只有 1 个黄色在左前，右前方有一个黄色正对自己。",
+        desc: "拖动 3D 魔方确认黄色贴纸的位置，判断应该用哪个纯右手小鱼公式！",
+        setup: invertSeq(["R", "U", "R'", "U", "R", "U2", "R'"]),
+        moves: ["R", "U", "R'", "U", "R", "U2", "R'"],
+        tip: "鱼头在左前、前黄在右 → 顺小鱼；鱼头在右后、前黄在左 → 逆小鱼。",
+        diagram: null,
+        quiz: {
+          question: "当前 3D 魔方是哪种小鱼图案？用哪个公式可以 7 步全黄？",
+          options: [
+            { text: "A. 顺小鱼：R U R' U R U2 R'", correct: true },
+            { text: "B. 逆小鱼：R U2 R' U' R U' R'", correct: false },
+            { text: "C. 6步公式：F R U R' U' F'", correct: false }
+          ],
+          explain: "完全正确！鱼头在左前、前黄在右，正是顺小鱼（Sune），点「连续演示」看 7 步全黄！"
+        }
+      },
+      {
+        id: "q_4", mod: 4, title: "闯关题 4：奥特加三步绝杀识别",
+        startDesc: "请用手拖动 3D 魔方转一整圈！数一数上层和下层四个侧面分别有几个「同色对（小车灯）」？",
+        desc: "学会 1 秒数出上下两层的同色对，是奥特加色先法冲进 5 秒的关键！",
+        setup: invertSeq(["R2", "F2", "R2"]),
+        moves: ["R2", "F2", "R2"],
+        tip: "转一圈看看：是不是上层一个同色对都没有，下层也一个同色对都没有？",
+        diagram: null,
+        quiz: {
+          question: "观察这个白底黄顶的魔方，上下两层都找不到同色对，应该用哪个公式？",
+          options: [
+            { text: "A. 经典 T 字公式（14步）", correct: false },
+            { text: "B. 三步绝杀：R2 F2 R2", correct: true },
+            { text: "C. 姥爷第一步：R U R'", correct: false }
+          ],
+          explain: "太赞了！上下都无同色对，直接「右顺顺、前顺顺、右顺顺 (R2 F2 R2)」，3 步秒杀！"
+        }
+      },
+      {
+        id: "q_5", mod: 4, title: "闯关题 5：双车灯怎么摆？",
+        startDesc: "拖一拖 3D 魔方，你会发现上层有 1 个同色对，下层也有 1 个同色对！",
+        desc: "在奥特加 PBL 2（双车灯）里，摆放方向非常关键，摆对了 7 步直接复原！",
+        setup: invertSeq(["R2", "U'", "B2", "U2", "R2", "U'", "R2"]),
+        moves: ["R2", "U'", "B2", "U2", "R2", "U'", "R2"],
+        tip: "记住口诀：双车灯，照前面！",
+        diagram: null,
+        quiz: {
+          question: "上下层各有 1 个同色对（双车灯）时，应该把它们摆在什么方向再做 R2 U' B2 U2 R2 U' R2？",
+          options: [
+            { text: "A. 两个同色对都朝正前方（面向自己）", correct: true },
+            { text: "B. 一个朝左，一个朝右", correct: false },
+            { text: "C. 黄色面朝向自己", correct: false }
+          ],
+          explain: "bingo！双车灯必须同时朝向正前方，点「连续演示」亲眼见证 7 步完美还原！"
+        }
+      },
+      {
+        id: "q_6", mod: 4, title: "闯关题 6：姥爷第三步拿法大考验",
+        startDesc: "白底和黄顶都做好了，准备用姥爷的 9 步终极公式（R U' R D2 R' U R D2 R2）收尾！",
+        desc: "这一步拿魔方的姿势和前面不一样，千万别拿错方向哦！",
+        setup: ["x'", ...invertSeq(["R", "U'", "R", "D2", "R'", "U", "R", "D2", "R2"])],
+        moves: ["R", "U'", "R", "D2", "R'", "U", "R", "D2", "R2"],
+        tip: "看看现在 3D 魔方的正面是什么颜色，底面是什么样子？",
+        diagram: null,
+        quiz: {
+          question: "用姥爷第三步 9 步公式时，魔方应该怎么拿？",
+          options: [
+            { text: "A. 白色朝下，黄色朝上", correct: false },
+            { text: "B. 黄色面面向自己，同色面朝下", correct: true },
+            { text: "C. 蓝色面面向自己，同色面朝上", correct: false }
+          ],
+          explain: "100 分！黄色面面向自己、同色面朝下，再做一遍 9 步公式就能完美还原！"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. AUDIO: WEB SPEECH API + GENTLE WEB AUDIO CLICK
+    // =========================================================================
+    let speechEnabled = true;
+    let audioCtx = null;
+
+    function playClickSound(freq = 520) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.55, audioCtx.currentTime + 0.06);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.065);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.07);
+      } catch (e) {}
+    }
+
+    function speakText(text, interrupt = true) {
+      if (!speechEnabled || !('speechSynthesis' in window)) return;
+      try {
+        if (interrupt) window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN';
+        u.rate = 1.05;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. THREE.JS 3D 2x2 RUBIK'S CUBE ENGINE
+    // =========================================================================
+    const container = document.getElementById('three-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    container.appendChild(renderer.domElement);
+
+    // Studio Lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    const dir1 = new THREE.DirectionalLight(0xffffff, 0.65);
+    dir1.position.set(5, 8, 7);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0x93c5fd, 0.35);
+    dir2.position.set(-6, -4, -5);
+    scene.add(dir2);
+
+    // Orbit Camera State (smooth spherical coords)
+    let targetYaw = 0.52, targetPitch = 0.42;
+    let curYaw = targetYaw, curPitch = targetPitch;
+    const CAM_DIST = 8.4;
+
+    function updateCamera() {
+      curYaw += (targetYaw - curYaw) * 0.14;
+      curPitch += (targetPitch - curPitch) * 0.14;
+      const x = CAM_DIST * Math.cos(curPitch) * Math.sin(curYaw);
+      const y = CAM_DIST * Math.sin(curPitch);
+      const z = CAM_DIST * Math.cos(curPitch) * Math.cos(curYaw);
+      camera.position.set(x, y, z);
+      camera.lookAt(0, 0, 0);
+    }
+
+    // Pointer / Touch Drag Orbit
+    let isDragging = false, lastX = 0, lastY = 0;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      lastX = e.clientX; lastY = e.clientY;
+      renderer.domElement.setPointerCapture(e.pointerId);
+    });
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      targetYaw -= dx * 0.0085;
+      targetPitch = Math.max(-1.35, Math.min(1.35, targetPitch + dy * 0.0085));
+    });
+    renderer.domElement.addEventListener('pointerup', () => { isDragging = false; });
+    renderer.domElement.addEventListener('pointercancel', () => { isDragging = false; });
+
+    // Build 8 Cubies
+    const cubeRoot = new THREE.Group();
+    scene.add(cubeRoot);
+    const pivotGroup = new THREE.Group();
+    cubeRoot.add(pivotGroup);
+
+    const COLORS = {
+      W: 0xf8fafc, // Down -Y
+      Y: 0xfacc15, // Up +Y
+      R: 0xef4444, // Front +Z
+      O: 0xf97316, // Back -Z
+      B: 0x2563eb, // Left -X
+      G: 0x22c55e, // Right +X
+    };
+    const plasticMat = new THREE.MeshStandardMaterial({ color: 0x161b26, roughness: 0.35, metalness: 0.1 });
+
+    let cubies = [];
+
+    function buildSolvedCube() {
+      // Remove existing cubies
+      cubies.forEach(c => {
+        if (c.parent) c.parent.remove(c);
+      });
+      cubies = [];
+      pivotGroup.rotation.set(0, 0, 0);
+
+      const spacing = 1.03;
+      const bodyGeo = new THREE.BoxGeometry(0.97, 0.97, 0.97);
+      const stickerGeo = new THREE.PlaneGeometry(0.82, 0.82);
+
+      for (const ix of [-1, 1]) {
+        for (const iy of [-1, 1]) {
+          for (const iz of [-1, 1]) {
+            const g = new THREE.Group();
+            const body = new THREE.Mesh(bodyGeo, plasticMat);
+            g.add(body);
+
+            const addSticker = (hex, pos, rot) => {
+              const m = new THREE.Mesh(
+                stickerGeo,
+                new THREE.MeshStandardMaterial({ color: hex, roughness: 0.22, metalness: 0.05 })
+              );
+              m.position.set(pos[0], pos[1], pos[2]);
+              m.rotation.set(rot[0], rot[1], rot[2]);
+              g.add(m);
+            };
+
+            const off = 0.492;
+            if (iy === -1) addSticker(COLORS.W, [0, -off, 0], [Math.PI / 2, 0, 0]);
+            if (iy ===  1) addSticker(COLORS.Y, [0,  off, 0], [-Math.PI / 2, 0, 0]);
+            if (iz ===  1) addSticker(COLORS.R, [0, 0,  off], [0, 0, 0]);
+            if (iz === -1) addSticker(COLORS.O, [0, 0, -off], [0, Math.PI, 0]);
+            if (ix === -1) addSticker(COLORS.B, [-off, 0, 0], [0, -Math.PI / 2, 0]);
+            if (ix ===  1) addSticker(COLORS.G, [ off, 0, 0], [0,  Math.PI / 2, 0]);
+
+            g.position.set(ix * spacing * 0.5, iy * spacing * 0.5, iz * spacing * 0.5);
+            g.userData.grid = { x: ix, y: iy, z: iz };
+            cubeRoot.add(g);
+            cubies.push(g);
+          }
+        }
+      }
+    }
+
+    // 3D Curved Glowing Arrow Ring to show exact turning layer & direction
+    const arrowGroup = new THREE.Group();
+    scene.add(arrowGroup);
+
+    function showMoveArrow(moveCode) {
+      while (arrowGroup.children.length) arrowGroup.remove(arrowGroup.children[0]);
+      const info = MOVE_INFO[moveCode];
+      if (!info) return;
+      const r = 1.65;
+      const sign = info.deg > 0 ? 1 : -1;
+      const span = Math.abs(info.deg) === 180 ? Math.PI * 0.78 : Math.PI * 0.52;
+      const pts = [];
+      const steps = 24;
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * span * sign;
+        if (info.axis === 'x') pts.push(new THREE.Vector3(info.layer * 0.55, r * Math.cos(a + 0.4), r * Math.sin(a + 0.4)));
+        else if (info.axis === 'y') pts.push(new THREE.Vector3(r * Math.sin(a - 0.3), info.layer * 0.55, r * Math.cos(a - 0.3)));
+        else pts.push(new THREE.Vector3(r * Math.cos(a + 0.3), r * Math.sin(a + 0.3), info.layer * 0.55));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tubeGeo = new THREE.TubeGeometry(curve, 24, 0.065, 8, false);
+      const tubeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+      arrowGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+
+      // Cone tip
+      const pEnd = pts[pts.length - 1];
+      const pPrev = pts[pts.length - 2];
+      const dir = new THREE.Vector3().subVectors(pEnd, pPrev).normalize();
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.34, 12), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+      cone.position.copy(pEnd);
+      cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      arrowGroup.add(cone);
+    }
+
+    function clearMoveArrow() {
+      while (arrowGroup.children.length) arrowGroup.remove(arrowGroup.children[0]);
+    }
+
+    // Apply move instantaneously (for setup / reset)
+    function applyMoveInstant(moveCode) {
+      const info = MOVE_INFO[moveCode];
+      if (!info) return;
+      const axisVec = new THREE.Vector3(
+        info.axis === 'x' ? 1 : 0,
+        info.axis === 'y' ? 1 : 0,
+        info.axis === 'z' ? 1 : 0
+      );
+      const rad = THREE.MathUtils.degToRad(info.deg);
+      const q = new THREE.Quaternion().setFromAxisAngle(axisVec, rad);
+      const spacing = 1.03;
+
+      cubies.forEach(c => {
+        if (info.layer === 0 || c.userData.grid[info.axis] === info.layer) {
+          c.position.applyQuaternion(q);
+          c.quaternion.premultiply(q);
+          // Snap grid coords cleanly to {-1, 1}
+          c.userData.grid = {
+            x: c.position.x >= 0 ? 1 : -1,
+            y: c.position.y >= 0 ? 1 : -1,
+            z: c.position.z >= 0 ? 1 : -1,
+          };
+          c.position.set(
+            c.userData.grid.x * spacing * 0.5,
+            c.userData.grid.y * spacing * 0.5,
+            c.userData.grid.z * spacing * 0.5
+          );
+        }
+      });
+    }
+
+    // Smooth animated move queue
+    let activeAnim = null;
+
+    function animateMove(moveCode, durationMs, onComplete) {
+      if (activeAnim) return false;
+      const info = MOVE_INFO[moveCode];
+      if (!info) { if (onComplete) onComplete(); return true; }
+
+      pivotGroup.rotation.set(0, 0, 0);
+      const moving = [];
+      cubies.forEach(c => {
+        if (info.layer === 0 || c.userData.grid[info.axis] === info.layer) {
+          pivotGroup.attach(c);
+          moving.push(c);
+        }
+      });
+
+      showMoveArrow(moveCode);
+      const badge = document.getElementById('live-move-badge');
+      badge.textContent = `${info.cn} (${info.wca})`;
+      badge.classList.remove('hidden');
+      playClickSound(540);
+
+      activeAnim = {
+        info, moving,
+        start: performance.now(),
+        dur: durationMs,
+        targetRad: THREE.MathUtils.degToRad(info.deg),
+        onComplete
+      };
+      return true;
+    }
+
+    function finishActiveAnim() {
+      const a = activeAnim;
+      activeAnim = null;
+      pivotGroup.rotation[a.info.axis] = a.targetRad;
+      pivotGroup.updateMatrixWorld(true);
+      const spacing = 1.03;
+      a.moving.forEach(c => {
+        cubeRoot.attach(c);
+        c.userData.grid = {
+          x: c.position.x >= 0 ? 1 : -1,
+          y: c.position.y >= 0 ? 1 : -1,
+          z: c.position.z >= 0 ? 1 : -1,
+        };
+        c.position.set(
+          c.userData.grid.x * spacing * 0.5,
+          c.userData.grid.y * spacing * 0.5,
+          c.userData.grid.z * spacing * 0.5
+        );
+      });
+      pivotGroup.rotation.set(0, 0, 0);
+      clearMoveArrow();
+      document.getElementById('live-move-badge').classList.add('hidden');
+      if (a.onComplete) a.onComplete();
+    }
+
+    function resizeRenderer() {
+      const w = container.clientWidth || 480;
+      const h = container.clientHeight || 420;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+    window.addEventListener('resize', resizeRenderer);
+
+    function renderLoop(now) {
+      requestAnimationFrame(renderLoop);
+      updateCamera();
+      if (activeAnim) {
+        const p = Math.min(1, (now - activeAnim.start) / activeAnim.dur);
+        const eased = p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2;
+        activeAnim.info.axis === 'x' && (pivotGroup.rotation.x = activeAnim.targetRad * eased);
+        activeAnim.info.axis === 'y' && (pivotGroup.rotation.y = activeAnim.targetRad * eased);
+        activeAnim.info.axis === 'z' && (pivotGroup.rotation.z = activeAnim.targetRad * eased);
+        if (p >= 1) finishActiveAnim();
+      }
+      renderer.render(scene, camera);
+    }
+
+    // =========================================================================
+    // 5. APP STATE & UI CONTROLLER
+    // =========================================================================
+    const STORAGE_KEY = 'cube2x2_academy_progress_v1';
+    let playerData = {
+      theme: 'light', // Default: light theme!
+      lastLessonIdx: 0,
+      stars: {}       // { lessonId: 1..3 }
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            playerData.theme = parsed.theme === 'dark' ? 'dark' : 'light';
+            playerData.lastLessonIdx = typeof parsed.lastLessonIdx === 'number' ? Math.max(0, Math.min(LESSONS.length - 1, parsed.lastLessonIdx)) : 0;
+            playerData.stars = (parsed.stars && typeof parsed.stars === 'object') ? parsed.stars : {};
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(playerData));
+      } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+      playerData.theme = theme === 'dark' ? 'dark' : 'light';
+      document.body.classList.toggle('dark-theme', playerData.theme === 'dark');
+      const btn = document.getElementById('btn-theme-toggle');
+      if (btn) btn.textContent = playerData.theme === 'dark' ? '☀️ 浅色' : '🌙 深色';
+      saveProgress();
+    }
+
+    let toastTimer = null;
+    function showStarToast(msg) {
+      const el = document.getElementById('star-toast');
+      document.getElementById('star-toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function updateProgressHUD() {
+      const maxStars = LESSONS.length * 3;
+      const earnedStars = Object.values(playerData.stars).reduce((a, b) => a + (Number(b) || 0), 0);
+      const completedCount = Object.keys(playerData.stars).filter(k => (playerData.stars[k] || 0) > 0).length;
+      const pct = Math.round((completedCount / LESSONS.length) * 100);
+
+      document.getElementById('total-stars-label').textContent = `${earnedStars} / ${maxStars}`;
+      let rank = '魔方萌新';
+      if (earnedStars >= 54) rank = '二阶大师';
+      else if (earnedStars >= 36) rank = '奥特加高手';
+      else if (earnedStars >= 18) rank = '小鱼达人';
+      else if (earnedStars >= 6) rank = '魔方学徒';
+      document.getElementById('rank-label').textContent = rank;
+
+      document.getElementById('overall-pct-label').textContent = `${pct}% (${completedCount}/${LESSONS.length}课)`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+    }
+
+    function awardStars(lessonId, count) {
+      const prev = playerData.stars[lessonId] || 0;
+      if (count > prev) {
+        playerData.stars[lessonId] = count;
+        saveProgress();
+        updateProgressHUD();
+        updateLessonUI();
+        playClickSound(660);
+        setTimeout(() => playClickSound(880), 90);
+        const starsStr = '⭐'.repeat(count);
+        showStarToast(`🎉 恭喜叮当！本课获得 ${starsStr} (${count} 颗星)，进度已自动保存！`);
+      } else {
+        showStarToast(`👏 再次复习通关！当前最高记录 ${'⭐'.repeat(prev)}`);
+      }
+    }
+
+    let currentMod = 0;
+    let currentLessonIdx = 0; // Index in LESSONS
+    let stepIndex = 0;        // How many moves of current lesson have been executed
+    let usedAutoInLesson = false;
+    let isAutoPlaying = false;
+    let autoPlayTimer = null;
+
+    function stopAutoPlay() {
+      isAutoPlaying = false;
+      if (autoPlayTimer) { clearTimeout(autoPlayTimer); autoPlayTimer = null; }
+      const btn = document.getElementById('btn-play');
+      btn.textContent = '⏯ 连续演示';
+      btn.classList.remove('bg-rose-500', 'hover:bg-rose-400', 'text-white');
+      btn.classList.add('bg-emerald-500', 'hover:bg-emerald-400', 'text-slate-950');
+    }
+
+    function getSpeedMs(moveCode) {
+      const spd = parseFloat(document.getElementById('speed-select').value || "1.0");
+      const base = moveCode && moveCode.endsWith('2') ? 760 : 560;
+      return Math.round(base / spd);
+    }
+
+    function render2DDiagram(diag) {
+      const card = document.getElementById('diagram-card');
+      const titleEl = document.getElementById('diagram-title');
+      const bodyEl = document.getElementById('diagram-body');
+      if (!diag) { card.classList.add('hidden'); return; }
+      card.classList.remove('hidden');
+
+      if (diag.type === 'colors') {
+        titleEl.textContent = '标准二阶魔方对面颜色规律';
+        bodyEl.innerHTML = `
+          <div class="grid grid-cols-3 gap-2 w-full text-xs">
+            <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-700 flex items-center justify-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-slate-100 inline-block"></span>白 ⇄ <span class="w-3.5 h-3.5 rounded bg-yellow-400 inline-block"></span>黄
+            </div>
+            <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-700 flex items-center justify-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-red-500 inline-block"></span>红 ⇄ <span class="w-3.5 h-3.5 rounded bg-orange-500 inline-block"></span>橙
+            </div>
+            <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-700 flex items-center justify-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span>蓝 ⇄ <span class="w-3.5 h-3.5 rounded bg-green-500 inline-block"></span>绿
+            </div>
+          </div>`;
+      } else if (diag.type === 'step1_order') {
+        titleEl.textContent = '底面白色 4 个角块顺序（修正笔误版）';
+        bodyEl.innerHTML = `
+          <div class="grid grid-cols-2 gap-2 w-full text-xs">
+            <div class="p-2 rounded-lg bg-slate-950/70 border border-blue-500/50 text-slate-100">1. 蓝红白（左下基础）</div>
+            <div class="p-2 rounded-lg bg-slate-950/70 border border-red-500/50 text-slate-100">2. 红绿白</div>
+            <div class="p-2 rounded-lg bg-slate-950/70 border border-green-500/50 text-emerald-300 font-semibold">3. 绿橙白 ✓（修正）</div>
+            <div class="p-2 rounded-lg bg-slate-950/70 border border-orange-500/50 text-slate-100">4. 橙蓝白</div>
+          </div>`;
+      } else if (diag.type === 'yellow_top') {
+        titleEl.textContent = diag.title;
+        const cells = ['ULB', 'URB', 'ULF', 'URF'];
+        const gridHtml = cells.map(k => {
+          const isY = diag.top.includes(k);
+          const sd = (diag.sides || {})[k];
+          let bar = '';
+          if (sd === 'F') bar = '<div class="absolute -bottom-2 left-1 right-1 h-1.5 rounded bg-yellow-400"></div>';
+          if (sd === 'B') bar = '<div class="absolute -top-2 left-1 right-1 h-1.5 rounded bg-yellow-400"></div>';
+          if (sd === 'L') bar = '<div class="absolute -left-2 top-1 bottom-1 w-1.5 rounded bg-yellow-400"></div>';
+          if (sd === 'R') bar = '<div class="absolute -right-2 top-1 bottom-1 w-1.5 rounded bg-yellow-400"></div>';
+          return `<div class="relative w-10 h-10 rounded-md border border-slate-900 ${isY ? 'bg-yellow-400' : 'bg-slate-700'}">${bar}</div>`;
+        }).join('');
+        bodyEl.innerHTML = `
+          <div class="flex flex-col items-center shrink-0 pl-2">
+            <div class="grid grid-cols-2 gap-1.5 p-2">${gridHtml}</div>
+            <span class="text-[11px] text-slate-400 mt-1">▲ 前面</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">${diag.note}</p>`;
+      } else if (diag.type === 'pbl') {
+        titleEl.textContent = '奥特加 PBL 识别特征';
+        bodyEl.innerHTML = `
+          <div class="w-full space-y-1.5 text-xs">
+            <div class="flex justify-between p-1.5 rounded bg-slate-950/60"><span class="text-slate-400">上层侧面：</span><span class="font-bold text-emerald-300">${diag.top}</span></div>
+            <div class="flex justify-between p-1.5 rounded bg-slate-950/60"><span class="text-slate-400">下层侧面：</span><span class="font-bold text-sky-300">${diag.bot}</span></div>
+            <div class="flex justify-between p-1.5 rounded bg-slate-950/60"><span class="text-slate-400">摆放方向：</span><span class="font-bold text-amber-300">${diag.hold}</span></div>
+          </div>`;
+      }
+    }
+
+    function renderQuiz(lesson) {
+      const card = document.getElementById('quiz-card');
+      const qEl = document.getElementById('quiz-question');
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      if (!lesson.quiz) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+      qEl.textContent = lesson.quiz.question;
+      fbEl.classList.add('hidden');
+      fbEl.textContent = '';
+
+      optsEl.innerHTML = lesson.quiz.options.map((opt, idx) => `
+        <button data-qidx="${idx}" class="quiz-opt w-full text-left px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-100 transition">
+          ${opt.text}
+        </button>`).join('');
+
+      optsEl.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.qidx, 10);
+          const opt = lesson.quiz.options[idx];
+          fbEl.classList.remove('hidden');
+          if (opt.correct) {
+            fbEl.className = 'p-2.5 rounded-lg text-xs leading-relaxed bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-semibold';
+            fbEl.textContent = '✅ ' + lesson.quiz.explain;
+            speakText('答对啦！' + lesson.quiz.explain, true);
+            awardStars(lesson.id, 3);
+          } else {
+            fbEl.className = 'p-2.5 rounded-lg text-xs leading-relaxed bg-rose-500/15 border border-rose-500/40 text-rose-300 font-semibold';
+            fbEl.textContent = '❌ 差一点点！再拖动 3D 魔方仔细看看，或者拿起手里的真魔方比划一下再选哦！';
+            playClickSound(260);
+            speakText('差一点点，再仔细看看魔方再试一次吧！', true);
+          }
+        });
+      });
+    }
+
+    function updateLessonUI() {
+      const lesson = LESSONS[currentLessonIdx];
+      const modInfo = MODULES[lesson.mod];
+
+      // Update module tabs
+      document.querySelectorAll('.mod-tab').forEach(btn => {
+        const m = parseInt(btn.dataset.mod, 10);
+        if (m === currentMod) {
+          btn.className = "mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow transition whitespace-nowrap";
+        } else {
+          btn.className = "mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition whitespace-nowrap";
+        }
+      });
+
+      // Render sidebar lessons for currentMod
+      const modLessons = LESSONS.filter(l => l.mod === currentMod);
+      document.getElementById('sidebar-mod-title').textContent = MODULES[currentMod].name;
+      const idxInMod = modLessons.findIndex(l => l.id === lesson.id);
+      document.getElementById('sidebar-progress').textContent = `${idxInMod >= 0 ? idxInMod + 1 : 1} / ${modLessons.length}`;
+
+      const listEl = document.getElementById('lesson-list');
+      listEl.innerHTML = modLessons.map((l, i) => {
+        const active = l.id === lesson.id;
+        return `
+          <button data-lesson-id="${l.id}" class="lesson-item w-full text-left px-3 py-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${
+            active
+              ? 'bg-indigo-600/25 border-indigo-400/70 text-white font-bold shadow'
+              : 'bg-slate-900/50 border-slate-800 text-slate-300 hover:bg-slate-800/80'
+          }">
+            <span class="text-xs sm:text-sm leading-snug">${l.title}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950/70 shrink-0 ${(playerData.stars[l.id] || 0) > 0 ? 'text-amber-400 font-bold' : 'text-slate-400'}">${(playerData.stars[l.id] || 0) > 0 ? '⭐'.repeat(playerData.stars[l.id]) : (l.moves.length ? l.moves.length + '步' : '演示')}</span>
+          </button>`;
+      }).join('');
+
+      listEl.querySelectorAll('.lesson-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = LESSONS.findIndex(x => x.id === btn.dataset.lessonId);
+          if (idx >= 0) loadLesson(idx);
+        });
+      });
+
+      // Right Panel Content
+      document.getElementById('lesson-badge').textContent = modInfo.badge;
+      document.getElementById('lesson-title').textContent = lesson.title;
+      document.getElementById('lesson-start-desc').textContent = lesson.startDesc;
+      document.getElementById('lesson-desc').textContent = lesson.desc;
+      document.getElementById('lesson-tip').textContent = lesson.tip;
+      render2DDiagram(lesson.diagram);
+      renderQuiz(lesson);
+
+      updateStepChipsUI();
+    }
+
+    function updateStepChipsUI() {
+      const lesson = LESSONS[currentLessonIdx];
+      const total = lesson.moves.length;
+      document.getElementById('step-counter').textContent = `进度：${stepIndex} / ${total} 步`;
+      document.getElementById('formula-notation').textContent = total ? lesson.moves.join(' ') : '自由观察';
+
+      const sec = document.getElementById('formula-section');
+      const chipsEl = document.getElementById('formula-chips');
+      const stepBox = document.getElementById('current-step-box');
+
+      const claimBox = document.getElementById('claim-star-box');
+      if (!total) {
+        sec.classList.add('hidden');
+        const earned = playerData.stars[lesson.id] || 0;
+        claimBox.classList.remove('hidden');
+        const cb = document.getElementById('btn-claim-star');
+        cb.textContent = earned >= 3 ? '⭐⭐⭐ 已掌握' : '⭐ 我学会啦！';
+        return;
+      }
+      claimBox.classList.add('hidden');
+      sec.classList.remove('hidden');
+
+      chipsEl.innerHTML = lesson.moves.map((mv, i) => {
+        const info = MOVE_INFO[mv];
+        let cls = 'bg-slate-800 border-slate-700 text-slate-300';
+        if (i < stepIndex) cls = 'bg-emerald-500/25 border-emerald-400/70 text-emerald-200';
+        else if (i === stepIndex) cls = 'bg-amber-400 border-amber-200 text-slate-950 font-extrabold scale-105 shadow';
+        return `<span class="px-2.5 py-1 rounded-lg border text-xs transition ${cls}">${i + 1}. ${info.cn} (${info.wca})</span>`;
+      }).join('');
+
+      if (stepIndex === 0) {
+        const first = MOVE_INFO[lesson.moves[0]];
+        stepBox.innerHTML = `准备就绪！下一步是第 1 步 <strong>${first.cn} (${first.wca})</strong>：${first.tip}`;
+      } else if (stepIndex < total) {
+        const next = MOVE_INFO[lesson.moves[stepIndex]];
+        stepBox.innerHTML = `已完成第 ${stepIndex} 步！接下来第 ${stepIndex + 1} 步 <strong>${next.cn} (${next.wca})</strong>：${next.tip}`;
+      } else {
+        stepBox.innerHTML = `🎉 <strong>本课全部 ${total} 步执行完毕！</strong> 可以拖动魔方检查各面，或点「⏮ 重置起点」再来一遍！`;
+      }
+    }
+
+    function loadLesson(idx, autoSpeak = false) {
+      stopAutoPlay();
+      if (activeAnim) finishActiveAnim();
+      currentLessonIdx = idx;
+      const lesson = LESSONS[idx];
+      currentMod = lesson.mod;
+      stepIndex = 0;
+      usedAutoInLesson = false;
+      playerData.lastLessonIdx = idx;
+      saveProgress();
+
+      buildSolvedCube();
+      lesson.setup.forEach(m => applyMoveInstant(m));
+      targetYaw = 0.52;
+      targetPitch = (lesson.diagram && lesson.diagram.type === 'yellow_top') ? 0.56 : 0.42;
+
+      updateLessonUI();
+      if (autoSpeak) {
+        speakText(`${lesson.title}。${lesson.startDesc}`);
+      }
+    }
+
+    function stepForward(fromAuto = false) {
+      const lesson = LESSONS[currentLessonIdx];
+      if (activeAnim) return;
+      if (stepIndex >= lesson.moves.length) {
+        stopAutoPlay();
+        return;
+      }
+      const mv = lesson.moves[stepIndex];
+      const info = MOVE_INFO[mv];
+      speakText(info.say, true);
+
+      animateMove(mv, getSpeedMs(mv), () => {
+        stepIndex++;
+        updateStepChipsUI();
+        if (stepIndex === lesson.moves.length) {
+          playClickSound(780);
+          stopAutoPlay();
+          awardStars(lesson.id, usedAutoInLesson ? 2 : 3);
+        } else if (isAutoPlaying && fromAuto) {
+          const spd = parseFloat(document.getElementById('speed-select').value || "1.0");
+          autoPlayTimer = setTimeout(() => stepForward(true), Math.round(520 / spd));
+        }
+      });
+    }
+
+    function stepBackward() {
+      stopAutoPlay();
+      const lesson = LESSONS[currentLessonIdx];
+      if (activeAnim || stepIndex <= 0) return;
+      stepIndex--;
+      const inv = invertMove(lesson.moves[stepIndex]);
+      animateMove(inv, getSpeedMs(inv), () => {
+        updateStepChipsUI();
+      });
+    }
+
+    // Build Manual Turn Pad
+    const MANUAL_MOVES = ["R", "R'", "U", "U'", "F", "F'", "L'", "L", "D", "D'", "R2", "U2"];
+    const manualPad = document.getElementById('manual-pad');
+    MANUAL_MOVES.forEach(mv => {
+      const info = MOVE_INFO[mv];
+      const btn = document.createElement('button');
+      btn.className = "py-1.5 px-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 transition flex flex-col items-center leading-tight";
+      btn.innerHTML = `<span>${info.cn}</span><span class="text-[10px] font-mono text-sky-400">${info.wca}</span>`;
+      btn.addEventListener('click', () => {
+        stopAutoPlay();
+        if (activeAnim) return;
+        speakText(info.cn, true);
+        animateMove(mv, 380);
+      });
+      manualPad.appendChild(btn);
+    });
+
+    // Wire Event Listeners
+    document.querySelectorAll('.mod-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = parseInt(btn.dataset.mod, 10);
+        const firstIdx = LESSONS.findIndex(l => l.mod === m);
+        if (firstIdx >= 0) loadLesson(firstIdx);
+      });
+    });
+
+    document.getElementById('btn-prev-lesson').addEventListener('click', () => {
+      if (currentLessonIdx > 0) loadLesson(currentLessonIdx - 1);
+    });
+    document.getElementById('btn-next-lesson').addEventListener('click', () => {
+      if (currentLessonIdx < LESSONS.length - 1) loadLesson(currentLessonIdx + 1);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => loadLesson(currentLessonIdx));
+    document.getElementById('btn-step-fwd').addEventListener('click', () => { stopAutoPlay(); stepForward(false); });
+    document.getElementById('btn-step-back').addEventListener('click', stepBackward);
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      const lesson = LESSONS[currentLessonIdx];
+      if (!lesson.moves.length) return;
+      if (isAutoPlaying) {
+        stopAutoPlay();
+        return;
+      }
+      if (stepIndex >= lesson.moves.length) {
+        loadLesson(currentLessonIdx);
+      }
+      isAutoPlaying = true;
+      usedAutoInLesson = true;
+      const btn = document.getElementById('btn-play');
+      btn.textContent = '⏸ 暂停演示';
+      btn.classList.remove('bg-emerald-500', 'hover:bg-emerald-400', 'text-slate-950');
+      btn.classList.add('bg-rose-500', 'hover:bg-rose-400', 'text-white');
+      stepForward(true);
+    });
+
+    document.getElementById('btn-scramble').addEventListener('click', () => {
+      stopAutoPlay();
+      if (activeAnim) finishActiveAnim();
+      const pool = ["R", "R'", "U", "U'", "F", "F'", "R2", "U2"];
+      for (let i = 0; i < 12; i++) {
+        applyMoveInstant(pool[Math.floor(Math.random() * pool.length)]);
+      }
+      playClickSound(420);
+      speakText("魔方已随机打乱，来挑战一下吧！");
+    });
+
+    document.getElementById('btn-solve-instant').addEventListener('click', () => {
+      stopAutoPlay();
+      if (activeAnim) finishActiveAnim();
+      buildSolvedCube();
+      playClickSound(760);
+      speakText("魔方已一键复原！");
+    });
+
+    document.getElementById('btn-speech-toggle').addEventListener('click', () => {
+      speechEnabled = !speechEnabled;
+      if (!speechEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('speech-icon').textContent = speechEnabled ? '🔊' : '🔇';
+      document.getElementById('speech-label').textContent = speechEnabled ? '语音朗读：开' : '语音朗读：关';
+    });
+
+    document.getElementById('btn-read-lesson').addEventListener('click', () => {
+      const l = LESSONS[currentLessonIdx];
+      const wasOff = !speechEnabled;
+      speechEnabled = true;
+      document.getElementById('speech-icon').textContent = '🔊';
+      document.getElementById('speech-label').textContent = '语音朗读：开';
+      speakText(`${l.title}。起始状态：${l.startDesc} ${l.desc}`, true);
+      if (wasOff) {}
+    });
+
+    // Camera preset buttons
+    const CAM_PRESETS = {
+      default: { yaw: 0.52, pitch:  0.42 },
+      top:     { yaw: -0.15, pitch:  1.25 },
+      bottom:  { yaw: -0.35, pitch: -1.12 },
+      back:    { yaw:  2.65, pitch:  0.38 },
+      left:    { yaw: -0.75, pitch:  0.38 },
+    };
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = CAM_PRESETS[btn.dataset.cam];
+        if (p) { targetYaw = p.yaw; targetPitch = p.pitch; }
+      });
+    });
+
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      applyTheme(playerData.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    const btnFs = document.getElementById('btn-fullscreen');
+    function updateFsLabel() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('pseudo-fs'));
+      btnFs.textContent = isFs ? '✕ 退出全屏' : '⛶ 全屏';
+      setTimeout(resizeRenderer, 120);
+    }
+    btnFs.addEventListener('click', () => {
+      const el = document.documentElement;
+      const isNativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      if (isNativeFs) {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        document.body.classList.remove('pseudo-fs');
+      } else if (document.body.classList.contains('pseudo-fs')) {
+        document.body.classList.remove('pseudo-fs');
+      } else {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) {
+          try {
+            const res = req.call(el);
+            if (res && typeof res.catch === 'function') {
+              res.catch(() => { document.body.classList.toggle('pseudo-fs'); updateFsLabel(); });
+            }
+          } catch (e) {
+            document.body.classList.toggle('pseudo-fs');
+          }
+        } else {
+          document.body.classList.toggle('pseudo-fs');
+        }
+      }
+      updateFsLabel();
+    });
+    document.addEventListener('fullscreenchange', updateFsLabel);
+    document.addEventListener('webkitfullscreenchange', updateFsLabel);
+
+    const stageCard = document.getElementById('stage-card');
+    const btnExpand = document.getElementById('btn-expand-stage');
+    btnExpand.addEventListener('click', () => {
+      const expanded = stageCard.classList.toggle('stage-expanded');
+      btnExpand.textContent = expanded ? '✕ 还原视窗' : '⛶ 放大魔方';
+      setTimeout(resizeRenderer, 60);
+    });
+
+    document.getElementById('btn-claim-star').addEventListener('click', () => {
+      const lesson = LESSONS[currentLessonIdx];
+      awardStars(lesson.id, 3);
+    });
+
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('btn-clear-progress').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      playerData.stars = {};
+      playerData.lastLessonIdx = 0;
+      saveProgress();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      updateProgressHUD();
+      loadLesson(0);
+      showStarToast('已重置所有星星与学习进度！');
+    });
+
+    // Init
+    window.addEventListener('load', () => {
+      loadProgress();
+      applyTheme(playerData.theme);
+      updateProgressHUD();
+      resizeRenderer();
+      loadLesson(playerData.lastLessonIdx);
+      requestAnimationFrame(renderLoop);
+    });
+  })();
+  </script>
+</body>
+</html>
