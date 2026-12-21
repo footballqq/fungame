@@ -846,22 +846,32 @@
     dir2.position.set(-6, -4, -5);
     scene.add(dir2);
 
-    // Orbit Camera State (smooth spherical coords)
-    let targetYaw = 0.52, targetPitch = 0.42;
-    let curYaw = targetYaw, curPitch = targetPitch;
+    // Unconstrained 360°x360° Quaternion Free-Rotation Trackball (zero pitch lock, can flip upside down freely!)
     const CAM_DIST = 8.4;
+    camera.position.set(0, 0, CAM_DIST);
+    camera.lookAt(0, 0, 0);
 
-    function updateCamera() {
-      curYaw += (targetYaw - curYaw) * 0.14;
-      curPitch += (targetPitch - curPitch) * 0.14;
-      const x = CAM_DIST * Math.cos(curPitch) * Math.sin(curYaw);
-      const y = CAM_DIST * Math.sin(curPitch);
-      const z = CAM_DIST * Math.cos(curPitch) * Math.cos(curYaw);
-      camera.position.set(x, y, z);
-      camera.lookAt(0, 0, 0);
+    const viewGroup = new THREE.Group();
+    scene.add(viewGroup);
+
+    function makeViewQuat(yaw, pitch) {
+      const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), pitch);
+      const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -yaw);
+      return qx.multiply(qy);
     }
 
-    // Pointer / Touch Drag Orbit
+    let targetViewQuat = makeViewQuat(0.52, 0.42);
+    viewGroup.quaternion.copy(targetViewQuat);
+
+    function setViewAngles(yaw, pitch) {
+      targetViewQuat = makeViewQuat(yaw, pitch);
+    }
+
+    function updateCamera() {
+      viewGroup.quaternion.slerp(targetViewQuat, 0.18);
+    }
+
+    // Free 360° Pointer / Touch Drag Trackball (Horizontal + Vertical + Full Upside-Down Flip!)
     let isDragging = false, lastX = 0, lastY = 0;
     renderer.domElement.addEventListener('pointerdown', (e) => {
       isDragging = true;
@@ -873,15 +883,16 @@
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
-      targetYaw -= dx * 0.0085;
-      targetPitch = Math.max(-1.35, Math.min(1.35, targetPitch + dy * 0.0085));
+      const qYaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), dx * 0.009);
+      const qPitch = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), dy * 0.009);
+      targetViewQuat.premultiply(qYaw).premultiply(qPitch).normalize();
     });
     renderer.domElement.addEventListener('pointerup', () => { isDragging = false; });
     renderer.domElement.addEventListener('pointercancel', () => { isDragging = false; });
 
-    // Build 8 Cubies
+    // Build 8 Cubies inside viewGroup so cube + arrows rotate together seamlessly
     const cubeRoot = new THREE.Group();
-    scene.add(cubeRoot);
+    viewGroup.add(cubeRoot);
     const pivotGroup = new THREE.Group();
     cubeRoot.add(pivotGroup);
 
@@ -945,7 +956,7 @@
 
     // 3D Curved Glowing Arrow Ring to show exact turning layer & direction
     const arrowGroup = new THREE.Group();
-    scene.add(arrowGroup);
+    viewGroup.add(arrowGroup);
 
     function showMoveArrow(moveCode) {
       while (arrowGroup.children.length) arrowGroup.remove(arrowGroup.children[0]);
@@ -1724,16 +1735,19 @@
     let playerCube = new SimCube2x2();
     let playerHistory = [];
     let playerHintsUsed = 0;
+    let playerUsedAutoHelper = false;
     let playerWhiteDone = false;
     let playerYellowDone = false;
     let playerSolvedAwarded = false;
     let playerQueue = [];
+    let manualDirty = false;
 
     function resetPlayerChallenge(scramble) {
       playerCube = new SimCube2x2();
       playerCube.apply(scramble);
       playerHistory = [];
       playerHintsUsed = 0;
+      playerUsedAutoHelper = false;
       playerWhiteDone = playerCube.isWhiteBottom();
       playerYellowDone = playerWhiteDone && playerCube.isYellowTop();
       playerSolvedAwarded = false;
@@ -1858,13 +1872,20 @@
       const used = playerHistory.length;
 
       if (playerCube.isSolved()) {
-        let grade = 'A+ 级 · 魔方小高手';
-        let stars = 3;
-        if (used <= refLen + 4 && playerHintsUsed === 0) { grade = '🏆 S 级 · 魔方小天才'; stars = 3; }
-        else if (playerHintsUsed <= 2) { grade = '🌟 A+ 级 · 奥特加达人'; stars = 3; }
-        else { grade = '👍 A 级 · 成功通关'; stars = 2; }
+        let grade = '👍 A 级 · 成功通关';
+        let stars = 1;
+        if (!playerUsedAutoHelper && playerHintsUsed === 0) {
+          grade = used <= refLen + 6 ? '🏆 S 级 · 魔方小天才' : '🌟 A+ 级 · 独立还原大师';
+          stars = 3;
+        } else if (!playerUsedAutoHelper && playerHintsUsed <= 2) {
+          grade = '🌟 A 级 · 奥特加达人';
+          stars = 2;
+        } else {
+          grade = '👍 B+ 级 · 借助帮手通关';
+          stars = 1;
+        }
 
-        const msg = `${grade}！你用了 ${used} 步（参考 ${refLen} 步，用了 ${playerHintsUsed} 次提示）独立还原了随机魔方！太棒啦！`;
+        const msg = `${grade}！共用了 ${used} 步（参考 ${refLen} 步，提示 ${playerHintsUsed} 次${playerUsedAutoHelper ? '，使用了自动帮手' : ''}）。${stars < 3 ? '不看提示独立还原可拿满 ⭐⭐⭐ 哦！' : '零提示独立还原，太厉害啦！'}`;
         setPlayerEval(msg, 'gold');
         speakText(`太棒了叮当！${grade}，你成功还原了随机魔方！`, true);
         if (!playerSolvedAwarded) {
@@ -1962,7 +1983,7 @@
         btn.addEventListener('click', () => {
           if (activeAnim || playerQueue.length) return;
           const ch = choices[parseInt(btn.dataset.cidx, 10)];
-          if (ch.isHint) playerHintsUsed++;
+          if (ch.isHint) { playerHintsUsed++; playerUsedAutoHelper = true; }
           runPlayerMoveSequence(ch.moves, ch.label.replace(/^[^一-龥A-Za-z]+/, ''));
         });
       });
@@ -2000,6 +2021,7 @@
       currentMod = lesson.mod;
       stepIndex = 0;
       usedAutoInLesson = false;
+      manualDirty = false;
       playerData.lastLessonIdx = idx;
       saveProgress();
 
@@ -2011,8 +2033,7 @@
       if (lesson.isLiveCoach) {
         resetPlayerChallenge(lesson.setup);
       }
-      targetYaw = 0.52;
-      targetPitch = (lesson.diagram && lesson.diagram.type === 'yellow_top') ? 0.56 : 0.42;
+      setViewAngles(0.52, (lesson.diagram && lesson.diagram.type === 'yellow_top') ? 0.56 : 0.42);
 
       updateLessonUI();
       if (autoSpeak) {
@@ -2048,7 +2069,13 @@
         if (stepIndex === lesson.moves.length) {
           playClickSound(780);
           stopAutoPlay();
-          awardStars(lesson.id, usedAutoInLesson ? 2 : 3);
+          if (lesson.isLiveCoach && coachMode === 'demo') {
+            showStarToast('👀 教练演示看完啦！切到「🎮 玩家自己拧」亲自还原才能赢取星星哦！');
+          } else if (usedAutoInLesson) {
+            showStarToast('👀 自动演示不计星星哦！点「⏮ 重置起点」自己点「▶ 下一步」跟完就能拿 ⭐⭐⭐！');
+          } else {
+            awardStars(lesson.id, 3);
+          }
         } else if (isAutoPlaying && fromAuto) {
           const spd = parseFloat(document.getElementById('speed-select').value || "1.0");
           const nextIsPhase = lesson.isLiveCoach && coachMode === 'demo' &&
@@ -2071,7 +2098,7 @@
     }
 
     // Build Manual Turn Pad
-    const MANUAL_MOVES = ["R", "R'", "U", "U'", "F", "F'", "L'", "L", "D", "D'", "R2", "U2"];
+    const MANUAL_MOVES = ["R", "R'", "U", "U'", "F", "F'", "L'", "L", "D", "D'", "R2", "U2", "x2", "y"];
     const manualPad = document.getElementById('manual-pad');
     MANUAL_MOVES.forEach(mv => {
       const info = MOVE_INFO[mv];
@@ -2086,6 +2113,11 @@
           speakText(info.cn, true);
           runPlayerMoveSequence([mv], '');
           return;
+        }
+        if (lesson && lesson.moves.length > 0) {
+          manualDirty = true;
+          const stepBox = document.getElementById('current-step-box');
+          if (stepBox) stepBox.innerHTML = '⚠️ 你刚刚手动试转了魔方！点上方 <strong>「⏮ 重置起点」</strong> 即可回到本课起始状态继续跟学。';
         }
         speakText(info.cn, true);
         animateMove(mv, 380);
@@ -2110,11 +2142,37 @@
     });
 
     document.getElementById('btn-reset').addEventListener('click', () => loadLesson(currentLessonIdx));
-    document.getElementById('btn-step-fwd').addEventListener('click', () => { stopAutoPlay(); stepForward(false); });
-    document.getElementById('btn-step-back').addEventListener('click', stepBackward);
+    document.getElementById('btn-step-fwd').addEventListener('click', () => {
+      stopAutoPlay();
+      const lesson = LESSONS[currentLessonIdx];
+      if (lesson && lesson.isLiveCoach && coachMode === 'play') {
+        setPlayerEval('🎮 当前是「玩家自己拧」模式，请用下方按钮自己拧，或点「💡 给个提示」/ 切到「👀 教练一步步演示」！', 'info');
+        return;
+      }
+      if (manualDirty) {
+        showStarToast('⚠️ 你刚刚手动转乱了魔方，请先点「⏮ 重置起点」再继续跟学！');
+        return;
+      }
+      stepForward(false);
+    });
+    document.getElementById('btn-step-back').addEventListener('click', () => {
+      const lesson = LESSONS[currentLessonIdx];
+      if (lesson && lesson.isLiveCoach && coachMode === 'play') {
+        document.getElementById('btn-player-undo').click();
+        return;
+      }
+      stepBackward();
+    });
 
     document.getElementById('btn-play').addEventListener('click', () => {
       const lesson = LESSONS[currentLessonIdx];
+      if (lesson && lesson.isLiveCoach && coachMode === 'play') {
+        setPlayerEval('🎮 当前是「玩家自己拧」模式！想看电脑演示请先点上方「👀 教练一步步演示」按钮。', 'info');
+        return;
+      }
+      if (manualDirty) {
+        loadLesson(currentLessonIdx);
+      }
       if (!lesson.moves.length) return;
       if (isAutoPlaying) {
         stopAutoPlay();
@@ -2153,6 +2211,19 @@
       stopAutoPlay();
       if (activeAnim) finishActiveAnim();
       buildSolvedCube();
+      setViewAngles(0.52, 0.42);
+      manualDirty = false;
+      const curLesson = LESSONS[currentLessonIdx];
+      if (curLesson && curLesson.isLiveCoach) {
+        playerCube = new SimCube2x2();
+        playerHistory = [];
+        playerSolvedAwarded = true;
+        curLesson.setup = [];
+        curLesson.moves = [];
+        curLesson.coachPhases = [];
+        setPlayerEval('✅ 魔方已一键复原（不计星星）。点「🎲 重新随机打乱」开始新挑战！', 'info');
+        renderPlayerCoachUI();
+      }
       playClickSound(760);
       speakText("魔方已一键复原！");
     });
@@ -2185,7 +2256,7 @@
     document.querySelectorAll('.cam-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const p = CAM_PRESETS[btn.dataset.cam];
-        if (p) { targetYaw = p.yaw; targetPitch = p.pitch; }
+        if (p) { setViewAngles(p.yaw, p.pitch); }
       });
     });
 
@@ -2250,10 +2321,12 @@
       const lesson = LESSONS[idx];
       currentLessonIdx = idx;
       currentMod = lesson.mod;
-      // Sync playerCube from the exact state shown right now (setup + first stepIndex moves if coming from demo)
+      // Sync lesson.setup & playerCube from the EXACT state shown right now (zero lost moves on repeated switches!)
+      const exactSetup = [...lesson.setup, ...lesson.moves.slice(0, stepIndex)];
+      lesson.setup = exactSetup;
+      stepIndex = 0;
       playerCube = new SimCube2x2();
-      playerCube.apply(lesson.setup);
-      for (let i = 0; i < stepIndex; i++) playerCube.move(lesson.moves[i]);
+      playerCube.apply(exactSetup);
       playerHistory = [];
       playerHintsUsed = 0;
       playerSolvedAwarded = playerCube.isSolved();
