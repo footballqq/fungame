@@ -302,7 +302,7 @@
           <div id="coach-phases" class="flex flex-wrap gap-1.5"></div>
           <div class="rounded-lg bg-slate-950/75 border border-amber-400/45 p-2.5 space-y-1">
             <div id="coach-phase-title" class="text-xs font-extrabold text-amber-300">🔎 当前阶段识别思路：</div>
-            <p id="coach-phase-reason" class="text-xs text-slate-200 leading-relaxed"></p>
+            <p id="coach-phase-reason" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line"></p>
           </div>
         </div>
 
@@ -1386,7 +1386,8 @@
         stepBox.innerHTML = `准备就绪！下一步是第 1 步 <strong>${first.cn} (${first.wca})</strong>：${first.tip}`;
       } else if (stepIndex < total) {
         const next = MOVE_INFO[lesson.moves[stepIndex]];
-        stepBox.innerHTML = `已完成第 ${stepIndex} 步！接下来第 ${stepIndex + 1} 步 <strong>${next.cn} (${next.wca})</strong>：${next.tip}`;
+        const coachNote = (lesson.isLiveCoach && lesson.stepNotes && lesson.stepNotes[stepIndex]) ? `<br><span class="text-sky-300 font-semibold">${lesson.stepNotes[stepIndex]}</span>` : '';
+        stepBox.innerHTML = `已完成第 ${stepIndex} 步！接下来第 ${stepIndex + 1} 步 <strong>${next.cn} (${next.wca})</strong>：${next.tip}${coachNote}`;
       } else {
         stepBox.innerHTML = `🎉 <strong>本课全部 ${total} 步执行完毕！</strong> 可以拖动魔方检查各面，或点「⏮ 重置起点」再来一遍！`;
       }
@@ -1493,34 +1494,37 @@
       return [];
     }
 
-    function generateLiveCoachLesson() {
-      const pool = ["R","R'","R2","U","U'","U2","F","F'","F2"];
-      const scramble = [];
-      let lastF = '';
-      for (let i = 0; i < 12; i++) {
-        let m = pool[Math.floor(Math.random() * pool.length)];
-        while (m[0] === lastF) m = pool[Math.floor(Math.random() * pool.length)];
-        scramble.push(m);
-        lastF = m[0];
-      }
-
-      const c = new SimCube2x2();
-      c.apply(scramble);
+    function solveCubeWithCoach(startCube) {
+      const c = startCube.clone();
       const phases = [];
       const allMoves = [];
+      const stepNotes = []; // Per-move teaching explanation
 
-      function pushPhase(shortTitle, reason, ms) {
+      function pushPhase(shortTitle, holdHint, reason, ms, perStepFn) {
         if (!ms.length) return;
         const startIdx = allMoves.length;
         allMoves.push(...ms);
-        phases.push({ shortTitle, reason, startIdx, endIdx: allMoves.length - 1 });
+        ms.forEach((m, i) => {
+          stepNotes.push(perStepFn ? perStepFn(m, i, ms.length) : `${shortTitle}（第 ${i+1}/${ms.length} 步）：执行 ${MOVE_INFO[m].cn} (${m})。`);
+        });
+        phases.push({ shortTitle, holdHint, reason, startIdx, endIdx: allMoves.length - 1 });
       }
 
       // Phase 1: White Face
-      const p1 = solveWhiteFaceBFS(c);
-      c.apply(p1);
-      if (p1.length) {
-        pushPhase("1. 极速拼白面", `观察 4 个白色贴纸位置：奥特加第一步不管底层侧面颜色，只需 ${p1.length} 步（${p1.join(' ')}）就能把白面拼到底部！`, p1);
+      if (!c.isWhiteBottom()) {
+        const p1 = solveWhiteFaceBFS(c);
+        c.apply(p1);
+        if (p1.length) {
+          pushPhase(
+            "1. 极速拼白面",
+            "看底面：把 4 个白色贴纸都归到底面，不用管侧面颜色！",
+            `观察当前魔方的 4 个白色贴纸位置：奥特加第一步不管底层侧面颜色，只需要 ${p1.length} 步（${p1.join(' ')}）就能拼出完整白色底面！`,
+            p1,
+            (m, i, len) => i === 0
+              ? `【第1阶段：极速拼白面 · 第1/${len}步】先找白色贴纸，第一步走「${MOVE_INFO[m].cn}」把白块往底面送。`
+              : `【第1阶段：极速拼白面 · 第${i+1}/${len}步】继续拧「${MOVE_INFO[m].cn}」，${i === len-1 ? '白面就拼好啦！' : '把剩下的白块转到底面。'}`
+          );
+        }
       }
 
       // Phase 2: OLL (Yellow Top)
@@ -1531,21 +1535,48 @@
         for (const pre of [[], ["U"], ["U'"], ["U2"]]) {
           const t = c.clone(); t.apply(pre);
           if (tops.length === 1 && t.yellowDir(-1,1)==='0,1,0' && t.yellowDir(1,1)==='0,0,1') {
-            const ms = [...pre, "R","U","R'","U","R","U2","R'"];
+            const alg = ["R","U","R'","U","R","U2","R'"];
+            const ms = [...pre, ...alg];
             c.apply(ms);
-            pushPhase("2. 顺小鱼全黄", `观察顶面：发现只有 1 个黄色块！${pre.length ? '先转顶层把鱼头摆到左前方，' : ''}正对自己的黄色在右边 → 立刻用【顺小鱼】R U R' U R U2 R'，7 步全黄！`, ms);
+            pushPhase(
+              "2. 顺小鱼全黄",
+              pre.length ? `先把顶层转 ${MOVE_INFO[pre[0]].cn}，让唯一的黄块（鱼头）在左前方、前黄在右边！` : "鱼头已在左前方、前黄在右边，直接用顺小鱼！",
+              `观察顶面：只有 1 个黄色块！${pre.length ? '先转一下顶层摆好角度，把鱼头放左前方，' : ''}正对自己的黄色在右边 → 立刻用【顺小鱼】R U R' U R U2 R'，7 步全黄！`,
+              ms,
+              (m, i) => i < pre.length
+                ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，把顶面唯一的黄色块（鱼头）转到左前方！`
+                : `【顺小鱼 · 第${i - pre.length + 1}/7步】${MOVE_INFO[m].cn} (${m})，纯右手打节拍！`
+            );
             matched = true; break;
           }
           if (tops.length === 1 && t.yellowDir(1,-1)==='0,1,0' && t.yellowDir(-1,1)==='0,0,1') {
-            const ms = [...pre, "R","U2","R'","U'","R","U'","R'"];
+            const alg = ["R","U2","R'","U'","R","U'","R'"];
+            const ms = [...pre, ...alg];
             c.apply(ms);
-            pushPhase("2. 逆小鱼全黄", `观察顶面：发现只有 1 个黄色块！${pre.length ? '先转顶层把鱼头摆到右后方，' : ''}正对自己的黄色在左边 → 立刻用【逆小鱼】R U2 R' U' R U' R'，7 步全黄！`, ms);
+            pushPhase(
+              "2. 逆小鱼全黄",
+              pre.length ? `先把顶层转 ${MOVE_INFO[pre[0]].cn}，让鱼头在右后方、前黄在左边！` : "鱼头已在右后方、前黄在左边，直接用逆小鱼！",
+              `观察顶面：只有 1 个黄色块！${pre.length ? '先转顶层把鱼头摆到右后方，' : ''}正对自己的黄色在左边 → 立刻用【逆小鱼】R U2 R' U' R U' R'，7 步全黄！`,
+              ms,
+              (m, i) => i < pre.length
+                ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，把顶面唯一的黄色块转到右后方！`
+                : `【逆小鱼 · 第${i - pre.length + 1}/7步】${MOVE_INFO[m].cn} (${m})，顺小鱼的倒放版！`
+            );
             matched = true; break;
           }
           if (tops.length === 2 && t.yellowDir(1,-1)==='0,1,0' && t.yellowDir(1,1)==='0,1,0' && t.yellowDir(-1,-1)==='-1,0,0' && t.yellowDir(-1,1)==='-1,0,0') {
-            const ms = [...pre, "F","R","U","R'","U'","F'"];
+            const alg = ["F","R","U","R'","U'","F'"];
+            const ms = [...pre, ...alg];
             c.apply(ms);
-            pushPhase("2. 6步上勾下回", `观察顶面：发现右边 2 个黄 + 左侧 2 个黄像小车灯朝左 → 直接触发【6步宝藏公式】F (R U R' U') F'，6 步全黄！`, ms);
+            pushPhase(
+              "2. 6步上勾下回",
+              pre.length ? `先转 ${MOVE_INFO[pre[0]].cn}，让右边 2 黄在顶面、左边 2 黄朝左！` : "右边 2 黄在顶面、左边 2 黄像车灯朝左，直接开转！",
+              `观察顶面：发现右边 2 个黄 + 左侧 2 个黄像小车灯朝左 → 直接触发【6步宝藏公式】F (R U R' U') F'，6 步全黄！`,
+              ms,
+              (m, i) => i < pre.length
+                ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，让左侧两个黄块像小车灯朝向左面！`
+                : `【6步上勾下回 · 第${i - pre.length + 1}/6步】${MOVE_INFO[m].cn} (${m})，中间四步就是上勾下回！`
+            );
             matched = true; break;
           }
         }
@@ -1556,9 +1587,18 @@
             if (tops.length === 2 && t.yellowDir(-1,1)==='0,0,1') { chosenPre = pre; break; }
             if (tops.length === 0 && t.yellowDir(-1,1)==='-1,0,0') { chosenPre = pre; break; }
           }
-          const ms = [...chosenPre, "R","U","R'","U","R","U2","R'"];
+          const alg = ["R","U","R'","U","R","U2","R'"];
+          const ms = [...chosenPre, ...alg];
           c.apply(ms);
-          pushPhase("2. 顺小鱼过渡", `观察顶面：当前有 ${tops.length} 个黄色块，先摆好角度做一遍【顺小鱼】把它变成标准小鱼图案！`, ms);
+          pushPhase(
+            "2. 顺小鱼过渡",
+            chosenPre.length ? `先转 ${MOVE_INFO[chosenPre[0]].cn} 摆好侧面黄色，再做一遍顺小鱼！` : "直接做一遍顺小鱼，把顶面变成 1 个黄的标准小鱼！",
+            `观察顶面：当前有 ${tops.length} 个黄色块，还不是一步全黄的图案。${chosenPre.length ? '先把顶层转一下摆好角度，' : ''}先做一遍【顺小鱼】过渡一下！`,
+            ms,
+            (m, i) => i < chosenPre.length
+              ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，把侧面黄块转到合适位置再做顺小鱼！`
+              : `【顺小鱼过渡 · 第${i - chosenPre.length + 1}/7步】${MOVE_INFO[m].cn} (${m})，做完就会变成标准小鱼！`
+          );
         }
       }
 
@@ -1566,39 +1606,40 @@
       let tb = c.bars(1), bb = c.bars(-1);
       if (tb.length === 4 && bb.length < 4) {
         c.apply(["x2"]);
-        pushPhase("3. 上下翻面", "发现上层 4 个侧面已经全对齐、下层还没对齐 → 先把整个魔方上下翻过来（x2），让完整层在底部！", ["x2"]);
+        pushPhase("3. 上下翻面", "把整个魔方上下翻转 180°，让完整对齐的那一层放到底面！", "发现上层 4 个侧面已经全对齐、下层还没对齐 → 先把魔方上下翻过来（x2），方便在顶层套公式！", ["x2"], () => "【调整拿法】整个魔方上下翻过来（x2），让完整面在底面！");
         tb = c.bars(1); bb = c.bars(-1);
       }
       if (bb.length === 1 && tb.length === 0) {
         c.apply(["x2"]);
-        pushPhase("3. 上下翻面", "发现唯一的同色对（小车灯）在底层 → 把整个魔方上下翻过来（x2），放到上层方便套公式！", ["x2"]);
+        pushPhase("3. 上下翻面", "把整个魔方上下翻转 180°，把唯一的同色对放到上层！", "发现唯一的同色对（小车灯）在底层 → 把整个魔方上下翻过来（x2），放到上层才能用单车灯公式！", ["x2"], () => "【调整拿法】整个魔方上下翻过来（x2），把同色对放到上层！");
         tb = c.bars(1); bb = c.bars(-1);
       }
 
       if (tb.length === 0 && bb.length === 0) {
         const ms = ["R2","F2","R2"];
         c.apply(ms);
-        pushPhase("3. PBL1 三步绝杀", "数一数上下两层侧面：一个同色对（小车灯）都没有！直接触发最爽的【PBL 1 三步绝杀】R2 F2 R2！", ms);
+        pushPhase("3. PBL1 三步绝杀", "任意方向都可以拿！直接开转！", "数一数上下两层侧面：一个同色对（小车灯）都没有！直接触发最爽的【PBL 1 三步绝杀】R2 F2 R2！", ms, (m, i) => `【PBL1 三步绝杀 · 第${i+1}/3步】${MOVE_INFO[m].cn} (${m})，3 下秒杀双层！`);
       } else if (tb.length === 1 && bb.length === 1) {
         const alignU = { F:[], R:["U"], B:["U2"], L:["U'"] }[tb[0]];
         const alignD = { F:[], L:["D"], B:["D2"], R:["D'"] }[bb[0]];
+        const preLen = alignU.length + alignD.length;
         const ms = [...alignU, ...alignD, "R2","U'","B2","U2","R2","U'","R2"];
         c.apply(ms);
-        pushPhase("3. PBL2 双车灯", "数一数上下两层侧面：上下各发现 1 个同色对（双车灯）！先把两个同色对都转到正前方，再用【PBL 2 双车灯公式】！", ms);
+        pushPhase("3. PBL2 双车灯", preLen ? "先把上下两个同色对（小车灯）都转到正前方！" : "双车灯已在正前方，直接做 7 步公式！", "数一数上下两层侧面：上下各发现 1 个同色对（双车灯）！先把两个同色对都转到正前方，再用【PBL 2 双车灯公式】！", ms, (m, i) => i < preLen ? `【摆正双车灯】拧「${MOVE_INFO[m].cn}」，把同色对转到正前方（面向自己）！` : `【PBL2 双车灯 · 第${i-preLen+1}/7步】${MOVE_INFO[m].cn} (${m})。`);
       } else if (tb.length === 1 && bb.length === 0) {
         const alignU = { F:[], R:["U"], B:["U2"], L:["U'"] }[tb[0]];
         const ms = [...alignU, "R","U'","R","F2","R'","U","R'"];
         c.apply(ms);
-        pushPhase("3. PBL3 单车灯", "数一数上下两层侧面：只有上层有 1 个同色对（单车灯）！把它转到正前方，用 7 步【PBL 3 单车灯公式】R U' R F2 R' U R'！", ms);
+        pushPhase("3. PBL3 单车灯", alignU.length ? "先把上层唯一的同色对转到正前方！" : "上层同色对已在正前方，直接做 7 步！", "数一数上下两层侧面：只有上层有 1 个同色对（单车灯）！把它转到正前方，用 7 步【PBL 3 单车灯公式】R U' R F2 R' U R'！", ms, (m, i) => i < alignU.length ? `【摆正单车灯】拧「${MOVE_INFO[m].cn}」，把唯一的同色对转到正前方！` : `【PBL3 单车灯 · 第${i-alignU.length+1}/7步】${MOVE_INFO[m].cn} (${m})。`);
       } else if (bb.length === 4 && tb.length === 1) {
         const alignU = { L:[], F:["U"], R:["U2"], B:["U'"] }[tb[0]];
         const ms = [...alignU, "R","U","R'","U'","R'","F","R2","U'","R'","U'","R","U","R'","F'"];
         c.apply(ms);
-        pushPhase("3. PBL4 T字公式", "数一数侧面：底层 4 面已全对齐，上层有 1 个同色对！把上层同色对转到左边，用【PBL 4 经典 T 字公式】！", ms);
+        pushPhase("3. PBL4 T字公式", alignU.length ? "先把上层同色对转到左边！" : "上层同色对已在左边，直接做 T 字公式！", "数一数侧面：底层 4 面已全对齐，上层有 1 个同色对！把上层同色对转到左边，用【PBL 4 经典 T 字公式】！", ms, (m, i) => i < alignU.length ? `【摆正方向】拧「${MOVE_INFO[m].cn}」，把上层同色对转到左手边！` : `【T字公式 · 第${i-alignU.length+1}/14步】${MOVE_INFO[m].cn} (${m})。`);
       } else if (bb.length === 4 && tb.length === 0) {
         const ms = ["R","U'","R'","U'","F2","U'","R","U","R'","D","R2"];
         c.apply(ms);
-        pushPhase("3. PBL5 对角换", "数一数侧面：底层 4 面已全对齐，上层 0 个同色对（对角换）！直接用【PBL 5 11步短公式】！", ms);
+        pushPhase("3. PBL5 对角换", "任意方向都可以拿，直接做 11 步短公式！", "数一数侧面：底层 4 面已全对齐，上层 0 个同色对（对角换）！直接用【PBL 5 11步短公式】！", ms, (m, i) => `【PBL5 对角换 · 第${i+1}/11步】${MOVE_INFO[m].cn} (${m})。`);
       }
 
       // Final AUF
@@ -1607,17 +1648,38 @@
         if (t.isSolved()) {
           if (m.length) {
             c.apply(m);
-            pushPhase("4. 对齐收尾", "最后一步！轻轻转动顶层对齐上下两层颜色 → 🎉 六面完美还原！", m);
+            pushPhase("4. 对齐收尾", "最后一步！轻轻对齐上下两层颜色！", "只差最后一步！轻轻转动顶层对齐上下两层颜色 → 🎉 六面完美还原！", m, (mv) => `【对齐收尾】拧一下「${MOVE_INFO[mv].cn}」，六面完美还原！`);
           }
           break;
         }
       }
 
+      return { phases, allMoves, stepNotes };
+    }
+
+    function generateLiveCoachLesson(existingScramble = null) {
+      let scramble = existingScramble;
+      if (!scramble) {
+        const pool = ["R","R'","R2","U","U'","U2","F","F'","F2"];
+        scramble = [];
+        let lastF = '';
+        for (let i = 0; i < 12; i++) {
+          let m = pool[Math.floor(Math.random() * pool.length)];
+          while (m[0] === lastF) m = pool[Math.floor(Math.random() * pool.length)];
+          scramble.push(m);
+          lastF = m[0];
+        }
+      }
+      const c = new SimCube2x2();
+      c.apply(scramble);
+      const { phases, allMoves, stepNotes } = solveCubeWithCoach(c);
+
       const coachLesson = LESSONS.find(l => l.id === 'coach_live');
       coachLesson.setup = scramble;
       coachLesson.moves = allMoves;
       coachLesson.coachPhases = phases;
-      coachLesson.startDesc = `随机打乱公式：${scramble.join(' ')}（共需 ${allMoves.length} 步还原）。拖动 3D 魔方观察白块位置，点击「▶ 下一步」跟着教练一步步推理！`;
+      coachLesson.stepNotes = stepNotes;
+      coachLesson.startDesc = `随机打乱公式：${scramble.join(' ')}（当前视角共需 ${allMoves.length} 步还原）。拖动 3D 魔方看四周，点「▶ 下一步」跟着教练听每一步的原因！`;
     }
 
     function updateCoachUI() {
@@ -1646,8 +1708,12 @@
         document.getElementById('coach-phase-title').textContent = '🎉 实战还原完成！';
         document.getElementById('coach-phase-reason').textContent = '太厉害了！你已经完整看懂了这一次随机打乱的全部判断思路，点右上角「🎲 重新随机打乱」再来挑战下一局吧！';
       } else if (activePhase) {
+        const note = (lesson.stepNotes && lesson.stepNotes[stepIndex]) ? `
+👉 下一步：${lesson.stepNotes[stepIndex]}` : '';
+        const hold = activePhase.holdHint ? `
+🧭 摆放提示：${activePhase.holdHint}` : '';
         document.getElementById('coach-phase-title').textContent = `🔎 ${activePhase.shortTitle} · 为什么选这招？`;
-        document.getElementById('coach-phase-reason').textContent = activePhase.reason;
+        document.getElementById('coach-phase-reason').textContent = activePhase.reason + hold + note;
       }
     }
 
@@ -1963,7 +2029,18 @@
       }
       const mv = lesson.moves[stepIndex];
       const info = MOVE_INFO[mv];
-      speakText(info.say, true);
+      let speechMsg = info.say;
+      let isNewPhase = false;
+      if (lesson.isLiveCoach && coachMode === 'demo') {
+        const activePh = (lesson.coachPhases || []).find(ph => ph.startIdx === stepIndex);
+        if (activePh) {
+          isNewPhase = true;
+          speechMsg = `${activePh.shortTitle}。${activePh.reason} 现在先拧：${info.say}`;
+        } else if (lesson.stepNotes && lesson.stepNotes[stepIndex]) {
+          speechMsg = info.say;
+        }
+      }
+      speakText(speechMsg, true);
 
       animateMove(mv, getSpeedMs(mv), () => {
         stepIndex++;
@@ -1974,7 +2051,10 @@
           awardStars(lesson.id, usedAutoInLesson ? 2 : 3);
         } else if (isAutoPlaying && fromAuto) {
           const spd = parseFloat(document.getElementById('speed-select').value || "1.0");
-          autoPlayTimer = setTimeout(() => stepForward(true), Math.round(520 / spd));
+          const nextIsPhase = lesson.isLiveCoach && coachMode === 'demo' &&
+            (lesson.coachPhases || []).some(ph => ph.startIdx === stepIndex);
+          const delay = nextIsPhase ? Math.round(1800 / spd) : (isNewPhase ? Math.round(1200 / spd) : Math.round(820 / spd));
+          autoPlayTimer = setTimeout(() => stepForward(true), delay);
         }
       });
     }
@@ -2055,6 +2135,12 @@
     document.getElementById('btn-scramble').addEventListener('click', () => {
       stopAutoPlay();
       if (activeAnim) finishActiveAnim();
+      const curLesson = LESSONS[currentLessonIdx];
+      if (curLesson && curLesson.isLiveCoach) {
+        generateLiveCoachLesson();
+        loadLesson(currentLessonIdx, true);
+        return;
+      }
       const pool = ["R", "R'", "U", "U'", "F", "F'", "R2", "U2"];
       for (let i = 0; i < 12; i++) {
         applyMoveInstant(pool[Math.floor(Math.random() * pool.length)]);
@@ -2157,14 +2243,50 @@
     });
 
     document.getElementById('btn-coach-mode-play').addEventListener('click', () => {
+      stopAutoPlay();
+      if (activeAnim) finishActiveAnim();
       coachMode = 'play';
       const idx = LESSONS.findIndex(l => l.id === 'coach_live');
-      if (idx >= 0) loadLesson(idx, false);
+      const lesson = LESSONS[idx];
+      currentLessonIdx = idx;
+      currentMod = lesson.mod;
+      // Sync playerCube from the exact state shown right now (setup + first stepIndex moves if coming from demo)
+      playerCube = new SimCube2x2();
+      playerCube.apply(lesson.setup);
+      for (let i = 0; i < stepIndex; i++) playerCube.move(lesson.moves[i]);
+      playerHistory = [];
+      playerHintsUsed = 0;
+      playerSolvedAwarded = playerCube.isSolved();
+      applyCoachModeUI();
+      renderPlayerCoachUI();
+      setPlayerEval('🎮 已切换到「玩家自己拧」模式，保留了你刚才一模一样的魔方状态！请继续操作吧！', 'info');
     });
+
     document.getElementById('btn-coach-mode-demo').addEventListener('click', () => {
+      stopAutoPlay();
+      if (activeAnim) finishActiveAnim();
       coachMode = 'demo';
       const idx = LESSONS.findIndex(l => l.id === 'coach_live');
-      if (idx >= 0) loadLesson(idx, false);
+      const lesson = LESSONS[idx];
+      currentLessonIdx = idx;
+      currentMod = lesson.mod;
+      // CRITICAL FIX: Keep the EXACT current playerCube state instead of resetting to a different scramble!
+      const curStateMoves = [...lesson.setup, ...playerHistory];
+      const { phases, allMoves, stepNotes } = solveCubeWithCoach(playerCube);
+      lesson.setup = curStateMoves;
+      lesson.moves = allMoves;
+      lesson.coachPhases = phases;
+      lesson.stepNotes = stepNotes;
+      lesson.startDesc = `已接管你当前眼前的魔方状态（共需 ${allMoves.length} 步还原）。点击「▶ 下一步」看教练一步步讲解为什么这么拧！`;
+      stepIndex = 0;
+      usedAutoInLesson = false;
+      updateLessonUI();
+      applyCoachModeUI();
+      if (phases.length > 0) {
+        speakText(`好，我就从你现在看到的这个魔方开始教！第一步是 ${phases[0].shortTitle}。${phases[0].reason}`, true);
+      } else {
+        speakText('这个魔方已经还原好啦！点重新随机打乱再来一局吧！', true);
+      }
     });
 
     document.getElementById('btn-player-undo').addEventListener('click', () => {
