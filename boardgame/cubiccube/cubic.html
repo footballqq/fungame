@@ -143,12 +143,13 @@
         <button data-mod="2" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">2. 小鱼公式</button>
         <button data-mod="3" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">3. 奥特加色先法</button>
         <button data-mod="4" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">4. 趣味闯关测验</button>
+        <button data-mod="5" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">5. 随机打乱实战</button>
       </nav>
 
       <!-- Star Progress, Theme & Audio Controls -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <div id="star-hud" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-400/60 bg-amber-400/15 text-amber-300 flex items-center gap-1.5" title="完成课程即可收集星星，进度自动保存">
-          <span>⭐</span><span id="total-stars-label">0 / 87</span>
+          <span>⭐</span><span id="total-stars-label">0 / 90</span>
           <span class="hidden sm:inline text-[11px] opacity-80">·</span>
           <span id="rank-label" class="hidden sm:inline text-[11px]">魔方萌新</span>
         </div>
@@ -284,6 +285,50 @@
         <p class="text-xs text-emerald-300 font-semibold leading-snug">请拿出你手里的真实二阶魔方！先照着 3D 魔方摆好起始状态，再跟着一步步转动！</p>
       </div>
 
+      <!-- Live Random Scramble Coach Panel (shown in Module 5) -->
+      <div id="coach-card" class="hidden rounded-xl bg-indigo-500/10 border border-indigo-400/50 p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-sky-300">🤖 随机打乱实战教练</span>
+          <button id="btn-new-scramble-coach" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow transition">🎲 重新随机打乱</button>
+        </div>
+        <!-- Mode Switcher -->
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btn-coach-mode-play" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-amber-400 text-slate-950 border-amber-300 shadow">🎮 玩家自己拧（教练点评）</button>
+          <button id="btn-coach-mode-demo" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700">👀 教练一步步演示</button>
+        </div>
+
+        <!-- Demo Mode Subpanel -->
+        <div id="coach-demo-box" class="hidden space-y-2">
+          <div id="coach-phases" class="flex flex-wrap gap-1.5"></div>
+          <div class="rounded-lg bg-slate-950/75 border border-amber-400/45 p-2.5 space-y-1">
+            <div id="coach-phase-title" class="text-xs font-extrabold text-amber-300">🔎 当前阶段识别思路：</div>
+            <p id="coach-phase-reason" class="text-xs text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Player Interactive Mode Subpanel -->
+        <div id="coach-play-box" class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+            <span id="player-stage-badge" class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-bold border border-sky-500/30">当前目标：拼白色底面</span>
+            <span id="player-moves-stat" class="text-slate-300 font-semibold">已拧：0 步 · 提示：0 次</span>
+          </div>
+          <!-- Live Coach Evaluation Banner -->
+          <div id="player-eval-box" class="rounded-lg bg-slate-950/75 border border-emerald-400/45 p-2.5 text-xs text-slate-200 leading-relaxed">
+            请直接点击下方「🖐️ 自己动手试转」按钮来拧魔方，或点击下方的招式快捷选择，教练会实时给你点评和打分！
+          </div>
+          <!-- Quick Technique Selector for OLL / PBL / Align -->
+          <div id="player-choice-wrap" class="space-y-1.5">
+            <div id="player-choice-title" class="text-[11px] font-bold text-amber-300">⚡ 你也可以直接选择要使出的招式：</div>
+            <div id="player-choice-btns" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="btn-player-undo" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">↩ 撤销一步</button>
+            <button id="btn-player-hint" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/50 text-xs font-bold text-amber-300 transition">💡 给个提示</button>
+            <button id="btn-player-eval-now" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/50 text-xs font-bold text-emerald-300 transition">📋 教练诊断</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Starting State Card -->
       <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3">
         <div class="text-xs font-bold text-amber-300 mb-1">🎯 起始状态怎么摆？</div>
@@ -379,6 +424,10 @@
       "B2": { axis: 'z', layer: -1, deg:  180, cn: "后顺顺", wca: "B2", say: "后顺顺，背面转两下",   tip: "背面连续旋转两下 180°" },
       "x'": { axis: 'x', layer:  0, deg:   90, cn: "黄面朝前", wca: "x'", say: "整体翻面，黄色朝前", tip: "整个魔方往前倾翻 90°，让黄色顶面朝向自己" },
       "y":  { axis: 'y', layer:  0, deg:  -90, cn: "整体左转", wca: "y",  say: "整体向左转",         tip: "整个魔方水平转动 90°，把刚做好的右下角变成新的左下角" },
+      "x2": { axis: 'x', layer:  0, deg:  180, cn: "上下翻面", wca: "x2", say: "整个魔方上下翻过来", tip: "把魔方上下翻转 180°，让原来的底层变成顶层" },
+      "L2": { axis: 'x', layer: -1, deg:  180, cn: "左两下",   wca: "L2", say: "左边转两下",         tip: "左面连续旋转两下 180°" },
+      "B":  { axis: 'z', layer: -1, deg:   90, cn: "后顺",     wca: "B",  say: "背面顺时针转",       tip: "背面顺时针旋转 90°" },
+      "B'": { axis: 'z', layer: -1, deg:  -90, cn: "后逆",     wca: "B'", say: "背面逆时针转",       tip: "背面逆时针旋转 90°" },
     };
 
     function invertMove(m) {
@@ -399,6 +448,7 @@
       { id: 2, name: "2. 小鱼公式",   badge: "纯右手小鱼", color: "amber" },
       { id: 3, name: "3. 奥特加色先法", badge: "奥特加提速", color: "purple" },
       { id: 4, name: "4. 趣味闯关测验", badge: "互动闯关题", color: "rose" },
+      { id: 5, name: "5. 随机打乱实战", badge: "实战教练", color: "indigo" },
     ];
 
     const LESSONS = [
@@ -725,6 +775,19 @@
           ],
           explain: "100 分！黄色面面向自己、同色面朝下，再做一遍 9 步公式就能完美还原！"
         }
+      },
+
+      // ---------------- MODULE 5: LIVE RANDOM SCRAMBLE COACH ----------------
+      {
+        id: "coach_live", mod: 5, title: "🎲 随机打乱 · 一步步实战还原",
+        startDesc: "已随机打乱一个全新的二阶魔方！先拖动 3D 魔方观察四周，再点「▶ 下一步」跟着教练学会如何判断每一步该用哪个技巧。",
+        desc: "实战教练会严格使用前面学过的「奥特加色先法 + 小鱼公式」，把任意打乱拆解成：拼白面 → 识别黄顶小鱼 → 数上下层同色对选 PBL 公式 → 对齐六面。每到一个新阶段都会告诉你「怎么看出来的」！",
+        setup: [],
+        moves: [],
+        tip: "每次点「🎲 重新随机打乱」都会生成一道全新实战题，多练几次就能独立实战还原啦！",
+        diagram: null,
+        isLiveCoach: true,
+        coachPhases: []
       }
     ];
 
@@ -1140,6 +1203,7 @@
       const bodyEl = document.getElementById('diagram-body');
       if (!diag) { card.classList.add('hidden'); return; }
       card.classList.remove('hidden');
+      applyCoachModeUI();
 
       if (diag.type === 'colors') {
         titleEl.textContent = '标准二阶魔方对面颜色规律';
@@ -1289,6 +1353,7 @@
     function updateStepChipsUI() {
       const lesson = LESSONS[currentLessonIdx];
       const total = lesson.moves.length;
+      updateCoachUI();
       document.getElementById('step-counter').textContent = `进度：${stepIndex} / ${total} 步`;
       document.getElementById('formula-notation').textContent = total ? lesson.moves.join(' ') : '自由观察';
 
@@ -1327,6 +1392,540 @@
       }
     }
 
+    // =========================================================================
+    // LIVE 2x2 CUBE SIMULATOR & STEP-BY-STEP ORTEGA HUMAN COACH SOLVER
+    // =========================================================================
+    function simRotVec(v, axis, deg) {
+      const rad = deg * Math.PI / 180;
+      const c = Math.round(Math.cos(rad)), sn = Math.round(Math.sin(rad));
+      const [x, y, z] = v;
+      if (axis === 'x') return [x, c*y - sn*z, sn*y + c*z];
+      if (axis === 'y') return [c*x + sn*z, y, -sn*x + c*z];
+      return [c*x - sn*y, sn*x + c*y, z];
+    }
+
+    class SimCube2x2 {
+      constructor() {
+        this.cubies = [];
+        for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) {
+          const st = {};
+          if (y === -1) st['0,-1,0'] = 'W';
+          if (y ===  1) st['0,1,0']  = 'Y';
+          if (z ===  1) st['0,0,1']  = 'R';
+          if (z === -1) st['0,0,-1'] = 'O';
+          if (x === -1) st['-1,0,0'] = 'B';
+          if (x ===  1) st['1,0,0']  = 'G';
+          this.cubies.push({ pos: [x, y, z], st });
+        }
+      }
+      clone() {
+        const c = new SimCube2x2();
+        c.cubies = this.cubies.map(cu => ({ pos: [...cu.pos], st: { ...cu.st } }));
+        return c;
+      }
+      move(m) {
+        const info = MOVE_INFO[m];
+        if (!info) return;
+        const idx = info.axis === 'x' ? 0 : info.axis === 'y' ? 1 : 2;
+        for (const cu of this.cubies) {
+          if (info.layer === 0 || cu.pos[idx] === info.layer) {
+            cu.pos = simRotVec(cu.pos, info.axis, info.deg);
+            const nst = {};
+            for (const [k, col] of Object.entries(cu.st)) {
+              const nv = simRotVec(k.split(',').map(Number), info.axis, info.deg);
+              nst[nv.join(',')] = col;
+            }
+            cu.st = nst;
+          }
+        }
+      }
+      apply(seq) { for (const m of seq) this.move(m); }
+      get(x, y, z) { return this.cubies.find(c => c.pos[0]===x && c.pos[1]===y && c.pos[2]===z); }
+      isWhiteBottom() { return [-1,1].every(x => [-1,1].every(z => this.get(x,-1,z).st['0,-1,0'] === 'W')); }
+      isYellowTop() { return [-1,1].every(x => [-1,1].every(z => this.get(x,1,z).st['0,1,0'] === 'Y')); }
+      isSolved() {
+        for (const [axis, val, norm] of [[0,1,'1,0,0'],[0,-1,'-1,0,0'],[1,1,'0,1,0'],[1,-1,'0,-1,0'],[2,1,'0,0,1'],[2,-1,'0,0,-1']]) {
+          const cols = this.cubies.filter(c => c.pos[axis] === val).map(c => c.st[norm]);
+          if (new Set(cols).size !== 1) return false;
+        }
+        return true;
+      }
+      bars(y) {
+        const res = [];
+        if (this.get(-1,y,1).st['0,0,1'] === this.get(1,y,1).st['0,0,1']) res.push('F');
+        if (this.get(-1,y,-1).st['0,0,-1'] === this.get(1,y,-1).st['0,0,-1']) res.push('B');
+        if (this.get(-1,y,-1).st['-1,0,0'] === this.get(-1,y,1).st['-1,0,0']) res.push('L');
+        if (this.get(1,y,-1).st['1,0,0'] === this.get(1,y,1).st['1,0,0']) res.push('R');
+        return res;
+      }
+      whiteSig() {
+        const pts = [];
+        for (const c of this.cubies) {
+          for (const [k, v] of Object.entries(c.st)) if (v === 'W') pts.push(c.pos.join(',') + ':' + k);
+        }
+        return pts.sort().join('|');
+      }
+      yellowDir(x, z) {
+        const c = this.get(x, 1, z);
+        for (const [k, v] of Object.entries(c.st)) if (v === 'Y') return k;
+        return '';
+      }
+    }
+
+    function solveWhiteFaceBFS(startCube) {
+      if (startCube.isWhiteBottom()) return [];
+      const q = [{ c: startCube.clone(), path: [] }];
+      const seen = new Set([startCube.whiteSig()]);
+      const allowed = ["R","R'","R2","U","U'","U2","F","F'","F2","L","L'","D","D'"];
+      while (q.length) {
+        const { c, path } = q.shift();
+        if (path.length >= 6) continue;
+        const lastFace = path.length ? path[path.length - 1][0] : '';
+        for (const m of allowed) {
+          if (m[0] === lastFace) continue;
+          const nc = c.clone();
+          nc.move(m);
+          if (nc.isWhiteBottom()) return [...path, m];
+          const sig = nc.whiteSig();
+          if (!seen.has(sig)) { seen.add(sig); q.push({ c: nc, path: [...path, m] }); }
+        }
+      }
+      return [];
+    }
+
+    function generateLiveCoachLesson() {
+      const pool = ["R","R'","R2","U","U'","U2","F","F'","F2"];
+      const scramble = [];
+      let lastF = '';
+      for (let i = 0; i < 12; i++) {
+        let m = pool[Math.floor(Math.random() * pool.length)];
+        while (m[0] === lastF) m = pool[Math.floor(Math.random() * pool.length)];
+        scramble.push(m);
+        lastF = m[0];
+      }
+
+      const c = new SimCube2x2();
+      c.apply(scramble);
+      const phases = [];
+      const allMoves = [];
+
+      function pushPhase(shortTitle, reason, ms) {
+        if (!ms.length) return;
+        const startIdx = allMoves.length;
+        allMoves.push(...ms);
+        phases.push({ shortTitle, reason, startIdx, endIdx: allMoves.length - 1 });
+      }
+
+      // Phase 1: White Face
+      const p1 = solveWhiteFaceBFS(c);
+      c.apply(p1);
+      if (p1.length) {
+        pushPhase("1. 极速拼白面", `观察 4 个白色贴纸位置：奥特加第一步不管底层侧面颜色，只需 ${p1.length} 步（${p1.join(' ')}）就能把白面拼到底部！`, p1);
+      }
+
+      // Phase 2: OLL (Yellow Top)
+      let guard = 0;
+      while (!c.isYellowTop() && guard++ < 6) {
+        const tops = [[-1,1,-1],[1,1,-1],[-1,1,1],[1,1,1]].filter(([x,y,z]) => c.get(x,y,z).st['0,1,0'] === 'Y');
+        let matched = false;
+        for (const pre of [[], ["U"], ["U'"], ["U2"]]) {
+          const t = c.clone(); t.apply(pre);
+          if (tops.length === 1 && t.yellowDir(-1,1)==='0,1,0' && t.yellowDir(1,1)==='0,0,1') {
+            const ms = [...pre, "R","U","R'","U","R","U2","R'"];
+            c.apply(ms);
+            pushPhase("2. 顺小鱼全黄", `观察顶面：发现只有 1 个黄色块！${pre.length ? '先转顶层把鱼头摆到左前方，' : ''}正对自己的黄色在右边 → 立刻用【顺小鱼】R U R' U R U2 R'，7 步全黄！`, ms);
+            matched = true; break;
+          }
+          if (tops.length === 1 && t.yellowDir(1,-1)==='0,1,0' && t.yellowDir(-1,1)==='0,0,1') {
+            const ms = [...pre, "R","U2","R'","U'","R","U'","R'"];
+            c.apply(ms);
+            pushPhase("2. 逆小鱼全黄", `观察顶面：发现只有 1 个黄色块！${pre.length ? '先转顶层把鱼头摆到右后方，' : ''}正对自己的黄色在左边 → 立刻用【逆小鱼】R U2 R' U' R U' R'，7 步全黄！`, ms);
+            matched = true; break;
+          }
+          if (tops.length === 2 && t.yellowDir(1,-1)==='0,1,0' && t.yellowDir(1,1)==='0,1,0' && t.yellowDir(-1,-1)==='-1,0,0' && t.yellowDir(-1,1)==='-1,0,0') {
+            const ms = [...pre, "F","R","U","R'","U'","F'"];
+            c.apply(ms);
+            pushPhase("2. 6步上勾下回", `观察顶面：发现右边 2 个黄 + 左侧 2 个黄像小车灯朝左 → 直接触发【6步宝藏公式】F (R U R' U') F'，6 步全黄！`, ms);
+            matched = true; break;
+          }
+        }
+        if (!matched) {
+          let chosenPre = [];
+          for (const pre of [[], ["U"], ["U'"], ["U2"]]) {
+            const t = c.clone(); t.apply(pre);
+            if (tops.length === 2 && t.yellowDir(-1,1)==='0,0,1') { chosenPre = pre; break; }
+            if (tops.length === 0 && t.yellowDir(-1,1)==='-1,0,0') { chosenPre = pre; break; }
+          }
+          const ms = [...chosenPre, "R","U","R'","U","R","U2","R'"];
+          c.apply(ms);
+          pushPhase("2. 顺小鱼过渡", `观察顶面：当前有 ${tops.length} 个黄色块，先摆好角度做一遍【顺小鱼】把它变成标准小鱼图案！`, ms);
+        }
+      }
+
+      // Phase 3: PBL
+      let tb = c.bars(1), bb = c.bars(-1);
+      if (tb.length === 4 && bb.length < 4) {
+        c.apply(["x2"]);
+        pushPhase("3. 上下翻面", "发现上层 4 个侧面已经全对齐、下层还没对齐 → 先把整个魔方上下翻过来（x2），让完整层在底部！", ["x2"]);
+        tb = c.bars(1); bb = c.bars(-1);
+      }
+      if (bb.length === 1 && tb.length === 0) {
+        c.apply(["x2"]);
+        pushPhase("3. 上下翻面", "发现唯一的同色对（小车灯）在底层 → 把整个魔方上下翻过来（x2），放到上层方便套公式！", ["x2"]);
+        tb = c.bars(1); bb = c.bars(-1);
+      }
+
+      if (tb.length === 0 && bb.length === 0) {
+        const ms = ["R2","F2","R2"];
+        c.apply(ms);
+        pushPhase("3. PBL1 三步绝杀", "数一数上下两层侧面：一个同色对（小车灯）都没有！直接触发最爽的【PBL 1 三步绝杀】R2 F2 R2！", ms);
+      } else if (tb.length === 1 && bb.length === 1) {
+        const alignU = { F:[], R:["U"], B:["U2"], L:["U'"] }[tb[0]];
+        const alignD = { F:[], L:["D"], B:["D2"], R:["D'"] }[bb[0]];
+        const ms = [...alignU, ...alignD, "R2","U'","B2","U2","R2","U'","R2"];
+        c.apply(ms);
+        pushPhase("3. PBL2 双车灯", "数一数上下两层侧面：上下各发现 1 个同色对（双车灯）！先把两个同色对都转到正前方，再用【PBL 2 双车灯公式】！", ms);
+      } else if (tb.length === 1 && bb.length === 0) {
+        const alignU = { F:[], R:["U"], B:["U2"], L:["U'"] }[tb[0]];
+        const ms = [...alignU, "R","U'","R","F2","R'","U","R'"];
+        c.apply(ms);
+        pushPhase("3. PBL3 单车灯", "数一数上下两层侧面：只有上层有 1 个同色对（单车灯）！把它转到正前方，用 7 步【PBL 3 单车灯公式】R U' R F2 R' U R'！", ms);
+      } else if (bb.length === 4 && tb.length === 1) {
+        const alignU = { L:[], F:["U"], R:["U2"], B:["U'"] }[tb[0]];
+        const ms = [...alignU, "R","U","R'","U'","R'","F","R2","U'","R'","U'","R","U","R'","F'"];
+        c.apply(ms);
+        pushPhase("3. PBL4 T字公式", "数一数侧面：底层 4 面已全对齐，上层有 1 个同色对！把上层同色对转到左边，用【PBL 4 经典 T 字公式】！", ms);
+      } else if (bb.length === 4 && tb.length === 0) {
+        const ms = ["R","U'","R'","U'","F2","U'","R","U","R'","D","R2"];
+        c.apply(ms);
+        pushPhase("3. PBL5 对角换", "数一数侧面：底层 4 面已全对齐，上层 0 个同色对（对角换）！直接用【PBL 5 11步短公式】！", ms);
+      }
+
+      // Final AUF
+      for (const m of [[], ["U"], ["U'"], ["U2"]]) {
+        const t = c.clone(); t.apply(m);
+        if (t.isSolved()) {
+          if (m.length) {
+            c.apply(m);
+            pushPhase("4. 对齐收尾", "最后一步！轻轻转动顶层对齐上下两层颜色 → 🎉 六面完美还原！", m);
+          }
+          break;
+        }
+      }
+
+      const coachLesson = LESSONS.find(l => l.id === 'coach_live');
+      coachLesson.setup = scramble;
+      coachLesson.moves = allMoves;
+      coachLesson.coachPhases = phases;
+      coachLesson.startDesc = `随机打乱公式：${scramble.join(' ')}（共需 ${allMoves.length} 步还原）。拖动 3D 魔方观察白块位置，点击「▶ 下一步」跟着教练一步步推理！`;
+    }
+
+    function updateCoachUI() {
+      const lesson = LESSONS[currentLessonIdx];
+      const card = document.getElementById('coach-card');
+      if (!lesson.isLiveCoach) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+      const phases = lesson.coachPhases || [];
+      const curIdx = Math.min(stepIndex, Math.max(0, lesson.moves.length - 1));
+      const activePhase = phases.find(ph => curIdx >= ph.startIdx && curIdx <= ph.endIdx) || phases[phases.length - 1];
+
+      const phasesEl = document.getElementById('coach-phases');
+      phasesEl.innerHTML = phases.map(ph => {
+        const done = stepIndex > ph.endIdx;
+        const active = activePhase && ph.startIdx === activePhase.startIdx && stepIndex < lesson.moves.length;
+        let cls = 'bg-slate-800 border-slate-700 text-slate-300';
+        if (done) cls = 'bg-emerald-500/25 border-emerald-400/70 text-emerald-300 font-bold';
+        else if (active) cls = 'bg-amber-400 border-amber-200 text-slate-950 font-extrabold shadow';
+        return `<span class="px-2 py-0.5 rounded-lg border text-[11px] ${cls}">${done ? '✓ ' : ''}${ph.shortTitle}</span>`;
+      }).join('');
+
+      if (stepIndex >= lesson.moves.length && lesson.moves.length > 0) {
+        document.getElementById('coach-phase-title').textContent = '🎉 实战还原完成！';
+        document.getElementById('coach-phase-reason').textContent = '太厉害了！你已经完整看懂了这一次随机打乱的全部判断思路，点右上角「🎲 重新随机打乱」再来挑战下一局吧！';
+      } else if (activePhase) {
+        document.getElementById('coach-phase-title').textContent = `🔎 ${activePhase.shortTitle} · 为什么选这招？`;
+        document.getElementById('coach-phase-reason').textContent = activePhase.reason;
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE PLAYER MODE (USER TURNS CUBE + LIVE COACH EVALUATION)
+    // =========================================================================
+    let coachMode = 'play'; // 'play' (player operates) or 'demo' (coach steps through)
+    let playerCube = new SimCube2x2();
+    let playerHistory = [];
+    let playerHintsUsed = 0;
+    let playerWhiteDone = false;
+    let playerYellowDone = false;
+    let playerSolvedAwarded = false;
+    let playerQueue = [];
+
+    function resetPlayerChallenge(scramble) {
+      playerCube = new SimCube2x2();
+      playerCube.apply(scramble);
+      playerHistory = [];
+      playerHintsUsed = 0;
+      playerWhiteDone = playerCube.isWhiteBottom();
+      playerYellowDone = playerWhiteDone && playerCube.isYellowTop();
+      playerSolvedAwarded = false;
+      playerQueue = [];
+      setPlayerEval('🎯 新一局随机打乱已就绪！先拖动 3D 魔方观察四周，然后用下方「自己动手试转」按钮来拧，或直接选招式，教练会实时点评你的每一步！', 'info');
+      renderPlayerCoachUI();
+    }
+
+    function setPlayerEval(msg, tone = 'info') {
+      const box = document.getElementById('player-eval-box');
+      if (!box) return;
+      box.textContent = msg;
+      if (tone === 'good') {
+        box.className = 'rounded-lg bg-emerald-500/15 border border-emerald-400/60 p-2.5 text-xs text-emerald-300 font-semibold leading-relaxed';
+      } else if (tone === 'warn') {
+        box.className = 'rounded-lg bg-rose-500/15 border border-rose-400/50 p-2.5 text-xs text-rose-300 font-semibold leading-relaxed';
+      } else if (tone === 'gold') {
+        box.className = 'rounded-lg bg-amber-400/20 border border-amber-400/70 p-2.5 text-xs text-amber-300 font-bold leading-relaxed';
+      } else {
+        box.className = 'rounded-lg bg-slate-950/75 border border-slate-700/70 p-2.5 text-xs text-slate-200 leading-relaxed';
+      }
+    }
+
+    function getRecommendedNextForPlayer() {
+      // Analyze current playerCube and return { stage, tip, nextMove, formulaName, formulaMoves }
+      if (playerCube.isSolved()) {
+        return { stage: 'solved', tip: '六面已经完美还原啦！', nextMove: null, formulaName: '已还原', formulaMoves: [] };
+      }
+      if (!playerCube.isWhiteBottom()) {
+        const p1 = solveWhiteFaceBFS(playerCube);
+        return {
+          stage: 'white',
+          tip: `先把 4 个白色贴纸拼到底面（不管侧面颜色）。目前最少只需 ${p1.length} 步，建议下一步拧：${MOVE_INFO[p1[0]].cn} (${p1[0]})！`,
+          nextMove: p1[0],
+          formulaName: '极速拼白面',
+          formulaMoves: p1
+        };
+      }
+      if (!playerCube.isYellowTop()) {
+        const tops = [[-1,1,-1],[1,1,-1],[-1,1,1],[1,1,1]].filter(([x,y,z]) => playerCube.get(x,y,z).st['0,1,0'] === 'Y');
+        for (const pre of [[], ["U"], ["U'"], ["U2"]]) {
+          const t = playerCube.clone(); t.apply(pre);
+          if (tops.length === 1 && t.yellowDir(-1,1)==='0,1,0' && t.yellowDir(1,1)==='0,0,1') {
+            const ms = [...pre, "R","U","R'","U","R","U2","R'"];
+            return { stage: 'yellow', tip: `顶面有 1 个黄块且前黄在右！${pre.length ? '先转 ' + MOVE_INFO[pre[0]].cn + ' 摆好鱼头，再' : ''}使出【顺小鱼】！`, nextMove: ms[0], formulaName: '顺小鱼 (Sune)', formulaMoves: ms };
+          }
+          if (tops.length === 1 && t.yellowDir(1,-1)==='0,1,0' && t.yellowDir(-1,1)==='0,0,1') {
+            const ms = [...pre, "R","U2","R'","U'","R","U'","R'"];
+            return { stage: 'yellow', tip: `顶面有 1 个黄块且前黄在左！${pre.length ? '先转 ' + MOVE_INFO[pre[0]].cn + ' 摆好鱼头，再' : ''}使出【逆小鱼】！`, nextMove: ms[0], formulaName: '逆小鱼 (Anti-Sune)', formulaMoves: ms };
+          }
+          if (tops.length === 2 && t.yellowDir(1,-1)==='0,1,0' && t.yellowDir(1,1)==='0,1,0' && t.yellowDir(-1,-1)==='-1,0,0' && t.yellowDir(-1,1)==='-1,0,0') {
+            const ms = [...pre, "F","R","U","R'","U'","F'"];
+            return { stage: 'yellow', tip: `顶面右边 2 黄 + 左侧 2 黄朝左（双车灯）！${pre.length ? '先转 ' + MOVE_INFO[pre[0]].cn + '，再' : ''}用【6步上勾下回】！`, nextMove: ms[0], formulaName: '6步上勾下回', formulaMoves: ms };
+          }
+        }
+        return { stage: 'yellow', tip: `当前顶面有 ${tops.length} 个黄块，先用一遍【顺小鱼】把它变成 1 黄小鱼局面！`, nextMove: 'R', formulaName: '顺小鱼过渡', formulaMoves: ["R","U","R'","U","R","U2","R'"] };
+      }
+      // Phase 3: PBL
+      const tb = playerCube.bars(1), bb = playerCube.bars(-1);
+      if (tb.length === 4 && bb.length === 4) {
+        for (const m of ["U", "U'", "U2"]) {
+          const t = playerCube.clone(); t.move(m);
+          if (t.isSolved()) return { stage: 'auf', tip: `只差最后一步！转一下 ${MOVE_INFO[m].cn} (${m}) 对齐上下层就大功告成！`, nextMove: m, formulaName: '对齐收尾', formulaMoves: [m] };
+        }
+      }
+      if (tb.length === 0 && bb.length === 0) {
+        return { stage: 'pbl', tip: '上下两层一个同色对都没有！直接使出【PBL 1 三步绝杀 R2 F2 R2】！', nextMove: 'R2', formulaName: 'PBL 1 三步绝杀', formulaMoves: ["R2","F2","R2"] };
+      }
+      if (tb.length === 1 && bb.length === 1) {
+        const alignU = { F:[], R:["U"], B:["U2"], L:["U'"] }[tb[0]];
+        const alignD = { F:[], L:["D"], B:["D2"], R:["D'"] }[bb[0]];
+        const ms = [...alignU, ...alignD, "R2","U'","B2","U2","R2","U'","R2"];
+        return { stage: 'pbl', tip: '上下各有 1 个同色对（双车灯）！把两个同色对都转到正前方，再使出【PBL 2 双车灯】！', nextMove: ms[0], formulaName: 'PBL 2 双车灯', formulaMoves: ms };
+      }
+      if ((tb.length === 1 && bb.length === 0) || (bb.length === 1 && tb.length === 0)) {
+        if (bb.length === 1) return { stage: 'pbl', tip: '唯一的同色对在下层！先用【上下翻面 x2】把它翻到上层，再用【PBL 3 单车灯】！', nextMove: 'x2', formulaName: '翻面+单车灯', formulaMoves: ["x2"] };
+        const alignU = { F:[], R:["U"], B:["U2"], L:["U'"] }[tb[0]];
+        const ms = [...alignU, "R","U'","R","F2","R'","U","R'"];
+        return { stage: 'pbl', tip: '上层有 1 个同色对、下层没有！把同色对放正前方，用【PBL 3 单车灯】！', nextMove: ms[0], formulaName: 'PBL 3 单车灯', formulaMoves: ms };
+      }
+      if (tb.length === 4 && bb.length < 4) {
+        return { stage: 'pbl', tip: '上层 4 面已经对齐、下层还没对齐！先【上下翻面 x2】把完整面放到底层！', nextMove: 'x2', formulaName: '上下翻面', formulaMoves: ["x2"] };
+      }
+      if (bb.length === 4 && tb.length === 1) {
+        const alignU = { L:[], F:["U"], R:["U2"], B:["U'"] }[tb[0]];
+        const ms = [...alignU, "R","U","R'","U'","R'","F","R2","U'","R'","U'","R","U","R'","F'"];
+        return { stage: 'pbl', tip: '底层 4 面已满，上层有 1 个同色对！把同色对放左边，用【PBL 4 经典 T 字公式】！', nextMove: ms[0], formulaName: 'PBL 4 T字公式', formulaMoves: ms };
+      }
+      return { stage: 'pbl', tip: '底层 4 面已满，上层无同色对！直接用【PBL 5 11步对角换】！', nextMove: 'R', formulaName: 'PBL 5 对角换', formulaMoves: ["R","U'","R'","U'","F2","U'","R","U","R'","D","R2"] };
+    }
+
+    function runPlayerMoveSequence(moves, sourceLabel = '') {
+      if (!moves || !moves.length) return;
+      playerQueue.push(...moves.map(m => ({ m, sourceLabel })));
+      drainPlayerQueue();
+    }
+
+    function drainPlayerQueue() {
+      if (activeAnim || !playerQueue.length) return;
+      const item = playerQueue.shift();
+      const prevWhite = playerCube.isWhiteBottom();
+      const prevYellow = prevWhite && playerCube.isYellowTop();
+      const prevDist = !prevWhite ? solveWhiteFaceBFS(playerCube).length : 0;
+
+      playerCube.move(item.m);
+      playerHistory.push(item.m);
+      animateMove(item.m, 340, () => {
+        if (playerQueue.length > 0) {
+          renderPlayerCoachUI();
+          drainPlayerQueue();
+          return;
+        }
+        // Evaluate after move/formula finishes!
+        evaluateAfterPlayerAction(prevWhite, prevYellow, prevDist, item.sourceLabel);
+        renderPlayerCoachUI();
+      });
+    }
+
+    function evaluateAfterPlayerAction(prevWhite, prevYellow, prevDist, sourceLabel) {
+      const lesson = LESSONS[currentLessonIdx];
+      const refLen = lesson.moves.length || 18;
+      const used = playerHistory.length;
+
+      if (playerCube.isSolved()) {
+        let grade = 'A+ 级 · 魔方小高手';
+        let stars = 3;
+        if (used <= refLen + 4 && playerHintsUsed === 0) { grade = '🏆 S 级 · 魔方小天才'; stars = 3; }
+        else if (playerHintsUsed <= 2) { grade = '🌟 A+ 级 · 奥特加达人'; stars = 3; }
+        else { grade = '👍 A 级 · 成功通关'; stars = 2; }
+
+        const msg = `${grade}！你用了 ${used} 步（参考 ${refLen} 步，用了 ${playerHintsUsed} 次提示）独立还原了随机魔方！太棒啦！`;
+        setPlayerEval(msg, 'gold');
+        speakText(`太棒了叮当！${grade}，你成功还原了随机魔方！`, true);
+        if (!playerSolvedAwarded) {
+          playerSolvedAwarded = true;
+          awardStars('coach_live', stars);
+        }
+        return;
+      }
+
+      const nowWhite = playerCube.isWhiteBottom();
+      const nowYellow = nowWhite && playerCube.isYellowTop();
+
+      if (!prevWhite && nowWhite) {
+        playerWhiteDone = true;
+        setPlayerEval(`🎉 漂亮！白色底面拼好了（共用了 ${used} 步）！现在观察顶面有几个黄色，选一个小鱼公式或自己拧吧！`, 'good');
+        speakText('漂亮！白色底面拼好啦，接下来拼黄色顶面！', true);
+      } else if (prevWhite && !nowWhite) {
+        setPlayerEval('🤔 哎呀，刚刚拼好的白色底面被打散了一点！可以点「↩ 撤销一步」退回来，或者继续调整！', 'warn');
+      } else if (!prevYellow && nowYellow) {
+        playerYellowDone = true;
+        setPlayerEval('🔥 太神了！黄色顶面全黄了！最后一步：拖动魔方数一数上下两层各有几个同色对（小车灯），选对 PBL 公式一把秒杀！', 'good');
+        speakText('太神了！黄色顶面完成！数一数同色对，选最后的大招吧！', true);
+      } else if (!nowWhite) {
+        const nowDist = solveWhiteFaceBFS(playerCube).length;
+        if (nowDist < prevDist) {
+          setPlayerEval(`✅ 很棒！这一步让白底更接近完成了，距离拼好白底只差 ${nowDist} 步！继续加油！`, 'good');
+        } else if (nowDist > prevDist) {
+          setPlayerEval(`💡 这一步离白底稍微远了一点（现在还差 ${nowDist} 步）。可以点「↩ 撤销一步」或者点「💡 给个提示」看看建议！`, 'warn');
+        } else {
+          setPlayerEval(`👀 调整了位置，距离白底还差 ${nowDist} 步，继续观察白色贴纸的位置！`, 'info');
+        }
+      } else if (nowWhite && !nowYellow) {
+        const tops = [[-1,1,-1],[1,1,-1],[-1,1,1],[1,1,1]].filter(([x,y,z]) => playerCube.get(x,y,z).st['0,1,0'] === 'Y').length;
+        setPlayerEval(`👍 ${sourceLabel ? '使出了「' + sourceLabel + '」！' : ''}现在顶面有 ${tops} 个黄色块。转顶层（上顺/上逆）摆好角度，选顺小鱼、逆小鱼或 6 步公式！`, 'info');
+      } else {
+        const tb = playerCube.bars(1).length, bb = playerCube.bars(-1).length;
+        setPlayerEval(`👀 ${sourceLabel ? '使出了「' + sourceLabel + '」！' : ''}白底黄顶都在！目前上层有 ${tb === 4 ? '4面已满' : tb + '个同色对'}，下层有 ${bb === 4 ? '4面已满' : bb + '个同色对'}，选对应的 PBL 大招或对齐上下层！`, 'info');
+      }
+    }
+
+    function renderPlayerCoachUI() {
+      const lesson = LESSONS[currentLessonIdx];
+      if (!lesson || !lesson.isLiveCoach) return;
+      document.getElementById('player-moves-stat').textContent = `已拧：${playerHistory.length} 步 · 提示：${playerHintsUsed} 次`;
+
+      const stageBadge = document.getElementById('player-stage-badge');
+      const choiceWrap = document.getElementById('player-choice-wrap');
+      const choiceTitle = document.getElementById('player-choice-title');
+      const choiceBtns = document.getElementById('player-choice-btns');
+
+      let choices = [];
+      if (playerCube.isSolved()) {
+        stageBadge.textContent = '🎉 六面完美还原！';
+        choiceWrap.classList.add('hidden');
+        return;
+      }
+      choiceWrap.classList.remove('hidden');
+
+      if (!playerCube.isWhiteBottom()) {
+        stageBadge.textContent = '阶段 1/3：拼出白色底面';
+        choiceTitle.textContent = '🖐️ 建议用下方「自己动手试转」按钮拼白底，或点下方帮手：';
+        const p1 = solveWhiteFaceBFS(playerCube);
+        choices = [
+          { label: `✨ 帮我走推荐的下一步 (${p1[0] ? MOVE_INFO[p1[0]].cn : ''})`, moves: p1.length ? [p1[0]] : [], isHint: true },
+          { label: '⚡ 自动完成白底（跳到黄顶练习）', moves: p1, isHint: true },
+        ];
+      } else if (!playerCube.isYellowTop()) {
+        stageBadge.textContent = '阶段 2/3：选招式拼黄色顶面';
+        choiceTitle.textContent = '⚡ 观察顶面黄块（可先用下方上顺/上逆摆角度），选出你的招式：';
+        choices = [
+          { label: "🐟 顺小鱼 (R U R' U R U2 R')", moves: ["R","U","R'","U","R","U2","R'"] },
+          { label: "🐠 逆小鱼 (R U2 R' U' R U' R')", moves: ["R","U2","R'","U'","R","U'","R'"] },
+          { label: "🚗 6步上勾下回 (F R U R' U' F')", moves: ["F","R","U","R'","U'","F'"] },
+          { label: "🔄 顶层转一下摆角度 (上顺 U)", moves: ["U"] },
+        ];
+      } else {
+        stageBadge.textContent = '阶段 3/3：数同色对，选 PBL 大招！';
+        choiceTitle.textContent = '⚡ 拖动魔方数上下层同色对（小车灯），先用 U/D 摆正方向再放大招：';
+        choices = [
+          { label: "💥 PBL1 三步绝杀 (R2 F2 R2)", moves: ["R2","F2","R2"] },
+          { label: "🚗 PBL2 双车灯放前 (R2 U' B2 U2 R2 U' R2)", moves: ["R2","U'","B2","U2","R2","U'","R2"] },
+          { label: "🔦 PBL3 单车灯放前 (R U' R F2 R' U R')", moves: ["R","U'","R","F2","R'","U","R'"] },
+          { label: "🏆 PBL4 底层满+左条 (T字公式)", moves: ["R","U","R'","U'","R'","F","R2","U'","R'","U'","R","U","R'","F'"] },
+          { label: "⚡ PBL5 底层满+无条 (11步对角换)", moves: ["R","U'","R'","U'","F2","U'","R","U","R'","D","R2"] },
+          { label: "↕️ 上下翻面 (x2)", moves: ["x2"] },
+        ];
+      }
+
+      choiceBtns.innerHTML = choices.map((ch, i) => `
+        <button data-cidx="${i}" class="player-choice-btn text-left px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 transition">
+          ${ch.label}
+        </button>`).join('');
+
+      choiceBtns.querySelectorAll('.player-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (activeAnim || playerQueue.length) return;
+          const ch = choices[parseInt(btn.dataset.cidx, 10)];
+          if (ch.isHint) playerHintsUsed++;
+          runPlayerMoveSequence(ch.moves, ch.label.replace(/^[^一-龥A-Za-z]+/, ''));
+        });
+      });
+    }
+
+    function applyCoachModeUI() {
+      const btnPlay = document.getElementById('btn-coach-mode-play');
+      const btnDemo = document.getElementById('btn-coach-mode-demo');
+      const playBox = document.getElementById('coach-play-box');
+      const demoBox = document.getElementById('coach-demo-box');
+      const formulaSec = document.getElementById('formula-section');
+      const lesson = LESSONS[currentLessonIdx];
+      if (!lesson || !lesson.isLiveCoach) return;
+
+      if (coachMode === 'play') {
+        btnPlay.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-amber-400 text-slate-950 border-amber-300 shadow';
+        btnDemo.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700';
+        playBox.classList.remove('hidden');
+        demoBox.classList.add('hidden');
+        formulaSec.classList.add('hidden'); // Hide spoilers while player is solving!
+      } else {
+        btnDemo.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-amber-400 text-slate-950 border-amber-300 shadow';
+        btnPlay.className = 'py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700';
+        demoBox.classList.remove('hidden');
+        playBox.classList.add('hidden');
+        formulaSec.classList.remove('hidden');
+      }
+    }
+
     function loadLesson(idx, autoSpeak = false) {
       stopAutoPlay();
       if (activeAnim) finishActiveAnim();
@@ -1338,8 +1937,14 @@
       playerData.lastLessonIdx = idx;
       saveProgress();
 
+      if (lesson.isLiveCoach && lesson.moves.length === 0) {
+        generateLiveCoachLesson();
+      }
       buildSolvedCube();
       lesson.setup.forEach(m => applyMoveInstant(m));
+      if (lesson.isLiveCoach) {
+        resetPlayerChallenge(lesson.setup);
+      }
       targetYaw = 0.52;
       targetPitch = (lesson.diagram && lesson.diagram.type === 'yellow_top') ? 0.56 : 0.42;
 
@@ -1395,7 +2000,13 @@
       btn.innerHTML = `<span>${info.cn}</span><span class="text-[10px] font-mono text-sky-400">${info.wca}</span>`;
       btn.addEventListener('click', () => {
         stopAutoPlay();
-        if (activeAnim) return;
+        if (activeAnim || playerQueue.length) return;
+        const lesson = LESSONS[currentLessonIdx];
+        if (lesson && lesson.isLiveCoach && coachMode === 'play') {
+          speakText(info.cn, true);
+          runPlayerMoveSequence([mv], '');
+          return;
+        }
         speakText(info.cn, true);
         animateMove(mv, 380);
       });
@@ -1537,6 +2148,48 @@
       const expanded = stageCard.classList.toggle('stage-expanded');
       btnExpand.textContent = expanded ? '✕ 还原视窗' : '⛶ 放大魔方';
       setTimeout(resizeRenderer, 60);
+    });
+
+    document.getElementById('btn-new-scramble-coach').addEventListener('click', () => {
+      generateLiveCoachLesson();
+      const idx = LESSONS.findIndex(l => l.id === 'coach_live');
+      if (idx >= 0) loadLesson(idx, true);
+    });
+
+    document.getElementById('btn-coach-mode-play').addEventListener('click', () => {
+      coachMode = 'play';
+      const idx = LESSONS.findIndex(l => l.id === 'coach_live');
+      if (idx >= 0) loadLesson(idx, false);
+    });
+    document.getElementById('btn-coach-mode-demo').addEventListener('click', () => {
+      coachMode = 'demo';
+      const idx = LESSONS.findIndex(l => l.id === 'coach_live');
+      if (idx >= 0) loadLesson(idx, false);
+    });
+
+    document.getElementById('btn-player-undo').addEventListener('click', () => {
+      if (activeAnim || playerQueue.length || !playerHistory.length) return;
+      const lastM = playerHistory.pop();
+      const inv = invertMove(lastM);
+      playerCube.move(inv);
+      animateMove(inv, 300, () => {
+        setPlayerEval(`↩ 已撤销上一步（${MOVE_INFO[lastM].cn}），请重新思考下一步！`, 'info');
+        renderPlayerCoachUI();
+      });
+    });
+
+    document.getElementById('btn-player-hint').addEventListener('click', () => {
+      const rec = getRecommendedNextForPlayer();
+      playerHintsUsed++;
+      setPlayerEval(`💡 教练提示：${rec.tip}`, 'gold');
+      speakText(rec.tip, true);
+      renderPlayerCoachUI();
+    });
+
+    document.getElementById('btn-player-eval-now').addEventListener('click', () => {
+      const rec = getRecommendedNextForPlayer();
+      setPlayerEval(`📋 教练诊断（已拧 ${playerHistory.length} 步）：${rec.tip}`, 'info');
+      speakText(rec.tip, true);
     });
 
     document.getElementById('btn-claim-star').addEventListener('click', () => {
