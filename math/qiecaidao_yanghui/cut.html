@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>空间分割大冒险 · 一维到四维交互实验室</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 65%, #020617 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(14, 165, 233, 0.35);
+    }
+    .formula-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 58, 138, 0.45));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    canvas { touch-action: none; }
+    .stage-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 60 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      background: #020617 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      padding: 1.25rem 1.5rem !important;
+      overflow: hidden !important;
+    }
+    .stage-fullscreen .stage-canvas-wrap {
+      flex: 1 1 auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .stage-fullscreen .stage-canvas-wrap > canvas {
+      height: 100% !important;
+      width: 100% !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30">
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-[1680px] mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-xl font-extrabold shadow-lg">
+          ✦
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-extrabold tracking-tight text-white">空间分割大冒险 · 交互实验室</h1>
+          <p class="text-xs text-slate-400">从一维切甘蔗到四维超平面 · 动手探索维度与杨辉三角的奥秘</p>
+        </div>
+      </div>
+      <nav id="main-tabs" class="flex flex-wrap gap-1.5" role="tablist">
+        <button data-tab="tab-1d" class="tab-btn active px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">1D 直线</button>
+        <button data-tab="tab-2d" class="tab-btn px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">2D 切大饼</button>
+        <button data-tab="tab-3d" class="tab-btn px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">3D 切豆腐</button>
+        <button data-tab="tab-4d" class="tab-btn px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">4D & 杨辉三角</button>
+        <button data-tab="tab-proof" class="tab-btn px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">公式推导 & 挑战</button>
+        <div class="flex items-center gap-1 ml-1 pl-2 border-l border-slate-700/80" title="界面缩放（适配 4K 大屏）">
+          <button id="btn-ui-zoom-out" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition" aria-label="缩小界面">A-</button>
+          <button id="btn-ui-zoom-reset" class="px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-sky-300 text-xs font-mono font-semibold transition" title="点击恢复自动适配">115%</button>
+          <button id="btn-ui-zoom-in" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition" aria-label="放大界面">A+</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1680px] mx-auto px-4 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: 1D 直线加点 ==================== -->
+    <section id="tab-1d" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div id="stage-card-1d" class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">第 1 关 · 一维世界</span>
+              <h2 class="text-xl font-bold mt-1">直线加点：切一根无限长的甘蔗</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-1d-add" class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">+ 加 1 个点</button>
+              <button id="btn-1d-sub" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm transition">- 减 1 个点</button>
+              <button id="btn-1d-reset" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm transition">重置</button>
+              <button id="btn-1d-fs" class="stage-fs-btn px-3 py-1.5 rounded-lg bg-indigo-500/30 hover:bg-indigo-500/50 border border-indigo-400/50 text-indigo-100 font-semibold text-sm transition" data-target="stage-card-1d">⛶ 全屏</button>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-300">点击下方直线上的任意位置，或者点击按钮添加切割点，观察每一次加点如何把一段分成两段！</p>
+
+          <div class="stage-canvas-wrap relative rounded-xl bg-slate-950/80 border border-slate-800 overflow-hidden">
+            <canvas id="canvas-1d" class="w-full h-56 xl:h-72 block cursor-crosshair"></canvas>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">当前点数 n</div>
+              <div id="stat-1d-n" class="text-2xl font-extrabold text-amber-400 mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">切分出的段数</div>
+              <div id="stat-1d-parts" class="text-2xl font-extrabold text-sky-400 mt-0.5">1</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">每次新增</div>
+              <div class="text-2xl font-extrabold text-emerald-400 mt-0.5">+1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-sky-300">🔑 一维核心规律</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              一条完整的直线原本是 <strong class="text-white">1 部分</strong>。每在上面点一个<strong class="text-amber-300">不重合的新点</strong>，它一定落在某一段的中间，把那一段一分为二。
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              所以每加 1 个点，总段数就稳稳地 <strong class="text-emerald-300">+1</strong>！虽然很简单，但它却是后面推导二维、三维、四维的“降维钥匙”。
+            </p>
+          </div>
+          <div class="formula-box rounded-xl p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400">一维公式</div>
+            <div class="text-xl font-extrabold text-white">L₁(n) = n + 1</div>
+            <div class="text-xs text-slate-300">递推：L₁(n) = L₁(n-1) + 1</div>
+            <div class="text-xs text-amber-300">组合数：C(n, 0) + C(n, 1)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 2D 平面画直线（切大饼） ==================== -->
+    <section id="tab-2d" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div id="stage-card-2d" class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">第 2 关 · 二维平面</span>
+              <h2 class="text-xl font-bold mt-1">切大饼实验室：直线怎么画最多？</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-2d-optimal" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">+ 最优切一刀</button>
+              <button id="btn-2d-undo" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm transition">撤销一刀</button>
+              <button id="btn-2d-reset" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm transition">清空</button>
+              <button id="btn-2d-fs" class="stage-fs-btn px-3 py-1.5 rounded-lg bg-indigo-500/30 hover:bg-indigo-500/50 border border-indigo-400/50 text-indigo-100 font-semibold text-sm transition" data-target="stage-card-2d">⛶ 全屏</button>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-300">
+            你可以点<strong class="text-emerald-300">「+ 最优切一刀」</strong>自动以一般位置切割，也可以直接在披萨上<strong class="text-amber-300">按住鼠标拖动</strong>自己画直线，试试平行线或三线共点会少几块！
+          </p>
+
+          <div class="stage-canvas-wrap relative rounded-xl bg-slate-950/80 border border-slate-800 overflow-hidden flex justify-center">
+            <canvas id="canvas-2d" class="w-full h-80 md:h-[420px] xl:h-[520px] block cursor-crosshair"></canvas>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">直线数 n</div>
+              <div id="stat-2d-n" class="text-2xl font-extrabold text-amber-400">0</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">饼内交点数</div>
+              <div id="stat-2d-inter" class="text-2xl font-extrabold text-pink-400">0</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">当前实际块数</div>
+              <div id="stat-2d-actual" class="text-2xl font-extrabold text-emerald-400">1</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">理论最多 L₂(n)</div>
+              <div id="stat-2d-max" class="text-2xl font-extrabold text-sky-400">1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-emerald-300">💡 降维秘密：交点变线段！</h3>
+            <div id="explain-2d-live" class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-3.5 text-sm text-slate-200 leading-relaxed">
+              还没有切披萨，目前是一整块（1 块）。点击「+ 最优切一刀」开始吧！
+            </div>
+            <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+              <li>第 n 条直线与前面 n-1 条直线都相交 → 产生 <strong class="text-pink-300">n-1 个交点</strong>。</li>
+              <li>用一维规律：n-1 个点把新直线切成 <strong class="text-sky-300">n 段</strong>！</li>
+              <li>这 n 段各切开 1 块旧披萨 → 正好新增 <strong class="text-emerald-300">n 块</strong>！</li>
+            </ul>
+          </div>
+          <div class="formula-box rounded-xl p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">二维公式（切大饼）</div>
+            <div class="text-xl font-extrabold text-white">L₂(n) = (n² + n + 2) / 2</div>
+            <div class="text-xs text-slate-300">递推：L₂(n) = L₂(n-1) + n</div>
+            <div class="text-xs text-amber-300">组合数：C(n,0) + C(n,1) + C(n,2)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 3D 空间切平面（切豆腐） ==================== -->
+    <section id="tab-3d" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div id="stage-card-3d" class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">第 3 关 · 三维空间</span>
+              <h2 class="text-xl font-bold mt-1">3D 立体切豆腐：爆炸拆解 & 平面交线</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-3d-sub" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition">- 减一刀</button>
+              <button id="btn-3d-add" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">+ 切一刀</button>
+              <button id="btn-3d-explode" class="px-3.5 py-1.5 rounded-lg bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm transition">💥 爆炸拆解</button>
+              <button id="btn-3d-spin" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-sm transition">自动旋转: 开</button>
+              <button id="btn-3d-fs" class="stage-fs-btn px-3.5 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm transition shadow-lg" data-target="stage-card-3d">⛶ 全屏演示</button>
+            </div>
+          </div>
+
+          <!-- 新增：拆解滑块与可视化开关栏 -->
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+              <span class="text-xs font-semibold text-pink-300 whitespace-nowrap">拆解距离</span>
+              <input id="slider-3d-explode" type="range" min="0" max="100" value="48" class="w-full accent-pink-500" />
+              <span id="val-3d-explode" class="text-xs font-mono text-slate-300 w-9 text-right">48%</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-3d-interlines" class="px-2.5 py-1 rounded-lg bg-cyan-500/25 border border-cyan-400/60 text-cyan-200 text-xs font-semibold transition">✂️ 平面交线虚线: 开</button>
+              <button id="btn-3d-planes" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold transition">🪟 切割平面: 关</button>
+              <button id="btn-3d-uncut" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 text-xs font-semibold transition">🔍 聚焦未切第8块</button>
+            </div>
+          </div>
+
+          <div id="container-3d" class="stage-canvas-wrap relative w-full h-80 md:h-[460px] xl:h-[560px] rounded-xl bg-slate-950/90 border border-slate-800 overflow-hidden cursor-grab active:cursor-grabbing">
+            <div class="absolute top-3 left-3 z-10 px-3 py-1 rounded-lg bg-slate-900/85 border border-slate-700 text-xs text-slate-200 pointer-events-none">
+              🖱️ 按住拖拽 360° 旋转 · 同色两块 = 原本 8 块中的同一块被第 4 刀切开！
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">切割平面数 n</div>
+              <div id="stat-3d-n" class="text-2xl font-extrabold text-amber-400">4</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">本刀新增 L₂(n-1)</div>
+              <div id="stat-3d-delta" class="text-2xl font-extrabold text-pink-400">+7</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+              <div class="text-xs text-slate-400">真实拆解块数 L₃(n)</div>
+              <div id="stat-3d-total" class="text-2xl font-extrabold text-emerald-400">15</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-amber-300">⚡ 为什么第 4 刀是 15 而不是 16？</h3>
+            <div id="explain-3d-live" class="rounded-xl bg-pink-950/40 border border-pink-500/40 p-3.5 text-sm text-pink-100 leading-relaxed">
+              第 4 刀斜切进去，<strong>同色的两块</strong>代表原来 8 块里的同一块被一分为二（共 7 对 = 14 块），还有 <strong>1 块完整未动</strong>（第 8 块），14 + 1 = <strong>15 块</strong>！
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs text-slate-300 space-y-1.5">
+              <div class="font-bold text-cyan-300">🧩 拆解观察指南：</div>
+              <div>1. 拉动「<strong>拆解距离</strong>」看 15 块像汽车零件一样向四周飞开！</div>
+              <div>2. 找找<strong>相同颜色的一对小块</strong>：它们原本是 3 刀切出的同一块立方体，被第 4 刀劈成了两半。</div>
+              <div>3. 点「<strong>🔍 聚焦未切第8块</strong>」：唯一孤零零没被切到的那 1 块立刻高亮——因为一刀平面最多只能穿过 8 个卦限里的 7 个！</div>
+              <div>4. 打开「<strong>✂️ 平面交线虚线</strong>」可以看到两两平面相交的虚线骨架。</div>
+            </div>
+            <div class="space-y-1 text-xs text-slate-300">
+              <div class="flex justify-between py-0.5 border-b border-slate-800"><span>3 刀 (+4)</span><span class="font-bold text-sky-300">8 块 (=2³)</span></div>
+              <div class="flex justify-between py-0.5 border-b border-slate-800 bg-pink-500/10 px-1 rounded"><span>4 刀 (+7)</span><span class="font-bold text-pink-400">15 块 (7对切开 + 1块完整!)</span></div>
+              <div class="flex justify-between py-0.5 border-b border-slate-800"><span>5 刀 (+11)</span><span class="font-bold text-emerald-300">26 块</span></div>
+              <div class="flex justify-between py-0.5"><span>6 刀 (+16)</span><span class="font-bold text-emerald-300">42 块</span></div>
+            </div>
+          </div>
+          <div class="formula-box rounded-xl p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400">三维公式（切豆腐）</div>
+            <div class="text-xl font-extrabold text-white">L₃(n) = (n³ + 5n + 6) / 6</div>
+            <div class="text-xs text-slate-300">递推：L₃(n) = L₃(n-1) + L₂(n-1)</div>
+            <div class="text-xs text-amber-300">组合数：C(n,0)+C(n,1)+C(n,2)+C(n,3)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 4D & 杨辉三角大一统 ==================== -->
+    <section id="tab-4d" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <div class="lg:col-span-3 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/20 text-violet-300 border border-violet-400/30">宇宙密码 · 杨辉三角</span>
+              <h2 class="text-xl font-bold mt-1">点击切换维度，看高亮之和！</h2>
+            </div>
+            <div id="pascal-dim-btns" class="flex gap-1.5">
+              <button data-d="1" class="pdim-btn px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700">1D</button>
+              <button data-d="2" class="pdim-btn px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700">2D</button>
+              <button data-d="3" class="pdim-btn px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700">3D</button>
+              <button data-d="4" class="pdim-btn px-3 py-1 rounded-lg bg-pink-500 text-xs font-bold text-white">4D</button>
+              <button data-d="5" class="pdim-btn px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700">5D</button>
+            </div>
+          </div>
+          <p id="pascal-caption" class="text-sm text-slate-300">
+            当前显示 <strong class="text-pink-400">4D 四维空间</strong>：每一行高亮前 <strong>5 项</strong>（C(n,0) 到 C(n,4)），它们的和就是 L₄(n)！
+          </p>
+          <div id="pascal-container" class="overflow-x-auto py-2 space-y-2"></div>
+        </div>
+
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold text-pink-300">🌌 任意维度空间切分计算器</h3>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-slate-300">空间维度 d</span>
+                  <span id="calc-d-val" class="font-bold text-pink-400">4 维</span>
+                </div>
+                <input id="calc-d" type="range" min="1" max="6" value="4" class="w-full accent-pink-500" />
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-slate-300">切割刀数 n</span>
+                  <span id="calc-n-val" class="font-bold text-sky-400">5 刀</span>
+                </div>
+                <input id="calc-n" type="range" min="0" max="15" value="5" class="w-full accent-sky-500" />
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-900/90 border border-slate-700 p-4 space-y-2">
+              <div class="flex justify-between items-baseline">
+                <span class="text-sm text-slate-400">最多切出区域 L_d(n)：</span>
+                <span id="calc-res" class="text-3xl font-extrabold text-emerald-400">31</span>
+              </div>
+              <div class="flex justify-between items-baseline text-sm">
+                <span class="text-slate-400">对照 2ⁿ：</span>
+                <span id="calc-pow2" class="font-bold text-amber-300">32</span>
+              </div>
+              <div id="calc-note" class="text-xs text-pink-300 pt-1 border-t border-slate-800">
+                ⚡ 恰好 n = d + 1！第一次打破 2ⁿ，比 32 少了 1 块！
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-900/60 border border-slate-800 p-3.5 text-xs text-slate-300 leading-relaxed">
+              <strong class="text-white block mb-1">四维科普小贴士：</strong>
+              在四维空间里，我们的“刀”是三维超平面。第 n 个超平面与前面 n-1 个超平面相交，会在自己内部留下 n-1 个普通平面——这正好是一个三维切豆腐问题！所以 <strong>L₄(n) = L₄(n-1) + L₃(n-1)</strong>，展开式为 <strong>(n⁴ - 2n³ + 11n² + 14n + 24) / 24</strong>。
+            </div>
+          </div>
+
+          <div class="formula-box rounded-xl p-4">
+            <div class="text-xs font-bold text-amber-400 mb-1">🏆 d 维大一统公式</div>
+            <div class="text-base md:text-lg font-extrabold text-white">L_d(n) = C(n,0) + C(n,1) + ... + C(n,d)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 公式详细推导 & 小挑战 ==================== -->
+    <section id="tab-proof" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- 推导卡片 1 -->
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300">推导第 1 步</span>
+          <h3 class="text-lg font-bold text-white">核心递推：降维打击思想</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            在 <strong class="text-white">d 维空间</strong>里已经有 n-1 把刀。切入第 n 把 (d-1) 维“新刀”时，它与前面 n-1 把刀都相交，在自己身上留下 n-1 条低一维的切痕。
+          </p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            这些切痕把“新刀”本身最多分成 <strong class="text-amber-300">L_{d-1}(n-1)</strong> 块，每一块都会把原本的一块旧空间一分为二！因此：
+          </p>
+          <div class="formula-box rounded-xl p-3 text-center font-bold text-amber-300">
+            L_d(n) = L_d(n - 1) + L_{d-1}(n - 1)
+          </div>
+        </div>
+
+        <!-- 推导卡片 2 -->
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">推导第 2 步</span>
+          <h3 class="text-lg font-bold text-white">二维公式推导（高斯求和）</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            已知 L₁(k) = k + 1，代入二维递推式 L₂(n) = L₂(n-1) + n，一路展开到底：
+          </p>
+          <div class="rounded-xl bg-slate-950/70 p-3 text-xs md:text-sm font-mono text-slate-200 space-y-1">
+            <div>L₂(n) = L₂(0) + 1 + 2 + 3 + ... + n</div>
+            <div>      = 1 + n(n + 1) / 2   <span class="text-emerald-400">← 高斯求和</span></div>
+            <div class="text-amber-300 font-bold">      = (n² + n + 2) / 2</div>
+          </div>
+        </div>
+
+        <!-- 推导卡片 3 -->
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">推导第 3 步</span>
+          <h3 class="text-lg font-bold text-white">三维公式推导（裂项相消法）</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            将 L₃(n) = 1 + L₂(0) + L₂(1) + ... + L₂(n-1) 展开，并代入 L₂(k) = 1 + k(k+1)/2：
+          </p>
+          <div class="rounded-xl bg-slate-950/70 p-3 text-xs md:text-sm font-mono text-slate-200 space-y-1">
+            <div>L₃(n) = 1 + n + ½ × [1·2 + 2·3 + ... + (n-1)n]</div>
+            <div>利用裂项：∑ k(k+1) = (n-1)n(n+1) / 3</div>
+            <div>L₃(n) = 1 + n + (n³ - n) / 6</div>
+            <div class="text-amber-300 font-bold">      = (n³ + 5n + 6) / 6</div>
+          </div>
+        </div>
+
+        <!-- 推导卡片 4 -->
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300">推导第 4 步</span>
+          <h3 class="text-lg font-bold text-white">杨辉三角魔法（朱世杰恒等式）</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            在杨辉三角中，沿着斜线累加一排组合数，结果正好“拐弯”等于右下角那个数（冰球棍定理）：
+          </p>
+          <div class="rounded-xl bg-slate-950/70 p-3 text-xs md:text-sm font-mono text-slate-200 space-y-1">
+            <div class="text-sky-300">C(k,k) + C(k+1,k) + ... + C(n-1,k) = C(n, k+1)</div>
+            <div>• 1D → 2D：∑[C(i,0)+C(i,1)] + 1 = C(n,0)+C(n,1)+C(n,2)</div>
+            <div>• 2D → 3D：再求和一次，自动多出一项 C(n,3)！</div>
+            <div class="text-pink-300 font-bold">• 任意 d 维：L_d(n) = ∑_{k=0..d} C(n, k)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 小数学家挑战区 -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-amber-300">🎯 小数学家闯关测验</h3>
+          <span id="quiz-score" class="text-sm font-bold text-emerald-400">已答对：0 / 4</span>
+        </div>
+        <div id="quiz-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== 通用数学函数 ====================
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k === 0 || k === n) return 1;
+      k = Math.min(k, n - k);
+      let res = 1;
+      for (let i = 1; i <= k; i++) {
+        res = (res * (n - i + 1)) / i;
+      }
+      return Math.round(res);
+    }
+    function L_dim(d, n) {
+      let s = 0;
+      for (let k = 0; k <= Math.min(d, n); k++) s += comb(n, k);
+      return s;
+    }
+
+    // ==================== TAB 切换 ====================
+    let threeInited = false;
+    document.querySelectorAll('#main-tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#main-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(target).classList.remove('hidden');
+        if (target === 'tab-1d') resize1D();
+        if (target === 'tab-2d') resize2D();
+        if (target === 'tab-3d') {
+          if (!threeInited) init3D();
+          else resize3D();
+        }
+      });
+    });
+
+    // ==================== 1D 交互实验室 ====================
+    const canvas1d = document.getElementById('canvas-1d');
+    const ctx1d = canvas1d.getContext('2d');
+    let points1d = [0.35, 0.68];
+    const segPalette = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#fb923c', '#2dd4bf'];
+
+    function resize1D() {
+      const rect = canvas1d.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas1d.width = rect.width * window.devicePixelRatio;
+      canvas1d.height = rect.height * window.devicePixelRatio;
+      draw1D();
+    }
+
+    function draw1D() {
+      const w = canvas1d.width, h = canvas1d.height;
+      const dpr = window.devicePixelRatio || 1;
+      ctx1d.clearRect(0, 0, w, h);
+      const pad = 50 * dpr;
+      const y = h * 0.54;
+      const sorted = [...points1d].sort((a, b) => a - b);
+      const xs = [pad, ...sorted.map(p => pad + p * (w - 2 * pad)), w - pad];
+
+      // 画分段
+      for (let i = 0; i < xs.length - 1; i++) {
+        const c = segPalette[i % segPalette.length];
+        ctx1d.strokeStyle = c;
+        ctx1d.lineWidth = 8 * dpr;
+        ctx1d.lineCap = 'round';
+        ctx1d.beginPath();
+        ctx1d.moveTo(xs[i] + (i === 0 ? 0 : 6 * dpr), y);
+        ctx1d.lineTo(xs[i + 1] - (i === xs.length - 2 ? 0 : 6 * dpr), y);
+        ctx1d.stroke();
+
+        // 段标签
+        const mx = (xs[i] + xs[i + 1]) / 2;
+        if (xs[i + 1] - xs[i] > 32 * dpr) {
+          ctx1d.fillStyle = c;
+          ctx1d.font = `bold ${14 * dpr}px Inter, sans-serif`;
+          ctx1d.textAlign = 'center';
+          ctx1d.fillText(`第${i + 1}段`, mx, y - 24 * dpr);
+        }
+      }
+
+      // 画点
+      sorted.forEach((p, idx) => {
+        const px = pad + p * (w - 2 * pad);
+        ctx1d.beginPath();
+        ctx1d.arc(px, y, 11 * dpr, 0, Math.PI * 2);
+        ctx1d.fillStyle = '#fbbf24';
+        ctx1d.fill();
+        ctx1d.lineWidth = 3 * dpr;
+        ctx1d.strokeStyle = '#ffffff';
+        ctx1d.stroke();
+
+        ctx1d.fillStyle = '#fde68a';
+        ctx1d.font = `bold ${12 * dpr}px Inter, sans-serif`;
+        ctx1d.textAlign = 'center';
+        ctx1d.fillText(`P${idx + 1}`, px, y + 32 * dpr);
+      });
+
+      document.getElementById('stat-1d-n').textContent = sorted.length;
+      document.getElementById('stat-1d-parts').textContent = sorted.length + 1;
+    }
+
+    canvas1d.addEventListener('pointerdown', e => {
+      if (points1d.length >= 12) return;
+      const rect = canvas1d.getBoundingClientRect();
+      const frac = (e.clientX - rect.left - 50) / (rect.width - 100);
+      if (frac > 0.03 && frac < 0.97) {
+        if (points1d.every(p => Math.abs(p - frac) > 0.03)) {
+          points1d.push(frac);
+          draw1D();
+        }
+      }
+    });
+    document.getElementById('btn-1d-add').addEventListener('click', () => {
+      if (points1d.length >= 12) return;
+      const n = points1d.length + 1;
+      points1d = Array.from({ length: n }, (_, i) => (i + 1) / (n + 1));
+      draw1D();
+    });
+    document.getElementById('btn-1d-sub').addEventListener('click', () => {
+      if (points1d.length > 0) { points1d.pop(); draw1D(); }
+    });
+    document.getElementById('btn-1d-reset').addEventListener('click', () => {
+      points1d = []; draw1D();
+    });
+
+    // ==================== 2D 切大饼交互实验室 ====================
+    const canvas2d = document.getElementById('canvas-2d');
+    const ctx2d = canvas2d.getContext('2d');
+    // 每条线用归一化圆坐标系（圆心0,0，半径1）中的两点表示
+    let lines2d = [];
+    let dragStart = null, dragCurr = null;
+    const presetLines2D = [
+      { x1: -1.1, y1: -0.32, x2: 1.1, y2: -0.22 },
+      { x1: -0.34, y1: -1.1, x2: -0.24, y2: 1.1 },
+      { x1: -0.72, y1: 0.92, x2: 1.02, y2: -0.58 },
+      { x1: -0.88, y1: -0.78, x2: 0.92, y2: 0.82 },
+      { x1: -0.58, y1: 1.05, x2: 0.72, y2: -1.02 },
+      { x1: -1.08, y1: -0.58, x2: 1.05, y2: 0.48 },
+      { x1: 0.12, y1: -1.1, x2: -0.45, y2: 1.05 },
+      { x1: -1.05, y1: 0.15, x2: 1.08, y2: -0.22 },
+    ];
+
+    function intersectLines(a, b) {
+      const denom = (a.x1 - a.x2) * (b.y1 - b.y2) - (a.y1 - a.y2) * (b.x1 - b.x2);
+      if (Math.abs(denom) < 1e-6) return null;
+      const px = ((a.x1 * a.y2 - a.y1 * a.x2) * (b.x1 - b.x2) - (a.x1 - a.x2) * (b.x1 * b.y2 - b.y1 * b.x2)) / denom;
+      const py = ((a.x1 * a.y2 - a.y1 * a.x2) * (b.y1 - b.y2) - (a.y1 - a.y2) * (b.x1 * b.y2 - b.y1 * b.x2)) / denom;
+      return { x: px, y: py };
+    }
+
+    function compute2DStats() {
+      // 欧拉公式：在圆盘内，区域数 F = 1 + 线数 + 有效交点数(按重数计: 经过某交点的k条线贡献k-1)
+      const pts = [];
+      for (let i = 0; i < lines2d.length; i++) {
+        for (let j = i + 1; j < lines2d.length; j++) {
+          const p = intersectLines(lines2d[i], lines2d[j]);
+          if (p && p.x * p.x + p.y * p.y < 0.995) {
+            pts.push({ x: p.x, y: p.y, isNew: j === lines2d.length - 1 });
+          }
+        }
+      }
+      // 聚类合并三线共点
+      const clusters = [];
+      pts.forEach(p => {
+        const found = clusters.find(c => Math.hypot(c.x - p.x, c.y - p.y) < 0.035);
+        if (found) { found.pairs++; found.isNew = found.isNew || p.isNew; }
+        else clusters.push({ x: p.x, y: p.y, pairs: 1, isNew: p.isNew });
+      });
+      // 若 k 条线交于一点，pairs = k*(k-1)/2，该点额外增加的边-点差为 (k-1)
+      let extraRegions = 0;
+      clusters.forEach(c => {
+        const k = Math.round((1 + Math.sqrt(1 + 8 * c.pairs)) / 2);
+        extraRegions += (k - 1);
+      });
+      // 修正：精确区域数 = 1 + n + sum(k - 1) 不对，应为 1 + n + sum(k*(k-1)/2) - sum((k-1)*(k-2)/2) = 1 + n + sum(k-1) ?
+      // 检验：3线共点：k=3，应为6块。1 + 3 + (3-1) = 6！2线交1点：k=2，1 + 2 + 1 = 4！3线3交点：1 + 3 + 3*(2-1) = 7！完全正确！
+      const actualRegions = 1 + lines2d.length + extraRegions;
+      const maxRegions = L_dim(2, lines2d.length);
+      return { clusters, actualRegions, maxRegions };
+    }
+
+    function resize2D() {
+      const rect = canvas2d.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas2d.width = rect.width * window.devicePixelRatio;
+      canvas2d.height = rect.height * window.devicePixelRatio;
+      draw2D();
+    }
+
+    function draw2D() {
+      const w = canvas2d.width, h = canvas2d.height;
+      const dpr = window.devicePixelRatio || 1;
+      ctx2d.clearRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2;
+      const R = Math.min(w, h) * 0.42;
+
+      // 披萨外圈饼边
+      ctx2d.beginPath();
+      ctx2d.arc(cx, cy, R + 10 * dpr, 0, Math.PI * 2);
+      ctx2d.fillStyle = '#b45309';
+      ctx2d.fill();
+      ctx2d.lineWidth = 3 * dpr;
+      ctx2d.strokeStyle = '#fbbf24';
+      ctx2d.stroke();
+
+      // 披萨内部
+      ctx2d.save();
+      ctx2d.beginPath();
+      ctx2d.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx2d.fillStyle = '#fef08a';
+      ctx2d.fill();
+      ctx2d.clip();
+
+      // 画切割线
+      const lColors = ['#0284c7', '#059669', '#db2777', '#7c3aed', '#ea580c', '#0d9488', '#4f46e5', '#be123c'];
+      lines2d.forEach((ln, idx) => {
+        // 延长线到圆外
+        const dx = ln.x2 - ln.x1, dy = ln.y2 - ln.y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const mx = (ln.x1 + ln.x2) / 2, my = (ln.y1 + ln.y2) / 2;
+        ctx2d.beginPath();
+        ctx2d.moveTo(cx + (mx - ux * 2) * R, cy + (my - uy * 2) * R);
+        ctx2d.lineTo(cx + (mx + ux * 2) * R, cy + (my + uy * 2) * R);
+        ctx2d.strokeStyle = lColors[idx % lColors.length];
+        ctx2d.lineWidth = (idx === lines2d.length - 1 ? 4.5 : 3) * dpr;
+        ctx2d.stroke();
+      });
+
+      // 正在拖拽的预览线
+      if (dragStart && dragCurr) {
+        ctx2d.beginPath();
+        ctx2d.setLineDash([8 * dpr, 6 * dpr]);
+        ctx2d.moveTo(cx + dragStart.x * R, cy + dragStart.y * R);
+        ctx2d.lineTo(cx + dragCurr.x * R, cy + dragCurr.y * R);
+        ctx2d.strokeStyle = '#ef4444';
+        ctx2d.lineWidth = 3 * dpr;
+        ctx2d.stroke();
+        ctx2d.setLineDash([]);
+      }
+      ctx2d.restore();
+
+      // 画交点
+      const { clusters, actualRegions, maxRegions } = compute2DStats();
+      clusters.forEach(c => {
+        ctx2d.beginPath();
+        ctx2d.arc(cx + c.x * R, cy + c.y * R, (c.isNew ? 7 : 5) * dpr, 0, Math.PI * 2);
+        ctx2d.fillStyle = c.isNew ? '#ef4444' : '#0f172a';
+        ctx2d.fill();
+        ctx2d.lineWidth = 2 * dpr;
+        ctx2d.strokeStyle = '#ffffff';
+        ctx2d.stroke();
+      });
+
+      document.getElementById('stat-2d-n').textContent = lines2d.length;
+      document.getElementById('stat-2d-inter').textContent = clusters.length;
+      document.getElementById('stat-2d-actual').textContent = actualRegions;
+      document.getElementById('stat-2d-max').textContent = maxRegions;
+
+      const box = document.getElementById('explain-2d-live');
+      if (lines2d.length === 0) {
+        box.innerHTML = '还没有切披萨，目前是一整块（<strong>1 块</strong>）。点击「+ 最优切一刀」或直接拖拽画线吧！';
+      } else if (actualRegions === maxRegions) {
+        const n = lines2d.length;
+        box.innerHTML = `✅ 完美的一般位置！第 <strong>${n}</strong> 刀与前 ${n - 1} 刀产生 <strong>${n - 1} 个交点</strong>，把新直线分成 <strong>${n} 段</strong>，正好新增 ${n} 块，总计 <strong>${actualRegions} 块</strong>！`;
+      } else {
+        box.innerHTML = `⚠️ 当前切出 <strong>${actualRegions} 块</strong>，比理论最多（<strong>${maxRegions} 块</strong>）少了 ${maxRegions - actualRegions} 块！原因：有直线在饼内未相交（平行或交点在饼外），或出现了三线共点！`;
+      }
+    }
+
+    function toNorm2D(e) {
+      const rect = canvas2d.getBoundingClientRect();
+      const R = Math.min(rect.width, rect.height) * 0.42;
+      return {
+        x: (e.clientX - rect.left - rect.width / 2) / R,
+        y: (e.clientY - rect.top - rect.height / 2) / R,
+      };
+    }
+    canvas2d.addEventListener('pointerdown', e => {
+      if (lines2d.length >= 10) return;
+      dragStart = toNorm2D(e); dragCurr = dragStart; draw2D();
+    });
+    canvas2d.addEventListener('pointermove', e => {
+      if (!dragStart) return;
+      dragCurr = toNorm2D(e); draw2D();
+    });
+    window.addEventListener('pointerup', () => {
+      if (dragStart && dragCurr && Math.hypot(dragCurr.x - dragStart.x, dragCurr.y - dragStart.y) > 0.12) {
+        lines2d.push({ x1: dragStart.x, y1: dragStart.y, x2: dragCurr.x, y2: dragCurr.y });
+      }
+      dragStart = null; dragCurr = null; draw2D();
+    });
+
+    document.getElementById('btn-2d-optimal').addEventListener('click', () => {
+      if (lines2d.length < presetLines2D.length) {
+        lines2d.push(presetLines2D[lines2d.length]);
+        draw2D();
+      }
+    });
+    document.getElementById('btn-2d-undo').addEventListener('click', () => {
+      lines2d.pop(); draw2D();
+    });
+    document.getElementById('btn-2d-reset').addEventListener('click', () => {
+      lines2d = []; draw2D();
+    });
+
+    // ==================== 3D 切豆腐实验室 (Three.js 精确凸多面体切割 + 爆炸拆解 + 平面交线) ====================
+    let scene3d, camera3d, renderer3d, group3d;
+    let chunksGroup3d, planesGroup3d, interLinesGroup3d;
+    let planes3d = [], chunkEntries3d = [];
+    let nPlanes3d = 4, explodeFactor3d = 0.48;
+    let showInterLines3d = true, showPlanes3d = false, focusUncut3d = false;
+    let autoSpin3d = true, isDrag3d = false, prevMouse3d = { x: 0, y: 0 };
+
+    // 8 个原始卦限（3刀后）的专属鲜明配色，第 4 刀切开后同源两块继承相同颜色！
+    const OCTANT_COLORS = [
+      0x38bdf8, // (+,+,+) 天空蓝
+      0x34d399, // (+,+,-) 翡翠绿
+      0xfbbf24, // (+,-,+) 琥珀黄
+      0xf472b6, // (-,+,+) 玫瑰粉
+      0xa78bfa, // (+,-,-) 薰衣草紫
+      0xfb923c, // (-,+,-) 活力橙
+      0x2dd4bf, // (-,-,+) 青碧绿
+      0xe11d48, // (-,-,-) 绯红（第 4 刀切不到的唯一完整第 8 块！）
+    ];
+
+    // 6 个一般位置切割平面（n·p = d，n 已归一化）
+    const planeConfigs3D = [
+      { normal: [1, 0, 0], offset: 0, color: 0x38bdf8 },
+      { normal: [0, 1, 0], offset: 0, color: 0x34d399 },
+      { normal: [0, 0, 1], offset: 0, color: 0xfbbf24 },
+      { normal: [1, 1, 1], offset: 0.26, color: 0xf472b6 },       // 精确切开 7 个卦限，唯独漏掉 (-,-,-)！
+      { normal: [1, -1.15, 0.75], offset: -0.18, color: 0xa78bfa },
+      { normal: [-0.65, 0.9, 1.3], offset: -0.22, color: 0xfb923c },
+    ].map(cfg => {
+      const n = new THREE.Vector3(...cfg.normal).normalize();
+      return { n, d: cfg.offset, color: cfg.color };
+    });
+
+    // ---- 精确 3D 凸多面体数据结构与 Sutherland-Hodgman 平面切割 ----
+    function makeCubePolyhedron(halfSize) {
+      const s = halfSize;
+      const v = [
+        new THREE.Vector3(-s, -s, -s), new THREE.Vector3( s, -s, -s),
+        new THREE.Vector3( s,  s, -s), new THREE.Vector3(-s,  s, -s),
+        new THREE.Vector3(-s, -s,  s), new THREE.Vector3( s, -s,  s),
+        new THREE.Vector3( s,  s,  s), new THREE.Vector3(-s,  s,  s),
+      ];
+      // 每个面顶点按外法线逆时针排列
+      const faces = [
+        [v[4], v[5], v[6], v[7]], // +Z
+        [v[1], v[0], v[3], v[2]], // -Z
+        [v[5], v[1], v[2], v[6]], // +X
+        [v[0], v[4], v[7], v[3]], // -X
+        [v[7], v[6], v[2], v[3]], // +Y
+        [v[0], v[1], v[5], v[4]], // -Y
+      ];
+      return { faces, octantId: -1, color: 0x38bdf8, cutBy4th: false, side4th: 0 };
+    }
+
+    function polyCentroid(poly) {
+      const sum = new THREE.Vector3();
+      let cnt = 0;
+      poly.faces.forEach(f => f.forEach(p => { sum.add(p); cnt++; }));
+      return cnt ? sum.divideScalar(cnt) : sum;
+    }
+
+    function clipPolygonHalfSpace(pts, n, d, keepPositive) {
+      const EPS = 1e-5;
+      const out = [];
+      const len = pts.length;
+      if (len < 3) return out;
+      const evalPt = p => {
+        const val = n.dot(p) - d;
+        return keepPositive ? val : -val;
+      };
+      for (let i = 0; i < len; i++) {
+        const A = pts[i], B = pts[(i + 1) % len];
+        const da = evalPt(A), db = evalPt(B);
+        const inA = da >= -EPS, inB = db >= -EPS;
+        if (inA && inB) {
+          out.push(B.clone());
+        } else if (inA && !inB) {
+          const t = da / (da - db);
+          out.push(A.clone().lerp(B, t));
+        } else if (!inA && inB) {
+          const t = da / (da - db);
+          out.push(A.clone().lerp(B, t));
+          out.push(B.clone());
+        }
+      }
+      // 去除重复极近顶点
+      const clean = [];
+      for (let i = 0; i < out.length; i++) {
+        const prev = clean[clean.length - 1];
+        if (!prev || prev.distanceTo(out[i]) > 1e-4) clean.push(out[i]);
+      }
+      if (clean.length > 1 && clean[0].distanceTo(clean[clean.length - 1]) < 1e-4) clean.pop();
+      return clean.length >= 3 ? clean : [];
+    }
+
+    function buildCapFace(capPts, capNormal) {
+      // 去重并按围绕质心的角度排序
+      const uniq = [];
+      capPts.forEach(p => {
+        if (uniq.every(q => q.distanceTo(p) > 1e-3)) uniq.push(p.clone());
+      });
+      if (uniq.length < 3) return null;
+      const center = new THREE.Vector3();
+      uniq.forEach(p => center.add(p));
+      center.divideScalar(uniq.length);
+      const u = uniq[0].clone().sub(center).normalize();
+      const v = new THREE.Vector3().crossVectors(capNormal, u).normalize();
+      uniq.sort((a, b) => {
+        const da = a.clone().sub(center), db = b.clone().sub(center);
+        return Math.atan2(da.dot(v), da.dot(u)) - Math.atan2(db.dot(v), db.dot(u));
+      });
+      return uniq;
+    }
+
+    function splitPolyhedron(poly, plane, planeIdx) {
+      const EPS = 1e-4;
+      let hasPos = false, hasNeg = false;
+      poly.faces.forEach(f => f.forEach(p => {
+        const s = plane.n.dot(p) - plane.d;
+        if (s > EPS) hasPos = true;
+        if (s < -EPS) hasNeg = true;
+      }));
+      if (!hasPos || !hasNeg) {
+        // 未被此平面切到
+        return [poly];
+      }
+
+      const posFaces = [], negFaces = [];
+      const capPts = [];
+      poly.faces.forEach(f => {
+        const pf = clipPolygonHalfSpace(f, plane.n, plane.d, true);
+        const nf = clipPolygonHalfSpace(f, plane.n, plane.d, false);
+        if (pf.length >= 3) posFaces.push(pf);
+        if (nf.length >= 3) negFaces.push(nf);
+        // 收集落在切割平面上的顶点用于封口
+        pf.forEach(p => { if (Math.abs(plane.n.dot(p) - plane.d) < 2e-3) capPts.push(p); });
+      });
+
+      const posCap = buildCapFace(capPts, plane.n.clone().negate());
+      const negCap = buildCapFace(capPts, plane.n.clone());
+      if (posCap) posFaces.push(posCap);
+      if (negCap) negFaces.push(negCap);
+
+      const childPos = {
+        faces: posFaces,
+        octantId: poly.octantId,
+        color: poly.color,
+        cutBy4th: poly.cutBy4th || planeIdx === 3,
+        side4th: planeIdx === 3 ? 1 : poly.side4th,
+      };
+      const childNeg = {
+        faces: negFaces,
+        octantId: poly.octantId,
+        color: poly.color,
+        cutBy4th: poly.cutBy4th || planeIdx === 3,
+        side4th: planeIdx === 3 ? -1 : poly.side4th,
+      };
+      return [childPos, childNeg];
+    }
+
+    function assignOctantId(poly) {
+      const c = polyCentroid(poly);
+      const bx = c.x >= 0 ? 1 : 0;
+      const by = c.y >= 0 ? 1 : 0;
+      const bz = c.z >= 0 ? 1 : 0;
+      // 映射到 0..7，其中 (-,-,-) 映射为 7（绯红色）
+      const map = { '1,1,1': 0, '1,1,0': 1, '1,0,1': 2, '0,1,1': 3, '1,0,0': 4, '0,1,0': 5, '0,0,1': 6, '0,0,0': 7 };
+      const id = map[`${bx},${by},${bz}`] ?? 0;
+      poly.octantId = id;
+      poly.color = OCTANT_COLORS[id];
+    }
+
+    function polyToMesh(poly) {
+      const positions = [];
+      poly.faces.forEach(f => {
+        for (let i = 1; i < f.length - 1; i++) {
+          positions.push(f[0].x, f[0].y, f[0].z, f[i].x, f[i].y, f[i].z, f[i+1].x, f[i+1].y, f[i+1].z);
+        }
+      });
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geom.computeVertexNormals();
+
+      const isUncut4th = (nPlanes3d >= 4 && !poly.cutBy4th);
+      const dimmed = (focusUncut3d && nPlanes3d >= 4 && !isUncut4th);
+      const mat = new THREE.MeshPhongMaterial({
+        color: poly.color,
+        transparent: true,
+        opacity: dimmed ? 0.14 : (isUncut4th && focusUncut3d ? 0.96 : 0.84),
+        shininess: 55,
+        side: THREE.DoubleSide,
+      });
+      const mesh = new THREE.Mesh(geom, mat);
+
+      // 清晰棱边描边
+      const edges = new THREE.EdgesGeometry(geom, 15);
+      const edgeColor = (isUncut4th && focusUncut3d) ? 0xffffff : 0x0f172a;
+      const lineMat = new THREE.LineBasicMaterial({ color: edgeColor, transparent: true, opacity: dimmed ? 0.18 : 0.88 });
+      mesh.add(new THREE.LineSegments(edges, lineMat));
+      return mesh;
+    }
+
+    // 计算两两平面在包围盒 [-B, B]^3 内的精确交线段
+    function intersectTwoPlanesInBox(p1, p2, B) {
+      const dir = new THREE.Vector3().crossVectors(p1.n, p2.n);
+      if (dir.lengthSq() < 1e-6) return null;
+      dir.normalize();
+      // 求直线上一点 p0：解 n1·p = d1, n2·p = d2, dir·p = 0
+      const M = new THREE.Matrix3().set(
+        p1.n.x, p1.n.y, p1.n.z,
+        p2.n.x, p2.n.y, p2.n.z,
+        dir.x,  dir.y,  dir.z
+      );
+      if (Math.abs(M.determinant()) < 1e-6) return null;
+      const p0 = new THREE.Vector3(p1.d, p2.d, 0).applyMatrix3(M.clone().invert());
+      // Slab clipping 到 [-B, B]^3
+      let tMin = -1e9, tMax = 1e9;
+      ['x', 'y', 'z'].forEach(axis => {
+        if (Math.abs(dir[axis]) < 1e-6) {
+          if (p0[axis] < -B || p0[axis] > B) { tMin = 1; tMax = -1; }
+        } else {
+          let t1 = (-B - p0[axis]) / dir[axis];
+          let t2 = ( B - p0[axis]) / dir[axis];
+          if (t1 > t2) [t1, t2] = [t2, t1];
+          tMin = Math.max(tMin, t1);
+          tMax = Math.min(tMax, t2);
+        }
+      });
+      if (tMin >= tMax) return null;
+      return [p0.clone().addScaledVector(dir, tMin), p0.clone().addScaledVector(dir, tMax)];
+    }
+
+    function rebuild3DGeometry() {
+      // 清空旧块与旧交线
+      while (chunksGroup3d.children.length) chunksGroup3d.remove(chunksGroup3d.children[0]);
+      while (interLinesGroup3d.children.length) interLinesGroup3d.remove(interLinesGroup3d.children[0]);
+      chunkEntries3d = [];
+
+      // 1. 逐刀精确切割凸多面体
+      let polys = [makeCubePolyhedron(1.0)];
+      for (let i = 0; i < nPlanes3d; i++) {
+        const nextPolys = [];
+        polys.forEach(p => {
+          splitPolyhedron(p, planeConfigs3D[i], i).forEach(child => nextPolys.push(child));
+        });
+        polys = nextPolys;
+        // 在第 3 刀刚切完（8块）时为每块分配专属颜色；如果不足 3 刀也按位置着色
+        if (i === 2) polys.forEach(p => assignOctantId(p));
+      }
+      if (nPlanes3d < 3) {
+        polys.forEach((p, idx) => { p.color = OCTANT_COLORS[idx % OCTANT_COLORS.length]; });
+      }
+
+      // 2. 生成每块 3D Mesh 并计算爆炸拆解位移向量
+      const n4 = planeConfigs3D[3].n;
+      polys.forEach(p => {
+        const c = polyCentroid(p);
+        const mesh = polyToMesh(p);
+        // 爆炸方向 = 质心向外 + 若被第 4 刀切开则额外沿第 4 刀法线微分离，让同色两半之间裂开清晰缝隙！
+        const baseDir = c.lengthSq() > 1e-4 ? c.clone().normalize() : new THREE.Vector3(0, 0, 0);
+        const explodeVec = c.clone().multiplyScalar(0.95).addScaledVector(baseDir, 0.35);
+        if (nPlanes3d >= 4 && p.cutBy4th) {
+          explodeVec.addScaledVector(n4, p.side4th * 0.28);
+        }
+        chunksGroup3d.add(mesh);
+        chunkEntries3d.push({ mesh, explodeVec });
+      });
+
+      // 3. 绘制平面两两相交的虚线
+      for (let i = 0; i < nPlanes3d; i++) {
+        for (let j = i + 1; j < nPlanes3d; j++) {
+          const seg = intersectTwoPlanesInBox(planeConfigs3D[i], planeConfigs3D[j], 1.32);
+          if (!seg) continue;
+          const lGeo = new THREE.BufferGeometry().setFromPoints(seg);
+          const isNewLine = (j === nPlanes3d - 1);
+          const lMat = new THREE.LineDashedMaterial({
+            color: isNewLine ? 0xfef08a : 0x38bdf8,
+            dashSize: 0.12,
+            gapSize: 0.07,
+            transparent: true,
+            opacity: isNewLine ? 0.98 : 0.78,
+          });
+          const line = new THREE.Line(lGeo, lMat);
+          line.computeLineDistances();
+          interLinesGroup3d.add(line);
+        }
+      }
+
+      applyExplode3D();
+      update3DPlanesUI(polys.length);
+    }
+
+    function applyExplode3D() {
+      chunkEntries3d.forEach(entry => {
+        entry.mesh.position.copy(entry.explodeVec).multiplyScalar(explodeFactor3d);
+      });
+    }
+
+    function init3D() {
+      threeInited = true;
+      const container = document.getElementById('container-3d');
+      const w = container.clientWidth, h = container.clientHeight;
+      scene3d = new THREE.Scene();
+      camera3d = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+      camera3d.position.set(3.8, 3.0, 4.7);
+      camera3d.lookAt(0, 0, 0);
+
+      renderer3d = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer3d.setSize(w, h);
+      renderer3d.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer3d.domElement);
+
+      // 立体光照让每一块多面体的棱角和切面清清楚楚
+      scene3d.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const dl1 = new THREE.DirectionalLight(0xffffff, 0.75);
+      dl1.position.set(5, 7, 6);
+      scene3d.add(dl1);
+      const dl2 = new THREE.DirectionalLight(0x93c5fd, 0.4);
+      dl2.position.set(-5, -4, -3);
+      scene3d.add(dl2);
+
+      group3d = new THREE.Group();
+      scene3d.add(group3d);
+
+      chunksGroup3d = new THREE.Group();
+      planesGroup3d = new THREE.Group();
+      interLinesGroup3d = new THREE.Group();
+      group3d.add(chunksGroup3d);
+      group3d.add(planesGroup3d);
+      group3d.add(interLinesGroup3d);
+
+      // 预先创建 6 个半透明参考切割平面
+      planeConfigs3D.forEach(cfg => {
+        const pGeo = new THREE.PlaneGeometry(2.75, 2.75);
+        const pMat = new THREE.MeshBasicMaterial({
+          color: cfg.color, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false
+        });
+        const mesh = new THREE.Mesh(pGeo, pMat);
+        mesh.add(new THREE.LineSegments(
+          new THREE.EdgesGeometry(pGeo),
+          new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.85 })
+        ));
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), cfg.n);
+        mesh.position.copy(cfg.n.clone().multiplyScalar(cfg.d));
+        planesGroup3d.add(mesh);
+        planes3d.push(mesh);
+      });
+
+      // 全自由度四元数轨迹球旋转（彻底消除欧拉角万向节锁，任意角度 360° 无死角翻转）+ 滚轮缩放
+      const worldUp = new THREE.Vector3(0, 1, 0);
+      const qYaw = new THREE.Quaternion();
+      const qPitch = new THREE.Quaternion();
+      const qAuto = new THREE.Quaternion().setFromAxisAngle(worldUp, 0.0055);
+      const camRight = new THREE.Vector3();
+      const camUp = new THREE.Vector3();
+
+      container.addEventListener('pointerdown', e => {
+        isDrag3d = true;
+        prevMouse3d = { x: e.clientX, y: e.clientY };
+        container.setPointerCapture?.(e.pointerId);
+      });
+      window.addEventListener('pointerup', () => { isDrag3d = false; });
+      window.addEventListener('pointermove', e => {
+        if (!isDrag3d) return;
+        const dx = e.clientX - prevMouse3d.x;
+        const dy = e.clientY - prevMouse3d.y;
+        prevMouse3d = { x: e.clientX, y: e.clientY };
+        // 获取当前屏幕的水平右方向与垂直上方向，绕屏幕轴旋转，指哪转哪无死角
+        camera3d.matrixWorld.extractBasis(camRight, camUp, new THREE.Vector3());
+        qYaw.setFromAxisAngle(camUp, dx * 0.009);
+        qPitch.setFromAxisAngle(camRight, dy * 0.009);
+        group3d.quaternion.premultiply(qYaw);
+        group3d.quaternion.premultiply(qPitch);
+        group3d.quaternion.normalize();
+      });
+      container.addEventListener('wheel', e => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.08 : 0.92;
+        const len = camera3d.position.length();
+        const nextLen = Math.max(2.6, Math.min(11.0, len * factor));
+        camera3d.position.setLength(nextLen);
+      }, { passive: false });
+
+      rebuild3DGeometry();
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+        if (autoSpin3d && !isDrag3d) group3d.quaternion.premultiply(qAuto);
+        renderer3d.render(scene3d, camera3d);
+      }
+      animate3D();
+    }
+
+    function resize3D() {
+      if (!renderer3d) return;
+      const container = document.getElementById('container-3d');
+      const w = container.clientWidth, h = container.clientHeight;
+      if (w === 0) return;
+      camera3d.aspect = w / h;
+      camera3d.updateProjectionMatrix();
+      renderer3d.setSize(w, h);
+    }
+
+    function update3DPlanesUI(actualCount) {
+      planes3d.forEach((m, i) => { m.visible = showPlanes3d && (i < nPlanes3d); });
+      interLinesGroup3d.visible = showInterLines3d;
+      const total = actualCount ?? L_dim(3, nPlanes3d);
+      const delta = nPlanes3d === 0 ? 0 : L_dim(2, nPlanes3d - 1);
+      document.getElementById('stat-3d-n').textContent = nPlanes3d;
+      document.getElementById('stat-3d-delta').textContent = nPlanes3d === 0 ? '—' : `+${delta}`;
+      document.getElementById('stat-3d-total').textContent = total;
+      const ex = document.getElementById('explain-3d-live');
+      if (nPlanes3d === 4) {
+        ex.innerHTML = `🔥 <strong>15 块实景拆解！</strong>前 3 刀切出 8 种颜色的方块；第 4 刀把其中 <strong>7 种颜色各劈成两半</strong>（7对 = 14 块），唯独<strong>绯红色第 8 块</strong>完全没切到！14 + 1 = <strong>15 块</strong>！`;
+      } else if (nPlanes3d === 0) {
+        ex.innerHTML = '一整块完好的立体豆腐（<strong>1 块</strong>）。点击「+ 切一刀」开始立体分割！';
+      } else {
+        ex.innerHTML = `当前 <strong>${nPlanes3d}</strong> 个平面实时切出 <strong>${total} 块</strong>立体小块（本刀新增 L₂(${nPlanes3d - 1}) = <strong>${delta} 块</strong>），拖动上方滑块即可像零件一样在空中炸开旋转观察！`;
+      }
+    }
+
+    document.getElementById('btn-3d-add').addEventListener('click', () => {
+      if (nPlanes3d < 6) { nPlanes3d++; rebuild3DGeometry(); }
+    });
+    document.getElementById('btn-3d-sub').addEventListener('click', () => {
+      if (nPlanes3d > 0) { nPlanes3d--; rebuild3DGeometry(); }
+    });
+    document.getElementById('btn-3d-spin').addEventListener('click', e => {
+      autoSpin3d = !autoSpin3d;
+      e.target.textContent = `自动旋转: ${autoSpin3d ? '开' : '关'}`;
+    });
+    document.getElementById('slider-3d-explode').addEventListener('input', e => {
+      const v = parseInt(e.target.value, 10);
+      explodeFactor3d = v / 100;
+      document.getElementById('val-3d-explode').textContent = `${v}%`;
+      applyExplode3D();
+    });
+    document.getElementById('btn-3d-explode').addEventListener('click', e => {
+      const target = explodeFactor3d > 0.1 ? 0 : 0.72;
+      explodeFactor3d = target;
+      const pct = Math.round(target * 100);
+      document.getElementById('slider-3d-explode').value = pct;
+      document.getElementById('val-3d-explode').textContent = `${pct}%`;
+      e.target.textContent = target > 0 ? '🧲 合拢复原' : '💥 爆炸拆解';
+      applyExplode3D();
+    });
+    document.getElementById('btn-3d-interlines').addEventListener('click', e => {
+      showInterLines3d = !showInterLines3d;
+      interLinesGroup3d.visible = showInterLines3d;
+      e.target.textContent = `✂️ 平面交线虚线: ${showInterLines3d ? '开' : '关'}`;
+      e.target.className = showInterLines3d
+        ? 'px-2.5 py-1 rounded-lg bg-cyan-500/25 border border-cyan-400/60 text-cyan-200 text-xs font-semibold transition'
+        : 'px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 text-xs font-semibold transition';
+    });
+    document.getElementById('btn-3d-planes').addEventListener('click', e => {
+      showPlanes3d = !showPlanes3d;
+      planes3d.forEach((m, i) => { m.visible = showPlanes3d && (i < nPlanes3d); });
+      e.target.textContent = `🪟 切割平面: ${showPlanes3d ? '开' : '关'}`;
+      e.target.className = showPlanes3d
+        ? 'px-2.5 py-1 rounded-lg bg-amber-500/25 border border-amber-400/60 text-amber-200 text-xs font-semibold transition'
+        : 'px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold transition';
+    });
+    document.getElementById('btn-3d-uncut').addEventListener('click', e => {
+      focusUncut3d = !focusUncut3d;
+      e.target.textContent = focusUncut3d ? '🔍 取消聚焦' : '🔍 聚焦未切第8块';
+      e.target.className = focusUncut3d
+        ? 'px-2.5 py-1 rounded-lg bg-rose-500/35 border border-rose-400 text-white text-xs font-bold transition'
+        : 'px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 text-xs font-semibold transition';
+      rebuild3DGeometry();
+    });
+
+    // ==================== 4D & 杨辉三角交互 ====================
+    let activePascalD = 4;
+    function renderPascal() {
+      const container = document.getElementById('pascal-container');
+      container.innerHTML = '';
+      const colorMap = { 1: 'sky', 2: 'emerald', 3: 'amber', 4: 'pink', 5: 'violet' };
+      const c = colorMap[activePascalD] || 'pink';
+      document.getElementById('pascal-caption').innerHTML =
+        `当前显示 <strong class="text-${c}-400">${activePascalD}D 空间</strong>：每一行高亮前 <strong>${activePascalD + 1} 项</strong>（C(n,0) 到 C(n,${activePascalD})），它们的和就是 L_${activePascalD}(n)！`;
+
+      for (let n = 0; n <= 7; n++) {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 min-w-[460px]';
+        const left = document.createElement('span');
+        left.className = 'text-xs font-mono text-slate-400 w-10 shrink-0';
+        left.textContent = `n=${n}`;
+        row.appendChild(left);
+
+        const mid = document.createElement('div');
+        mid.className = 'flex items-center justify-center gap-1.5 flex-1';
+        let sum = 0;
+        for (let k = 0; k <= n; k++) {
+          const val = comb(n, k);
+          const inc = k <= activePascalD;
+          if (inc) sum += val;
+          const cell = document.createElement('div');
+          cell.className = inc
+            ? `w-9 h-8 rounded-lg flex items-center justify-center text-xs font-extrabold bg-${c}-500/25 border border-${c}-400 text-white shadow`
+            : 'w-9 h-8 rounded-lg flex items-center justify-center text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-500';
+          cell.textContent = val;
+          cell.title = `C(${n}, ${k}) = ${val}`;
+          mid.appendChild(cell);
+        }
+        row.appendChild(mid);
+
+        const right = document.createElement('span');
+        right.className = `text-xs font-extrabold text-${c}-400 w-20 text-right shrink-0`;
+        right.textContent = `= ${sum}`;
+        row.appendChild(right);
+        container.appendChild(row);
+      }
+    }
+
+    document.querySelectorAll('.pdim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePascalD = parseInt(btn.dataset.d, 10);
+        document.querySelectorAll('.pdim-btn').forEach(b => {
+          b.className = 'pdim-btn px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700';
+        });
+        btn.className = 'pdim-btn px-3 py-1 rounded-lg bg-pink-500 text-xs font-bold text-white';
+        renderPascal();
+      });
+    });
+
+    function updateCalc() {
+      const d = parseInt(document.getElementById('calc-d').value, 10);
+      const n = parseInt(document.getElementById('calc-n').value, 10);
+      document.getElementById('calc-d-val').textContent = `${d} 维`;
+      document.getElementById('calc-n-val').textContent = `${n} 刀`;
+      const res = L_dim(d, n);
+      const p2 = Math.pow(2, n);
+      document.getElementById('calc-res').textContent = res.toLocaleString();
+      document.getElementById('calc-pow2').textContent = p2.toLocaleString();
+      const note = document.getElementById('calc-note');
+      if (n <= d) {
+        note.textContent = `✨ n ≤ d：杨辉三角第 ${n} 行全部被包进去，所以正好等于 2^${n} = ${p2}！`;
+      } else if (n === d + 1) {
+        note.textContent = `⚡ 恰好 n = d + 1！第一次打破 2^n 规律，正好少了最后 1 项 C(${n},${n})=1！`;
+      } else {
+        note.textContent = `📐 n > d：只取前 ${d + 1} 项之和，比 2^${n} 少了 ${(p2 - res).toLocaleString()} 块。`;
+      }
+    }
+    document.getElementById('calc-d').addEventListener('input', updateCalc);
+    document.getElementById('calc-n').addEventListener('input', updateCalc);
+
+    // ==================== 小数学家闯关测验 ====================
+    const quizData = [
+      {
+        q: '1. 一张大披萨用直线切 5 刀，最多能切出多少块？',
+        options: ['15 块', '16 块', '18 块', '32 块'],
+        ans: 1,
+        explain: '代入二维公式 L₂(5) = (25 + 5 + 2) / 2 = 16 块！'
+      },
+      {
+        q: '2. 一块立体豆腐切 4 刀，最多能切出 15 块而不是 16 块，是因为第 4 刀新增了多少块？',
+        options: ['新增 6 块', '新增 7 块', '新增 8 块', '新增 9 块'],
+        ans: 1,
+        explain: '第 4 个平面与前 3 个平面相交留下 3 条线，在二维中最多分 L₂(3) = 7 块，所以 8 + 7 = 15！'
+      },
+      {
+        q: '3. 在四维空间里用三维超平面切 5 刀，最多能切出多少个四维区域？',
+        options: ['30 块', '31 块', '32 块', '33 块'],
+        ans: 1,
+        explain: 'n = d + 1 = 5，第一次打破 2⁵=32，正好少 1 块，即 31 块！'
+      },
+      {
+        q: '4. 大一统公式 L_d(n) 等于杨辉三角第 n 行的前多少项之和？',
+        options: ['前 d 项', '前 d + 1 项', '前 n 项', '全部项'],
+        ans: 1,
+        explain: '从 C(n,0) 一直加到 C(n,d)，一共是 d + 1 项！'
+      }
+    ];
+    let quizSolved = new Set();
+
+    function renderQuiz() {
+      const list = document.getElementById('quiz-list');
+      list.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-slate-900/80 border border-slate-800 p-4 space-y-3';
+        const title = document.createElement('div');
+        title.className = 'text-sm font-bold text-white';
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const opts = document.createElement('div');
+        opts.className = 'grid grid-cols-2 gap-2';
+        const fb = document.createElement('div');
+        fb.className = 'text-xs hidden rounded-lg p-2';
+
+        item.options.forEach((opt, oi) => {
+          const btn = document.createElement('button');
+          btn.className = 'px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition text-left';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            fb.classList.remove('hidden');
+            if (oi === item.ans) {
+              btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-500/30 border border-emerald-400 text-xs font-bold text-emerald-200 text-left';
+              fb.className = 'text-xs rounded-lg p-2 bg-emerald-950/60 text-emerald-300 border border-emerald-500/30';
+              fb.textContent = '🎉 答对啦！' + item.explain;
+              if (!quizSolved.has(idx)) {
+                quizSolved.add(idx);
+                document.getElementById('quiz-score').textContent = `已答对：${quizSolved.size} / ${quizData.length}`;
+                if (typeof confetti === 'function' && quizSolved.size === quizData.length) {
+                  confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+                }
+              }
+            } else {
+              btn.className = 'px-3 py-1.5 rounded-lg bg-rose-500/25 border border-rose-400 text-xs font-semibold text-rose-200 text-left';
+              fb.className = 'text-xs rounded-lg p-2 bg-rose-950/60 text-rose-300 border border-rose-500/30';
+              fb.textContent = '再想想哦！提示：试试前面标签页里的公式和互动工具。';
+            }
+          });
+          opts.appendChild(btn);
+        });
+        card.appendChild(opts);
+        card.appendChild(fb);
+        list.appendChild(card);
+      });
+    }
+
+    // ==================== 4K/大屏自适应与全局缩放控制 ====================
+    function getAutoZoomPct() {
+      const w = window.innerWidth;
+      if (w >= 2100) return 135;
+      if (w >= 1700) return 125;
+      if (w >= 1360) return 112;
+      return 100;
+    }
+    let uiZoomPct = getAutoZoomPct();
+    try {
+      const saved = parseInt(localStorage.getItem('space_div_ui_zoom'), 10);
+      if (saved >= 80 && saved <= 170) uiZoomPct = saved;
+    } catch (e) {}
+
+    function applyUiZoom(pct, save = false) {
+      uiZoomPct = Math.max(80, Math.min(170, pct));
+      document.documentElement.style.fontSize = (16 * uiZoomPct / 100).toFixed(2) + 'px';
+      const lbl = document.getElementById('btn-ui-zoom-reset');
+      if (lbl) lbl.textContent = `${uiZoomPct}%`;
+      if (save) {
+        try { localStorage.setItem('space_div_ui_zoom', String(uiZoomPct)); } catch (e) {}
+      }
+      requestAnimationFrame(() => { resize1D(); resize2D(); resize3D(); });
+    }
+    document.getElementById('btn-ui-zoom-in').addEventListener('click', () => applyUiZoom(uiZoomPct + 10, true));
+    document.getElementById('btn-ui-zoom-out').addEventListener('click', () => applyUiZoom(uiZoomPct - 10, true));
+    document.getElementById('btn-ui-zoom-reset').addEventListener('click', () => {
+      try { localStorage.removeItem('space_div_ui_zoom'); } catch (e) {}
+      applyUiZoom(getAutoZoomPct(), false);
+    });
+
+    // ==================== 演示区一键全屏放大 / 缩小复原 ====================
+    let activeFsCard = null;
+    function toggleStageFullscreen(cardId, btn) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const isEntering = !card.classList.contains('stage-fullscreen');
+      if (activeFsCard && activeFsCard !== card) {
+        activeFsCard.classList.remove('stage-fullscreen');
+      }
+      if (isEntering) {
+        card.classList.add('stage-fullscreen');
+        activeFsCard = card;
+        btn.textContent = '✕ 退出全屏 (ESC)';
+        document.body.style.overflow = 'hidden';
+      } else {
+        card.classList.remove('stage-fullscreen');
+        activeFsCard = null;
+        btn.textContent = cardId === 'stage-card-3d' ? '⛶ 全屏演示' : '⛶ 全屏';
+        document.body.style.overflow = '';
+      }
+      requestAnimationFrame(() => { resize1D(); resize2D(); resize3D(); });
+      setTimeout(() => { resize1D(); resize2D(); resize3D(); }, 60);
+    }
+
+    document.querySelectorAll('.stage-fs-btn').forEach(btn => {
+      btn.addEventListener('click', () => toggleStageFullscreen(btn.dataset.target, btn));
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && activeFsCard) {
+        const btn = activeFsCard.querySelector('.stage-fs-btn');
+        if (btn) toggleStageFullscreen(activeFsCard.id, btn);
+      }
+    });
+
+    // 初始化
+    applyUiZoom(uiZoomPct, false);
+    window.addEventListener('resize', () => { resize1D(); resize2D(); resize3D(); });
+    window.addEventListener('load', () => {
+      resize1D();
+      lines2d = [presetLines2D[0], presetLines2D[1], presetLines2D[2]];
+      renderPascal();
+      updateCalc();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

@@ -528,6 +528,24 @@ def test_middle_math_integrated_in_concepts():
     assert parent_sec is not None and parent_sec.get("data-section-category") == "concepts"
 
 
+def test_qiecaidao_yanghui_integrated_in_olympiad():
+    """验证空间切割大师成功接入奥数谜题专区且实体文件存在"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    href = "math/qiecaidao_yanghui/cut.html"
+    link = soup.find("a", href=href)
+    assert link is not None, f"奥数谜题专区缺少空间切割大师入口链接: {href}"
+    card = link.find_parent("div", class_="game-card")
+    assert card is not None and card.get("data-category") == "olympiad", "空间切割大师类别必须为 olympiad"
+    h3 = card.find("h3")
+    assert h3 is not None and h3.get_text(strip=True) == "空间切割大师"
+    parent_sec = card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "olympiad"
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "math", "qiecaidao_yanghui", "cut.html"))
+
+
 
 
 
