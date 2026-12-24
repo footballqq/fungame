@@ -136,14 +136,15 @@
         </div>
       </div>
 
-      <!-- Module Tabs -->
+      <!-- Module Tabs (Clear Step-by-Step Mainline!) -->
       <nav id="module-tabs" class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin py-0.5">
-        <button data-mod="0" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">0. 零基础入门</button>
-        <button data-mod="1" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">1. 姥爷三步法</button>
-        <button data-mod="2" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">2. 小鱼公式</button>
-        <button data-mod="3" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">3. 奥特加色先法</button>
-        <button data-mod="4" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">4. 趣味闯关测验</button>
-        <button data-mod="5" class="mod-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">5. 随机打乱实战</button>
+        <button data-mod="0" class="mod-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">0. 零基础入门</button>
+        <button data-mod="1" class="mod-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">1. 第一步：拼白面</button>
+        <button data-mod="2" class="mod-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">2. 第二步：黄顶全7种</button>
+        <button data-mod="3" class="mod-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">3. 第三步：奥特加归位</button>
+        <button data-mod="4" class="mod-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">4. 随机打乱实战</button>
+        <button data-mod="5" class="mod-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">5. 趣味闯关测验</button>
+        <button data-mod="6" class="mod-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap">6. 选修：姥爷法</button>
       </nav>
 
       <!-- Star Progress, Theme & Audio Controls -->
@@ -289,8 +290,12 @@
       <div id="coach-card" class="hidden rounded-xl bg-indigo-500/10 border border-indigo-400/50 p-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-extrabold text-sky-300">🤖 随机打乱实战教练</span>
-          <button id="btn-new-scramble-coach" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow transition">🎲 重新随机打乱</button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-play-scramble-anim" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow transition" title="从复原状态开始一步步动画打乱，方便你手拿真魔方同步打乱">🎬 跟着动画打乱</button>
+            <button id="btn-new-scramble-coach" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow transition">🎲 换一局打乱</button>
+          </div>
         </div>
+        <div id="scramble-guide-bar" class="hidden rounded-lg bg-emerald-500/15 border border-emerald-400/50 p-2 text-xs text-emerald-300 font-semibold leading-relaxed"></div>
         <!-- Mode Switcher -->
         <div class="grid grid-cols-2 gap-1.5">
           <button id="btn-coach-mode-play" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-amber-400 text-slate-950 border-amber-300 shadow">🎮 玩家自己拧（教练点评）</button>
@@ -443,305 +448,302 @@
     // 2. CURRICULUM DATA (4 Modules, 18 Interactive Guided Lessons)
     // =========================================================================
     const MODULES = [
-      { id: 0, name: "0. 零基础入门", badge: "零基础入门", color: "sky" },
-      { id: 1, name: "1. 姥爷三步法", badge: "姥爷三步法", color: "emerald" },
-      { id: 2, name: "2. 小鱼公式",   badge: "纯右手小鱼", color: "amber" },
-      { id: 3, name: "3. 奥特加色先法", badge: "奥特加提速", color: "purple" },
-      { id: 4, name: "4. 趣味闯关测验", badge: "互动闯关题", color: "rose" },
-      { id: 5, name: "5. 随机打乱实战", badge: "实战教练", color: "indigo" },
+      { id: 0, name: "0. 零基础入门",       badge: "零基础入门",   color: "sky" },
+      { id: 1, name: "1. 第一步：拼白面",    badge: "第1步 · 白底", color: "emerald" },
+      { id: 2, name: "2. 第二步：黄顶全7种", badge: "第2步 · 黄顶", color: "amber" },
+      { id: 3, name: "3. 第三步：奥特加归位", badge: "第3步 · 归位", color: "purple" },
+      { id: 4, name: "4. 随机打乱实战",      badge: "实战教练",     color: "indigo" },
+      { id: 5, name: "5. 趣味闯关测验",      badge: "互动闯关题",   color: "rose" },
+      { id: 6, name: "6. 选修：姥爷三步法",  badge: "姥爷三步法",   color: "teal" },
     ];
 
     const LESSONS = [
-      // ---------------- MODULE 0: ZERO-BASIS INTRO ----------------
+      // ==================== MODULE 0: ZERO-BASIS INTRO ====================
       {
-        id: "m0_1", mod: 0, title: "第 1 课：认识二阶魔方",
-        startDesc: "这是一个已经还原好的标准二阶魔方。用鼠标或手指拖动左边的 3D 魔方，上下左右转一圈看看 6 个面的颜色！",
-        desc: "二阶魔方一共有 8 个角块、6 种颜色，没有中心块和棱块。\n记住标准配色的「对面规律」：\n• 白色 ⇄ 黄色（我们在教学里通常把白色放底面，黄色放顶面）\n• 红色 ⇄ 橙色\n• 蓝色 ⇄ 绿色\n只要摆好一个角块（比如蓝红白：白朝下、红朝前、蓝朝左），另外 5 个面的颜色位置就全部确定了！",
-        setup: [],
-        moves: [],
-        tip: "试试点画面下方的「俯视顶面」「仰视底面」「看背面」按钮，快速检查魔方的每一面！",
+        id: "m0_1", mod: 0, title: "第 1 课：认识二阶魔方与三步总路线",
+        startDesc: "这是一个复原好的标准二阶魔方。用鼠标或手指 360° 上下左右拖动，看看 6 个面的颜色！",
+        desc: "本教程采用最丝滑的「小鱼 + 奥特加色先法」三步主线：\n• 第一步（拼白面）：把 4 个白色拼到底面，【完全不管侧面颜色】！\n• 第二步（拼黄顶）：用小鱼与全 7 种黄顶公式，把顶面全部变黄！\n• 第三步（奥特加归位）：数上下两层各有几个「同色对（车灯）」，1 个公式直接还原全部六面！\n记住对面颜色规律：白对黄、红对橙、蓝对绿。",
+        setup: [], moves: [],
+        tip: "先看懂路线图，再按顶部 1 → 2 → 3 → 4 的顺序一步步闯关，绝不迷路！",
         diagram: { type: "colors" }
       },
       {
         id: "m0_1b", mod: 0, title: "第 2 课：握法与「时钟顺逆」秘诀",
-        startDesc: "拿起你手里的真实二阶魔方：左手大拇指按前面左下角、中指无名指托背面，右手轻松握住右层。",
-        desc: "很多小朋友一开始分不清「顺时针」和「逆时针」，记住这个超级简单的「小闹钟法」：\n• 把你想转的那一面正对着眼睛，想象上面画了一个小闹钟。\n• 顺着时钟指针走的方向，就是「顺」；反着走就是「逆」！\n• 拨动顶层（上顺 U）时，不用整只手去拧，用右手食指轻轻一拨就转过去了！",
-        setup: [],
-        moves: ["U", "U'", "R", "R'"],
+        startDesc: "拿起你手里的真实二阶魔方：左手拇指按前面左下角，右手轻松握住右层。",
+        desc: "分不清「顺时针」和「逆时针」？记住「小闹钟法」：\n• 把你要转的那一面正对着眼睛，想象上面画了一个小闹钟。\n• 顺着指针走就是「顺」，反着走就是「逆」；「顺顺 (2)」就是转两下 180°！\n• 拨动顶层（上顺 U）时，用右手食指轻轻一拨就过去了。",
+        setup: [], moves: ["U", "U'", "R", "R'"],
         tip: "现在就拿真魔方练 5 下右手食指拨「上顺」，感受顺滑的手感！",
         diagram: null
       },
       {
         id: "m0_2", mod: 0, title: "第 3 课：方向口诀大闯关",
-        startDesc: "从还原状态开始，跟着点击「▶ 下一步」，看清每一个方向口诀到底是怎么转的。",
-        desc: "所有公式都由几个基本转动组成：\n• 右顺 (R)：右边顺时针往上转；右逆 (R')：右边往下转\n• 上顺 (U)：顶层顺时针往左拨；上逆 (U')：顶层往右拨\n• 顺顺 (2)：连续转两下（180°）\n• 特别注意：在姥爷的第二步口诀里，「左顺」是指左手往上转（和右顺对称，国际记法是 L'），「左逆」是指左手往下转（L）！",
-        setup: [],
-        moves: ["R", "R'", "U", "U'", "U2", "L'", "L", "F", "F'"],
-        tip: "点完「下一步」后，也可以用下方「自己动手试转」面板自己点按钮体会手感！",
-        diagram: null
-      },
-      {
-        id: "m0_3", mod: 0, title: "第 4 课：自由练习实验室",
-        startDesc: "你可以随时点击「随机打乱」，然后自己用下方按钮自由转动魔方，或者点击「一键复原」。",
-        desc: "在正式学公式前，先熟悉一下 3D 魔方的操作：\n1. 拖动魔方：360° 无死角观察任意一面。\n2. 点击「自己动手试转」里的按钮：练习 R / U / F / D / L 转动。\n3. 准备好了就点「下一课 →」，开始学习姥爷超巧妙的三步法！",
-        setup: [],
-        moves: ["R", "U", "R'", "U'"],
-        tip: "这 4 步「右顺、上顺、右逆、上逆」有个外号叫「上勾下回」，连续做 6 遍魔方会神奇地自动复原！",
+        startDesc: "从复原状态开始，点「▶ 下一步」，看清每个方向符号（R / U / F / L）是怎么转的。",
+        desc: "所有公式都由这些基本转动组成：\n• 右顺 (R) 往上转 / 右逆 (R') 往下转\n• 上顺 (U) 往左拨 / 上逆 (U') 往右拨\n• 前顺 (F) 顺时针 / 前逆 (F') 逆时针\n• 顺顺 (2)：连续转两下（180°）",
+        setup: [], moves: ["R", "R'", "U", "U'", "U2", "F", "F'"],
+        tip: "点完「下一步」后，也可以用下方「自己动手试转」按钮亲自体验！",
         diagram: null
       },
 
-      // ---------------- MODULE 1: GRANDPA'S 3-STEP METHOD ----------------
+      // ==================== MODULE 1: STEP 1 - WHITE FACE ====================
       {
-        id: "m1_1", mod: 1, title: "第一步 · 选基础块与顺序",
-        startDesc: "找到「蓝红白」角块，放在魔方的【左下角】：白色朝下、红色面向自己、蓝色在左边。",
-        desc: "姥爷第一步的目标是把底面 4 个白色角块全部归位，同时第一层的侧面颜色也对齐。\n按顺时针顺序依次放这 4 块：\n1. 蓝红白（基础块，放左下角）\n2. 红绿白\n3. 绿橙白（悄悄纠正姥爷笔记的小笔误：原文写成了绿红白）\n4. 橙蓝白\n每放好一块，就把整个魔方水平左转（y），让刚放好的块变成新的左下角！",
-        setup: [],
-        moves: ["y", "y", "y", "y"],
-        tip: "黄金口诀：做好的基础块放左下角，正要放的新角块转到右上角！",
-        diagram: { type: "step1_order" }
-      },
-      {
-        id: "m1_2", mod: 1, title: "第一步 · 情况(1) 白色向右",
-        startDesc: "「蓝红白」在左下角；目标块「红绿白」在右上角，且白色贴纸正朝向【右面】。",
-        desc: "这是最简单、最爽的一种情况！\n口诀只有 3 步：右顺 → 上顺 → 右逆（R U R'）。\n你可以把这 3 步想象成：把右下角升上去接住白块，再把它放回底面！",
-        setup: invertSeq(["R", "U", "R'"]),
-        moves: ["R", "U", "R'"],
-        tip: "点「▶ 下一步」一步一步看红绿白角块是怎么精准落进右下角的！",
-        diagram: null
-      },
-      {
-        id: "m1_3", mod: 1, title: "第一步 · 情况(2) 白色向前",
-        startDesc: "「蓝红白」在左下角；目标块「红绿白」在右上角，且白色贴纸正【面向自己（前面）】。",
-        desc: "白色面向自己时，不能直接升起右边，要先用顶层把它往左“藏”一下！\n口诀共 4 步：上顺 → 右顺 → 上逆 → 右逆（U R U' R'）。",
-        setup: invertSeq(["U", "R", "U'", "R'"]),
-        moves: ["U", "R", "U'", "R'"],
-        tip: "记住画面：先往左藏起来（上顺），再升右边接上来（右顺、上逆），最后放回去（右逆）！",
-        diagram: null
-      },
-      {
-        id: "m1_4", mod: 1, title: "第一步 · 情况(3) 白色向上",
-        startDesc: "「蓝红白」在左下角；目标块「红绿白」在右上角，且白色贴纸正【朝向正上方】。",
-        desc: "白色朝天的时候需要 7 步：右顺、上顺顺、右逆、上逆、右顺、上顺、右逆（R U2 R' U' R U R'）。\n别怕长，拆成两段秒懂：\n• 前 4 步（R U2 R' U'）：把朝上的白色翻到右边；\n• 后 3 步（R U R'）：直接接上情况 (1) 归位！",
-        setup: invertSeq(["R", "U2", "R'", "U'", "R", "U", "R'"]),
-        moves: ["R", "U2", "R'", "U'", "R", "U", "R'"],
-        tip: "单步执行到第 4 步时停一下，你会发现它真的变成了「情况 (1) 白色向右」！",
-        diagram: null
-      },
-      {
-        id: "m1_5", mod: 1, title: "第一步 · 底层卡住弹出法",
-        startDesc: "目标白色角块已经卡在【右下角】，但白色没有朝下（颜色歪了）。",
-        desc: "把卡住的角块放到右下角，做一遍 4 步电梯公式：\n右顺 → 上顺 → 右逆 → 上逆（R U R' U'）。\n它会立刻被“弹”到右上角，接下来按情况 (1)(2)(3) 放回去就行了！",
-        setup: ["R", "U", "R'", "U'", "R", "U", "R'", "U'"],
-        moves: ["R", "U", "R'", "U'"],
-        tip: "如果目标块卡在底层其他位置，先转动整个魔方让它来到右下角，再弹出！",
-        diagram: null
-      },
-      {
-        id: "m1_6", mod: 1, title: "第二步 · 黄顶公式(1) 前黄在右",
-        startDesc: "白色底面已完成。顶面只有【1 个黄色】放在左前方，且正对自己的黄色在【右方】。",
-        desc: "姥爷第二步的公式(1) 是经典的对称翻角公式（Niklas）：\n右上 → 上逆 → 左上 → 上顺 → 右下 → 上逆 → 左下\n（国际记法：R U' L' U R' U' L）。\n做完一遍，顶面立刻全部变成黄色！",
-        setup: invertSeq(["R", "U'", "L'", "U", "R'", "U'", "L"]),
-        moves: ["R", "U'", "L'", "U", "R'", "U'", "L"],
-        tip: "切记：姥爷笔记里的「左顺」就是左手往上转（L'），「左逆」就是左手往下转（L）！",
-        diagram: { type: "yellow_top", title: "顶面俯视图（1 黄在左前，前黄在右）", top: ["ULF"], sides: { URF: "F", URB: "R", ULB: "B" }, note: "前黄在右 → 用公式 (1) 一次全黄！" }
-      },
-      {
-        id: "m1_7", mod: 1, title: "第二步 · 黄顶公式(2) 前黄在左",
-        startDesc: "白色底面已完成。顶面只有【1 个黄色】放在右前方，且正对自己的黄色在【左方】。",
-        desc: "公式(2) 正好是公式(1) 的左右镜子版：\n左上 → 上顺 → 右上 → 上逆 → 左下 → 上顺 → 右下\n（国际记法：L' U R U' L U R'）。\n做完一遍，顶面同样瞬间全黄！",
-        setup: invertSeq(["L'", "U", "R", "U'", "L", "U", "R'"]),
-        moves: ["L'", "U", "R", "U'", "L", "U", "R'"],
-        tip: "先判断顶面 1 个黄时，正对自己的黄在右边还是左边：在右用(1)，在左用(2)！",
-        diagram: { type: "yellow_top", title: "顶面俯视图（1 黄在右前，前黄在左）", top: ["URF"], sides: { ULF: "F", ULB: "L", URB: "B" }, note: "前黄在左 → 用公式 (2) 一次全黄！" }
-      },
-      {
-        id: "m1_8", mod: 1, title: "第二步 · 2黄/0黄怎么变1黄",
-        startDesc: "顶面出现 2 个黄色（或 0 个黄色且侧面有 2 个黄色同面）：按规则让侧面黄色朝向【左面】。",
-        desc: "姥爷给出了超清晰的摆放规则：\n• 顶面有 2 个黄块：把侧面黄块转到左前方并朝向左面 → 做公式 (1)。\n• 顶面有 0 个黄块且侧面有 2 个黄同面：让这 2 个黄朝向左面 → 做公式 (1)。\n最多做 1~2 遍，就一定会变成「顶面只有 1 个黄」的决胜局面！",
-        setup: ["R", "U'", "L'", "U", "R'", "U'", "L", "U", "R", "U'", "L'", "U", "R'", "U'", "L"].map(invertMove).reverse(),
-        moves: ["R", "U'", "L'", "U", "R'", "U'", "L"],
-        tip: "这一课先做完一遍公式 (1)，你会看到顶面变成了标准的 1 个黄块局面！",
-        diagram: { type: "yellow_top", title: "2 黄/0 黄通用秘诀：让左侧出现黄色", top: ["URB", "URF"], sides: { ULF: "L", ULB: "L" }, note: "摆好后做公式 (1)，就能变成单黄顶！" }
-      },
-      {
-        id: "m1_9", mod: 1, title: "第三步 · 黄面朝前9步终极还原",
-        startDesc: "把做好的【黄色面朝向自己（前面）】，白色面朝后；如果已经有一个颜色完全相同的侧面，把它转到【最下面朝下】！",
-        desc: "这是姥爷整套方法的终极大招（9 步角块归位公式）：\n右顺、上逆、右顺、下顺顺、右逆、上顺、右顺、下顺顺、右顺顺\n（国际记法：R U' R D2 R' U R D2 R2）。\n• 如果一开始没有同色面：先随便做一遍变出同色面。\n• 再把同色面朝下、黄色朝前，做最后一遍，对齐上下层就全部还原！",
-        setup: ["x'", ...invertSeq(["R", "U'", "R", "D2", "R'", "U", "R", "D2", "R2"])],
-        moves: ["R", "U'", "R", "D2", "R'", "U", "R", "D2", "R2"],
-        tip: "拖动魔方看看底面（朝下那一面），原本已经是一对同色，做完 9 步后六面全部对齐！",
-        diagram: null
-      },
-
-      // ---------------- MODULE 2: SUNE & ANTI-SUNE ----------------
-      {
-        id: "m2_1", mod: 2, title: "顺小鱼 (Sune) · 纯右手神技",
-        startDesc: "顶面只有 1 个黄色在【左前方】，右前方黄色正对自己（和姥爷公式 1 的图案完全一样！）。",
-        desc: "为什么高手都爱用小鱼公式？因为它全程只用右手转 R 和 U，速度比双手交替快一倍！\n口诀：右顺、上顺、右逆、上顺、右顺、上顺顺、右逆\n（R U R' U R U2 R'）。",
-        setup: invertSeq(["R", "U", "R'", "U", "R", "U2", "R'"]),
-        moves: ["R", "U", "R'", "U", "R", "U2", "R'"],
-        tip: "三阶魔方也天天用这个公式，练熟了以后学三阶直接起飞！",
-        diagram: { type: "yellow_top", title: "顺小鱼俯视图（鱼头在左前）", top: ["ULF"], sides: { URF: "F", URB: "R", ULB: "B" }, note: "纯右手 R U R' U R U2 R'，7 步全黄！" }
-      },
-      {
-        id: "m2_2", mod: 2, title: "逆小鱼 (Anti-Sune) · 顺小鱼倒放",
-        startDesc: "顶面只有 1 个黄色在【右后方】，左前方黄色正对自己。",
-        desc: "逆小鱼同样全程只用右手，正好是顺小鱼的倒放版：\n口诀：右顺、上顺顺、右逆、上逆、右顺、上逆、右逆\n（R U2 R' U' R U' R'）。",
-        setup: invertSeq(["R", "U2", "R'", "U'", "R", "U'", "R'"]),
-        moves: ["R", "U2", "R'", "U'", "R", "U'", "R'"],
-        tip: "对比记：顺小鱼是先 U 再 U2；逆小鱼是先 U2 再 U'！",
-        diagram: { type: "yellow_top", title: "逆小鱼俯视图（鱼头在右后）", top: ["URB"], sides: { ULF: "F", URF: "R", ULB: "L" }, note: "纯右手 R U2 R' U' R U' R'，7 步全黄！" }
-      },
-      {
-        id: "m2_3", mod: 2, title: "6步宝藏公式「上勾下回」",
-        startDesc: "顶面右边有 2 个黄色，左边有 2 个黄色朝向左面（像一对小车灯）。",
-        desc: "超级好记的 6 步宝藏公式：\n前顺 +（右顺、上顺、右逆、上逆）+ 前逆\n（F R U R' U' F'）。\n中间四步就是经典的「上勾下回」，一秒就能背下来！",
-        setup: invertSeq(["F", "R", "U", "R'", "U'", "F'"]),
-        moves: ["F", "R", "U", "R'", "U'", "F'"],
-        tip: "学会顺小鱼 + 逆小鱼 + 这个 6 步公式，顶面全黄轻松只要 1~2 秒！",
-        diagram: { type: "yellow_top", title: "双车灯黄顶俯视图", top: ["URB", "URF"], sides: { ULB: "L", ULF: "L" }, note: "F + (上勾下回) + F'，6 步直接全黄！" }
-      },
-
-      // ---------------- MODULE 3: ORTEGA METHOD ----------------
-      {
-        id: "m3_0", mod: 3, title: "过渡课：从姥爷方法升级到奥特加",
-        startDesc: "观察魔方：姥爷方法已经让你能 100% 还原魔方了！这节课讲清楚为什么奥特加能快一倍。",
-        desc: "对比一下两种思路：\n1. 姥爷三步法（层先法）：拼底面白色时必须同时对齐 4 个侧面颜色，要找特定角块，比较花时间。\n2. 奥特加色先法（Ortega）：第一步「只拼白面、不管侧面」，第二步「小鱼拼黄顶」，第三步「数上下两层各有几个同色对，用一个公式同时归位上下两层」！\n只要你已经会了小鱼公式，再多背 3~5 个超短公式就能直接起飞！",
-        setup: [],
+        id: "s1_0", mod: 1, title: "第 1 课：白面侧面要不要拼？（必看！）",
+        startDesc: "看这个 3D 魔方：底面 4 个白色已经拼齐了，但底层四个侧面的颜色是乱的——这【完全正确】！",
+        desc: "很多同学最容易卡壳的问题：\n❓ 问：拼白面时，底层侧面（红绿蓝橙）要不要对齐？\n✅ 答：用「小鱼 + 奥特加」方法时，【完全不用管侧面颜色】！\n• 哪怕底层侧面花花绿绿的，也直接进入「第二步：拼黄色顶面」。\n• 做完第二步小鱼公式后，底层侧面依然可以是乱的，完全正常！\n• 等到「第三步：奥特加归位」，我们会用 1 个超短公式把上下两层的侧面一次性全部对齐！",
+        setup: ["R2", "U'", "B2", "U2", "R2", "U'", "R2"],
         moves: [],
-        tip: "学完这节过渡课后点「⭐ 我学会啦！」领 3 颗星，马上进入极速拼白面！",
+        tip: "上下翻动 3D 魔方看看底面：4 个白已经齐了，但侧面是乱的——这就是奥特加第一步的完美目标！",
         diagram: null
       },
       {
-        id: "m3_1", mod: 3, title: "奥特加第1步：极速拼白面",
-        startDesc: "不用管底面四个角块的侧面颜色对不对！只要最快把 4 个白色贴纸拼到底面就行。",
-        desc: "这就是奥特加色先法（Ortega）比普通层先法快一倍的秘密：\n• 普通层先法：拼白面时必须同时对齐 4 个侧面（慢）。\n• 奥特加色先法：只管拼出白色底面，3~5 步搞定！哪怕底层侧面花花绿绿也没关系，第三步 PBL 一把全归位！",
-        setup: ["R2", "U'", "B2", "U2", "R2", "U'", "R2", ...invertSeq(["R'", "U", "R", "U", "R'"])],
-        moves: ["R'", "U", "R", "U", "R'"],
-        tip: "点完 5 步后，拖起魔方看看底面：白色已齐，侧面虽然乱，但马上用 PBL 一把解决！",
+        id: "s1_1", mod: 1, title: "第 2 课：怎么拼白面？情况(1) 白色向右",
+        startDesc: "先随便找一个白块放底面，再把下一个要放的白块转到【右上角】且在底层空位的正上方。当前白色朝向【右面】。",
+        desc: "拼白面不用死背顺序，谁方便就先放谁！只要把要放的白块转到右上角（底层空位正上方），看白色贴纸朝哪边：\n• 白色朝右 → 只需 3 步：右顺、上顺、右逆（R U R'）！\n注意：因为不管侧面颜色，任何白色角块只要朝右都能直接用这 3 步落进底面！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["R", "U", "R'"])],
+        moves: ["R", "U", "R'"],
+        tip: "点「▶ 下一步」看右上角的白块 3 步稳稳落进右下角空位！",
         diagram: null
       },
       {
-        id: "m3_2", mod: 3, title: "PBL 1 · 三步绝杀（上下无同色对）",
-        startDesc: "白底和黄顶都已完成。观察上层和下层的四个侧面：【一个同色对（小车灯）都没有】！",
-        desc: "奥特加最爽、最震撼的公式——只需要转 3 下！\n口诀：右顺顺 → 前顺顺 → 右顺顺（R2 F2 R2）。\n不用挑方向，任意拿着转 3 下，上下两层同时瞬间对齐！",
+        id: "s1_2", mod: 1, title: "第 3 课：怎么拼白面？情况(2) 白色向前",
+        startDesc: "目标白块在【右上角】（底层空位正上方），白色贴纸正【面向自己（前面）】。",
+        desc: "白色面向自己时，用 4 步放进底面：\n上顺 → 右顺 → 上逆 → 右逆（U R U' R'）。\n（也可以直接用前逆 F' 或右逆 R' 视空位灵活放进去，熟练后 3~5 步就能拼完整个白面！）",
+        setup: ["R2", "F2", "R2", ...invertSeq(["U", "R", "U'", "R'"])],
+        moves: ["U", "R", "U'", "R'"],
+        tip: "记住画面：先往左藏一下（上顺），升右边接进来（右顺、上逆），再放回底面（右逆）！",
+        diagram: null
+      },
+      {
+        id: "s1_3", mod: 1, title: "第 4 课：怎么拼白面？情况(3) 白色朝上",
+        startDesc: "目标白块在【右上角】（底层空位正上方），白色贴纸正【朝向正上方】。",
+        desc: "白色朝天时，先把朝上的白色翻到侧面，再落进底面：\n右顺、上顺顺、右逆、上逆、右顺、上顺、右逆（R U2 R' U' R U R'）。\n前 4 步把白色翻到右边，后 3 步就是情况 (1)！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["R", "U2", "R'", "U'", "R", "U", "R'"])],
+        moves: ["R", "U2", "R'", "U'", "R", "U", "R'"],
+        tip: "单步做到第 4 步时你会发现，它正好变成了情况 (1) 白色朝右！",
+        diagram: null
+      },
+      {
+        id: "s1_4", mod: 1, title: "第 5 课：白块卡在底层歪了怎么办？",
+        startDesc: "最后一块白块已经卡在【右下角】，但白色没有朝下（歪在侧面了）。",
+        desc: "把它放在右下角，做一遍 4 步「电梯弹出」：\n右顺、上顺、右逆、上逆（R U R' U'）。\n它会立刻弹到右上角，接着按前 3 课的方法放回去，整个白色底面就大功告成，马上进入第二步！",
+        setup: ["R2", "F2", "R2", "R", "U", "R'", "U'", "R", "U", "R'", "U'"],
+        moves: ["R", "U", "R'", "U'"],
+        tip: "拼好底面 4 个白色后，【不需要管侧面颜色】，直接进入「2. 第二步：黄顶全7种」！",
+        diagram: null
+      },
+
+      // ==================== MODULE 2: STEP 2 - ALL 7 YELLOW TOP CASES ====================
+      {
+        id: "s2_1", mod: 2, title: "黄顶 1/7：1黄 · 顺小鱼（1遍全黄）",
+        startDesc: "白底已拼好（侧面乱着没关系！）。顶面只有【1 个黄色】放在左前方（鱼头），右前方黄色正对自己。",
+        desc: "【效果：1 遍直接全黄！】\n这是最核心的纯右手「顺小鱼 (Sune)」：\n口诀：右顺、上顺、右逆、上顺、右顺、上顺顺、右逆（R U R' U R U2 R'）。\n做完这一遍，顶面立刻全部变成黄色，直接进入「第三步：奥特加归位」！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["R", "U", "R'", "U", "R", "U2", "R'"])],
+        moves: ["R", "U", "R'", "U", "R", "U2", "R'"],
+        tip: "注意看底面：虽然侧面颜色是乱的，但白色底面完好无损！下一步直接去数同色对！",
+        diagram: { type: "yellow_top", title: "1/7 顺小鱼（1黄左前 + 前黄在右）", top: ["ULF"], sides: { URF: "F", URB: "R", ULB: "B" }, note: "1 遍直接全黄！纯右手 R U R' U R U2 R'" }
+      },
+      {
+        id: "s2_2", mod: 2, title: "黄顶 2/7：1黄 · 逆小鱼（1遍全黄）",
+        startDesc: "顶面只有【1 个黄色】放在右后方（鱼头），左前方黄色正对自己。",
+        desc: "【效果：1 遍直接全黄！】\n顺小鱼的倒放版「逆小鱼 (Anti-Sune)」，同样纯右手：\n口诀：右顺、上顺顺、右逆、上逆、右顺、上逆、右逆（R U2 R' U' R U' R'）。\n做完直接全黄，进入第三步！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["R", "U2", "R'", "U'", "R", "U'", "R'"])],
+        moves: ["R", "U2", "R'", "U'", "R", "U'", "R'"],
+        tip: "顺小鱼是先 U 再 U2；逆小鱼是先 U2 再 U'，成对记超快！",
+        diagram: { type: "yellow_top", title: "2/7 逆小鱼（1黄右后 + 前黄在左）", top: ["URB"], sides: { ULF: "F", URF: "R", ULB: "L" }, note: "1 遍直接全黄！纯右手 R U2 R' U' R U' R'" }
+      },
+      {
+        id: "s2_3", mod: 2, title: "黄顶 3/7：2黄并列·有车灯（6步全黄）",
+        startDesc: "顶面有【2 个并列黄块】放在右边，左边 2 个黄块【一起朝向左面】（像一对车灯）。",
+        desc: "【效果：1 遍直接全黄！】\n超级好记的 6 步宝藏公式：\n前顺 +（右顺、上顺、右逆、上逆）+ 前逆（F R U R' U' F'）。\n中间四步就是「上勾下回」，做完立刻全黄，直接进入第三步！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["F", "R", "U", "R'", "U'", "F'"])],
+        moves: ["F", "R", "U", "R'", "U'", "F'"],
+        tip: "看清和下一课的区别：这里左边两个黄色是【并排朝左】的车灯！",
+        diagram: { type: "yellow_top", title: "3/7 2黄并列·有车灯（U-Case）", top: ["URB", "URF"], sides: { ULB: "L", ULF: "L" }, note: "6 步直接全黄：F (R U R' U') F'" }
+      },
+      {
+        id: "s2_4", mod: 2, title: "黄顶 4/7：2黄并列·无车灯（8步全黄）",
+        startDesc: "顶面同样有【2 个并列黄块】放在右边，但左边 2 个黄块【一个朝前、一个朝后】（没有车灯！）。",
+        desc: "【效果：1 遍直接全黄！】\n这就是你刚才发现的「2黄并列但没有车灯」的情况（T-Case）！\n8 步一步到位公式：（右顺、上顺、右逆、上逆）+（右逆、前顺、右顺、前逆）\n即 R U R' U' R' F R F'（前半段是上勾下回，后半段叫大锤）。做完直接全黄！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["R", "U", "R'", "U'", "R'", "F", "R", "F'"])],
+        moves: ["R", "U", "R'", "U'", "R'", "F", "R", "F'"],
+        tip: "如果暂时不想背这 8 步，也可以用第 8 课的「顺小鱼万能过渡法」2 遍全黄！",
+        diagram: { type: "yellow_top", title: "4/7 2黄并列·无车灯（T-Case）", top: ["URB", "URF"], sides: { ULB: "B", ULF: "F" }, note: "8 步直接全黄：R U R' U' R' F R F'" }
+      },
+      {
+        id: "s2_5", mod: 2, title: "黄顶 5/7：2黄斜对角（8步全黄）",
+        startDesc: "顶面有【2 个斜着排的黄块】（左上角和右下角），同时前左有一个黄块朝向自己。",
+        desc: "【效果：1 遍直接全黄！】\n顶面两个黄块斜对角排列（L-Case / 领结）：\n8 步公式：F R' F' R U R U' R'。\n做完直接全黄，进入第三步！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["F", "R'", "F'", "R", "U", "R", "U'", "R'"])],
+        moves: ["F", "R'", "F'", "R", "U", "R", "U'", "R'"],
+        tip: "记不住这招没关系，同样可以用第 8 课的「顺小鱼万能过渡法」轻松变成 1 黄小鱼！",
+        diagram: { type: "yellow_top", title: "5/7 2黄斜对角（L-Case）", top: ["ULB", "URF"], sides: { ULF: "F", URB: "R" }, note: "8 步直接全黄：F R' F' R U R U' R'" }
+      },
+      {
+        id: "s2_6", mod: 2, title: "黄顶 6/7：0黄(没有鱼)·1对车灯（10步全黄）",
+        startDesc: "顶面【0 个黄色】（完全没有鱼！）。把侧面唯一的一对黄色车灯放在【左边朝左】，右边两个黄一前一后。",
+        desc: "【效果：1 遍直接全黄！】\n遇到顶面完全没有黄色千万别傻眼！先数侧面有几对黄色车灯：\n• 只有 1 对车灯（Pi-Case）→ 把车灯放左边朝左，做：\n前顺 + 做【两遍】上勾下回 + 前逆！\n即 F (R U R' U') (R U R' U') F'，超级好记，1 遍直接全黄！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["F", "R", "U", "R'", "U'", "R", "U", "R'", "U'", "F'"])],
+        moves: ["F", "R", "U", "R'", "U'", "R", "U", "R'", "U'", "F'"],
+        tip: "太好记了：1对车灯有2黄顶做1遍上勾下回；0黄顶就做2遍上勾下回！",
+        diagram: { type: "yellow_top", title: "6/7 0黄·1对车灯（Pi-Case）", top: [], sides: { ULB: "L", ULF: "L", URB: "B", URF: "F" }, note: "F + (上勾下回)×2 + F'，1 遍直接全黄！" }
+      },
+      {
+        id: "s2_7", mod: 2, title: "黄顶 7/7：0黄(没有鱼)·2对车灯（5步全黄！）",
+        startDesc: "顶面【0 个黄色】（完全没有鱼！）。前面有一对黄色车灯，后面也有一对黄色车灯（背靠背）。",
+        desc: "【效果：只需 5 步直接全黄！】\n这是 0 黄里面最爽的情况（H-Case）：\n把两对车灯分别放【前面和后面】，直接做 5 步：\n右两下、上两下、右顺、上两下、右两下（R2 U2 R U2 R2）！\n5 步瞬间全黄！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["R2", "U2", "R", "U2", "R2"])],
+        moves: ["R2", "U2", "R", "U2", "R2"],
+        tip: "到此为止，二阶魔方顶面全部 7 种可能情况你已经 100% 全覆盖，没有任何死角！",
+        diagram: { type: "yellow_top", title: "7/7 0黄·2对车灯（H-Case）", top: [], sides: { ULB: "B", URB: "B", ULF: "F", URF: "F" }, note: "只要 5 步：R2 U2 R U2 R2 瞬间全黄！" }
+      },
+      {
+        id: "s2_8", mod: 2, title: "解惑课：为什么有时做完小鱼没全黄？（万能过渡法）",
+        startDesc: "假设你只背了 1 个「顺小鱼」，不想背上面其他 5 个公式。当前是 0 黄顶，我们看看做一遍顺小鱼会发生什么！",
+        desc: "回答大家最常问的疑惑：\n❓ 为什么有时候做完一遍小鱼公式，顶面没有直接全黄，还要再做一遍？\n✅ 因为【只有 1 个黄块（顺/逆小鱼）】才能 1 遍直接全黄！\n• 如果你遇到 0 黄或 2 黄而只用顺小鱼，第一遍顺小鱼的作用是【过渡/降级】，把它变成 1 黄小鱼；\n• 然后转一下顶层摆好鱼头，再做第二遍小鱼就全黄了！\n所以你有两种选择：想最快就背上面 7 个一步到位公式；想最省脑就只背顺小鱼，最多做 2 遍也能全黄！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["R", "U", "R'", "U", "R", "U2", "R'", "U", "R", "U", "R'", "U", "R", "U2", "R'"])],
+        moves: ["R", "U", "R'", "U", "R", "U2", "R'"],
+        tip: "点完这 7 步顺小鱼看顶面：它正好从 0 黄变成了 1 黄小鱼！再做一遍就全黄了！",
+        diagram: null
+      },
+
+      // ==================== MODULE 3: STEP 3 - ORTEGA PBL (ALL 5 CASES) ====================
+      {
+        id: "m3_0", mod: 3, title: "衔接课：黄顶全黄后，怎么选奥特加公式？",
+        startDesc: "恭喜完成第二步！现在白底全白、黄顶全黄。下一步只干一件事：数「同色对（车灯）」！",
+        desc: "把魔方水平转一圈，分别数一下【上层 4 个侧面】和【下层 4 个侧面】各有几个「同色对（一条边上相邻两个颜色一样）」：\n• 上 0 + 下 0 → 用 PBL 1（三步绝杀 R2 F2 R2）\n• 上 1 + 下 1 → 用 PBL 2（双车灯放前面）\n• 只有 1 层有 1 个 → 翻到上层放前面，用 PBL 3（单车灯）\n• 底层 4 面全满 + 上 1 → 上条放左边，用 PBL 4（T字公式）\n• 底层 4 面全满 + 上 0 → 用 PBL 5（11步对角换）\n最后轻轻转一下顶层对齐上下层颜色，六面全部还原！",
+        setup: [], moves: [],
+        tip: "不用管第一步和第二步是怎么做的，只要白底+黄顶都齐了，立刻按上面 5 种情况对号入座！",
+        diagram: null
+      },
+      {
+        id: "m3_2", mod: 3, title: "PBL 1 · 三步绝杀（上下都无同色对）",
+        startDesc: "白底和黄顶都已完成。转一圈观察上层和下层：【一个同色对都没有】！",
+        desc: "奥特加最爽的公式——只需转 3 下！\n口诀：右顺顺 → 前顺顺 → 右顺顺（R2 F2 R2）。\n不用挑方向，任意拿着转 3 下，上下两层同时对齐！",
         setup: invertSeq(["R2", "F2", "R2"]),
         moves: ["R2", "F2", "R2"],
-        tip: "拖动魔方四周检查一下：上下两层原本没有任何同色对，3 步直接全部复原！",
+        tip: "做完 3 步如果上下层颜色错开，再轻轻转一下顶层（U / U' / U2）对齐即可！",
         diagram: { type: "pbl", top: "0 个同色对", bot: "0 个同色对", hold: "任意方向 → 直接 R2 F2 R2！" }
       },
       {
-        id: "m3_3", mod: 3, title: "PBL 2 · 双车灯（上下各1个同色对）",
-        startDesc: "上层有 1 个同色对，下层也有 1 个同色对。把上下两个同色对都转到【正前方】面向自己！",
-        desc: "双车灯 7 步公式：\n右顺顺、上逆、后顺顺、上顺顺、右顺顺、上逆、右顺顺\n（R2 U' B2 U2 R2 U' R2）。",
+        id: "m3_3", mod: 3, title: "PBL 2 · 双车灯（上下各 1 个同色对）",
+        startDesc: "上层有 1 个同色对，下层也有 1 个同色对。先把上下两个同色对都转到【正前方】面向自己！",
+        desc: "双车灯 7 步公式：\n右顺顺、上逆、后顺顺、上顺顺、右顺顺、上逆、右顺顺（R2 U' B2 U2 R2 U' R2）。\n做完后再轻轻对齐上下层即可！",
         setup: invertSeq(["R2", "U'", "B2", "U2", "R2", "U'", "R2"]),
         moves: ["R2", "U'", "B2", "U2", "R2", "U'", "R2"],
-        tip: "注意前面上下两层都有一对同色块（红色/蓝色车灯），做完 7 步直接完美还原！",
+        tip: "切记：必须把上层车灯和下层车灯都先转到【正前方】再开始做公式！",
         diagram: { type: "pbl", top: "1 个同色对（放前面）", bot: "1 个同色对（放前面）", hold: "上下同色对都朝正前方！" }
       },
       {
-        id: "m3_4", mod: 3, title: "PBL 3 · 单车灯（上1同色对，下无）",
-        startDesc: "只有一层有 1 个同色对，另一层没有。把唯一的同色对放到【上层正前方】（如果在下层，就把魔方上下翻过来）。",
-        desc: "单车灯 7 步对称公式：\n右顺、上逆、右顺、前顺顺、右逆、上顺、右逆\n（R U' R F2 R' U R'）。",
+        id: "m3_4", mod: 3, title: "PBL 3 · 单车灯（上 1 同色对，下无）",
+        startDesc: "只有一层有 1 个同色对，另一层没有。把唯一的同色对放到【上层正前方】（如果在下层，先上下翻面 x2）。",
+        desc: "单车灯 7 步对称公式：\n右顺、上逆、右顺、前顺顺、右逆、上顺、右逆（R U' R F2 R' U R'）。",
         setup: invertSeq(["R", "U'", "R", "F2", "R'", "U", "R'"]),
         moves: ["R", "U'", "R", "F2", "R'", "U", "R'"],
         tip: "超好记的对称结构：(右顺 上逆 右顺) + 前顺顺 + (右逆 上顺 右逆)！",
         diagram: { type: "pbl", top: "1 个同色对（放前面）", bot: "0 个同色对", hold: "唯一同色对放上层正前方！" }
       },
       {
-        id: "m3_5", mod: 3, title: "PBL 4 · 底层已满+上1车灯（T字公式）",
-        startDesc: "底层 4 个侧面已经完全对齐；上层只有 1 个同色对，把它转到【左边】！",
-        desc: "这里可以直接用姥爷的 9 步公式，或者学一个二阶三阶通用的经典「T 字公式」：\n(R U R' U') (R' F R2) (U' R' U') (R U R' F')。\n全是超顺手的右手动作，练熟只要 1 秒多！",
+        id: "m3_5", mod: 3, title: "PBL 4 · 底层已满+上 1 车灯（T字公式）",
+        startDesc: "底层 4 个侧面已全部对齐；上层只有 1 个同色对，把它转到【左边】！（若完整层在顶面，先上下翻面 x2）",
+        desc: "二阶三阶通用的经典「T 字公式」：\n(R U R' U') (R' F R2) (U' R' U') (R U R' F')。\n全是顺手的右手动作，练熟只要 1 秒多！",
         setup: invertSeq(["R", "U", "R'", "U'", "R'", "F", "R2", "U'", "R'", "U'", "R", "U", "R'", "F'"]),
         moves: ["R", "U", "R'", "U'", "R'", "F", "R2", "U'", "R'", "U'", "R", "U", "R'", "F'"],
-        tip: "先把魔方往左拖一下，确认上层唯一的同色对在左边，再一步步看 T 字公式的流畅节奏！",
+        tip: "把魔方往左拖一下确认上层同色对在左边，再一步步看 T 字公式的流畅节奏！",
         diagram: { type: "pbl", top: "1 个同色对（放左边）", bot: "底层 4 面已全对齐", hold: "上层同色对朝左 → T 字公式！" }
       },
       {
         id: "m3_6", mod: 3, title: "PBL 5 · 底层已满+上无车灯（对角换）",
-        startDesc: "底层 4 个侧面已完全对齐；上层一个同色对都没有（斜对角交换）。任意方向都可以！",
-        desc: "奥特加最后一种情况——11 步超短对角换公式：\nR U' R' U' F2 U' R U R' D R2。\n学会这 5 个 PBL 公式，任何打乱的二阶魔方都能一步到位冲进 5~10 秒！",
+        startDesc: "底层 4 个侧面已全部对齐；上层一个同色对都没有（斜对角交换）。任意方向都可以！",
+        desc: "奥特加最后一种情况——11 步超短对角换公式：\nR U' R' U' F2 U' R U R' D R2。\n学会这 5 个 PBL 公式，任何打乱都能一步到位！",
         setup: invertSeq(["R", "U'", "R'", "U'", "F2", "U'", "R", "U", "R'", "D", "R2"]),
         moves: ["R", "U'", "R'", "U'", "F2", "U'", "R", "U", "R'", "D", "R2"],
-        tip: "恭喜叮当！到这里你已经解锁了从零基础到世界高手奥特加色先法的全部秘籍！",
+        tip: "恭喜通关全部三步教学！现在去「4. 随机打乱实战」手拿真魔方实战演练吧！",
         diagram: { type: "pbl", top: "0 个同色对（对角换）", bot: "底层 4 面已全对齐", hold: "任意方向 → 11 步短公式！" }
       },
 
-      // ---------------- MODULE 4: INTERACTIVE 3D QUIZZES ----------------
+      // ==================== MODULE 4: LIVE RANDOM SCRAMBLE COACH ====================
       {
-        id: "q_1", mod: 4, title: "闯关题 1：底面白色向右怎么转？",
-        startDesc: "拖动 3D 魔方看看右上角的「红绿白」角块，白色贴纸正朝向右面！",
-        desc: "这是姥爷第一步里最经典的情况。先在心里想一想，再选出正确的口诀！答对后可以点「▶ 下一步」看 3D 验证！",
-        setup: invertSeq(["R", "U", "R'"]),
-        moves: ["R", "U", "R'"],
-        tip: "也可以拿起手里的真魔方摆出同样状态，试转一下验证你的答案！",
+        id: "coach_live", mod: 4, title: "🎲 随机打乱 · 一步步实战还原",
+        startDesc: "手拿复原好的真魔方，先点「🎬 跟着动画打乱」同步把真魔方打乱，再自己拧或让教练一步步带你还原！",
+        desc: "实战教练严格按照「第1步拼白面 → 第2步黄顶全7种 → 第3步奥特加PBL → 对齐收尾」的节奏带你实战，每一步都讲清楚怎么看、为什么选这招！",
+        setup: [], moves: [],
+        tip: "先点「🎬 跟着动画打乱」把手里真魔方打乱成跟 3D 屏幕一模一样，再开始挑战最有成就感！",
+        diagram: null, isLiveCoach: true, coachPhases: []
+      },
+
+      // ==================== MODULE 5: INTERACTIVE 3D QUIZZES ====================
+      {
+        id: "q_1", mod: 5, title: "闯关题 1：白面侧面要不要对齐？",
+        startDesc: "拖动 3D 魔方上下看看：底面 4 个白色都拼好了，但底层侧面颜色是乱的。",
+        desc: "考考你有没有记住奥特加色先法的核心原则！",
+        setup: ["R2", "U'", "B2", "U2", "R2", "U'", "R2"], moves: [],
+        tip: "想一想奥特加为什么能比普通层先法快一倍？",
         diagram: null,
         quiz: {
-          question: "右上角目标块的白色贴纸朝向右面，应该用哪句口诀把它放进右下角？",
+          question: "用奥特加色先法拼好白色底面后，发现底层侧面颜色是乱的，下一步该怎么办？",
           options: [
-            { text: "A. 右顺、上顺、右逆 (R U R')", correct: true },
-            { text: "B. 上顺、右顺、上逆、右逆 (U R U' R')", correct: false },
-            { text: "C. 右顺顺、前顺顺、右顺顺 (R2 F2 R2)", correct: false }
+            { text: "A. 拆掉重拼，必须把底层侧面颜色全对齐", correct: false },
+            { text: "B. 完全正常！不管侧面，直接进入第二步拼黄色顶面", correct: true },
+            { text: "C. 把白色翻到顶面去", correct: false }
           ],
-          explain: "答对啦！白色向右直接用 3 步「右顺、上顺、右逆 (R U R')」，快点下方「连续演示」看它精准落位！"
+          explain: "答对啦！奥特加第一步不管底层侧面颜色，直接拼黄色顶面，最后第三步一把全部对齐！"
         }
       },
       {
-        id: "q_2", mod: 4, title: "闯关题 2：姥爷笔记小侦探",
-        startDesc: "底面以「蓝红白」为基础块（白朝下、红朝前、蓝朝左），顺时针放完「红绿白」后，第三块是谁？",
-        desc: "考考你的颜色空间感！用鼠标把 3D 魔方转到背面看看绿色旁边是什么颜色。",
-        setup: [],
-        moves: [],
-        tip: "记住对面规律：红对橙、蓝对绿，所以绿色的后面一定是橙色！",
-        diagram: { type: "colors" },
-        quiz: {
-          question: "摆好「蓝红白」和「红绿白」之后，第三个白色底角块应该是哪一块？",
-          options: [
-            { text: "A. 绿红白", correct: false },
-            { text: "B. 绿橙白", correct: true },
-            { text: "C. 蓝黄红", correct: false }
-          ],
-          explain: "太聪明了！因为红绿白已经用过了，绿色旁边紧挨着橙色，所以第三块是「绿橙白」！"
-        }
-      },
-      {
-        id: "q_3", mod: 4, title: "闯关题 3：辨认顺小鱼还是逆小鱼？",
-        startDesc: "仔细看 3D 魔方的顶面和前面：顶面只有 1 个黄色在左前，右前方有一个黄色正对自己。",
-        desc: "拖动 3D 魔方确认黄色贴纸的位置，判断应该用哪个纯右手小鱼公式！",
-        setup: invertSeq(["R", "U", "R'", "U", "R", "U2", "R'"]),
-        moves: ["R", "U", "R'", "U", "R", "U2", "R'"],
-        tip: "鱼头在左前、前黄在右 → 顺小鱼；鱼头在右后、前黄在左 → 逆小鱼。",
+        id: "q_2", mod: 5, title: "闯关题 2：辨认 2黄并列·有车灯 vs 无车灯",
+        startDesc: "拖动 3D 魔方看顶面和左侧：右边 2 个黄在顶面，左边 2 个黄一个朝前、一个朝后（没有车灯）！",
+        desc: "区分「有车灯」和「无车灯」是第二步提速的关键！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["R", "U", "R'", "U'", "R'", "F", "R", "F'"])],
+        moves: ["R", "U", "R'", "U'", "R'", "F", "R", "F'"],
+        tip: "有车灯用 6 步 F (上勾下回) F'；无车灯用 8 步 R U R' U' R' F R F'！",
         diagram: null,
         quiz: {
-          question: "当前 3D 魔方是哪种小鱼图案？用哪个公式可以 7 步全黄？",
+          question: "当前 3D 魔方顶面 2 黄并列在右、左边 2 黄一前一后（无车灯），一步全黄的公式是？",
           options: [
-            { text: "A. 顺小鱼：R U R' U R U2 R'", correct: true },
-            { text: "B. 逆小鱼：R U2 R' U' R U' R'", correct: false },
-            { text: "C. 6步公式：F R U R' U' F'", correct: false }
+            { text: "A. 6步公式：F R U R' U' F'", correct: false },
+            { text: "B. 8步公式：R U R' U' R' F R F'", correct: true },
+            { text: "C. 5步公式：R2 U2 R U2 R2", correct: false }
           ],
-          explain: "完全正确！鱼头在左前、前黄在右，正是顺小鱼（Sune），点「连续演示」看 7 步全黄！"
+          explain: "太准了！2黄并列无车灯（T-Case）用 8 步 R U R' U' R' F R F'，点「连续演示」看它 1 遍全黄！"
         }
       },
       {
-        id: "q_4", mod: 4, title: "闯关题 4：奥特加三步绝杀识别",
+        id: "q_3", mod: 5, title: "闯关题 3：顶面 0 黄（没有鱼）怎么办？",
+        startDesc: "看顶面：一个黄色都没有！前面有一对黄色车灯，后面也有一对黄色车灯。",
+        desc: "遇到 0 黄别慌，数一数侧面有几对黄色车灯！",
+        setup: ["R2", "F2", "R2", ...invertSeq(["R2", "U2", "R", "U2", "R2"])],
+        moves: ["R2", "U2", "R", "U2", "R2"],
+        tip: "0 黄有 2 对车灯背靠背时，只需 5 步瞬间全黄！",
+        diagram: null,
+        quiz: {
+          question: "顶面 0 个黄色、前后各有 1 对黄色车灯（H-Case），哪招只要 5 步就能全黄？",
+          options: [
+            { text: "A. R2 U2 R U2 R2（5步全黄）", correct: true },
+            { text: "B. R2 F2 R2", correct: false },
+            { text: "C. R U R' U R U2 R'", correct: false }
+          ],
+          explain: "100 分！R2 U2 R U2 R2 只要 5 步就把 0 黄顶瞬间全黄！"
+        }
+      },
+      {
+        id: "q_4", mod: 5, title: "闯关题 4：奥特加三步绝杀识别",
         startDesc: "请用手拖动 3D 魔方转一整圈！数一数上层和下层四个侧面分别有几个「同色对（小车灯）」？",
         desc: "学会 1 秒数出上下两层的同色对，是奥特加色先法冲进 5 秒的关键！",
         setup: invertSeq(["R2", "F2", "R2"]),
         moves: ["R2", "F2", "R2"],
-        tip: "转一圈看看：是不是上层一个同色对都没有，下层也一个同色对都没有？",
+        tip: "上下两层都找不到任何同色对时，最爽的大招就来了！",
         diagram: null,
         quiz: {
           question: "观察这个白底黄顶的魔方，上下两层都找不到同色对，应该用哪个公式？",
           options: [
             { text: "A. 经典 T 字公式（14步）", correct: false },
             { text: "B. 三步绝杀：R2 F2 R2", correct: true },
-            { text: "C. 姥爷第一步：R U R'", correct: false }
+            { text: "C. 顺小鱼：R U R' U R U2 R'", correct: false }
           ],
           explain: "太赞了！上下都无同色对，直接「右顺顺、前顺顺、右顺顺 (R2 F2 R2)」，3 步秒杀！"
         }
       },
       {
-        id: "q_5", mod: 4, title: "闯关题 5：双车灯怎么摆？",
+        id: "q_5", mod: 5, title: "闯关题 5：双车灯怎么摆？",
         startDesc: "拖一拖 3D 魔方，你会发现上层有 1 个同色对，下层也有 1 个同色对！",
         desc: "在奥特加 PBL 2（双车灯）里，摆放方向非常关键，摆对了 7 步直接复原！",
         setup: invertSeq(["R2", "U'", "B2", "U2", "R2", "U'", "R2"]),
@@ -758,36 +760,42 @@
           explain: "bingo！双车灯必须同时朝向正前方，点「连续演示」亲眼见证 7 步完美还原！"
         }
       },
+
+      // ==================== MODULE 6: OPTIONAL GRANDPA'S 3-STEP METHOD ====================
       {
-        id: "q_6", mod: 4, title: "闯关题 6：姥爷第三步拿法大考验",
-        startDesc: "白底和黄顶都做好了，准备用姥爷的 9 步终极公式（R U' R D2 R' U R D2 R2）收尾！",
-        desc: "这一步拿魔方的姿势和前面不一样，千万别拿错方向哦！",
+        id: "m1_1", mod: 6, title: "姥爷第1步 · 蓝红白基础块与顺序",
+        startDesc: "找到「蓝红白」角块放【左下角】：白朝下、红朝前、蓝朝左。",
+        desc: "选修模块保留了姥爷原汁原味的层先法：\n按顺序放 蓝红白 → 红绿白 → 绿橙白（修正笔误）→ 橙蓝白，每放好一块整体左转（y）让它变成新的左下角。",
+        setup: [], moves: ["y", "y", "y", "y"],
+        tip: "基础块放左下角，目标块放右上角！",
+        diagram: { type: "step1_order" }
+      },
+      {
+        id: "m1_6", mod: 6, title: "姥爷第2步 · 对称黄顶公式(1)",
+        startDesc: "顶面只有 1 个黄色在左前，正对自己黄色在右方。",
+        desc: "姥爷的对称公式(1)：右上、上逆、左上、上顺、右下、上逆、左下（R U' L' U R' U' L）。",
+        setup: invertSeq(["R", "U'", "L'", "U", "R'", "U'", "L"]),
+        moves: ["R", "U'", "L'", "U", "R'", "U'", "L"],
+        tip: "姥爷笔记的「左顺」= 左手往上转（L'），「左逆」= 左手往下转（L）。",
+        diagram: { type: "yellow_top", title: "姥爷公式(1)（前黄在右）", top: ["ULF"], sides: { URF: "F", URB: "R", ULB: "B" }, note: "前黄在右 → 用公式(1) 一次全黄！" }
+      },
+      {
+        id: "m1_7", mod: 6, title: "姥爷第2步 · 对称黄顶公式(2)",
+        startDesc: "顶面只有 1 个黄色在右前，正对自己黄色在左方。",
+        desc: "公式(2) 是镜子版：左上、上顺、右上、上逆、左下、上顺、右下（L' U R U' L U R'）。",
+        setup: invertSeq(["L'", "U", "R", "U'", "L", "U", "R'"]),
+        moves: ["L'", "U", "R", "U'", "L", "U", "R'"],
+        tip: "前黄在右用(1)，前黄在左用(2)！",
+        diagram: { type: "yellow_top", title: "姥爷公式(2)（前黄在左）", top: ["URF"], sides: { ULF: "F", ULB: "L", URB: "B" }, note: "前黄在左 → 用公式(2) 一次全黄！" }
+      },
+      {
+        id: "m1_9", mod: 6, title: "姥爷第3步 · 黄面朝前9步归位",
+        startDesc: "把黄色面翻过来面向自己，同色面朝下！",
+        desc: "姥爷终极 9 步公式：右顺、上逆、右顺、下顺顺、右逆、上顺、右顺、下顺顺、右顺顺（R U' R D2 R' U R D2 R2）。",
         setup: ["x'", ...invertSeq(["R", "U'", "R", "D2", "R'", "U", "R", "D2", "R2"])],
         moves: ["R", "U'", "R", "D2", "R'", "U", "R", "D2", "R2"],
-        tip: "看看现在 3D 魔方的正面是什么颜色，底面是什么样子？",
-        diagram: null,
-        quiz: {
-          question: "用姥爷第三步 9 步公式时，魔方应该怎么拿？",
-          options: [
-            { text: "A. 白色朝下，黄色朝上", correct: false },
-            { text: "B. 黄色面面向自己，同色面朝下", correct: true },
-            { text: "C. 蓝色面面向自己，同色面朝上", correct: false }
-          ],
-          explain: "100 分！黄色面面向自己、同色面朝下，再做一遍 9 步公式就能完美还原！"
-        }
-      },
-
-      // ---------------- MODULE 5: LIVE RANDOM SCRAMBLE COACH ----------------
-      {
-        id: "coach_live", mod: 5, title: "🎲 随机打乱 · 一步步实战还原",
-        startDesc: "已随机打乱一个全新的二阶魔方！先拖动 3D 魔方观察四周，再点「▶ 下一步」跟着教练学会如何判断每一步该用哪个技巧。",
-        desc: "实战教练会严格使用前面学过的「奥特加色先法 + 小鱼公式」，把任意打乱拆解成：拼白面 → 识别黄顶小鱼 → 数上下层同色对选 PBL 公式 → 对齐六面。每到一个新阶段都会告诉你「怎么看出来的」！",
-        setup: [],
-        moves: [],
-        tip: "每次点「🎲 重新随机打乱」都会生成一道全新实战题，多练几次就能独立实战还原啦！",
-        diagram: null,
-        isLiveCoach: true,
-        coachPhases: []
+        tip: "若一开始没有同色面，先做一遍变出同色面，再把同色面朝下做一遍！",
+        diagram: null
       }
     ];
 
@@ -1580,13 +1588,63 @@
             const ms = [...pre, ...alg];
             c.apply(ms);
             pushPhase(
-              "2. 6步上勾下回",
+              "2. 2黄有车灯(6步)",
               pre.length ? `先转 ${MOVE_INFO[pre[0]].cn}，让右边 2 黄在顶面、左边 2 黄朝左！` : "右边 2 黄在顶面、左边 2 黄像车灯朝左，直接开转！",
-              `观察顶面：发现右边 2 个黄 + 左侧 2 个黄像小车灯朝左 → 直接触发【6步宝藏公式】F (R U R' U') F'，6 步全黄！`,
+              `观察顶面：2 黄并列且左侧有车灯（U-Case）→ 直接触发【6步公式】F (R U R' U') F'，1 遍全黄！`,
               ms,
-              (m, i) => i < pre.length
-                ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，让左侧两个黄块像小车灯朝向左面！`
-                : `【6步上勾下回 · 第${i - pre.length + 1}/6步】${MOVE_INFO[m].cn} (${m})，中间四步就是上勾下回！`
+              (m, i) => i < pre.length ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，把车灯摆到左边！` : `【2黄有车灯 · 第${i - pre.length + 1}/6步】${MOVE_INFO[m].cn} (${m})。`
+            );
+            matched = true; break;
+          }
+          if (tops.length === 2 && t.yellowDir(1,-1)==='0,1,0' && t.yellowDir(1,1)==='0,1,0' && t.yellowDir(-1,-1)==='0,0,-1' && t.yellowDir(-1,1)==='0,0,1') {
+            const alg = ["R","U","R'","U'","R'","F","R","F'"];
+            const ms = [...pre, ...alg];
+            c.apply(ms);
+            pushPhase(
+              "2. 2黄无车灯(8步)",
+              pre.length ? `先转 ${MOVE_INFO[pre[0]].cn}，让右边 2 黄在顶面、左边 2 黄一前一后！` : "右边 2 黄在顶面、左边 2 黄一前一后（无车灯），直接开转！",
+              `观察顶面：2 黄并列但没有车灯（T-Case）→ 直接用【8步公式】R U R' U' R' F R F'，1 遍全黄！`,
+              ms,
+              (m, i) => i < pre.length ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，让 2 个顶黄在右边！` : `【2黄无车灯 · 第${i - pre.length + 1}/8步】${MOVE_INFO[m].cn} (${m})。`
+            );
+            matched = true; break;
+          }
+          if (tops.length === 2 && t.yellowDir(-1,-1)==='0,1,0' && t.yellowDir(1,1)==='0,1,0' && t.yellowDir(-1,1)==='0,0,1' && t.yellowDir(1,-1)==='1,0,0') {
+            const alg = ["F","R'","F'","R","U","R","U'","R'"];
+            const ms = [...pre, ...alg];
+            c.apply(ms);
+            pushPhase(
+              "2. 2黄斜对角(8步)",
+              pre.length ? `先转 ${MOVE_INFO[pre[0]].cn}，让斜对角黄在左上+右下、前左有黄朝前！` : "斜对角黄已摆正，直接开转！",
+              `观察顶面：2 黄斜对角（L-Case）→ 直接用【8步公式】F R' F' R U R U' R'，1 遍全黄！`,
+              ms,
+              (m, i) => i < pre.length ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，摆正斜对角黄块！` : `【2黄斜对角 · 第${i - pre.length + 1}/8步】${MOVE_INFO[m].cn} (${m})。`
+            );
+            matched = true; break;
+          }
+          if (tops.length === 0 && t.yellowDir(-1,-1)==='-1,0,0' && t.yellowDir(-1,1)==='-1,0,0' && t.yellowDir(1,-1)==='0,0,-1' && t.yellowDir(1,1)==='0,0,1') {
+            const alg = ["F","R","U","R'","U'","R","U","R'","U'","F'"];
+            const ms = [...pre, ...alg];
+            c.apply(ms);
+            pushPhase(
+              "2. 0黄1对车灯(10步)",
+              pre.length ? `先转 ${MOVE_INFO[pre[0]].cn}，把唯一的黄色车灯摆到左边朝左！` : "唯一的黄色车灯已在左边朝左，直接开转！",
+              `观察顶面：0 个黄块（没有鱼），侧面有 1 对黄色车灯（Pi-Case）→ 把车灯放左边，做【F + 两遍上勾下回 + F'】，1 遍全黄！`,
+              ms,
+              (m, i) => i < pre.length ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，把车灯放左边！` : `【0黄1车灯 · 第${i - pre.length + 1}/10步】${MOVE_INFO[m].cn} (${m})。`
+            );
+            matched = true; break;
+          }
+          if (tops.length === 0 && t.yellowDir(-1,-1)==='0,0,-1' && t.yellowDir(1,-1)==='0,0,-1' && t.yellowDir(-1,1)==='0,0,1' && t.yellowDir(1,1)==='0,0,1') {
+            const alg = ["R2","U2","R","U2","R2"];
+            const ms = [...pre, ...alg];
+            c.apply(ms);
+            pushPhase(
+              "2. 0黄2对车灯(5步)",
+              pre.length ? `先转 ${MOVE_INFO[pre[0]].cn}，让两对黄色车灯分别在前面和后面！` : "两对黄色车灯已在前后，直接 5 步全黄！",
+              `观察顶面：0 个黄块（没有鱼），前后各有 1 对黄色车灯（H-Case）→ 只需 5 步【R2 U2 R U2 R2】瞬间全黄！`,
+              ms,
+              (m, i) => i < pre.length ? `【摆正角度】先拧「${MOVE_INFO[m].cn}」，让两对车灯朝前朝后！` : `【0黄2车灯 · 第${i - pre.length + 1}/5步】${MOVE_INFO[m].cn} (${m})。`
             );
             matched = true; break;
           }
@@ -1956,9 +2014,13 @@
         stageBadge.textContent = '阶段 2/3：选招式拼黄色顶面';
         choiceTitle.textContent = '⚡ 观察顶面黄块（可先用下方上顺/上逆摆角度），选出你的招式：';
         choices = [
-          { label: "🐟 顺小鱼 (R U R' U R U2 R')", moves: ["R","U","R'","U","R","U2","R'"] },
-          { label: "🐠 逆小鱼 (R U2 R' U' R U' R')", moves: ["R","U2","R'","U'","R","U'","R'"] },
-          { label: "🚗 6步上勾下回 (F R U R' U' F')", moves: ["F","R","U","R'","U'","F'"] },
+          { label: "🐟 顺小鱼 (1黄左前·前黄右)", moves: ["R","U","R'","U","R","U2","R'"] },
+          { label: "🐠 逆小鱼 (1黄右后·前黄左)", moves: ["R","U2","R'","U'","R","U'","R'"] },
+          { label: "🚗 2黄有车灯 (F 上勾下回 F')", moves: ["F","R","U","R'","U'","F'"] },
+          { label: "⚡ 2黄无车灯 (R U R' U' R' F R F')", moves: ["R","U","R'","U'","R'","F","R","F'"] },
+          { label: "🎀 2黄斜对角 (F R' F' R U R U' R')", moves: ["F","R'","F'","R","U","R","U'","R'"] },
+          { label: "🔦 0黄·1车灯放左 (F 2×上勾下回 F')", moves: ["F","R","U","R'","U'","R","U","R'","U'","F'"] },
+          { label: "💥 0黄·2车灯前后 (R2 U2 R U2 R2)", moves: ["R2","U2","R","U2","R2"] },
           { label: "🔄 顶层转一下摆角度 (上顺 U)", moves: ["U"] },
         ];
       } else {
@@ -2307,7 +2369,50 @@
       setTimeout(resizeRenderer, 60);
     });
 
+    let scrambleAnimActive = false;
+    function playScrambleGuideAnimation() {
+      const idx = LESSONS.findIndex(l => l.id === 'coach_live');
+      const lesson = LESSONS[idx];
+      if (!lesson || !lesson.setup.length || activeAnim || scrambleAnimActive) return;
+      stopAutoPlay();
+      scrambleAnimActive = true;
+      const bar = document.getElementById('scramble-guide-bar');
+      bar.classList.remove('hidden');
+      // Start from a SOLVED cube so user's physical solved cube matches 100%!
+      buildSolvedCube();
+      setViewAngles(0.52, 0.42);
+      const seq = [...lesson.setup];
+      let si = 0;
+      bar.textContent = `🎬 请拿出复原好的真魔方（白朝下、红朝前、绿朝右），跟着我一起打乱（共 ${seq.length} 步）！`;
+      speakText(`请拿出复原好的真魔方，白色朝下、红色朝前，跟着我一步步打乱，一共 ${seq.length} 步！`, true);
+
+      function nextScrambleStep() {
+        if (!scrambleAnimActive || si >= seq.length) {
+          scrambleAnimActive = false;
+          bar.textContent = `✅ 打乱完成！现在你手里的真魔方应该和 3D 魔方一模一样啦，开始还原挑战吧！`;
+          speakText('打乱完成！现在你手里的魔方和屏幕一模一样啦，开始还原吧！', true);
+          resetPlayerChallenge(lesson.setup);
+          stepIndex = 0;
+          updateLessonUI();
+          return;
+        }
+        const mv = seq[si];
+        const info = MOVE_INFO[mv];
+        bar.textContent = `🎬 打乱第 ${si + 1} / ${seq.length} 步：${info.cn} (${info.wca}) — ${info.tip}`;
+        speakText(`第 ${si + 1} 步，${info.say}`, true);
+        animateMove(mv, 720, () => {
+          si++;
+          setTimeout(nextScrambleStep, 650);
+        });
+      }
+      setTimeout(nextScrambleStep, 1800);
+    }
+
+    document.getElementById('btn-play-scramble-anim').addEventListener('click', playScrambleGuideAnimation);
+
     document.getElementById('btn-new-scramble-coach').addEventListener('click', () => {
+      scrambleAnimActive = false;
+      document.getElementById('scramble-guide-bar').classList.add('hidden');
       generateLiveCoachLesson();
       const idx = LESSONS.findIndex(l => l.id === 'coach_live');
       if (idx >= 0) loadLesson(idx, true);
