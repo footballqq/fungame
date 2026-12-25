@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
     body {
@@ -30,20 +31,26 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
     canvas { touch-action: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .stage-fullscreen {
       position: fixed !important;
       inset: 0 !important;
       z-index: 60 !important;
       width: 100vw !important;
       height: 100vh !important;
+      height: 100dvh !important;
       max-width: none !important;
       border-radius: 0 !important;
       margin: 0 !important;
       background: #020617 !important;
       display: flex !important;
       flex-direction: column !important;
-      padding: 1.25rem 1.5rem !important;
+      padding: 0.75rem 1rem !important;
       overflow: hidden !important;
+    }
+    @media (min-width: 640px) {
+      .stage-fullscreen { padding: 1.25rem 1.5rem !important; }
     }
     .stage-fullscreen .stage-canvas-wrap {
       flex: 1 1 auto !important;
@@ -57,12 +64,20 @@
       height: 100% !important;
       width: 100% !important;
     }
+    math {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", serif;
+      font-size: 1.12em;
+    }
+    math[display="block"] {
+      margin: 0.35em 0;
+      font-size: 1.25em;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-500/30">
   <!-- 顶部导航 -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
-    <div class="max-w-[1680px] mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-xl font-extrabold shadow-lg">
           ✦
@@ -72,13 +87,13 @@
           <p class="text-xs text-slate-400">从一维切甘蔗到四维超平面 · 动手探索维度与杨辉三角的奥秘</p>
         </div>
       </div>
-      <nav id="main-tabs" class="flex flex-wrap gap-1.5" role="tablist">
-        <button data-tab="tab-1d" class="tab-btn active px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">1D 直线</button>
-        <button data-tab="tab-2d" class="tab-btn px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">2D 切大饼</button>
-        <button data-tab="tab-3d" class="tab-btn px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">3D 切豆腐</button>
-        <button data-tab="tab-4d" class="tab-btn px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">4D & 杨辉三角</button>
-        <button data-tab="tab-proof" class="tab-btn px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">公式推导 & 挑战</button>
-        <div class="flex items-center gap-1 ml-1 pl-2 border-l border-slate-700/80" title="界面缩放（适配 4K 大屏）">
+      <nav id="main-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 flex-nowrap sm:flex-wrap" role="tablist">
+        <button data-tab="tab-1d" class="tab-btn active shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">1D 直线</button>
+        <button data-tab="tab-2d" class="tab-btn shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">2D 切大饼</button>
+        <button data-tab="tab-3d" class="tab-btn shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">3D 切豆腐</button>
+        <button data-tab="tab-4d" class="tab-btn shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">4D & 杨辉三角</button>
+        <button data-tab="tab-proof" class="tab-btn shrink-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">公式推导 & 挑战</button>
+        <div class="flex items-center gap-1 ml-1 pl-2 border-l border-slate-700/80 shrink-0" title="界面缩放（适配 4K 大屏）">
           <button id="btn-ui-zoom-out" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition" aria-label="缩小界面">A-</button>
           <button id="btn-ui-zoom-reset" class="px-2 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-sky-300 text-xs font-mono font-semibold transition" title="点击恢复自动适配">115%</button>
           <button id="btn-ui-zoom-in" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition" aria-label="放大界面">A+</button>
@@ -87,12 +102,12 @@
     </div>
   </header>
 
-  <main class="max-w-[1680px] mx-auto px-4 py-6 space-y-6">
+  <main class="max-w-[1680px] mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5 sm:space-y-6">
 
     <!-- ==================== TAB 1: 1D 直线加点 ==================== -->
     <section id="tab-1d" class="tab-panel space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div id="stage-card-1d" class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+        <div id="stage-card-1d" class="lg:col-span-2 glass-card rounded-2xl p-3.5 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">第 1 关 · 一维世界</span>
@@ -128,7 +143,7 @@
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="glass-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <h3 class="text-lg font-bold text-sky-300">🔑 一维核心规律</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
@@ -140,9 +155,9 @@
           </div>
           <div class="formula-box rounded-xl p-4 space-y-2">
             <div class="text-xs font-bold uppercase tracking-wider text-sky-400">一维公式</div>
-            <div class="text-xl font-extrabold text-white">L₁(n) = n + 1</div>
-            <div class="text-xs text-slate-300">递推：L₁(n) = L₁(n-1) + 1</div>
-            <div class="text-xs text-amber-300">组合数：C(n, 0) + C(n, 1)</div>
+            <div class="text-white"><math display="block"><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn></math></div>
+            <div class="text-xs text-slate-300">递推：<math><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>+</mo><mn>1</mn></math></div>
+            <div class="text-xs text-amber-300">组合数：<math><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo></mrow></math></div>
           </div>
         </div>
       </div>
@@ -151,7 +166,7 @@
     <!-- ==================== TAB 2: 2D 平面画直线（切大饼） ==================== -->
     <section id="tab-2d" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div id="stage-card-2d" class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+        <div id="stage-card-2d" class="lg:col-span-2 glass-card rounded-2xl p-3.5 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">第 2 关 · 二维平面</span>
@@ -193,7 +208,7 @@
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="glass-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <h3 class="text-lg font-bold text-emerald-300">💡 降维秘密：交点变线段！</h3>
             <div id="explain-2d-live" class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-3.5 text-sm text-slate-200 leading-relaxed">
@@ -207,9 +222,9 @@
           </div>
           <div class="formula-box rounded-xl p-4 space-y-2">
             <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">二维公式（切大饼）</div>
-            <div class="text-xl font-extrabold text-white">L₂(n) = (n² + n + 2) / 2</div>
-            <div class="text-xs text-slate-300">递推：L₂(n) = L₂(n-1) + n</div>
-            <div class="text-xs text-amber-300">组合数：C(n,0) + C(n,1) + C(n,2)</div>
+            <div class="text-white"><math display="block"><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>2</mn></mrow><mn>2</mn></mfrac></math></div>
+            <div class="text-xs text-slate-300">递推：<math><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>+</mo><mi>n</mi></math></div>
+            <div class="text-xs text-amber-300">组合数：<math><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow></math></div>
           </div>
         </div>
       </div>
@@ -218,7 +233,7 @@
     <!-- ==================== TAB 3: 3D 空间切平面（切豆腐） ==================== -->
     <section id="tab-3d" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div id="stage-card-3d" class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+        <div id="stage-card-3d" class="lg:col-span-2 glass-card rounded-2xl p-3.5 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">第 3 关 · 三维空间</span>
@@ -269,7 +284,7 @@
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="glass-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <h3 class="text-lg font-bold text-amber-300">⚡ 为什么第 4 刀是 15 而不是 16？</h3>
             <div id="explain-3d-live" class="rounded-xl bg-pink-950/40 border border-pink-500/40 p-3.5 text-sm text-pink-100 leading-relaxed">
@@ -291,9 +306,9 @@
           </div>
           <div class="formula-box rounded-xl p-4 space-y-2">
             <div class="text-xs font-bold uppercase tracking-wider text-amber-400">三维公式（切豆腐）</div>
-            <div class="text-xl font-extrabold text-white">L₃(n) = (n³ + 5n + 6) / 6</div>
-            <div class="text-xs text-slate-300">递推：L₃(n) = L₃(n-1) + L₂(n-1)</div>
-            <div class="text-xs text-amber-300">组合数：C(n,0)+C(n,1)+C(n,2)+C(n,3)</div>
+            <div class="text-white"><math display="block"><mrow><msub><mi>L</mi><mn>3</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>5</mn><mi>n</mi><mo>+</mo><mn>6</mn></mrow><mn>6</mn></mfrac></math></div>
+            <div class="text-xs text-slate-300">递推：<math><mrow><msub><mi>L</mi><mn>3</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mrow><msub><mi>L</mi><mn>3</mn></msub><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>+</mo><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></div>
+            <div class="text-xs text-amber-300">组合数：<math><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>3</mn></mfrac><mo>)</mo></mrow></math></div>
           </div>
         </div>
       </div>
@@ -302,7 +317,7 @@
     <!-- ==================== TAB 4: 4D & 杨辉三角大一统 ==================== -->
     <section id="tab-4d" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
-        <div class="lg:col-span-3 glass-card rounded-2xl p-5 space-y-4">
+        <div class="lg:col-span-3 glass-card rounded-2xl p-3.5 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/20 text-violet-300 border border-violet-400/30">宇宙密码 · 杨辉三角</span>
@@ -322,7 +337,7 @@
           <div id="pascal-container" class="overflow-x-auto py-2 space-y-2"></div>
         </div>
 
-        <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4 flex flex-col justify-between">
+        <div class="lg:col-span-2 glass-card rounded-2xl p-3.5 sm:p-5 space-y-4 flex flex-col justify-between">
           <div class="space-y-4">
             <h3 class="text-lg font-bold text-pink-300">🌌 任意维度空间切分计算器</h3>
             <div class="space-y-3">
@@ -358,13 +373,13 @@
 
             <div class="rounded-xl bg-slate-900/60 border border-slate-800 p-3.5 text-xs text-slate-300 leading-relaxed">
               <strong class="text-white block mb-1">四维科普小贴士：</strong>
-              在四维空间里，我们的“刀”是三维超平面。第 n 个超平面与前面 n-1 个超平面相交，会在自己内部留下 n-1 个普通平面——这正好是一个三维切豆腐问题！所以 <strong>L₄(n) = L₄(n-1) + L₃(n-1)</strong>，展开式为 <strong>(n⁴ - 2n³ + 11n² + 14n + 24) / 24</strong>。
+              在四维空间里，我们的“刀”是三维超平面。第 n 个超平面与前面 n-1 个超平面相交，会在自己内部留下 n-1 个普通平面——这正好是一个三维切豆腐问题！所以 <math><mrow><msub><mi>L</mi><mn>4</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mrow><msub><mi>L</mi><mn>4</mn></msub><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>+</mo><mrow><msub><mi>L</mi><mn>3</mn></msub><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>，展开式为：<math display="block"><mrow><msub><mi>L</mi><mn>4</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>−</mo><mn>2</mn><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>11</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>14</mn><mi>n</mi><mo>+</mo><mn>24</mn></mrow><mn>24</mn></mfrac></math>
             </div>
           </div>
 
           <div class="formula-box rounded-xl p-4">
             <div class="text-xs font-bold text-amber-400 mb-1">🏆 d 维大一统公式</div>
-            <div class="text-base md:text-lg font-extrabold text-white">L_d(n) = C(n,0) + C(n,1) + ... + C(n,d)</div>
+            <div class="text-white overflow-x-auto"><math display="block"><mrow><msub><mi>L</mi><mi>d</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>d</mi></mfrac><mo>)</mo></mrow></math></div>
           </div>
         </div>
       </div>
@@ -374,7 +389,7 @@
     <section id="tab-proof" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- 推导卡片 1 -->
-        <div class="glass-card rounded-2xl p-5 space-y-3">
+        <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-3">
           <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300">推导第 1 步</span>
           <h3 class="text-lg font-bold text-white">核心递推：降维打击思想</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
@@ -383,58 +398,57 @@
           <p class="text-sm text-slate-300 leading-relaxed">
             这些切痕把“新刀”本身最多分成 <strong class="text-amber-300">L_{d-1}(n-1)</strong> 块，每一块都会把原本的一块旧空间一分为二！因此：
           </p>
-          <div class="formula-box rounded-xl p-3 text-center font-bold text-amber-300">
-            L_d(n) = L_d(n - 1) + L_{d-1}(n - 1)
+          <div class="formula-box rounded-xl p-3 text-center text-amber-300">
+            <math display="block"><mrow><msub><mi>L</mi><mi>d</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mrow><msub><mi>L</mi><mi>d</mi></msub><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>+</mo><mrow><msub><mi>L</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>
           </div>
         </div>
 
         <!-- 推导卡片 2 -->
-        <div class="glass-card rounded-2xl p-5 space-y-3">
+        <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-3">
           <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">推导第 2 步</span>
           <h3 class="text-lg font-bold text-white">二维公式推导（高斯求和）</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
             已知 L₁(k) = k + 1，代入二维递推式 L₂(n) = L₂(n-1) + n，一路展开到底：
           </p>
-          <div class="rounded-xl bg-slate-950/70 p-3 text-xs md:text-sm font-mono text-slate-200 space-y-1">
-            <div>L₂(n) = L₂(0) + 1 + 2 + 3 + ... + n</div>
-            <div>      = 1 + n(n + 1) / 2   <span class="text-emerald-400">← 高斯求和</span></div>
-            <div class="text-amber-300 font-bold">      = (n² + n + 2) / 2</div>
+          <div class="rounded-xl bg-slate-950/70 p-3.5 text-slate-100 space-y-2 overflow-x-auto">
+            <math display="block"><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>n</mi></math>
+            <math display="block"><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mspace width="0.6em"/><mtext>（高斯求和）</mtext></math>
+            <div class="text-amber-300"><math display="block"><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>2</mn></mrow><mn>2</mn></mfrac></math></div>
           </div>
         </div>
 
         <!-- 推导卡片 3 -->
-        <div class="glass-card rounded-2xl p-5 space-y-3">
+        <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-3">
           <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">推导第 3 步</span>
           <h3 class="text-lg font-bold text-white">三维公式推导（裂项相消法）</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
             将 L₃(n) = 1 + L₂(0) + L₂(1) + ... + L₂(n-1) 展开，并代入 L₂(k) = 1 + k(k+1)/2：
           </p>
-          <div class="rounded-xl bg-slate-950/70 p-3 text-xs md:text-sm font-mono text-slate-200 space-y-1">
-            <div>L₃(n) = 1 + n + ½ × [1·2 + 2·3 + ... + (n-1)n]</div>
-            <div>利用裂项：∑ k(k+1) = (n-1)n(n+1) / 3</div>
-            <div>L₃(n) = 1 + n + (n³ - n) / 6</div>
-            <div class="text-amber-300 font-bold">      = (n³ + 5n + 6) / 6</div>
+          <div class="rounded-xl bg-slate-950/70 p-3.5 text-slate-100 space-y-2 overflow-x-auto">
+            <math display="block"><mrow><msub><mi>L</mi><mn>3</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>
+            <math display="block"><mo>=</mo><mn>1</mn><mo>+</mo><mi>n</mi><mo>+</mo><mfrac><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>6</mn></mfrac><mspace width="0.5em"/><mtext>（裂项相消）</mtext></math>
+            <div class="text-amber-300"><math display="block"><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>5</mn><mi>n</mi><mo>+</mo><mn>6</mn></mrow><mn>6</mn></mfrac></math></div>
           </div>
         </div>
 
         <!-- 推导卡片 4 -->
-        <div class="glass-card rounded-2xl p-5 space-y-3">
+        <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-3">
           <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300">推导第 4 步</span>
           <h3 class="text-lg font-bold text-white">杨辉三角魔法（朱世杰恒等式）</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
             在杨辉三角中，沿着斜线累加一排组合数，结果正好“拐弯”等于右下角那个数（冰球棍定理）：
           </p>
-          <div class="rounded-xl bg-slate-950/70 p-3 text-xs md:text-sm font-mono text-slate-200 space-y-1">
-            <div class="text-sky-300">C(k,k) + C(k+1,k) + ... + C(n-1,k) = C(n, k+1)</div>
-            <div>• 1D → 2D：∑[C(i,0)+C(i,1)] + 1 = C(n,0)+C(n,1)+C(n,2)</div>
-            <div>• 2D → 3D：再求和一次，自动多出一项 C(n,3)！</div>
-            <div class="text-pink-300 font-bold">• 任意 d 维：L_d(n) = ∑_{k=0..d} C(n, k)</div>
+          <div class="rounded-xl bg-slate-950/70 p-3.5 text-slate-100 space-y-2.5 overflow-x-auto">
+            <div class="text-sky-300"><math display="block"><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mi>k</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>i</mi><mi>k</mi></mfrac><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>k</mi><mi>k</mi></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo>)</mo></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>)</mo></mrow></math></div>
+            <div class="text-xs sm:text-sm text-slate-200">• 1D → 2D：<math><mn>1</mn><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo>[</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>i</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>i</mi><mn>1</mn></mfrac><mo>)</mo></mrow><mo>]</mo><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow></math></div>
+            <div class="text-xs sm:text-sm text-slate-200">• 2D → 3D：再累加一次，拐弯多生出一项 <math><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>3</mn></mfrac><mo>)</mo></mrow></math>！</div>
+            <div class="text-pink-300"><math display="block"><mrow><msub><mi>L</mi><mi>d</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math></div>
           </div>
         </div>
       </div>
 
       <!-- 小数学家挑战区 -->
-      <div class="glass-card rounded-2xl p-5 space-y-4">
+      <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="text-lg font-bold text-amber-300">🎯 小数学家闯关测验</h3>
           <span id="quiz-score" class="text-sm font-bold text-emerald-400">已答对：0 / 4</span>
@@ -1107,13 +1121,43 @@
       const camRight = new THREE.Vector3();
       const camUp = new THREE.Vector3();
 
+      let activePointers3d = new Map();
+      let lastPinchDist3d = null;
+
       container.addEventListener('pointerdown', e => {
-        isDrag3d = true;
-        prevMouse3d = { x: e.clientX, y: e.clientY };
+        activePointers3d.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers3d.size === 1) {
+          isDrag3d = true;
+          prevMouse3d = { x: e.clientX, y: e.clientY };
+        } else {
+          isDrag3d = false;
+          lastPinchDist3d = null;
+        }
         container.setPointerCapture?.(e.pointerId);
       });
-      window.addEventListener('pointerup', () => { isDrag3d = false; });
+      const endPointer3d = e => {
+        activePointers3d.delete(e.pointerId);
+        if (activePointers3d.size < 2) lastPinchDist3d = null;
+        if (activePointers3d.size === 0) isDrag3d = false;
+      };
+      window.addEventListener('pointerup', endPointer3d);
+      window.addEventListener('pointercancel', endPointer3d);
       window.addEventListener('pointermove', e => {
+        if (activePointers3d.has(e.pointerId)) {
+          activePointers3d.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+        // 双指捏合缩放（适配手机与平板）
+        if (activePointers3d.size === 2) {
+          const pts = Array.from(activePointers3d.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist3d !== null && dist > 10) {
+            const ratio = lastPinchDist3d / dist;
+            const nextLen = Math.max(2.6, Math.min(11.0, camera3d.position.length() * ratio));
+            camera3d.position.setLength(nextLen);
+          }
+          lastPinchDist3d = dist;
+          return;
+        }
         if (!isDrag3d) return;
         const dx = e.clientX - prevMouse3d.x;
         const dy = e.clientY - prevMouse3d.y;
@@ -1233,7 +1277,7 @@
 
       for (let n = 0; n <= 7; n++) {
         const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 min-w-[460px]';
+        row.className = 'flex items-center justify-between gap-1.5 sm:gap-2 min-w-[330px] sm:min-w-[460px]';
         const left = document.createElement('span');
         left.className = 'text-xs font-mono text-slate-400 w-10 shrink-0';
         left.textContent = `n=${n}`;
@@ -1248,8 +1292,8 @@
           if (inc) sum += val;
           const cell = document.createElement('div');
           cell.className = inc
-            ? `w-9 h-8 rounded-lg flex items-center justify-center text-xs font-extrabold bg-${c}-500/25 border border-${c}-400 text-white shadow`
-            : 'w-9 h-8 rounded-lg flex items-center justify-center text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-500';
+            ? `w-7 h-7 sm:w-9 sm:h-8 rounded-md sm:rounded-lg flex items-center justify-center text-[11px] sm:text-xs font-extrabold bg-${c}-500/25 border border-${c}-400 text-white shadow`
+            : 'w-7 h-7 sm:w-9 sm:h-8 rounded-md sm:rounded-lg flex items-center justify-center text-[11px] sm:text-xs font-medium bg-slate-900/70 border border-slate-800 text-slate-500';
           cell.textContent = val;
           cell.title = `C(${n}, ${k}) = ${val}`;
           mid.appendChild(cell);
@@ -1257,7 +1301,7 @@
         row.appendChild(mid);
 
         const right = document.createElement('span');
-        right.className = `text-xs font-extrabold text-${c}-400 w-20 text-right shrink-0`;
+        right.className = `text-[11px] sm:text-xs font-extrabold text-${c}-400 w-14 sm:w-20 text-right shrink-0`;
         right.textContent = `= ${sum}`;
         row.appendChild(right);
         container.appendChild(row);
@@ -1440,12 +1484,14 @@
     // 初始化
     applyUiZoom(uiZoomPct, false);
     window.addEventListener('resize', () => { resize1D(); resize2D(); resize3D(); });
+    window.addEventListener('orientationchange', () => { setTimeout(() => { resize1D(); resize2D(); resize3D(); }, 120); });
     window.addEventListener('load', () => {
       resize1D();
       lines2d = [presetLines2D[0], presetLines2D[1], presetLines2D[2]];
       renderPascal();
       updateCalc();
       renderQuiz();
+
     });
   </script>
 </body>
