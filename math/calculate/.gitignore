@@ -1,0 +1,12 @@
+# 临时与日志
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Node（本机临时安装产物）
+node_modules/
+
+# 编辑器
+.vscode/
+.idea/

@@ -1,0 +1,593 @@
+{
+ "schema_version": 1,
+ "slug": "G3-L04",
+ "grade": 3,
+ "lecture_no": 4,
+ "title": "找规律",
+ "method": "规律观察",
+ "problem_count": 32,
+ "problems": [
+  {
+   "id": "G3-L04-兴趣-01",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 1,
+   "stars": 1,
+   "problem_markdown": "找规律,填空:\n\n(1)2,6,10,14,18,22, ,34;\n\n(2)97,88,79,70,61, ,34;\n\n(3) ,15,24,35,48,63,80,99.",
+   "answer_short": "(1)26,30; (2)52,43; (3)3,8",
+   "solution_markdown": "（1）相邻两项的差都等于4，所以横线上应该填上 \\(22 + 4 = 26\\) ， \\(26 + 4 = 30\\)\n\n（2）数列的后一项总比前一项少9，所以61后的两项应为 \\(61 - 9 = 52\\) ， \\(52 - 9 = 43\\)\n\n（3）相邻两项的差是一个连续递增的奇数列，所以15与前一项的差为7，那么15的前一项应为 \\(15 - 7 = 8\\) .类似可知8与前一项之差为5，它的前一项为 \\(8 - 5 = 3\\)",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-兴趣-02",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 2,
+   "stars": 1,
+   "problem_markdown": "找规律,填空:\n\n(1)1,1,2,3,5,8,13,21, ,89;\n\n(2) ,12,19,31,50,81,131,212.",
+   "answer_short": "(1)34,55; (2)5,7",
+   "solution_markdown": "（1）数列从第3项起，每一项都为前两项之和.所以，横线上应填 \\(13 + 21 = 34\\) ， \\(21 + 34 = 55\\)\n\n（2）数列从第3项起，每一项都为前两项之和.所以，数列的第2项为： \\(19 - 12 = 7\\) ；数列的第1项为 \\(12 - 7 = 5\\)",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-兴趣-03",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 3,
+   "stars": 2,
+   "problem_markdown": "找规律,填空:\n\n(1)1,3,9,27,81, ,729;\n\n(2)1,4,9,16,25, ,64.",
+   "answer_short": "(1)243; (2)36,49",
+   "solution_markdown": "（1）数列的后一项都等于前一项乘以3，所以横线上应填 \\(81\\times 3 = 243\\)\n\n（2）方法一：相邻两项的差组成的数列是3，5，7，9，……正好是连续的奇数，则差的下两项应该是11、13. 所以横线上应填 \\(25 + 11 = 36\\) ， \\(36 + 13 = 49\\)\n\n方法二：发现 \\(1\\times 1 = 1\\) ， \\(2\\times 2 = 4\\) ， \\(3\\times 3 = 9\\) ， \\(4\\times 4 = 16\\) ， \\(5\\times 5 = 25\\) ，所以横线上应填 \\(6\\times 6 = 36\\) ， \\(7\\times 7 = 49\\)",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-兴趣-04",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 4,
+   "stars": 2,
+   "problem_markdown": "找规律,填空:\n\n(1)40,2,37,4,34,6,31,8, ,25,12;\n\n(2)1,2,2,4,3,8,4,16,5, ,64,7.",
+   "answer_short": "(1)28,10; (2)32,6",
+   "solution_markdown": "（1）把这个数列分成两个数列来考虑，发现这个数列的奇数项组成的数列中，每一项都比前一项少3. 偶数项组成的数列中，每一项都比前一项多2. 所以横线上依次要填的数为 \\(31 - 3 = 28\\) ， \\(8 + 2 = 10\\)\n\n（2）把这个数列分成两个数列来考虑，发现这个数列的奇数项是一个从1开始的连续自然数数列；偶数项组成的数列中，每一项都是前一项的2倍.所以横线上依次要填的数是 \\(16\\times 2 = 32\\) ， \\(5 + 1 = 6\\)",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-兴趣-05",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 5,
+   "stars": 1,
+   "problem_markdown": "找规律,请在图4-1中的空格内填入适当的数.\n\n(1)\n\n<table><tr><td>1</td><td>5</td><td>9</td></tr><tr><td>3</td><td>7</td><td>11</td></tr></table>\n\n(2)\n\n<table><tr><td>1</td><td>3</td><td>5</td><td>21</td><td></td></tr><tr><td>1</td><td>2</td><td>8</td><td>13</td><td>55</td></tr></table>",
+   "answer_short": "(1)13; (2)34",
+   "solution_markdown": "（1）方法一：发现每行中，相邻两项的差都等于4，每列中，下面的数都比上面的数大2.\n\n所以空格中应该填的数是 \\(9 + 4 = 13\\)\n\n方法二：按下面箭头方向，此数列是一个从1开始的连续奇数，所以空格中应该填13.\n\n![](data/images/G3_page_188_0002.jpg)\n\n（2）按下面箭头方向，此数列从第3项起，每一项都为前两项之和，所以空格中应填 \\(13 + 21 = 34\\)\n\n![](data/images/G3_page_188_0003.jpg)",
+   "problem_images": [],
+   "answer_images": [
+    "data/images/G3_page_188_0002.jpg",
+    "data/images/G3_page_188_0003.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-兴趣-06",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 6,
+   "stars": 2,
+   "problem_markdown": "找规律，请在图4-2中的空格内填入适当的数。\n\n![](data/images/G3_page_037_0004.jpg)\n\n<center>图4-2</center>",
+   "answer_short": "(1)62; (2)12",
+   "solution_markdown": "(1)发现每一列中,第2行的数比第1行的数都大17. 所以第4列第2行的数为 \\(45 + 17 = 62\\) ;\n\n(2)发现每一行中,左边第1个数是它右边两个数的和.所以空格中的数为 \\(27 - 15 = 12\\) .",
+   "problem_images": [
+    "data/images/G3_page_037_0004.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-兴趣-07",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 7,
+   "stars": 2,
+   "problem_markdown": "图4-3的表格中的数有一定的规律，请你按照规律填出空格中的数。\n\n<table><tr><td>1</td><td>5</td><td>5</td><td>13</td><td>9</td><td>34</td><td></td><td>89</td><td>17</td></tr><tr><td>3</td><td>3</td><td>8</td><td>7</td><td>21</td><td>11</td><td></td><td>15</td><td>144</td></tr></table>",
+   "answer_short": "13,55",
+   "solution_markdown": "如下图,把被箭头相连的数作为一组,那么数表中的数可以分为两组.\n\n![](data/images/G3_page_189_0005.jpg)\n\n第1组的数为1,3,5,7,9,11,?,15,17. 这些数组成了一个从1开始的奇数列,所以这一组的\"?\"处应填13.\n\n![](data/images/G3_page_189_0006.jpg)\n\n第2组的数为:3,5,8,13,21,34,?,89,144. 发现从第3项起,每一项都为前两项的和.",
+   "problem_images": [],
+   "answer_images": [
+    "data/images/G3_page_189_0005.jpg",
+    "data/images/G3_page_189_0006.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-兴趣-08",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 8,
+   "stars": 2,
+   "problem_markdown": "观察图4-4中各组图形的规律，填出空格处的图形。\n\n![](data/images/G3_page_037_0007.jpg)\n\n<center>图4-4</center>",
+   "answer_short": "所以这一组的\"?\"处应填的数为 \\(21 + 34 = 55\\)\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/2.jpg)",
+   "solution_markdown": "(1)从一幅图到下一幅图,图中4个图案的位置按顺时针方向旋转一格.所以第4幅图即为第3幅图的图案按顺时针方向旋转一格;\n\n(2)先把手指数换成数字,如下图:\n\n![](data/images/G3_page_189_0009.jpg)\n\n从图中发现,每个表格中的三个格子中手指的个数满足下面的关系:右下 \\(+\\) 右上 \\(=\\) 左上;或右下一右上 \\(=\\) 左上,所以在第4幅图中,右下角的手指数应该有 \\(1 + 2 = 3\\) (个).",
+   "problem_images": [
+    "data/images/G3_page_037_0007.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_189_0008.jpg",
+    "data/images/G3_page_189_0009.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-兴趣-09",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 9,
+   "stars": 2,
+   "problem_markdown": "观察图4-5中四幅图的规律，画出D处的图形。\n\n![](data/images/G3_page_037_0010.jpg)\n\n<center>图4-5</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/4.jpg)",
+   "solution_markdown": "观察图形可知,从第2幅图起,每幅图的直线都是前一幅图的直线顺时针旋转45度得到的.并且,是第几幅图就有几个箭头,每个箭头带2个圆圈.",
+   "problem_images": [
+    "data/images/G3_page_037_0010.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_189_0011.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-兴趣-10",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "兴趣篇",
+   "problem_no": 10,
+   "stars": 2,
+   "problem_markdown": "图4-6原本是由9个\"小人\"排列成的方阵,但有一个人没有到位.请你根据图形的规律,在标有\"?的位置画出你认为合适的\"小人\".\n\n![](data/images/G3_page_038_0012.jpg)\n\n<center>图4-6</center>\n\n![](data/images/G3_page_038_0013.jpg)",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_189/images/5.jpg)",
+   "solution_markdown": "每一行的小人的头都是同样3种形状,身子也都是同样3种形状,腿也都是同样3种形状.所以可以根据缺什么补什么的方法,推断出结果.",
+   "problem_images": [
+    "data/images/G3_page_038_0012.jpg",
+    "data/images/G3_page_038_0013.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_189_0014.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-01",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 1,
+   "stars": 2,
+   "problem_markdown": "找规律,填空:\n\n(1)8,15,22,29,36, ,57;\n\n(2)1,2,4,8, ,32,64;\n\n(3)3,4,6,9,13,18, ,31;\n\n(4)3,5,9,17,33, ,129.",
+   "answer_short": "(1)43,50; (2)16; (3)24; (4)65",
+   "solution_markdown": "(1)数列后一项都比前一项多7,即: \\(8 \\xrightarrow{+7} 15 \\xrightarrow{+7} 22 \\xrightarrow{+7} 29 \\xrightarrow{+7} 36\\) ,所以横线上应填 \\(36 + 7 = 43\\) , \\(43 + 7 = 50\\) .\n\n(2)数列后一项都是前一项的2倍,即: \\(1 \\xrightarrow{\\times 2} 2 \\xrightarrow{\\times 4} 4 \\xrightarrow{\\times 2} 8\\) ,所以横线上应填: \\(8 \\times 2 = 16\\) .\n\n(3)数列后一项与前一项之差为前一项的项数,即: \\(3 \\xrightarrow{+1} 4 \\xrightarrow{+2} 6 \\xrightarrow{+3} 9 \\xrightarrow{+4} 13 \\xrightarrow{+5} 18\\) ,所以第7项为 \\(18 + 6 = 24\\) .\n\n(4)数列相邻两项之差为一个后一项是前一项的2倍的数列,即: \\(3 \\xrightarrow{+2} 5 \\xrightarrow{+4} 9 \\xrightarrow{+8} 17 \\xrightarrow{+16} 33\\) ,所以横线上应填 \\(33 + 32 = 65\\) .",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-02",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 2,
+   "stars": 2,
+   "problem_markdown": "找规律,填空:\n\n(1) ,76,70,64,58,52,46;\n\n(2) ,66,56,47,39,32,26,21;\n\n(3)1,2,2,4,8,32,\n\n(4)2,6,12,20,30,42, ,72,90.",
+   "answer_short": "(1)88,82; (2)77; (3)256; (4)56",
+   "solution_markdown": "(1)数列的每一项都比它前一项小6,所以第2项为: \\(76 + 6 = 82\\) ,第1项为 \\(82 + 6 = 88\\) .\n\n(2)相邻两项的差组成的数列为?,10,9,8,7,6,5,则第1项与第2项之差为 \\(10 + 1 = 11\\) ,所以第1项为 \\(66 + 11 = 77\\) .\n\n(3)数列从第3项起,每一项都是前两项的乘积,所以最后一项为 \\(8 \\times 32 = 256\\) .\n\n(4)方法一:数列的相邻两项之差依次是4,6,8,10,12,14,16,18,所以42后面是 \\(42 + 14 = 56\\) .\n\n方法二:发现 \\(2 = 1 \\times 2\\) , \\(6 = 2 \\times 3\\) , \\(12 = 3 \\times 4\\) , \\(20 = 4 \\times 5\\) , \\(30 = 5 \\times 6\\) , \\(42 = 6 \\times 7\\) ,所以横线上应填 \\(7 \\times 8 = 56\\) .",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-03",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 3,
+   "stars": 3,
+   "problem_markdown": "找规律,填空:\n\n(1)1,2,4,4,7,8,10,16,13,32, ,19,128;\n\n(2)1,2,3,3,6,5,10,8,15,13, ,28,34.",
+   "answer_short": "(1)16,64; (2)21,21",
+   "solution_markdown": "(1)其奇数项组成的数列是1,4,7,10,13,19,它的每一项都比其前一项大3,所以13后应该是 \\(13 + 3 = 16\\) .\n\n偶数项组成的数列是2,4,8,16,32,128,它的每一项都是其前一项的2倍,所以32后应该是 \\(32 \\times 2 = 64\\) .\n\n(2)其奇数项组成的数列是1,3,6,10,15,28,它的相邻两项差依次是2,3,4,5,?,\n\n?,则15与它的后一项之差应该是 \\(5 + 1 = 6\\) ,所以15后一项是 \\(15 + 6 = 21\\) .\n\n偶数项组成的数列是2,3,5,8,13,34,从第3项起,每项都是前两项之和,所以13后的一项是 \\(13 + 8 = 21\\) .",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-04",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 4,
+   "stars": 2,
+   "problem_markdown": "图4-7和图4-8中的数都是按某种规律排列的,请分别根据规律填上\"?\"处的数:\n\n(1)\n\n![](data/images/G3_page_038_0015.jpg)\n\n<center>图4-7</center>\n\n<table><tr><td>1</td><td>3</td><td>17</td><td>19</td><td>?</td></tr><tr><td>7</td><td>5</td><td>15</td><td>21</td><td>...</td></tr><tr><td>9</td><td>11</td><td>13</td><td>23</td><td></td></tr><tr><td>31</td><td>29</td><td>27</td><td>25</td><td></td></tr><tr><td>?</td><td>...</td><td></td><td></td><td>...</td></tr></table>\n\n图4- 8",
+   "answer_short": "(1)5,20;(2)33,49",
+   "solution_markdown": "(1)把图中除了1以外的数都和它上面的两个数连线,如下图所示:\n\n![](data/images/G3_page_190_0016.jpg)\n\n从上图可以看出,除了所有的1外,其他数都是它上面两个数之和.\n\n所以倒数第2行中的\"?\"处的数为 \\(1 + 4 = 5\\) ,最后一行的\"?\"处的数为 \\(10 + 10 = 20\\)\n\n(2)按从小到大的顺序观察数表中的数,如下图1所示:\n\n![](data/images/G3_page_190_0017.jpg)\n\n<center>图1</center>\n\n![](data/images/G3_page_190_0018.jpg)\n\n<center>图2</center>\n\n这个数表按箭头方向排列,其实就是一个从1开始连续递增的奇数列.我们可以推测在31后箭头所指的方向如上图2所示,所以最后一行的\"?\"处的数是31后的下一个奇数33,第一行的\"?\"处的数是31后的第9个奇数,也就是 \\(31 + 9\\times 2 = 49\\)",
+   "problem_images": [
+    "data/images/G3_page_038_0015.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_190_0016.jpg",
+    "data/images/G3_page_190_0017.jpg",
+    "data/images/G3_page_190_0018.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-05",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 5,
+   "stars": 2,
+   "problem_markdown": "图4-9所示的两组图形中的数各自都有规律,请按照规律填出“?”处的数.\n\n![](data/images/G3_page_039_0019.jpg)\n\n<center>图4-9</center>",
+   "answer_short": "(1)365;(2)130",
+   "solution_markdown": "(1)可以发现,第2行的数是一个三位数,它的百位数字就是第1行左边的数的十位数字,它的十位数字就是第1行左边的数的个位数字与右边的数的十位数字之和,它的个位数字就是第1行右边的数的个位数字.所以\"?\"处的数的百位数字为3,十位数字为 \\(2 + 4 = 6\\) ,个位数字为5,即这个数是365.\n\n(2)可以发现,每幅图中,猪头上的数 \\(=\\) (猪左耳的数 \\(+\\) 猪鼻的数) \\(\\times\\) (猪右耳的数 \\(+\\) 猪鼻的数).所以\n\n第4幅图中,猪头上的数为 \\((6 + 7)\\times (7 + 3) = 130\\)",
+   "problem_images": [
+    "data/images/G3_page_039_0019.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-06",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 6,
+   "stars": 3,
+   "problem_markdown": "观察图4-10中各组图形中数的规律,填出“?”处的数.\n\n![](data/images/G3_page_039_0020.jpg)\n\n<center>图4-10</center>",
+   "answer_short": "(1)23;(2)19",
+   "solution_markdown": "(1)每幅图中,中间两个数的乘积等于上下两个数之和,所以\"?\"处的数为 \\(7\\times 9 - 40 = 23\\)\n\n(2)每幅图中,前两行所有数的和等于第三行的数,所以\"?\"处的数为 \\(4 + 7 + 8 = 19\\)",
+   "problem_images": [
+    "data/images/G3_page_039_0020.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-07",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 7,
+   "stars": 3,
+   "problem_markdown": "如图4-11,5个方格表中的数有一定的规律,请按照规律填出第4个方格表中的数:\n\n![](data/images/G3_page_039_0021.jpg)\n\n<center>图4-11</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/3.jpg)",
+   "solution_markdown": "每个数表左上角的数都比前一个表同一位置上的数大1,所以第4个数表左上角的数是4.\n\n同样地,每个数表右上角的数都比前一个表同一位置上的数大2,所以第4个表右上角的数是11.\n\n并且,每个数表右下角的数是第一行两个数之和,左下角的数是第二列的两个数之积.\n\n所以,第四个数表右下角的数是 \\(4 + 11 = 15\\) ,左下角的数是 \\(15\\times 11 = 165\\)",
+   "problem_images": [
+    "data/images/G3_page_039_0021.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_190_0022.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-08",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 8,
+   "stars": 3,
+   "problem_markdown": "观察图4-12中的规律,请按照这种规律,填出空格中的图形.\n\n![](data/images/G3_page_039_0023.jpg)\n\n<center>图4-12</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/4.jpg)",
+   "solution_markdown": "每个图形都是上一个相邻的图形沿逆时针方向旋转一格得到的,并且每个方格里的图形也都是按逆时针旋转 \\(90^{\\circ}\\) 得到的.",
+   "problem_images": [
+    "data/images/G3_page_039_0023.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_190_0024.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-09",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 9,
+   "stars": 3,
+   "problem_markdown": "观察图4-13中的图形,找出它们的规律,然后填出\"?\"处的图形.\n\n![](data/images/G3_page_040_0025.jpg)\n\n<center>图4-13</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/5.jpg)",
+   "solution_markdown": "第一组图形中,原来的图形是一个等腰梯形内包含着一个黑球.梯形在变化后剩下右边的一半并且倒过来了,黑球变成了白球,位置并没有发生变化.所以第二组图形中,三角形也变成了一半并且要倒过来,而黑色的图形(具体说应该是个正方形)应该变为白的,位置不变.",
+   "problem_images": [
+    "data/images/G3_page_040_0025.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_190_0026.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-10",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 10,
+   "stars": 3,
+   "problem_markdown": "根据图4-14中的规律,填出图中第5列其余3个图形.\n\n![](data/images/G3_page_040_0027.jpg)\n\n<center>图4-14</center>\n\n![](data/images/G3_page_040_0028.jpg)\n\n<center>图4-15</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_190/images/6.jpg)",
+   "solution_markdown": "观察第1行图形,其形状出现的规律是:三角形,正方形,三角形,正方形,三角形……其花色出现的规律是:全黑,条纹,全白,全黑,条纹……\n\n再观察其余几行,不难猜测出:每行图形都只有2种形状,并且相同形状的图形总是隔一个才会再出现\n\n一次.花色只有3种,并且相同的花色总是会隔两个图形才会再出现一次.如下图:",
+   "problem_images": [
+    "data/images/G3_page_040_0027.jpg",
+    "data/images/G3_page_040_0028.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_190_0029.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-11",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 11,
+   "stars": 3,
+   "problem_markdown": "图4-15中的前3个图形都是由 \\(A\\) 、 \\(B\\) 、 \\(C\\) 、 \\(D\\) (线段或圆)中的两个组合而成,记为 \\(A * B\\) , \\(C * D\\) , \\(A * D\\) . 请你画出 \\(B * C\\) 表示的图形.",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/0.jpg)\n![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/1.jpg)",
+   "solution_markdown": "比较第一个图和第三个图,可以发现 \\(A\\) 就是它们的公共部分,是一条竖线.所以第一个图中剩下的大圆就是 \\(B\\) ,第三个图中剩下的横线就是 \\(D\\) ,进而第二个图中的小圆就代表 \\(C\\) .所以 \\(B*C\\) 是一组同心圆.",
+   "problem_images": [],
+   "answer_images": [
+    "data/images/G3_page_191_0030.jpg",
+    "data/images/G3_page_191_0031.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-12",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 12,
+   "stars": 3,
+   "problem_markdown": "观察图4-16中各图形与它下面的数之间的关系,写出\"?\"处的数.\n\n![](data/images/G3_page_040_0032.jpg)\n\n<center>图4-16</center>",
+   "answer_short": "99",
+   "solution_markdown": "首先可以注意到,\"11\"对应的是两个圆圈,大圆圈包小圆圈,所以容易猜测:\"1\"对应的是\"圆圈\";接着考虑含有圆圆的第2个图形,这样就能确定\"9\"代表\"倒立三角形\".或考虑第5个图形,可以确定\"8\"代表\"正方形\",则\"6\"代表\"正立三角形\".\n\n又每幅图对应一个两位数.它由两个图形组成,大图形内有一个小图形.大图形对应的是十位数字,小图形对应的是个位数字.\n\n最后一个图是大倒立三角形内有一个小倒立三角形,所以对应的数为99.",
+   "problem_images": [
+    "data/images/G3_page_040_0032.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-13",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 13,
+   "stars": 3,
+   "problem_markdown": "有一列数组,每组由3个数组成.它们依次是(1,3,6),(2,6,12),(3,9,18),……请问:第20个数组内3个数的和是多少?",
+   "answer_short": "200",
+   "solution_markdown": "方法一:每个数组的第1个数组成了以1为首项的连续自然数数列.所以第20个数组内的第1个数是20. 每个数组的第2个数都是第1个数的3倍,所以第20个数组内的第2个数是 \\(20\\times 3 = 60\\) .每个数组的第3个数都是第1个数的6倍,所以第20个数组内的第3个数是 \\(20\\times 6 = 120\\) .所以第20个数组为(20,60,120),这3个数的和是 \\(20 + 60 + 120 = 200\\)\n\n方法二:把前几个数组的和依次算出可得:10,20,30,…发现它们依次是 \\(1\\times 10\\) , \\(2\\times 10\\) , \\(3\\times 10\\) ,…所以第20个数组内3个数的和是 \\(20\\times 10 = 200\\)",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-拓展-14",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "拓展篇",
+   "problem_no": 14,
+   "stars": 4,
+   "problem_markdown": "下面是一串按某种规律排列的自然数:1,1,2,2,3,3,4,4,5,5,6,6,……请问:其中第101个数至第110个数的和是多少?",
+   "answer_short": "530",
+   "solution_markdown": "这串自然数从1起递增,并且每个自然数连续出现2次.所以第99个数和第100个数都是50,则第101到110个数中出现的自然数为:51,52,53,54,55,并且每个数出现两次.\n\n它们的和为 \\((51 + 52 + 53 + 54 + 55)\\times 2 = 53\\times\\)\n\n\\(5\\times 2 = 53\\times 10 = 530\\)",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-超越-01",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "超越篇",
+   "problem_no": 1,
+   "stars": 3,
+   "problem_markdown": "找规律，填空：\n\n(1)1,3,4,7,1,8,9,7, ,3,9,2;\n(2)1,2,6,24,120, ,5040;\n(3)2,3,10,15,26,35, ,63,82,99.",
+   "answer_short": "(1)6; (2)720; (3)50",
+   "solution_markdown": "(1)从第3项起,每一项等于它前面两项之和的个位数字,所以横线上应填 \\(9 + 7 = 16\\) 的个位数字.\n\n(2)第1项等于1,第2项等于 \\(1\\times 2\\) ,第3项等于 \\(1\\times 2\\times 3\\) ,第4项等于 \\(1\\times 2\\times 3\\times 4\\) ,第5项等于 \\(1\\times 2\\times 3\\times 4\\times 5\\) ,所以第6项等于 \\(1\\times 2\\times 3\\times 4\\times 5\\times 6 = 720\\)\n\n(3)方法一:这个数列相邻两项的差组成的数列再做差以后,得到6,2,6,2,·,2,容易发现是按照6、2循环出现的,所以差数列应该是1,7,5,11,9,15,13,19,17,原来的空格应该填上 \\(35 + 15 = 50\\)\n\n方法二:发现 \\(1\\times 1 + 1 = 2\\) , \\(2\\times 2 - 1 = 3\\) , \\(3\\times 3 + 1 = 10\\) , \\(4\\times 4 - 1 = 15\\) , \\(5\\times 5 + 1 = 26\\) , \\(6\\times 6 - 1 = 35\\) ,所以空格应该填上 \\(7\\times 7 + 1 = 50\\)",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-超越-02",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "超越篇",
+   "problem_no": 2,
+   "stars": 3,
+   "problem_markdown": "如图4-17，请按照已有图形的规律画出下一个图形\n\n![](data/images/G3_page_041_0033.jpg)\n\n<center>图4-17</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/2.jpg)",
+   "solution_markdown": "通过观察,发现这些图形都有一个正方形,且被分成了8块,其中有两个圆圈(第1幅图中两个圆圈重合了)在这8块区域中运动.这两个圆圈都按顺时针方向前进,有一个每次前进一个格子,而另一个每次前进两个格子.",
+   "problem_images": [
+    "data/images/G3_page_041_0033.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_191_0034.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-超越-03",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "超越篇",
+   "problem_no": 3,
+   "stars": 3,
+   "problem_markdown": "请在图4-18中的横线上填入恰当的图形，使得整幅图的构成具有某种规律.\n\n![](data/images/G3_page_041_0035.jpg)\n\n<center>图4-18</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_191/images/3.jpg)",
+   "solution_markdown": "每一行的大图形总是同样3种:正方形,正立三角形,倒立三角形.每一行的小图形总是同样2种:一个小圆和一个方块(左右各一个或者都在中间).\n\n此外,第1行中的小图形总在每个大图形的上面部分,第2行中的小图形都在每个大图形的中间部分,第3行的小图形也总在每个大图形的下面部分.由此就能推出最后一个图形.",
+   "problem_images": [
+    "data/images/G3_page_041_0035.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_191_0036.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-超越-04",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "超越篇",
+   "problem_no": 4,
+   "stars": 4,
+   "problem_markdown": "观察图4-19每幅图中三个数的规律.请问：其中第几幅图的三个数之和为1234？\n\n![](data/images/G3_page_041_0037.jpg)\n\n<center>图4-19</center>",
+   "answer_short": "## 第308幅图",
+   "solution_markdown": "观察可知,每幅图中左边的数为这幅图的序号,右边的数比左边的数大1,中间的数为左右两个数之和.因此三个数之和是1234的图中,中间的数是 \\(1234\\div 2 = 617\\) ,而 \\(617 = 308 + 309\\) ,所以这幅图中的3个数分别是308、309和617. 看图中最小的数可以确定这幅图是第308幅图.",
+   "problem_images": [
+    "data/images/G3_page_041_0037.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-超越-05",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "超越篇",
+   "problem_no": 5,
+   "stars": 4,
+   "problem_markdown": "图4-20中所填的数之间有着统一的规律,那么空白圆圈内应该填几?\n\n![](data/images/G3_page_042_0038.jpg)\n\n<center>图4-20</center>",
+   "answer_short": "12",
+   "solution_markdown": "箭头所指的数等于这两个数的各个数位上数字之和,如 \\(27 = 9 + 9 + 7 + 2\\) , \\(18 = 4 + 5 + 2 + 7\\) , \\(21 = 3 + 9 + 1 + 8\\) , 所以空白圆圈内是 \\(3 + 6 + 2 + 1 = 12\\) .",
+   "problem_images": [
+    "data/images/G3_page_042_0038.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-超越-06",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "超越篇",
+   "problem_no": 6,
+   "stars": 3,
+   "problem_markdown": "观察图4-21中各图形的规律,画出\"?\"处的图形.\n\n![](data/images/G3_page_042_0039.jpg)\n\n<center>图4-21</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 3年级/pages/page_192/images/0.jpg)",
+   "solution_markdown": "每个小人都由头发、脑袋、眼睛、嘴巴和脸上的阴影组成. 可以分别来观察它们:\n\n\\(①\\) 脑袋形状以正方形、圆形交替出现,则\"?\"处是圆的.\n\n\\(②\\) 第一个小人有1根头发,第二个小人有2根头发,第三个小人有3根头发……依此类推,第六个小人有6根头发.\n\n\\(③\\) 眼睛是黑方形、白椭圆交替出现,则\"?\"处是白椭圆.\n\n\\(④\\) 嘴巴则是按照\"笑\"、\"一般\"、\"生气\"的形式,3种形状循环出现,则\"?\"处是\"生气\".\n\n\\(⑤\\) 脸上的阴影从左上角开始,顺时针转动,每4次转回原来的位置,则\"?\"处是在右上角.\n\n综上所述,即可得出答案.",
+   "problem_images": [
+    "data/images/G3_page_042_0039.jpg"
+   ],
+   "answer_images": [
+    "data/images/G3_page_192_0040.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-超越-07",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "超越篇",
+   "problem_no": 7,
+   "stars": 4,
+   "problem_markdown": "找规律,请在图4-22的空格中填入适当的数.\n\n<table><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td></tr><tr><td>1</td><td>5</td><td>13</td><td>25</td><td>41</td></tr><tr><td>1</td><td>7</td><td>25</td><td>63</td><td>129</td></tr><tr><td>1</td><td>9</td><td>41</td><td>129</td><td></td></tr></table>",
+   "answer_short": "321",
+   "solution_markdown": "任何田字格中的数,右下角的数等于其他3个数的和,所以空格中的数是 \\(129 + 129 + 63 = 321\\) .",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G3-L04-超越-08",
+   "grade": 3,
+   "lecture_no": 4,
+   "lecture_slug": "G3-L04",
+   "lecture_title": "找规律",
+   "tier": "超越篇",
+   "problem_no": 8,
+   "stars": 5,
+   "problem_markdown": "下面这几个数列的规律很特别,你能填出其中的数吗?\n\n(1)1,121,2,61,3,41,4,31, , ,6,21;\n\n(2)1,7,12,24,31,47,50,,73,85,90,96;\n\n(3)3,6,21,42,84,69,291,483,,",
+   "answer_short": "(1)5,25; (2)66; (3)867,6351",
+   "solution_markdown": "(1)其奇数项组成的数列是从1开始的连续自然数,则第一个空格填5.\n\n又 \\(1\\times 121 = 121\\) , \\(2\\times 61 = 122\\) , \\(3\\times 41 = 123\\) , \\(4\\times 31 = 124\\) , \\(6\\times 21 = 126\\) .\n\n则第二个空格填 \\(125\\div 5 = 25\\)\n\n(2)任意相邻两个数的差是对称相等的,即\n\n\\[{\\frac{1+6}{7}}\\div{\\frac{5}{7}}={\\frac{12}{12}}\\div{\\frac{12}{24}}\\div{\\frac{7}{31}}={\\frac{16}{47}}\\div{\\frac{4}{37}}={\\frac{3}{50}}\\] \\[{\\frac{16}{66}}\\div{\\frac{7}{73}}\\div{\\frac{12}{83}}={\\frac{5}{85}}\\div{\\frac{5}{90}}={\\frac{6}{96}}.\\]\n\n(3)此题的规律是,数列后一项是前一项的2倍,即3,6,12,24,48,96,192,384,?,?.\n\n再把数列中各数的前后位置颠倒,变为3,6,21,42,84,69,291,483,?,?.\n\n所以两个空格填的数应该是把 \\(384\\times 2 = 768\\) , \\(768\\times 2 = 1536\\) 的前后位置颠倒,即867和6351.",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  }
+ ]
+}

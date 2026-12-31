@@ -546,6 +546,25 @@ def test_qiecaidao_yanghui_integrated_in_olympiad():
     assert os.path.isfile(os.path.join(PROJECT_ROOT, "math", "qiecaidao_yanghui", "cut.html"))
 
 
+def test_calculate_integrated_in_concepts():
+    """验证计算巧算小达人成功接入数学概念专区且实体文件存在"""
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    soup = BeautifulSoup(html, "html.parser")
+    href = "math/calculate/index.html"
+    link = soup.find("a", href=href)
+    assert link is not None, f"数学概念专区缺少计算巧算小达人入口链接: {href}"
+    card = link.find_parent("div", class_="game-card")
+    assert card is not None and card.get("data-category") == "concepts", "计算巧算小达人类别必须为 concepts"
+    h3 = card.find("h3")
+    assert h3 is not None and h3.get_text(strip=True) == "计算巧算小达人"
+    parent_sec = card.find_parent("section", class_="category-section")
+    assert parent_sec is not None and parent_sec.get("data-section-category") == "concepts"
+    assert os.path.isfile(os.path.join(PROJECT_ROOT, "math", "calculate", "index.html"))
+    assert not os.path.exists(os.path.join(PROJECT_ROOT, "math", "calculate", ".git")), "math/calculate 下不应残留嵌套 .git 目录"
+
+
 
 
 

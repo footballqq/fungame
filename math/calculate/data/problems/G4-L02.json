@@ -1,0 +1,663 @@
+{
+ "schema_version": 1,
+ "slug": "G4-L02",
+ "grade": 4,
+ "lecture_no": 2,
+ "title": "数阵图初步",
+ "method": "数阵图",
+ "problem_count": 32,
+ "problems": [
+  {
+   "id": "G4-L02-兴趣-01",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 1,
+   "stars": 1,
+   "problem_markdown": "在图2-1中的3个空白○内填入3个不同的自然数, 使得三角形每条边上的3个数之和都等于11.\n\n![](data/images/G4_page_022_0045.jpg)\n\n<center>图2-1</center>\n\n![](data/images/G4_page_022_0046.jpg)\n\n<center>图2-2</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_170/images/0.jpg)",
+   "solution_markdown": "在数阵图问题中，一般要从已知条件最多的部分入手分析，如图1所示，可发现左边的线上已知两个数，从这里入手就可以求出这条线上的第三个数，依次类推，可得图2中○内的数，进而得题目答案.\n\n![](data/images/G4_page_170_0048.jpg)\n\n<center>图1</center>",
+   "problem_images": [
+    "data/images/G4_page_022_0045.jpg",
+    "data/images/G4_page_022_0046.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_170_0047.jpg",
+    "data/images/G4_page_170_0048.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-兴趣-02",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 2,
+   "stars": 2,
+   "problem_markdown": "请分别将1、2、4、6这4个数填在图2-2中的各空白区域内, 使得每个圆圈里4个数之和都等于15.",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_170/images/2.jpg)\n<center>图2</center>",
+   "solution_markdown": "先看上面的圆圈，4个数的和是15，其中有两个数是5和7，所以剩下两个数的和是 \\(15 - 5 - 7 = 3\\)\n\n可填的数字是1、2、4、6，所以这两个数只能是1和2.\n\n同理，得左边圆圈剩下两个数的和是 \\(15 - 5 - 3 =\\) 7，所以这两个数只能是1和6. 因为两个圆圈共有1，所以必须把1填在中间. 剩下4填在右边圆圈里，正好满足题意.",
+   "problem_images": [],
+   "answer_images": [
+    "data/images/G4_page_170_0049.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-兴趣-03",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 3,
+   "stars": 2,
+   "problem_markdown": "如图2-3所示, 请在3个空白○内填入3个数, 使得每条直线上3个数之和都相等.\n\n![](data/images/G4_page_022_0050.jpg)\n\n<center>图2-3</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/0.jpg)",
+   "solution_markdown": "为叙述方便, 将空白圆圈标上字母, 如图所示:\n\n![](data/images/G4_page_171_0052.jpg)\n\n比较图中两条粗直线, 它们共有 \\(A\\) . 由于两条直线的和相同, 所以除了 \\(A\\) 之外, 剩下的数求和也得相同, 即 \\(7 + B = 9 + 8 = 17\\) , 由此可得 \\(B = 10\\) .\n\n于是公共和为 \\(8 + 10 + 3 = 21\\)\n\n利用公共和即可填出整个数阵图.",
+   "problem_images": [
+    "data/images/G4_page_022_0050.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_171_0051.jpg",
+    "data/images/G4_page_171_0052.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-兴趣-04",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 4,
+   "stars": 2,
+   "problem_markdown": "把 \\(1 \\sim 8\\) 这8个数分别填入图2-4中的8个方格内,使得各列上2个数之和都相等,各行4个数之和也相等.\n\n![](data/images/G4_page_023_0053.jpg)\n\n<center>图2-4</center>",
+   "answer_short": "答案不唯一, 例如:\n\n<table><tr><td>1</td><td>7</td><td>6</td><td>4</td></tr><tr><td>8</td><td>2</td><td>3</td><td>5</td></tr></table>",
+   "solution_markdown": "\\(1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36\\) , 由 \\(36 \\div 4 = 9\\) , 得每列两个数之和是 9, 由 \\(36 \\div 2 = 18\\) , 得每行四个数之和是 18. 先把 9 写成两个数的和, 只能是 \\(1 + 8 = 2 + 7 = 3 + 6 = 4 + 5\\) , 这恰好是 \\(1 \\sim 8\\) . 正好是 (1、8), (2、7), (3、6), (4、5), 共 4 组.\n\n把这 4 组数依次填入表中, 如图 1 所示.\n\n<table><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>8</td><td>7</td><td>6</td><td>5</td></tr></table>\n\n图 1\n\n![](data/images/G4_page_171_0054.jpg)\n\n<center>图 2</center>\n\n但此时行和不等于 18, 则适当调整一下上下两个数的顺序, 就可以凑出行和 18 了, 如图 2 所示.",
+   "problem_images": [
+    "data/images/G4_page_023_0053.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_171_0054.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-兴趣-05",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 5,
+   "stars": 2,
+   "problem_markdown": "如图2-5,在这只\"毛毛虫\"身体上的7个小○中分别填入 \\(1 \\sim 7\\) 这7个数,使得3个大圆上的数之和相等.\n\n![](data/images/G4_page_023_0055.jpg)\n\n<center>图2-5</center>\n\n![](data/images/G4_page_023_0056.jpg)\n\n<center>图2-6</center>",
+   "answer_short": "答案不唯一, 例如:\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_171/images/3.jpg)",
+   "solution_markdown": "因 \\(1 + 2 + 3 + 4 + 5 + 6 + 8 = 28\\) , 即所有数的和是 28. 又上下 2 个大粗圆的和正好等于所有数的和, 则公共和 \\(= 28 \\div 2 = 14\\) . 将空白圆圈都标上字母, 如图 1 所示.\n\n\\(①\\) 若 \\(G = 7\\) , 则 \\(E + F = C + D = A + B = 7\\) , 把 7 分成两个数相加, 只能是 \\(1 + 6 = 2 + 5 = 3 + 4 = 7\\) ; 如图 2 所示, 就是一种正确的填法.\n\n![](data/images/G4_page_171_0058.jpg)\n\n<center>图 1</center>\n\n![](data/images/G4_page_171_0059.jpg)\n\n<center>图 2</center>\n\n\\(②\\) 若 \\(G = 6\\) , 则 \\(C + D = 6\\) , \\(E + F = A + B = 8\\) , 把 8 分成两个数相加, 只能是 \\(1 + 7 = 3 + 5 = 8\\) , 所以 \\(C\\) 、 \\(D\\) 只能是 2 和 4; 如图 3 所示, 就是一种正确的填法.\n\n\\(③\\) 若 \\(G = 5\\) , 则 \\(C + D = 5\\) , \\(E + F = A + B = 9\\) , 把 9 分成两个数相加, 只能是 \\(2 + 7 = 3 + 6 = 9\\) , 所以 \\(C\\) 、 \\(D\\) 只能是 1 和 4; 如图 4 所示, 就是一种正确的填法.\n\n\\(④\\) 若 \\(G = 4\\) , 则 \\(C + D = 4\\) , \\(E + F = A + B = 10\\) , 把 10 分成两个数相加, 只能是 \\(3 + 7 = 4 + 6 = 10\\) , 但与 \\(G = 4\\) 矛盾, 舍去.\n\n\\(⑤\\) 若 \\(G = 3\\) , 则 \\(C + D = 3\\) , \\(E + F = A + B = 11\\) , 把 11 分成两个数相加, 只能是 \\(4 + 7 = 5 + 6 = 11\\) , 所以 \\(C\\) 、 \\(D\\) 只能是 1 和 2; 如图 5 所示, 就是一种正确的填法.\n\n![](data/images/G4_page_171_0060.jpg)\n\n<center>图 3</center>\n\n![](data/images/G4_page_171_0061.jpg)\n\n<center>图 4</center>",
+   "problem_images": [
+    "data/images/G4_page_023_0055.jpg",
+    "data/images/G4_page_023_0056.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_171_0057.jpg",
+    "data/images/G4_page_171_0058.jpg",
+    "data/images/G4_page_171_0059.jpg",
+    "data/images/G4_page_171_0060.jpg",
+    "data/images/G4_page_171_0061.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-兴趣-06",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 6,
+   "stars": 2,
+   "problem_markdown": "在如图2-6所示的 \\(3 \\times 3\\) 方格表内填入 \\(1 \\sim 3\\) 这3个数各3次,使得每行每列以及两条对角线上的3个数之和都相等.",
+   "answer_short": "答案不唯一, 例如:\n\n<table><tr><td>1</td><td>3</td><td>2</td></tr><tr><td>3</td><td>2</td><td>1</td></tr><tr><td>2</td><td>1</td><td>3</td></tr></table>",
+   "solution_markdown": "表格中3行9个数的总和是 \\((1 + 2 + 3)\\times 3 = 18\\) ,所以每行3个数字之和等于 \\(18\\div 3 = 6\\) ,即每行每列以及两条对角线上的3个数字之和都等于6.\n\n从1、2、3中选3个数,和等于6,只能是\n\n\\[1 + 2 + 3 = 6 \\text{或} 2 + 2 + 2 = 6.\\]\n\n\\(①\\) 先满足每行每列都有一个1、2、3,可以第一行填1、2、3,第二行填2、3、1,第三行填3、1、2.如图1所示.但其中一条对角线不合题意,这说明对角线不太好凑,所以还是先凑对角线.\n\n![](data/images/G4_page_172_0062.jpg)\n\n<center>图1</center>\n\n![](data/images/G4_page_172_0063.jpg)\n\n<center>图2</center>\n\n\\(②\\) 对角线的和也是6,所以也只能是 \\(1 + 2 + 3 = 6\\) 或 \\(2 + 2 + 2 = 6\\) 这2种情形.\n\n通过尝试不难发现,两条对角线不可能都是1、2、3,因此只能是1、2、3与2、2、2,如图2所示.剩下4个数就很显然了,填出之后即可得答案.",
+   "problem_images": [],
+   "answer_images": [
+    "data/images/G4_page_172_0062.jpg",
+    "data/images/G4_page_172_0063.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-兴趣-07",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 7,
+   "stars": 2,
+   "problem_markdown": "将 \\(1 \\sim 6\\) 这6个数填入图2-7中的6个○内,使\"大\"字三笔上的各数之和都等于9.\n\n![](data/images/G4_page_023_0064.jpg)\n\n<center>图2-7</center>\n\n![](data/images/G4_page_023_0065.jpg)\n\n<center>图2-8</center>",
+   "answer_short": "7答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_172/images/2.jpg)",
+   "solution_markdown": "在计算3笔划上各数的总和时,中心圆算了3次,其他圆各算1次.因此3倍的公共和等于所有数的和加上中心圆的2倍.\n\n不妨设中心圆为 \\(A\\) ,则上述关系写成算式就是\n\n\\[3\\times \\text{公共和} = \\text{所有数的和} +2\\times A.\\]\n\n又所有数的和为 \\(1 + 2 + \\dots +6 = 21\\) ,公共和 \\(= 9\\) 所以 \\(A = 3\\) .尝试一下就可以得到答案.",
+   "problem_images": [
+    "data/images/G4_page_023_0064.jpg",
+    "data/images/G4_page_023_0065.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_172_0066.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-兴趣-08",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 8,
+   "stars": 2,
+   "problem_markdown": "把 \\(1 \\sim 6\\) 这6个数分别填入图2-8中的6个○内,使得每个正方形4个顶点的数之和都等于13.",
+   "answer_short": "8答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_172/images/3.jpg)",
+   "solution_markdown": "6个数的总和是 \\(1 + 2 + 3 + 4 + 5 + 6 = 21\\)\n\n由题意,左边正方形4个顶点的数之和是13,因此最右边2个数的和是 \\(21 - 13 = 8\\)\n\n同理,最左边2个数的和也是8,所以中间2个数\n\n的和是 \\(21 - 8 - 8 = 5\\)\n\n8要表示成 \\(1\\sim 6\\) 中两数之和只有2种办法:\n\n\\[2 + 6\\) 和 \\(3 + 5\\)\\]\n\n可以把2、6填在左边,3、5填在右边,剩下1和4的和恰好是5,填在中间即可如答案所示.也可根据公有关系,先求中间的2个数,同样能得到答案.",
+   "problem_images": [],
+   "answer_images": [
+    "data/images/G4_page_172_0067.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-兴趣-09",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 9,
+   "stars": 2,
+   "problem_markdown": "把 \\(1 \\sim 6\\) 这6个数分别填入图2-9中的6个方格内,使得横行3个数之和与竖列4个数之和相等.这个和最大是多少?最小是多少?\n\n![](data/images/G4_page_024_0068.jpg)\n\n<center>图2-9</center>",
+   "answer_short": "8最大13;最小11",
+   "solution_markdown": "如图1所示,图中有一个特别的位置,就是行与列交叉处的公共方格 \\(A\\) ,如果把行和与列和相加,这个方格会算到2次,而其他方格只算到1次.换句话说,就是2倍的公共和恰好等于所有数的和再加上 \\(A\\) .写成算式就是\n\n\\[2\\times \\text{公共和} = \\text{所有数的和} +A.\\]\n\n所有数的和是固定的,因此要让横行、竖列的和最大或最小, \\(A\\) 就应该尽量大或尽量小.\n\n![](data/images/G4_page_172_0069.jpg)\n\n<center>图1</center>\n\n![](data/images/G4_page_172_0070.jpg)\n\n<center>图2</center>\n\n所有数的和 \\(= 1 + 2 + 3 + 4 + 5 + 6 = 21.\\)\n\n\\(①A\\) 最小填1,2倍的公共和是 \\(21 + 1 = 22\\) ,公共和是 \\(22\\div 2 = 11\\) ,具体填法如图2所示.\n\n\\(②A\\) 最大填6,2倍的公共和是 \\(21 + 6 = 27\\) ,但27除以2不是整数,因此 \\(A\\) 最大只能填5,公共和是 \\(26\\div 2 = 13\\) ,具体填法如图3所示.\n\n![](data/images/G4_page_172_0071.jpg)",
+   "problem_images": [
+    "data/images/G4_page_024_0068.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_172_0069.jpg",
+    "data/images/G4_page_172_0070.jpg",
+    "data/images/G4_page_172_0071.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-兴趣-10",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "兴趣篇",
+   "problem_no": 10,
+   "stars": 2,
+   "problem_markdown": "把 \\(1 \\sim 7\\) 这7个数分别填入图2-10中各○内,使每条直线上3个○内所填数之和都相等.如果中心○内填的数相等,那么就视为同一种填法.请写出所有可能的填法.\n\n![](data/images/G4_page_024_0072.jpg)\n\n<center>图2-10</center>",
+   "answer_short": "<center>图2</center>\n<center>图3</center>",
+   "solution_markdown": "在计算3条直线的总和时,中心圆算了3次,其他圆各算1次.因此3条直线的总和,恰好等于所有数的总和加上中心圆的2倍.设中心圆为 \\(A\\) ,则上述关系写成算式是\n\n\\(3\\times\\) 直线和 \\(=\\) 所有数的和 \\(+2\\times A\\) .又所有数的和为 \\(1 + 2 + \\dots +7 = 28\\)\n\n\\(①\\) 如果中心圆填1,则直线和的3倍等于 \\(28+\\) \\(1\\times 2 = 30\\) ,每条直线的和为 \\(30\\div 3 = 10\\) ,尝试一下就可以填出,如答案图1所示.\n\n\\(②\\) 如果中心圆填2,则直线和的3倍等于 \\(28+\\) \\(2\\times 2 = 32\\) ,此时求不出直线和,因此这种情况是不可能的.\n\n\\(③\\) 依次验证中心圆填3、4、5、6、7的情况,可以知道当中心圆填3、5、6时求不出直线和,当中心圆填4、7时可以填出,如答案图2、图3所示.\n\n所以一共有3种填法.",
+   "problem_images": [
+    "data/images/G4_page_024_0072.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-01",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 1,
+   "stars": 1,
+   "problem_markdown": "将 \\(1 \\sim 9\\) 这9个数分别填入图2-11中的○内,使得图中所有三角形(共7个)的3个顶点上的数之和都等于15. 现在已经填好了其中3个,请你在图中填出剩下的数.\n\n![](data/images/G4_page_024_0073.jpg)\n\n<center>图2-11</center>\n\n![](data/images/G4_page_024_0074.jpg)\n\n<center>图2-12</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/0.jpg)",
+   "solution_markdown": "利用中心三角形,可先填出4. 接着再借助其他三角形,依次填出每个圆圈内的数字,如图所示:",
+   "problem_images": [
+    "data/images/G4_page_024_0073.jpg",
+    "data/images/G4_page_024_0074.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_173_0075.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-02",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 2,
+   "stars": 2,
+   "problem_markdown": "在图2-12中的8个○内分别填入8个不同的自然数,使得正方形每条边上3个数的和相等.现在已经填好了5个数,那么每条边上各数之和应该是多少?并将其补充完整.",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/1.jpg)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/2.jpg)",
+   "solution_markdown": "如图所示,将三个空白 \\(0\\) 分别用字母 \\(A\\) 、 \\(B\\) 和 \\(C\\) 来表示.比较上面和右边的两个和,这两条边上3个数的和相等,而 \\(B\\) 是它们的公共部分,所以\n\n![](data/images/G4_page_173_0078.jpg)\n\n\\(9 + A = 1 + 16 = 17\\) ,则 \\(A = 8\\)\n\n此时最下面一行3个数都已知了,这3个数之和是 \\(7 + 6 + 8 = 21\\) ,即每条边的和都是21. 因此,\n\n\\(C\\) 为 \\(21 - 1 - 7 = 13\\) , \\(B\\) 为 \\(21 - 1 - 16 = 4\\)\n\n如答案所示.",
+   "problem_images": [],
+   "answer_images": [
+    "data/images/G4_page_173_0076.jpg",
+    "data/images/G4_page_173_0077.jpg",
+    "data/images/G4_page_173_0078.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-03",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 3,
+   "stars": 3,
+   "problem_markdown": "把 \\(1 \\sim 12\\) 这12个数分别填入图2-13中的○内,使图中3个小三角形3条边上的6个数之和相等.\n\n![](data/images/G4_page_025_0079.jpg)\n\n<center>图2-13</center>",
+   "answer_short": "\\(③\\) 答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/4.jpg)",
+   "solution_markdown": "在对每个小三角形求和的时候,都是一条边一条边地加的.而每条边上都有2个圆,这样一来这2个圆就总是同时被计算到.于是把位于同一边的2个圆配成对,把这12个圆配成6对,如图1所示.想要3个小三角形的和相同,只要这6对圆的和相同即可.\n\n![](data/images/G4_page_173_0081.jpg)\n\n<center>图1</center>\n\n方法一:可以利用等差数列的特点进行首尾搭配.如图2所示:\n\n![](data/images/G4_page_173_0082.jpg)\n\n<center>图2</center>\n\n方法二:因 \\(1 + 2 + \\dots +12 = (1 + 12)\\times 12\\div 2 = 78\\) ,要等分成6组,则每组的和是 \\(78\\div 6 = 13\\)\n\n把13分成两个数相加,自然是: \\(1 + 12 = 2 + 11 = 3 + 10 = 4 + 9 = 5 + 8 = 6 + 7 = 13\\)\n\n按上述分组配对的方法,将 \\(1\\sim 12\\) 这12个数一对对地填入图中即可得到答案.",
+   "problem_images": [
+    "data/images/G4_page_025_0079.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_173_0080.jpg",
+    "data/images/G4_page_173_0081.jpg",
+    "data/images/G4_page_173_0082.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-04",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 4,
+   "stars": 3,
+   "problem_markdown": "图2-14是由4个交叠的长方形组成的,在交点处有8个○.请把 \\(1 \\sim 8\\) 这8个数分别填入这些○内,使得每个长方形上的4个数之和都相等.\n\n![](data/images/G4_page_025_0083.jpg)\n\n<center>图2-14</center>",
+   "answer_short": "\\(④\\) 答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_173/images/7.jpg)",
+   "solution_markdown": "把图1所示的2个粗线长方形相加,正好就是这8个圆的总和,所以公共和的2倍就是 \\(1 + 2 + 3 + \\dots +8 = 36\\) ,那么公共和就等于18.\n\n![](data/images/G4_page_174_0085.jpg)\n\n<center>图1</center>\n\n![](data/images/G4_page_174_0086.jpg)\n\n<center>图3</center>\n\n图1中每个长方形求和时都是把4个圆相加,在加的时候有一些圆总是同时被计算到.\n\n比如图2中两个粗线圆,它们既属于上面的长方形,也属于左侧的长方形,在计算这2个长方形的时候,它们都被计算到了.再利用图形的对称性,不难看出其他圆也都有类似的特点.由此可见,本题的8个圆圈其实都是成双成对的.\n\n根据它们在求和时,总是被同时计算到,将其分为4组,如图3所示,只要这4组圆的和都相同,那么每个长方形的和也就都相同了.\n\n根据等差数列的规律,将 \\(1\\sim 8\\) 前后搭配即可配成和为9的4组,如图4所示:\n\n![](data/images/G4_page_174_0087.jpg)\n\n<center>图4</center>\n\n依照上述配对方法将 \\(1\\sim 8\\) 配对填入,即得答案.\n\n5答案不唯一,例如:",
+   "problem_images": [
+    "data/images/G4_page_025_0083.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_173_0084.jpg",
+    "data/images/G4_page_174_0085.jpg",
+    "data/images/G4_page_174_0086.jpg",
+    "data/images/G4_page_174_0087.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-05",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 5,
+   "stars": 3,
+   "problem_markdown": "在图2-15中的方格内填入三个0,两个2,两个3,两个4,使得每个箭头所指的列中各方格内的数之和都是6,并且使得从上到下第二行与第三行的数之和都是7.\n\n![](data/images/G4_page_025_0088.jpg)\n\n<center>图2-15</center>\n\n![](data/images/G4_page_025_0089.jpg)\n\n<center>图2-16</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/3.jpg)\n<center>图1</center>",
+   "solution_markdown": "第一种情形:0在上,2在下,如答案图1所示.此时第二行一定填3和4,第三行自然就是3和2.\n\n第二种情形:2在上,0在下,如答案图2所示.此时第二行还缺5,一定填2和3,而第三行自然就填4和3.",
+   "problem_images": [
+    "data/images/G4_page_025_0088.jpg",
+    "data/images/G4_page_025_0089.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_174_0090.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-06",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 6,
+   "stars": 3,
+   "problem_markdown": "请在图2-16的每个小○内填入1或2,使得每个大圆圈上4个数之和两两不同.那么所填数的总和是多少?",
+   "answer_short": "9",
+   "solution_markdown": "如图1,先看位于下方的左右2个大圆,它们共用了2小圆(图中粗线所示).\n\n由于是公共的小圆,所以它们怎么填对这2个大圆来说都一样.因此,想要大圆互不相同\n\n![](data/images/G4_page_174_0091.jpg)\n\n<center>图1</center>\n\n就得看剩下的4个小圆.这4个小圆中2个属于左侧大圆,2个属于右侧的大圆.只要前1对小圆的和不等于后1对小圆的和,那么2个大圆的和就互不相同了.\n\n由图1不难发现,原来小圆是分组配对的,而且每组恰有2个.因此,要想3个大圆的和两两不同,只需要3组小圆的和两两不同即可.\n\n由于只能填1或2,所以这三对圆的和只能是\n\n\\[2 = 1 + 1,3 = 1 + 2,4 = 2 + 2.\\]\n\n如图2所示,就是一种正确的填法.当然,还可以有其他填法.但不管怎么填,所用的数一定是3个1、3个2,因此所填数的总和始终是 \\(1\\times 3 + 2\\times 3 = 9\\)",
+   "problem_images": [],
+   "answer_images": [
+    "data/images/G4_page_174_0091.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-07",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 7,
+   "stars": 3,
+   "problem_markdown": "在图2-17中的6个○内分别填入不同的自然数,使得每一个数都是与它相连的上面2个数之和.那么最下面那个数最小是几?\n\n![](data/images/G4_page_026_0092.jpg)\n\n<center>图2-17</center>\n\n![](data/images/G4_page_026_0093.jpg)\n\n<center>图2-18</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/5.jpg)\n<center>图2</center>",
+   "solution_markdown": "容易看出这6个数中没有数字0.\n\n当最上面一行的中间的数是1时,它的两边不能是2和3,否则,如图1所示,会出现两个3. 因此,另外两个数最小填2、4. 如图2,当第一行依次填2、1、4时,最下面那个数最小是8.\n\n![](data/images/G4_page_174_0095.jpg)\n\n<center>图1</center>\n\n当最上面一行中间的数是2时,第二行的两个数至少为3和6,因此最下面那个数最小是9.\n\n同样,当最上面一行中间的数是3,4,·时,最下面那个数都会大于9.\n\n所以,最下面那个数最小是8.",
+   "problem_images": [
+    "data/images/G4_page_026_0092.jpg",
+    "data/images/G4_page_026_0093.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_174_0094.jpg",
+    "data/images/G4_page_174_0095.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-08",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 8,
+   "stars": 2,
+   "problem_markdown": "把 \\(1 \\sim 8\\) 这8个数分别填入图2-18中的8个○内,使得任意两个由线段直接相连的○内的数字之差都不等于1.",
+   "answer_short": "8答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_174/images/7.jpg)",
+   "solution_markdown": "如图1所示,将空白圆圈都标上字母,结合图形本身的对称性,不难发现 \\(D\\) 、 \\(E\\) 连的最多,各有6条;而 \\(A\\) 、 \\(B\\) 、 \\(G\\) 、 \\(H\\) 少一些,各有4条; \\(C\\) 、 \\(F\\) 最少,只有3条.连的线段越多意味着能与其相连的数也就越多.\n\n由题意,得1不能与2连,但能与其他6个数 \\((3\\sim 8)\\) 相连;而2不能与1、3连,只能与其他5个数 \\((4\\sim 8)\\) 相连.同理,3、4、5、6、7也都只能与5个数相\n![](data/images/G4_page_175_0097.jpg)\n\n<center>图1</center>\n\n![](data/images/G4_page_175_0098.jpg)\n\n<center>图2</center>\n\n连;至于8,它和1一样,能与6个数 \\((1\\sim 6)\\) 相连.由此可见只有1和8才能和其他6个数字相连,必然得填在 \\(D,E\\) 的位置.\n\n由于 \\(D,E\\) 两个位置是对称的,不妨取 \\(D = 1\\) \\(E = 8\\) .由于2不能与1相连,因此 \\(F\\) 只能填2. 同理,7不能与8相连, \\(C\\) 必须填7. 如图2所示.\n\n现在只剩下 \\(A,B,G,H\\) 要填3、4、5、6. 注意到 \\(A,B\\) 相连、 \\(G,H\\) 相连,因此必须把3、4、5、6搭配成允许相连的2对才行.不难看出方法是唯一的,只能是3、5一对,4、6一对.\n\n由对称性,不妨取 \\(A,B\\) 为3、5, \\(G,H\\) 为4、6. 注意 \\(B\\) 不能填3,因此 \\(A = 3\\) , \\(B = 5\\) . \\(G\\) 不能填6,因此 \\(H = 6\\) , \\(G = 4\\) ,如答案所示.",
+   "problem_images": [],
+   "answer_images": [
+    "data/images/G4_page_174_0096.jpg",
+    "data/images/G4_page_175_0097.jpg",
+    "data/images/G4_page_175_0098.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-09",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 9,
+   "stars": 3,
+   "problem_markdown": "在图2-19中的7个○内填入7个连续自然数,使得每两个相邻○内所填数之和都等于它们连线上的已知数.请问:标有\"★\"的○内填的数是多少?\n\n![](data/images/G4_page_026_0099.jpg)\n\n<center>图2-19</center>\n\n![](data/images/G4_page_026_0100.jpg)\n\n<center>图2-20</center>",
+   "answer_short": "## 9 5",
+   "solution_markdown": "由于题目要求填入的是连续自然数,所以内的数互不相同.将空白圆圈标上字母,如图1所示.\n\n方法一:\"★\"和它左下方的数相加的和等\n\n于8,那这两个数只可能是1和7或2和6或3和5.\n\n\\(①\\) 如果标有\"★\"的位置填1,那么 \\(A\\) 就是7,但7与 \\(B\\) 的和等于4,矛盾.由此可见, \\(A\\) 不能超过4,所以 \\(A\\) 只能是1、2、3,对应的\"★\"只能填7、6、5.\n\n\\(②\\) 如果标有\"★\"的位置填7, \\(A = 8 - 7 = 1\\) , \\(B = 4 - 1 = 3\\) , \\(C = 7 - 3 = 4\\) , \\(D = 10 - 4 = 6\\) , \\(E = 6 - 6 = 0\\) , \\(F = 9 - 0 = 9\\) ,而 \\(9 + 7 = 16\\) ,并不等于12,不满足要求.\n\n\\(③\\) 如果标有\"★\"的位置填6, \\(A = 8 - 6 = 2\\) , \\(B = 4 - 2 = 2\\) , \\(A\\) 和 \\(B\\) 相等,不满足要求.\n\n\\(④\\) 如果标有\"★\"的位置填5, \\(A = 8 - 5 = 3\\) , \\(B = 4 - 3 = 1\\) , \\(C = 7 - 1 = 6\\) , \\(D = 10 - 6 = 4\\) , \\(E = 6 - 4 = 2\\) , \\(F = 9 - 2 = 7\\) ,此时\"★\"位置的数与 \\(F\\) 的和等于 \\(5 + 7 = 12\\) ,且所有数是7个连续自然数1,2、3,4,5,6,7,满足要求.\n\n因此标有\"★\"的位置只能填5,如图2所示.\n\n方法二: \\(A\\) 和 \\(B\\) 相加的和等于4,那这两个数只可能是1和3.\n\n![](data/images/G4_page_175_0101.jpg)\n\n<center>图2</center>\n\n\\(①\\) 如果标有 \\(A\\) 的位置\n\n置填1,那么 \\(B = 4 - 1 = 3\\) , \\(C = 7 - \\mathrm{3} = 4\\) , \\(D = 10-\\) \\(4 = 6\\) , \\(E = 6 - 6 = 0\\) , \\(\\boldsymbol {F} = 9 - 0 = 9\\) ,★ \\(= 12-\\) \\(9 = 3\\) ,★和 \\(B\\) 相等,不满足要求.\n\n\\(②\\) 如果标有 \\(A\\) 的位置填3,那么 \\(B = 4 - 3 = 1\\) , \\(C = 7 - \\mathrm{1} = 6\\) , \\(D = 10 - 6 = 4\\) , \\(B = 6 - 4 = 2\\) , \\(F = 9 - 2 - 7\\) ,★ \\(= 12 - 7 = 5\\) ,此时\"★\"位置的数与 \\(A\\) 的和等于 \\(5 + 3 = 8\\) ,且所有数是7个连续自然数1,2,3,4,5,6,7,满足要求.\n\n因此标有\"★\"的位置只能填5.",
+   "problem_images": [
+    "data/images/G4_page_026_0099.jpg",
+    "data/images/G4_page_026_0100.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_175_0101.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-10",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 10,
+   "stars": 3,
+   "problem_markdown": "小悦是8月11日15点整出生的,她想把 \\(1 \\sim 7\\) 这7个数填入图2-20中的7个□里,每个数只能填一次,使得三条直线上的3个数之和恰好是8、11、15.问:在圆上的3个数的乘积最大可能是多少?",
+   "answer_short": "## 10 168",
+   "solution_markdown": "每条直线上的和都已给出,如果把这3条直线的和加起来为 \\(8 + 11 + 15 = 34\\) ,此时中心的方框就算了3次,重数为3,而其他6个方框各算1次,重数为1.\n\n列算式: \\(34 =\\) 所有数的和 \\(+2\\times\\) 中心的口.\n\n又 \\(1 + 2 + 3 + 4 + 5 + 6 + 7 = 28\\) ,则\n\n\\[2\\times \\mathrm{中心的}\\square = 34 - 28 = 6,\\]\n\n那么中心的 \\(\\square = 6\\div 2 = 3\\)\n\n所以与3相加等于8的两个数只能是1、4,与3相加等于11的两个数只能是2、6,与3相加等于15的两个数只能是5、7,因此圆圈上的3个数最大乘积为 \\(4\\times 6\\times 7 = 168\\) .填法如图所示:",
+   "problem_images": [],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-11",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 11,
+   "stars": 3,
+   "problem_markdown": "把 \\(1 \\sim 6\\) 这6个数填入图2-21中的6个○内,使得三角形每条边上3个数之和都相等.那么这个和最小是多少?最大是多少?\n\n![](data/images/G4_page_026_0102.jpg)\n\n<center>图2-21</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_175/images/3.jpg)\n## 11 最小是9;最大是12",
+   "solution_markdown": "将这3条边的公共和加起来,其中3个顶点各算了2次,其他3个○各算了1次.\n\n用字母 \\(A,B,C\\) 分别表示这三个顶点,则\n\n\\(3\\times\\) 公共和 \\(=\\) 所有数的和 \\(+\\) \\((A + B + C)\\)\n\n由于所有数的和就是 \\(1\\sim 6\\) 的总和21,所以要使公共和尽量小,就要让 \\(A + B + C\\) 尽量小;要使公共和尽量大,就要让 \\(A + B + C\\) 尽量大.\n\n\\(①\\) 要使每条边的和最小,应该将 \\(A,B,C\\) 取为",
+   "problem_images": [
+    "data/images/G4_page_026_0102.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_175_0103.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-12",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 12,
+   "stars": 3,
+   "problem_markdown": "把 \\(1 \\sim 11\\) 这11个数分别填入图2-22中\"六一\"图形的11个空格内,使得每一个长方形中的2个或3个数之和都相等.\n\n![](data/images/G4_page_027_0104.jpg)\n\n<center>图2-22</center>",
+   "answer_short": "",
+   "solution_markdown": "",
+   "problem_images": [
+    "data/images/G4_page_027_0104.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-13",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 13,
+   "stars": 3,
+   "problem_markdown": "请将 \\(1 \\sim 6\\) 这6个数分别填入图2-23中的6个○内,使得4条直线上的数字之和都相等.\n\n![](data/images/G4_page_027_0105.jpg)\n\n<center>图2-23</center>",
+   "answer_short": "",
+   "solution_markdown": "",
+   "problem_images": [
+    "data/images/G4_page_027_0105.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-拓展-14",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "拓展篇",
+   "problem_no": 14,
+   "stars": 4,
+   "problem_markdown": "如图2-24,有一座长方形城堡,四周有10个掩体.守城的士兵有10件武器,各种武器的威力数如下表.为了使城堡四条边上的武器威力总数都相同,并且尽量大,应如何在10个掩体中配备武器?\n\n<table><tr><td>武器</td><td>手枪</td><td>步枪</td><td>自动步枪</td><td>冲锋枪</td><td>轻机枪</td></tr><tr><td>威力数</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>武器</td><td>重机枪</td><td>迫击炮</td><td>火箭筒</td><td>加农炮</td><td>榴弹炮</td></tr><tr><td>威力数</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr></table>\n\n![](data/images/G4_page_027_0106.jpg)\n\n<center>图2-24</center>\n\n![](data/images/G4_page_027_0107.jpg)",
+   "answer_short": "",
+   "solution_markdown": "",
+   "problem_images": [
+    "data/images/G4_page_027_0106.jpg",
+    "data/images/G4_page_027_0107.jpg"
+   ],
+   "answer_images": [],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-超越-01",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "超越篇",
+   "problem_no": 1,
+   "stars": 3,
+   "problem_markdown": "如图2-25,4个圆共被分成12个区域,其中已有6个区域内填有数,请将 \\(1 \\sim 12\\) 中的另6个数填入其他空白区域内,使得每个圆中4个数之和都是28.\n\n![](data/images/G4_page_027_0108.jpg)\n\n<center>图2-25</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/1.jpg)",
+   "solution_markdown": "先看最下面的圆,已经填出的两个数之和是 \\(2 + 5 = 7\\) ,那么另两个数之和是 \\(28 - 7 = 21\\) ,只能写成 \\(10 + 11\\) 或 \\(9 + 12\\) ,但其中10已经填过了,因此只能填9和12.\n\n如果9填在右边,那么右边圆圈中剩下的一个数是 \\(28 - 7 - 8 - 9 = 4\\) ,但4已在上面的圆中,所以这种情况不满足要求,因此9只能填在左边,如图所示:\n\n这时还剩下3,6,11\n\n三个数,稍做计算很容易填出最后的答案",
+   "problem_images": [
+    "data/images/G4_page_027_0108.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_177_0109.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-超越-02",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "超越篇",
+   "problem_no": 2,
+   "stars": 3,
+   "problem_markdown": "如图2-26,请在3个空白○内分别填入3个数,使得每条直线上3个数之和都等于大圆上3个数之和.\n\n![](data/images/G4_page_028_0110.jpg)\n\n<center>图2-26</center>",
+   "answer_short": "(也可以先看最右边的圆)\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/2.jpg)",
+   "solution_markdown": "如图,观察图中用虚线标出的两条直线,易得\n\n上面圆圈 \\(+10 =\\) 左边圆圈 \\(+18\\)\n\n因此上面圆圈中的数要比左边圆圈中的数大8.\n\n同理,得上面圆圈中的数比右边圆圈中的数大6,\n\n左边圆圈中的数比右边圆圈中的数小2.\n\n![](data/images/G4_page_177_0112.jpg)\n\n比较大圆的3个数和左边这条直线,它们有一个公共的数:左边的圆圈.因此上面和右边的圆圈两数之和等于18. 再由上面圆圈中的数比右边圆圈中的数大6,可知上面圆圈填 \\((18 + 6)\\div 2 = 12\\) ,右边圆圈填6,从而左边圆圈填4,最后得到的填法如答案所示.",
+   "problem_images": [
+    "data/images/G4_page_028_0110.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_177_0111.jpg",
+    "data/images/G4_page_177_0112.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-超越-03",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "超越篇",
+   "problem_no": 3,
+   "stars": 3,
+   "problem_markdown": "把 \\(1 \\sim 8\\) 这8个数分别填入图2-27中正方体8个顶点处的○内,使得正方体每个面上的4个数之和都相等.\n\n![](data/images/G4_page_028_0113.jpg)\n\n<center>图2-27</center>",
+   "answer_short": "答案不唯一,例如:\n\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/4.jpg)",
+   "solution_markdown": "\\(1\\sim 8\\) 这8个数字之和是\n\n\\[1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36.\\]\n\n因正方体上、下两个面上,4个数之和相等,因此每个面上的4个数的和都是 \\(36\\div 2 = 18\\) .则只要找两组和为9的2个数,那这4个数的和就等于18了.\n\n可以把 \\(1\\sim 8\\) 分成4组:\n\n\\[(1,8)、(2,7)、(3,6)、(4,5),\\]\n\n这样只要把每组数填到竖直的四条边上,那么前、后、左、右这4个面上的就和就都等于18了.\n\n要让上面4个数的和等于18,应在每一组中各挑一个数,发现8、2、3、5这4个数的和就等于18. 很明显,剩下的4个数的和也等于18.\n\n所以可以按如答案所示的填法填写这8个数.",
+   "problem_images": [
+    "data/images/G4_page_028_0113.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_177_0114.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-超越-04",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "超越篇",
+   "problem_no": 4,
+   "stars": 4,
+   "problem_markdown": "把 \\(1 \\sim 12\\) 这12个数分别填入如图2-28所示的六角星图案的12个○内,使得每条直线上4个数之和都相等.现在已经填好了6个数,那么每条直线上各数之和应该是多少?请把图2-28补充完整.\n\n![](data/images/G4_page_028_0115.jpg)\n\n<center>图2-28</center>",
+   "answer_short": "![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_177/images/5.jpg)",
+   "solution_markdown": "如图1,图中用虚线画出的两条直线上的和相等,因此下面直线上的右边圆圈为9.\n![](data/images/G4_page_178_0117.jpg)\n\n<center>图1</center>\n\n![](data/images/G4_page_178_0118.jpg)\n\n<center>图2</center>\n\n如图2,图中用虚线画出的两条直线上的和相等,易得左边直线上的圆圈比右边直线上的圆圈要大3,但是此时还没填的数只有4、8、10、11、12这5个,其中只有8和11相差3,因此左边直线上填11,右边直线上填8. 此时可以算出每条直线上的数的和为26.\n\n那么剩下的数就很容易填出了,最后的结果如答案所示.",
+   "problem_images": [
+    "data/images/G4_page_028_0115.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_177_0116.jpg",
+    "data/images/G4_page_178_0117.jpg",
+    "data/images/G4_page_178_0118.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-超越-05",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "超越篇",
+   "problem_no": 5,
+   "stars": 4,
+   "problem_markdown": "把 \\(1 \\sim 8\\) 这8个数分别填入图2-29中的8个○内,使得每个三角形3个顶点的数之和相等,且小正方形顶点处数之和是大正方形顶点处数之和的一半.\n\n![](data/images/G4_page_028_0119.jpg)\n\n<center>图2-29</center>",
+   "answer_short": "5答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/2.jpg)",
+   "solution_markdown": "由题意,得所有圆圈所填数之和为\n\n\\[1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36.\\]\n\n因小正方形4个顶点处数字之和是大正方形4个顶点处数字之和的一半,则小正方形4个顶点处数字之和为12,大正方形4个顶点处数字之和为24.\n\n在 \\(1\\sim 8\\) 中,和为12的四个数只有 \\(1 + 2 + 3 + 6 =\\) 12和 \\(1 + 2 + 4 + 5 = 12\\) 这2种情况,和为24的四个数只有 \\(4 + 5 + 7 + 8 = 24\\) 和 \\(3 + 6 + 7 + 8 = 24\\) 这2种情况,也就是说7和8一定在大正方形的顶点上.把4个三角形顶点数字的和加起来得到总和,发现大正方形的4个顶点各被计算了4次,而小正方形的顶点各被计算了2次,因此这个总和应该等于 \\(24 + 12\\times 2 = 48\\) ,则每个三角形的3个顶点之和是 \\(48\\div 4 = 12\\)\n\n把8随便填入某个大正方形的顶点,由于每个三角形三个顶点之和为12,所以8只能和1、3在一个三角形中,如图所示.这说明小正方形只能填1、2、3、6这4个数字.稍加尝试即可判断,2不能和1相邻.于是就容易得到最后的答案了.\n\n![](data/images/G4_page_178_0121.jpg)",
+   "problem_images": [
+    "data/images/G4_page_028_0119.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_178_0120.jpg",
+    "data/images/G4_page_178_0121.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-超越-06",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "超越篇",
+   "problem_no": 6,
+   "stars": 4,
+   "problem_markdown": "图2-30中一共有6条线段,请将9个连续的自然数填入9个○内(其中一个是6已填好),使得每条直线上○内的数加起来都等于23.\n\n![](data/images/G4_page_029_0122.jpg)\n\n<center>图2-30</center>",
+   "answer_short": "6答案不唯一,例如:\n![](ocr_debug/高思导引竞赛数学导引 4年级/pages/page_178/images/4.jpg)",
+   "solution_markdown": "把这6条线的和加在一起,为 \\(23\\times 6 = 138\\) ,此时6只被计算了1次,而其他的8个数都被计算了2次,因此其他的8个数之和为 \\((138 - 6)\\div 2 = 66\\) ,从而这9个数之和等于 \\(66 + 6 = 72\\)\n\n这9个连续的自然数构成一个项数为9的等差数列,那么中间项是 \\(72\\div 9 = 8\\) ,因此这9个数就是\n\n\\[4、5、6、7、8、9、10、11、12.\\]\n\n所有6条直线中有一条直线最特殊,就是最右边的一条直线,只有这条直线上是2个数,而其他直线上都是3个数,于是有 \\(11 + 12 = 23\\) ,因此最右边的直线只能填11和12,如图所示.\n\n![](data/images/G4_page_178_0124.jpg)\n\n图中用虚线标出的这两条直线上的3个数的和都等于23,因此图中除了这两条直线之外剩下的三个圆圈中的数的和等于 \\(72 - 23 - 23 = 26\\) ,那么左上角所填数为 \\(26 - 11 - 6 = 9\\) ,则左下角填8.\n\n此时还有4、5、7、10这4个数没有填,再利用每条直线上的数的和等于23,很容易填出剩下的数来了,最后的结果如答案所示.",
+   "problem_images": [
+    "data/images/G4_page_029_0122.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_178_0123.jpg",
+    "data/images/G4_page_178_0124.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-超越-07",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "超越篇",
+   "problem_no": 7,
+   "stars": 4,
+   "problem_markdown": "如图2-31, \\(5 \\times 5\\) 的方格表被分成了5块,请你在每格中填入 \\(1 \\sim 5\\) 中的一个(其中两个格子已经分别填入1和2),使得每行、每列、每条对角线的5个数各不相同,且每块上所填数的和都相等.请问:\"ABCDE\"是多少?\n\n![](data/images/G4_page_029_0125.jpg)\n\n<center>图2-31</center>",
+   "answer_short": "## 7 14523",
+   "solution_markdown": "整个正方形被分成五块,且每块的数字和都等于15. 比较左上角那块和第一行,可知第二行第二列为2;比较右边的两块和右边的两列,可知第二行第三列为1.\n\n再观察从左上到右下的对角线(如图1虚线),这对角线上必有一个1,根据每行、每列、每条对角线的5个数各不相同,那么这个1只能在右下角.此时要使右下角的那块的四个数的和为15,其余的三个数必定是5、5、\n\n4,可得图1. 再将右上方那块的数填完整,得到图2.\n\n![](data/images/G4_page_179_0126.jpg)\n\n<center>图1</center>\n\n![](data/images/G4_page_179_0127.jpg)\n\n<center>图2</center>\n\n接着填好两条对角线,得图3. 最后将整个表格填写完整,如图4所示.因此\" \\(ABCDE = 14523\\)\n\n![](data/images/G4_page_179_0128.jpg)\n\n<center>图3</center>\n\n![](data/images/G4_page_179_0129.jpg)",
+   "problem_images": [
+    "data/images/G4_page_029_0125.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_179_0126.jpg",
+    "data/images/G4_page_179_0127.jpg",
+    "data/images/G4_page_179_0128.jpg",
+    "data/images/G4_page_179_0129.jpg"
+   ],
+   "judge": null
+  },
+  {
+   "id": "G4-L02-超越-08",
+   "grade": 4,
+   "lecture_no": 2,
+   "lecture_slug": "G4-L02",
+   "lecture_title": "数阵图初步",
+   "tier": "超越篇",
+   "problem_no": 8,
+   "stars": 4,
+   "problem_markdown": "图2-32是奥林匹克五环标志,5个圆共组成了9个部分.请在这9个部分中填入 \\(1 \\sim 9\\) 这9个数,使得每个圆环内的各数之和都相等.请问:这个和最大是多少?最小是多少?\n\n![](data/images/G4_page_029_0130.jpg)\n\n<center>图2-32</center>",
+   "answer_short": "<center>图4</center>\n## 8最大14,最小11",
+   "solution_markdown": "设重叠部分的四个数之和为 \\(a\\) ,每个圆环的数的和为 \\(s\\) ,显然 \\(1 + 2 + 3 + 4\\leqslant a\\leqslant 9 + 8 + 7 + 6\\) ,即 \\(10\\leqslant a\\leqslant 30\\) .根据重数分析, \\(a + 45 = s\\times 5\\) ,因此 \\(s\\) 的大小由 \\(a\\) 决定,并且 \\(a\\) 一定是5的倍数.\n\n\\(①\\) 要使 \\(s\\) 最大, \\(a\\) 应尽可能大.\n\n若取 \\(a = 30\\) , \\(s = 15\\) ,则这四个数是9、8、7、6,必定有一个大圆环包含了9和(6、7、8)中的一个,还包含(1、2、3、4、5)中的一个,则这个圆环的数的和最少是 \\(9 + 6 + 1 = 16\\) ,与 \\(s = 15\\) 矛盾.故 \\(a\\) 不能等于30.\n\n若取 \\(a = 25\\) , \\(s = 14\\) ,符合条件的排法如图1所示:\n\n![](data/images/G4_page_179_0131.jpg)\n\n<center>图1</center>\n\n\\(②\\) 要使 \\(s\\) 最小, \\(a\\) 应该尽可能小.\n\n取 \\(a = 10\\) , \\(s = 11\\) ,符合条件的排法如图2所示:\n\n![](data/images/G4_page_179_0132.jpg)\n\n<center>图2</center>",
+   "problem_images": [
+    "data/images/G4_page_029_0130.jpg"
+   ],
+   "answer_images": [
+    "data/images/G4_page_179_0131.jpg",
+    "data/images/G4_page_179_0132.jpg"
+   ],
+   "judge": null
+  }
+ ]
+}
